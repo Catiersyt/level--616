@@ -146,6 +146,35 @@ ol.route{padding-left:1.3em;margin:.4em 0}
 .shc input{flex:1;min-width:0;background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:4px;padding:5px 8px;font:inherit}
 .shchip{position:fixed;left:12px;bottom:calc(12px + env(safe-area-inset-bottom,0px));z-index:62;border-radius:999px;border:1px solid var(--acc);color:var(--acc);background:var(--card);padding:4px 14px;font-size:.82rem;letter-spacing:.1em;cursor:pointer;animation:shcin .6s}
 main h4{font-size:1rem;margin:1.2em 0 .35em;color:var(--ink);font-weight:700;letter-spacing:.06em;padding-left:.55em;border-left:3px solid var(--acc)}main h4.sub{border-left:0;padding-left:0;margin:1.2em 0 .35em;font-size:1.08rem;font-weight:700;letter-spacing:.04em;color:var(--acc)}
+/* ===== 電腦端適配 ===== */
+html{scrollbar-gutter:stable}
+@media(min-width:861px){
+#app{padding:0 24px 80px}
+#shell{grid-template-columns:216px minmax(0,1fr);gap:28px}
+}
+@media(min-width:1200px){
+body{font-size:17px}
+#app{max-width:1320px;padding:0 40px 96px}
+#shell{grid-template-columns:256px minmax(0,1fr);gap:56px}
+header{padding:28px 0 16px}
+h1{font-size:1.9rem}
+main{max-width:48em}
+main p,main li{max-width:44em}
+main h2{font-size:1.7rem}
+}
+@media(min-width:1680px){
+body{font-size:18px}
+#app{max-width:1500px}
+#shell{grid-template-columns:288px minmax(0,1fr)}
+}
+@media(min-width:861px){
+.shc,.shchip{left:auto;right:28px;bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+}
+@media(hover:hover) and (pointer:fine){
+summary:hover{color:var(--acc)}
+.grp button.cur:hover{background:var(--ink)}
+#up{right:28px}
+}
 </style></head><body>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
@@ -190,7 +219,7 @@ function resizeEyes(){
   eyeCanvas.width=Math.round(eyeW*dpr);eyeCanvas.height=Math.round(eyeH*dpr);
   eyeCanvas.style.width=eyeW+'px';eyeCanvas.style.height=eyeH+'px';
   eyeCtx.setTransform(dpr,0,0,dpr,0,0);
-  eyes=Array.from({length:7},()=>({x:Math.random()*eyeW,y:Math.random()*eyeH,scale:.75+Math.random()*.65,blinkAt:Math.random()*500}));
+  eyes=Array.from({length:Math.max(7,Math.min(16,Math.round(eyeW*eyeH/180000)))},()=>({x:Math.random()*eyeW,y:Math.random()*eyeH,scale:.75+Math.random()*.65,blinkAt:Math.random()*500}));
 }
 resizeEyes();
 let eyeRaf=0;
@@ -1955,4 +1984,23 @@ function restore(){
 restore();
 })();
 
-</script></body></html>
+</script><script>
+/* ===== 電腦端：快捷鍵（/ 搜尋，←/→ 切換主線上一頁/下一頁，Esc 清除搜尋）===== */
+(function(){
+const desk=matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)');
+const sq=document.getElementById('sq');
+if(desk.matches)sq.placeholder='搜尋檔案內容…（按 / 聚焦）';
+sq.addEventListener('keydown',e=>{if(e.key==='Escape'){sq.value='';sq.dispatchEvent(new Event('input'));sq.blur()}});
+document.addEventListener('keydown',e=>{
+ if(!desk.matches||e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.isComposing)return;
+ if(document.getElementById('app').style.display!=='block'||document.querySelector('dialog[open]'))return;
+ if(e.target.closest&&e.target.closest('input,textarea,select,[contenteditable=true],.shc'))return;
+ if(e.key==='/'){e.preventDefault();sq.focus();sq.select();return}
+ if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+ const i=ROUTE.findIndex(r=>r[0]===cur);if(i<0)return;
+ const d=e.key==='ArrowRight'?1:-1;
+ for(let j=i+d;j>=0&&j<ROUTE.length;j+=d){const k=ROUTE[j][0];if(P[k].l<=clr){go(k);return}}
+});
+})();
+</script>
+</body></html>
