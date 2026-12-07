@@ -167,6 +167,19 @@ body{font-size:18px}
 #app{max-width:1500px}
 #shell{grid-template-columns:288px minmax(0,1fr)}
 }
+#toc,#kb{display:none}
+@media(min-width:861px) and (hover:hover) and (pointer:fine){
+#kb{display:block;margin:12px 0 0;padding:10px .6em 0;border-top:1px solid var(--line);font-size:.74rem;line-height:1.6;color:var(--mut)}
+}
+@media(min-width:1400px){
+#shell.has-toc{grid-template-columns:256px minmax(0,1fr) 208px;gap:48px}
+#shell.has-toc #toc{display:block;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:14px 0;font-size:.82rem;line-height:1.5;scrollbar-width:thin}
+#toc span{display:block;font-size:.72rem;letter-spacing:.16em;color:var(--mut);margin:0 0 6px;padding-left:.8em}
+#toc a{display:block;padding:.32em .8em;border-left:2px solid var(--line);color:var(--mut);text-decoration:none}
+#toc a:hover{color:var(--acc)}
+#toc a.cur{border-left-color:var(--acc);color:var(--ink)}
+}
+@media(min-width:1680px){#shell.has-toc{grid-template-columns:288px minmax(0,1fr) 224px}}
 @media(min-width:861px){
 .shc,.shchip{left:auto;right:28px;bottom:calc(68px + env(safe-area-inset-bottom,0px))}
 }
@@ -175,6 +188,22 @@ summary:hover{color:var(--acc)}
 .grp button.cur:hover{background:var(--ink)}
 #up{right:28px}
 }
+/* ===== 電腦端：加寬、減少左右留白 ===== */
+@media(min-width:1200px){
+main{max-width:60em}
+main p,main li{max-width:none}
+}
+@media(min-width:1400px){
+#app{max-width:1560px}
+}
+@media(min-width:1680px){
+#app{max-width:1760px;padding:0 56px 96px}
+main{max-width:64em}
+}
+@media(min-width:2100px){
+#app{max-width:1960px}
+}
+#shell.has-toc #toc{padding-bottom:32px}
 </style></head><body>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
@@ -292,7 +321,7 @@ home:{n:'樓層概述',l:1,h:()=>`<h2>實驗場（The Testing Ground）</h2>
 <p>也有部分人員回報其被送往辦公室、住宅、長廊或與自身記憶相關的房間，這類個案的紀錄列為機密（見${L('f2','研究訪談')}、${L('fc','契約與人員紀錄')}）。信息處理部門認為，樓層會依照進入者過往的接觸紀錄安排初始空間。</p>
 <p>進入初期的數分鐘內，多數人員會產生被注視感，但現場未檢出任何監測裝置。有時牆後會傳出一些低語。約六分鐘後，其中一面牆上會出現一扇原本不存在的門，通常位於進入者的右側。</p>
 
-<h3>須知</h3><ul><li>同一扇門不一定通往相同地點。</li><li>不建議以外觀推斷房間用途。</li><li>無法以記號或指針方向推斷返程路線。</li><li>記得隨時確認同伴位置。</li><li>若有任何異常情況發生，或持續聽見不明聲響，應停止探索並立即尋找出口。</li><li>刻意破壞結構或攻擊樓層內實體具高風險。</li></ul>
+<h3>須知</h3><ul><li>同一扇門不一定通往相同地點。</li><li>不建議以外觀推斷房間用途。</li><li>無法以記號或指針方向推斷返程路線。</li><li>記得隨時確認同伴位置。</li><li>若有任何異常情況發生，或持續聽見不明聲響，應停止探索並立即尋找出口。</li><li>刻意破壞結構或攻擊 Shade 具高風險，應避免。</li></ul>
 <div class="fnb"><b>註釋</b><ol><li>地圖繪製部門曾多次以測距儀、標記帶與紙本地圖嘗試繪製樓層地圖，所有測量結果都無法維持一致。</li><li>EX-13 的探索小隊曾逐面敲擊牆壁、地板與天花板。現有工具也無法在牆面留下任何痕跡。</li></ol></div>
 `},
 space:{n:'空間結構',l:1,h:()=>`<h2>空間結構</h2>
@@ -2001,6 +2030,30 @@ document.addEventListener('keydown',e=>{
  const d=e.key==='ArrowRight'?1:-1;
  for(let j=i+d;j>=0&&j<ROUTE.length;j+=d){const k=ROUTE[j][0];if(P[k].l<=clr){go(k);return}}
 });
+})();
+</script>
+<script>
+/* ===== 電腦端：本頁目錄（≥1400px 顯示於右側，含捲動高亮）與快捷鍵提示 ===== */
+(function(){
+const shell=document.getElementById('shell');
+const toc=document.createElement('aside');toc.id='toc';toc.setAttribute('aria-label','本頁目錄');shell.append(toc);
+const kb=document.createElement('p');kb.id='kb';kb.textContent='/ 搜尋　← → 上一頁／下一頁';document.getElementById('side').append(kb);
+let items=[],raf=0;
+const label=el=>{const s=el.tagName==='DETAILS'?el.querySelector(':scope > summary'):el;if(!s)return '';const c=s.cloneNode(true);c.querySelectorAll('.sum-code').forEach(x=>x.append(' '));c.querySelectorAll('.stamp,.priv-flag,.tag,.tg').forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g,' ').trim();return t.length>24?t.slice(0,23)+'…':t};
+function spy(){raf=0;if(!items.length)return;let k=-1;items.forEach((it,i)=>{if(it.el.getBoundingClientRect().top<=140)k=i});const H=document.documentElement.scrollHeight;if(H>innerHeight+20&&innerHeight+scrollY>=H-6)k=items.length-1;items.forEach((it,i)=>it.a.classList.toggle('cur',i===k));if(toc.scrollHeight>toc.clientHeight){if(k<0)toc.scrollTop=0;else{const a=items[k].a,t=a.offsetTop,h=a.offsetHeight;if(t<toc.scrollTop+36)toc.scrollTop=Math.max(0,t-36);else if(t+h>toc.scrollTop+toc.clientHeight-24)toc.scrollTop=t+h-toc.clientHeight+24}}}
+addEventListener('scroll',()=>{if(!raf&&items.length)raf=requestAnimationFrame(spy)},{passive:true});
+function build(){
+ toc.textContent='';items=[];
+ const els=[...document.querySelectorAll('#main > h3, #main > details, #main > .coll > details')];
+ if(els.length>=3){
+  const h=document.createElement('span');h.textContent='本頁目錄';toc.append(h);
+  els.forEach(el=>{const t=label(el);if(!t)return;const a=document.createElement('a');a.href='#';a.textContent=t;a.onclick=e=>{e.preventDefault();for(let n=el;n&&n.id!=='main';n=n.parentElement)if(n.tagName==='DETAILS')n.open=true;el.scrollIntoView({behavior:'smooth',block:'start'})};toc.append(a);items.push({el,a})});
+ }
+ shell.classList.toggle('has-toc',items.length>=3);
+ spy();
+}
+const _g=go;go=function(id){_g(id);setTimeout(build,120)};
+build();
 })();
 </script>
 </body></html>
