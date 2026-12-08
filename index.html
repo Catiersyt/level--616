@@ -204,6 +204,118 @@ main{max-width:64em}
 #app{max-width:1960px}
 }
 #shell.has-toc #toc{padding-bottom:32px}
+.dh{display:flex;justify-content:space-between;gap:.4em 1.4em;flex-wrap:wrap;border-top:2px solid var(--ink);border-bottom:1px solid var(--line);padding:.5em 0;margin:6px 0 10px;font-size:.82rem;color:var(--mut);letter-spacing:.08em}
+.rt{width:100%;border-collapse:collapse;font-size:.92rem;margin:10px 0}
+.rt th,.rt td{border:1px solid var(--line);padding:.45em .75em;text-align:left;vertical-align:top}
+.rt th{background:var(--card);color:var(--mut);font-weight:500;white-space:nowrap;width:1%}
+.rt thead th{width:auto;font-size:.82rem;letter-spacing:.12em}
+.rt .sec th{background:var(--line);color:var(--ink);font-size:.82rem;letter-spacing:.2em;width:auto}
+.rt td.c{white-space:nowrap;color:var(--mut);font-variant-numeric:tabular-nums}
+.rt .sc{display:block;color:var(--mut);font-size:.78rem;font-weight:400}
+.rt tr[data-fx]{cursor:pointer}.rt tr[data-fx]:hover td{background:var(--card)}
+.xn{color:var(--mut);font-size:.88rem}
+.xh{display:flex;flex-wrap:wrap;gap:.2em 1.6em;font-size:.8rem;color:var(--mut);padding:.3em 0 .6em;border-bottom:1px dashed var(--line);margin-bottom:.6em}.xh b{font-weight:500;color:var(--ink)}
+.xe{text-align:center;color:var(--mut);font-size:.78rem;letter-spacing:.3em;margin:.8em 0 .2em}
+.srcs{margin-left:.9em;color:var(--mut);font-size:.8rem;font-weight:400}
+#main tr.stretch td{padding-bottom:2.4em}
+#main tr.gz{background:linear-gradient(90deg,var(--card),transparent);box-shadow:inset 3px 0 var(--acc)}
+#main tr.ghost{text-shadow:3px 0 var(--warn),-3px 0 var(--acc)}
+#main tr.scan{background:linear-gradient(90deg,transparent,rgba(168,153,224,.32),transparent) no-repeat;background-size:40% 100%;animation:scn 1.4s linear}
+.rt tr[data-fx]:focus-visible{outline:2px solid var(--acc);outline-offset:-2px}
+.rt td>b:first-child{white-space:nowrap}
+@media(max-width:560px){.rt.hc td.c:first-child,.rt.hc thead th:first-child{display:none}.rt th,.rt td{padding:.4em .55em}.dh{font-size:.76rem}}
+.rt .sec th{white-space:normal}.rt td.tm{white-space:nowrap;color:var(--mut);font-size:.88rem}
+@media(max-width:560px){.rt td.tm{white-space:normal}}
+@media(max-width:560px){.rt td.tm.st{white-space:nowrap}}
+
+/* ===== 版面分區：目錄／頁面分隔，以及管制區的美術區隔 ===== */
+:root{--sheet:#f8faf8}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--sheet:#141a18}}
+:root[data-theme=dark]{--sheet:#141a18}
+#side{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 12px}
+.grp button:hover{background:var(--bg)}
+#main{--px:34px;--py:26px;position:relative;overflow:hidden;background:var(--sheet);border:1px solid var(--line);border-radius:10px;padding:var(--py) var(--px) 36px}
+@media(max-width:860px){#main{--px:16px;--py:18px;padding-bottom:26px}}
+.zsep{display:flex;align-items:center;gap:.7em;margin:20px 0 2px;font-size:.68rem;letter-spacing:.32em;color:var(--mut)}
+.zsep::before,.zsep::after{content:"";flex:1;height:1px;background:var(--line)}
+/* 機密：紅色雙框、斜紋抬頭、浮水印 */
+#shell[data-zone=conf]{--zc:#a33b3b;--zt:rgba(163,59,59,.09);--sheet:#f7f2ef}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #shell[data-zone=conf]{--zc:#e07a7a;--zt:rgba(224,122,122,.11);--sheet:#1a1514}}
+:root[data-theme=dark] #shell[data-zone=conf]{--zc:#e07a7a;--zt:rgba(224,122,122,.11);--sheet:#1a1514}
+#shell[data-zone=conf] #main{border-color:var(--zc);box-shadow:inset 0 0 0 4px var(--sheet),inset 0 0 0 5px var(--zc)}
+#shell[data-zone=conf] #main::before{content:"機密　CONFIDENTIAL　限制閱覽";display:block;margin:calc(var(--py)*-1) calc(var(--px)*-1) 22px;padding:.5em var(--px);background:repeating-linear-gradient(135deg,var(--zt) 0 10px,transparent 10px 20px);border-bottom:1px solid var(--zc);color:var(--zc);font-size:.74rem;font-weight:600;letter-spacing:.35em}
+#shell[data-zone=conf] #main::after{content:"機密";position:absolute;right:.1em;bottom:-.12em;font-size:10rem;line-height:1;font-weight:900;color:var(--zc);opacity:.05;transform:rotate(-14deg);pointer-events:none}
+#shell[data-zone=conf] #main h2{border-bottom-color:var(--zc)}#shell[data-zone=conf] #main h3{border-left-color:var(--zc)}
+#shell[data-zone=conf] .rt .sec th{background:var(--zt);color:var(--zc)}#shell[data-zone=conf] .dh{border-top-color:var(--zc)}
+/* 通訊與錄音：深色監聽台、掃描線、琥珀色 */
+#shell[data-zone=tape] #main{--bg:#0e1312;--ink:#d3dbd8;--mut:#8a9794;--line:#27312f;--acc:#a899e0;--warn:#e07a7a;--card:#151c1a;--ag:#e6a85c;--sheet:#0e1312;color:var(--ink);border-color:#27312f;background:repeating-linear-gradient(0deg,rgba(255,255,255,.03) 0 1px,transparent 1px 3px),var(--sheet)}
+#shell[data-zone=tape] #main::before{content:"● REC　通訊與音訊　▁▂▃▅▂▇▃▁▂▅▃▂▁▃▆▃▂▁";display:block;margin:calc(var(--py)*-1) calc(var(--px)*-1) 22px;padding:.5em var(--px);border-bottom:1px dashed #3a4644;color:var(--ag);font:600 .74rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.22em;white-space:nowrap;overflow:hidden}
+#shell[data-zone=tape] #main h2{border-bottom-color:var(--ag)}#shell[data-zone=tape] #main h3{border-left-color:var(--ag)}
+/* 私人／非正式：紙條、虛線框、手寫標題、「未整理」膠帶 */
+
+/* ===== 目錄：書籤式 ===== */
+#side{padding:16px 10px 14px;background:linear-gradient(180deg,var(--card),color-mix(in srgb,var(--card) 90%,var(--line)))}
+.grp{margin:6px 0 0;padding:0 0 0 12px;position:relative}
+.grp::before{content:"";position:absolute;left:3px;top:26px;bottom:6px;width:1px;background:var(--line)}
+.grp span{display:flex;align-items:baseline;gap:.55em;font-size:.74rem;letter-spacing:.2em;color:var(--mut);padding:0;margin:8px 0 5px;font-weight:600}
+.grp span i{font-style:normal;font-family:ui-monospace,Menlo,Consolas,monospace;letter-spacing:.05em;font-size:.7rem;padding:.05em .4em;border:1px solid var(--line);border-radius:3px;color:var(--ink);background:var(--bg)}
+.grp button{position:relative;padding:.42em .7em .42em .9em;border-radius:0 6px 6px 0;font-size:.9rem;color:var(--ink);transition:background .15s,padding .15s}
+.grp button::before{content:"";position:absolute;left:-12px;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:var(--card);border:1px solid var(--line);transition:.15s}
+.grp button:hover{background:var(--bg);padding-left:1.1em}
+.grp button:hover::before{border-color:var(--ink)}
+.grp button.cur,.grp button.cur:hover{background:var(--bg);color:var(--ink);font-weight:700;box-shadow:inset 3px 0 0 var(--ink)}
+.grp button.cur::before{background:var(--ink);border-color:var(--ink)}
+.grp button.lock{color:var(--mut)}
+.zsep{margin:18px 0 4px;font-size:.66rem;letter-spacing:.4em;text-indent:.4em}
+.grp.conf::before{background:color-mix(in srgb,var(--warn) 55%,var(--line))}.grp.conf span i{color:var(--warn);border-color:var(--warn)}
+.grp.conf button.cur,.grp.conf button.cur:hover{box-shadow:inset 3px 0 0 var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--bg))}.grp.conf button.cur::before{background:var(--warn);border-color:var(--warn)}
+.grp.tape::before{background:color-mix(in srgb,var(--ag) 55%,var(--line))}.grp.tape span i{color:var(--ag);border-color:var(--ag)}
+.grp.tape button.cur,.grp.tape button.cur:hover{box-shadow:inset 3px 0 0 var(--ag);background:color-mix(in srgb,var(--ag) 10%,var(--bg))}.grp.tape button.cur::before{background:var(--ag);border-color:var(--ag)}
+.grp.priv::before{background:repeating-linear-gradient(180deg,var(--acc) 0 3px,transparent 3px 7px)}.grp.priv span i{color:var(--acc);border:1px dashed var(--acc)}
+.grp.priv button{font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體",serif}
+.grp.priv button.cur,.grp.priv button.cur:hover{box-shadow:inset 3px 0 0 var(--acc);background:color-mix(in srgb,var(--acc) 10%,var(--bg))}.grp.priv button.cur::before{background:var(--acc);border-color:var(--acc)}
+@media(max-width:860px){#side{padding:10px}}
+
+/* ===== Shade 的收藏：貼滿東西的私人筆記本 ===== */
+#shell[data-zone=priv]{--sheet:#efe6d2;--pk:#3f3558;--pl:rgba(63,53,88,.16)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #shell[data-zone=priv]{--sheet:#1a1722;--pk:#b9acee;--pl:rgba(185,172,238,.14)}}
+:root[data-theme=dark] #shell[data-zone=priv]{--sheet:#1a1722;--pk:#b9acee;--pl:rgba(185,172,238,.14)}
+#shell[data-zone=priv] #main{border:1px solid color-mix(in srgb,var(--pk) 35%,var(--line));border-left:26px solid color-mix(in srgb,var(--pk) 80%,var(--sheet));background:repeating-linear-gradient(180deg,transparent 0 31px,var(--pl) 31px 32px),var(--sheet);--acc:var(--pk);box-shadow:3px 4px 0 -1px color-mix(in srgb,var(--pk) 20%,transparent)}
+#shell[data-zone=priv] #main::before{content:"";position:absolute;left:-18px;top:0;bottom:0;width:10px;background:radial-gradient(circle,var(--sheet) 0 3.5px,transparent 4px) 50% 0/10px 34px repeat-y;pointer-events:none}
+#shell[data-zone=priv] #main::after{content:"未整理";position:absolute;top:14px;right:-8px;transform:rotate(4deg);padding:.1em 1.1em;background:rgba(214,190,120,.55);color:#5a4a22;font:400 .85rem "Zen Kurenaido","LXGW WenKai TC","BiauKai","標楷體",serif;letter-spacing:.3em;box-shadow:0 1px 2px rgba(0,0,0,.18)}
+#shell[data-zone=priv] .coll{border:0;background:none;padding:0;font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體","Noto Serif TC",serif}
+#shell[data-zone=priv] .coll h2{font-weight:400;font-size:1.7rem;border:0;margin:.1em 0 .3em;letter-spacing:.14em;transform:rotate(-.6deg);display:inline-block;line-height:1.5;padding:0 .2em;box-shadow:inset 0 -.38em 0 rgba(214,190,120,.5)}
+#shell[data-zone=priv] .coll .hush{margin:.1em 0 .6em;line-height:2rem}
+#shell[data-zone=priv] .coll details{background:color-mix(in srgb,var(--sheet) 55%,#fff);border:1px solid color-mix(in srgb,var(--pk) 25%,var(--line));border-radius:3px;margin:20px 0 10px;box-shadow:1px 2px 4px rgba(0,0,0,.1);position:relative}
+:root[data-theme=dark] #shell[data-zone=priv] .coll details{background:#221e2d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #shell[data-zone=priv] .coll details{background:#221e2d}}
+#shell[data-zone=priv] .coll details:nth-of-type(odd){transform:rotate(-.35deg)}
+#shell[data-zone=priv] .coll details:nth-of-type(even){transform:rotate(.3deg)}
+#shell[data-zone=priv] .coll details::before{content:"";position:absolute;top:-9px;left:50%;width:74px;height:18px;margin-left:-37px;background:rgba(214,190,120,.6);box-shadow:0 1px 1px rgba(0,0,0,.12);transform:rotate(-2deg);pointer-events:none}
+#shell[data-zone=priv] .coll details:nth-of-type(even)::before{transform:rotate(2.5deg);background:rgba(160,190,200,.55)}
+#shell[data-zone=priv] .coll summary{font-size:1.02rem;padding-top:.9em}
+#shell[data-zone=priv] .coll .tag{border:0;border-radius:2px;background:color-mix(in srgb,var(--pk) 14%,transparent);transform:rotate(-2deg);margin-left:.6rem}
+#shell[data-zone=priv] .coll .lg{background:repeating-linear-gradient(180deg,transparent 0 27px,var(--pl) 27px 28px)}
+@media(max-width:860px){#shell[data-zone=priv] #main{border-left-width:16px}#shell[data-zone=priv] #main::before{left:-12px;width:8px}#shell[data-zone=priv] #main::after{right:-4px}}
+
+/* ===== 一般頁面：去圓角卡片，改成細線分欄 ===== */
+#side{background:none;border:0;border-right:1px solid var(--line);border-radius:0;padding:14px 18px 14px 4px}
+#main{border-radius:0}
+#shell:not([data-zone=conf]):not([data-zone=tape]):not([data-zone=priv]):not([data-zone=doc]) #main{background:none;border:0;box-shadow:none;overflow:visible;padding-left:calc(var(--px) + 4px);padding-right:4px}
+.grp button{border-radius:0}
+#shell[data-zone=priv] .coll details{border-radius:0}
+@media(max-width:860px){#side{border-right:0;border-bottom:1px solid var(--line);padding:6px 0 10px;margin-bottom:12px}#shell:not([data-zone=conf]):not([data-zone=tape]):not([data-zone=priv]):not([data-zone=doc]) #main{padding-left:0;padding-right:0}}
+
+/* ===== 研究資料：白色紙本文件 ===== */
+#shell[data-zone=doc]{--sheet:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #shell[data-zone=doc]{--sheet:#1c2120}}
+:root[data-theme=dark] #shell[data-zone=doc]{--sheet:#1c2120}
+#shell[data-zone=doc] #main{border:1px solid var(--line);border-top:3px solid var(--ink);background:var(--sheet);box-shadow:0 1px 0 var(--line),4px 5px 0 -1px var(--sheet),4px 5px 0 0 var(--line),8px 10px 0 -1px var(--sheet),8px 10px 0 0 var(--line),0 12px 26px rgba(0,0,0,.07);padding-left:calc(var(--px) + 14px);overflow:hidden}
+#shell[data-zone=doc] #main::before{content:"M.E.G.CN　研究資料　RESEARCH FILE";display:block;margin:calc(var(--py)*-1 + 2px) calc(var(--px)*-1 - 14px) 22px;padding:.55em var(--px) .55em calc(var(--px) + 14px);border-bottom:1px solid var(--line);color:var(--mut);font-size:.7rem;letter-spacing:.3em;font-weight:600}
+#shell[data-zone=doc] #main::after{content:"";position:absolute;left:12px;top:0;bottom:0;width:10px;background:radial-gradient(circle,var(--bg) 0 3.5px,var(--line) 3.5px 4.5px,transparent 5px) 50% 24px/10px 120px repeat-y;pointer-events:none}
+@media(max-width:860px){#shell[data-zone=doc] #main{padding-left:var(--px);box-shadow:0 1px 0 var(--line),3px 4px 0 -1px var(--sheet),3px 4px 0 0 var(--line)}#shell[data-zone=doc] #main::before{margin-left:calc(var(--px)*-1);padding-left:var(--px)}#shell[data-zone=doc] #main::after{display:none}}
+#shell[data-zone=doc] #main details,#shell[data-zone=doc] #main .card{background:var(--sheet);border-radius:2px}
+#shell[data-zone=doc] #main button{background:var(--sheet);border-radius:2px}
 </style></head><body>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
@@ -390,104 +502,151 @@ rules:{n:'房間規則',l:1,h:()=>`<h2>房間規則</h2>
 <div class="card"><b>實驗中止協議</b>：現行紀錄顯示，部分實驗在探索者的身體或精神狀態瀕臨極限時會停止運作，結構穩定並重新開啟出口。此機制不會治療傷勢，也不抹去已造成的傷害；它不是 M.E.G.CN 設置，無法人為啟動，並非所有房間都已確認具備，不能當作安全保障。切勿為了觸發中止而刻意承受傷害。</div>
 <p><button onclick="go('sim')">進入模擬體驗</button></p>`},
 shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
-<div class="chips"><span class="chip">隱密實體</span><span class="chip">個體</span><span class="chip">樓層共生型異常存在</span></div>
-<h4 style="margin:.9em 0 .2em;color:var(--mut);font-size:.85rem">基本資料</h4>
-<div class="meta"><div><i>實體名稱</i>白日之影</div><div><i>暱稱</i><span class="keep">${named?'Shade':'█████'}</span></div><div><i>分類</i>隱密實體</div><div><i>存在形式</i>個體</div><div><i>性質</i>樓層共生型異常存在</div></div>
-<h4 style="margin:.9em 0 .2em;color:var(--mut);font-size:.85rem">範圍與威脅</h4>
-<div class="meta"><div><i>主要活動範圍</i>${L('home','Level -616')}</div><div><i>其他區域</i>曾有透過陰影顯現及通訊設備干涉的紀錄；實際活動範圍與能力限制尚未確認</div><div><i>威脅評估</i>尚未正式評估</div><div><i>日常觀測</i>通常不主動攻擊一般流浪者</div><div><i>特殊情況</i>根基遭受嚴重破壞時，可能出現大規模敵對行為</div></div>
-<div class="chips toc"><a href="#" class="chip" data-j="sh-desc">概述與形態</a><a href="#" class="chip" data-j="sh-abil">能力</a><a href="#" class="chip" data-j="sh-limit">限制、代價與選擇</a><a href="#" class="chip" data-j="sh-beh">行為與應對</a><a href="#" class="chip" data-j="sh-event">根基與崩解</a><a href="#" class="chip" data-j="sh-disc">發現與研究</a><a href="#" class="chip" data-j="sh-apx">觀測紀錄</a><a href="#" class="chip" data-j="sh-files">相關檔案</a></div>
+<div class="dh"><span>M.E.G.CN　隱密實體檔案</span><span>檔案編號　L-616-E01</span><span>最後更新　20██/12/07</span></div>
+<table class="rt">
+<tr class="sec"><th colspan="2">一、基本資料</th></tr>
+<tr><th>實體名稱</th><td>白日之影</td></tr>
+<tr><th>暱稱</th><td><span class="keep">${named?'Shade':'█████'}</span></td></tr>
+<tr><th>分類</th><td>隱密實體（個體）</td></tr>
+<tr><th>性質</th><td>樓層共生型異常存在</td></tr>
+<tr><th>摘要</th><td>與 Level -616 共生的隱密實體，被視為實驗場的運作核心。</td></tr>
+<tr class="sec"><th colspan="2">二、範圍與威脅</th></tr>
+<tr><th>主要活動範圍</th><td>${L('home','Level -616')}</td></tr>
+<tr><th>其他區域</th><td>曾有透過陰影顯現及通訊設備干涉的紀錄；實際活動範圍與能力限制尚未確認。</td></tr>
+<tr><th>威脅評估</th><td>尚未正式評估。</td></tr>
+<tr><th>日常觀測</th><td>通常不主動攻擊一般流浪者。</td></tr>
+<tr><th>特殊情況</th><td>根基遭受嚴重破壞時，可能出現大規模敵對行為。</td></tr>
+</table>
 
-<details id="sh-desc" open><summary><b>概述與形態</b></summary><ul>
-<li><b>定位</b>：白日之影是與 Level -616 共生的隱密實體，也是這座實驗場的運作核心：樓層的空間結構、規則與根基都與它直接相連，樓層的運作與它的存在狀態互相影響。</li>
-<li><b>互動方式</b>：它通常不以完整形體直接現身，而是透過空間變化、環境異常、通訊設備及其他可利用的媒介與外界互動。必要時，也能藉由環境中的陰影顯現自身。Level -616 內實驗室般的房間、特殊規則與異常現象（見${L('space','空間結構')}、${L('rules','房間規則')}），都由它設置與調整。</li>
-<li><b>研究興趣</b>：它對人類在不同環境、心理壓力及特殊情境下的反應有強烈的觀察與研究興趣，並依受試者的行為調整實驗。</li>
-<li><b>主要爭議</b>（關於實體本身）：它在樓層之外是否還有獨立的本體。</li></ul>
-<p><b>形態與生理</b></p><ul>
-<li><b>平時形態</b>：通常呈現為無固定輪廓的黑色陰影，近似一團流動的暗色物質。</li>
-<li><b>交流時形態</b>：聚合成近似人形的輪廓，五官與肢體不穩定、難以辨識。</li>
-<li><b>聲音</b>：並非由發聲器官產生。</li>
-<li><b>內部結構</b>：目前尚未發現器官、骨骼或循環系統的證據，也尚未取得可供分析的實體組織。</li></ul></details>
+<h3>三、附件</h3>
+<p class="xn">以下各附件分別摘自不同類別的檔案，僅列出與本實體相關的段落；完整內容以原檔為準。</p>
 
-<details id="sh-abil" open><summary><b>能力</b></summary>
-<p>以下依現有紀錄整理可能涉及白日之影的異常表現。部分事件只有間接證據，尚不能排除樓層本身或其他未知因素的影響。</p>
-<ul>
-<li><b>空間干涉</b><span class="tg">Level -616</span>：房間連接、通道位置與出口狀態曾出現非自然變化。研究部推測，白日之影可能對其中部分變化具有影響力；是否能自由調整所有空間，仍無法確認。</li>
-<li><b>環境調整</b><span class="tg">Level -616</span>：部分設備曾在無人操作時啟動、停止或改變運作方式。這些現象可能與白日之影有關，但目前無法確認它能控制哪些設備，或能否同時處理多個區域。</li>
-<li><b>遠距察覺</b><span class="tg">範圍未明</span>：有些事件中，樓層似乎對探索者未公開的行為或對話作出回應。這可能表示白日之影能透過空間察覺活動，但觀測範圍與資訊完整度尚不清楚。</li>
-<li><b>陰影顯現</b><span class="tg">零星跨區域紀錄</span>：曾有紀錄描述黑色形體出現在不同位置的陰影中。陰影可能是它顯現的媒介，但尚無證據顯示照片或錄影也能觸發相同現象，更不能據此認定它能任意傳送。</li>
-<li><b>通訊干涉</b><span class="tg">設備媒介</span>：部分無線電與對講機曾收到來源不明的訊號，其中少數內容可能與白日之影有關。它是否能主動選擇訊號對象，或只是影響既有通訊，仍待確認。</li>
-<li><b>資訊接觸</b><span class="tg">網路媒介・未證實</span>：少數跡象似乎顯示，它可能接觸過後室相關論壇的公開資訊；資料取得方式、範圍與時效都不明。</li>
-<li><b>聲音模仿</b><span class="tg">範圍未明</span>：曾有探索者聽見與熟悉人物相似的聲音從非預期位置傳來。尚不能確認這些聲音是否都由白日之影發出，也沒有證據顯示它能複製對象的記憶或人格。</li>
-<li><b>形態變化</b><span class="tg">觀測有限</span>：目前描述多為無固定輪廓的黑色陰影，少數紀錄提及近似人形的輪廓；這是否為同一實體的不同狀態，仍未經確認。</li>
-<li><b>靈魂干涉</b><span class="tg">高風險・條件未明</span>：少數機密紀錄提及非生理性的痛苦與身心連結異常。研究部懷疑這可能與白日之影及特定關係有關，但形成條件、作用方式與可逆程度都尚未釐清；目前不宜推定它能對一般探索者任意施展。</li>
-</ul>
-</details>
+<details id="sh-desc"><summary><span class="sum-code">附件 A</span>概述與形態<span class="srcs">研究報告</span></summary>
+<div class="xh"><span><b>來源</b>　RD-616-01　研究部・實體觀測彙編</span><span><b>類別</b>　研究報告</span><span><b>擷取</b>　第一章（節錄）</span></div>
+<table class="rt">
+<tr class="sec"><th colspan="2">概述</th></tr>
+<tr><th>定位</th><td>白日之影是與 Level -616 共生的隱密實體，也是這座實驗場的運作核心：樓層的空間結構、規則與根基都與它直接相連，樓層的運作與它的存在狀態互相影響。</td></tr>
+<tr><th>互動方式</th><td>它通常不以完整形體直接現身，而是透過空間變化、環境異常、通訊設備及其他可利用的媒介與外界互動。必要時，也能藉由環境中的陰影顯現自身。Level -616 內實驗室般的房間、特殊規則與異常現象（見${L('space','空間結構')}、${L('rules','房間規則')}），都由它設置與調整。</td></tr>
+<tr><th>研究興趣</th><td>它對人類在不同環境、心理壓力及特殊情境下的反應有強烈的觀察與研究興趣，並依受試者的行為調整實驗。</td></tr>
+<tr><th>主要爭議</th><td>（關於實體本身）它在樓層之外是否還有獨立的本體。</td></tr>
+<tr class="sec"><th colspan="2">形態與生理</th></tr>
+<tr><th>平時形態</th><td>通常呈現為無固定輪廓的黑色陰影，近似一團流動的暗色物質。</td></tr>
+<tr><th>交流時形態</th><td>聚合成近似人形的輪廓，五官與肢體不穩定、難以辨識。</td></tr>
+<tr><th>聲音</th><td>並非由發聲器官產生。</td></tr>
+<tr><th>內部結構</th><td>目前尚未發現器官、骨骼或循環系統的證據，也尚未取得可供分析的實體組織。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
 
-<details id="sh-limit"><summary><b>限制、代價與選擇</b></summary>
-<h4>已知限制</h4>
-<ul>
-<li><b>範圍</b>：目前確認的能力主要集中在 Level -616 內；樓層外只有陰影顯現與通訊干涉的零星紀錄。</li>
-<li><b>對人類</b>：無法複製對象的記憶、人格或思考方式，也無法直接讀取想法。</li>
-<li><b>對結果</b>：無法抹去已造成的傷害。</li>
-<li><b>依賴媒介</b>：通訊干涉與資訊觀測需要既有的設備或網路；沒有媒介，就無法傳訊或取得資訊。</li>
-<li><b>多區域控制</b>：同時維持多個複雜房間時，個別區域的回應可能延遲或不完整。</li>
-</ul>
-<h4>與樓層的連動</h4>
-<p>控制力與樓層根基的完整度似乎有所連動；根基受損時，它對樓層的控制可能下降，嚴重時也可能影響它自身的存在狀態。這項關係仍以研究部觀察與推測為主。</p>
-<h4>理解與選擇</h4>
-<p>它似乎尚未理解人類為空間與物件賦予的用途（見${L('space','空間結構')}）、名字對個人的意義，以及疼痛為何需要被在意。</p>
-<p>探索者表示「我不想繼續了」時，它會停止（見${L('exp','EX-03')}）；對方拒絕回答時，它不再強迫（見${L('exp','EX-11')}）；隊伍判斷試煉已完成時，它會開啟出口（見${L('exp','EX-06')}）。早期紀錄則顯示，它曾在對象明確拒絕時繼續實驗（見${L('f1','早期危險評估')}）。目前的停止行為已較為穩定，但尚不能據此認定它已理解人類的情感與社會規則。</p>
-</details>
+<details id="sh-abil"><summary><span class="sum-code">附件 B</span>能力<span class="srcs">評估表</span></summary>
+<div class="xh"><span><b>來源</b>　RD-616-02　研究部・異常表現評估表</span><span><b>類別</b>　評估表</span><span><b>擷取</b>　C-01～C-09</span></div>
+<p class="xn"><b>備註</b>：以下依現有紀錄整理可能涉及白日之影的異常表現。部分事件只有間接證據，尚不能排除樓層本身或其他未知因素的影響。</p>
+<table class="rt hc">
+<thead><tr><th>編號</th><th>項目</th><th>紀錄</th></tr></thead>
+<tr data-fx><td class="c">C-01</td><td><b>空間干涉</b><span class="sc">Level -616</span></td><td>房間連接、通道位置與出口狀態曾出現非自然變化。研究部推測，白日之影可能對其中部分變化具有影響力；是否能自由調整所有空間，仍無法確認。</td></tr>
+<tr data-fx><td class="c">C-02</td><td><b>環境調整</b><span class="sc">Level -616</span></td><td>部分設備曾在無人操作時啟動、停止或改變運作方式。這些現象可能與白日之影有關，但目前無法確認它能控制哪些設備，或能否同時處理多個區域。</td></tr>
+<tr data-fx><td class="c">C-03</td><td><b>遠距察覺</b><span class="sc">範圍未明</span></td><td>有些事件中，樓層似乎對探索者未公開的行為或對話作出回應。這可能表示白日之影能透過空間察覺活動，但觀測範圍與資訊完整度尚不清楚。</td></tr>
+<tr data-fx><td class="c">C-04</td><td><b>陰影顯現</b><span class="sc">零星跨區域紀錄</span></td><td>曾有紀錄描述黑色形體出現在不同位置的陰影中。陰影可能是它顯現的媒介，但尚無證據顯示照片或錄影也能觸發相同現象，更不能據此認定它能任意傳送。</td></tr>
+<tr data-fx><td class="c">C-05</td><td><b>通訊干涉</b><span class="sc">設備媒介</span></td><td>部分無線電與對講機曾收到來源不明的訊號，其中少數內容可能與白日之影有關。它是否能主動選擇訊號對象，或只是影響既有通訊，仍待確認。</td></tr>
+<tr data-fx><td class="c">C-06</td><td><b>資訊接觸</b><span class="sc">網路媒介・未證實</span></td><td>少數跡象似乎顯示，它可能接觸過後室相關論壇的公開資訊；資料取得方式、範圍與時效都不明。</td></tr>
+<tr data-fx><td class="c">C-07</td><td><b>聲音模仿</b><span class="sc">範圍未明</span></td><td>曾有探索者聽見與熟悉人物相似的聲音從非預期位置傳來。尚不能確認這些聲音是否都由白日之影發出，也沒有證據顯示它能複製對象的記憶或人格。</td></tr>
+<tr data-fx><td class="c">C-08</td><td><b>形態變化</b><span class="sc">觀測有限</span></td><td>目前描述多為無固定輪廓的黑色陰影，少數紀錄提及近似人形的輪廓；這是否為同一實體的不同狀態，仍未經確認。</td></tr>
+<tr data-fx><td class="c">C-09</td><td><b>靈魂干涉</b><span class="sc">高風險・條件未明</span></td><td>少數機密紀錄提及非生理性的痛苦與身心連結異常。研究部懷疑這可能與白日之影及特定關係有關，但形成條件、作用方式與可逆程度都尚未釐清；目前不宜推定它能對一般探索者任意施展。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
 
-<details id="sh-beh" open><summary><b>行為與應對</b></summary>
-<ul>
-<li><b>風險</b>：認知落差造成的傷害風險，見「限制、代價與選擇」。</li>
-<li><b>日常行為</b>：白日之影通常不主動攻擊一般流浪者。日常行為是觀察、設置實驗環境，並依受試者的反應調整房間。它的好奇或友善不是安全保證。</li>
-<li><b>攻擊方式</b>：沒有固定的直接攻擊手段。主要威脅來自對樓層環境的控制：改變房間規則、封閉出口，或使受試者暴露於異常現象之中。樓層根基受到嚴重威脅時，它的行為模式會改變（見「根基與崩解」）。</li></ul>
-<p><b>遭遇時的應對方式</b></p><ul>
-<li><b>平時</b>：避免刻意挑釁，或試圖破壞實驗設施。</li>
-<li><b>規則改變</b>：房間規則改變時，先確認當前環境與出口狀態（見${L('rules','房間規則')}、${L('base','基地・出入口')}）。</li>
-<li><b>精神干擾</b>：出現明顯的精神干擾或感官異常時，盡快離開當前實驗區域。</li>
-<li><b>大規模崩解</b>：樓層開始大規模崩解時，立即停止破壞行動，並尋找撤離途徑。</li>
-<li><b>它親自現身</b>：若白日之影親自現身並開始攻擊，優先尋找撤離機會，不建議正面交戰；物理攻擊對其無效，且可能被視為敵意。</li>
-<li><b>遇見探員</b>：若遇見自稱 M.E.G.CN 探員、正在處理樓層異常的人，請配合其引導，不要介入他與實體的交涉。他並非樓層管理者，也無法控制該實體。</li></ul></details>
+<details id="sh-limit"><summary><span class="sum-code">附件 C</span>限制、代價與選擇<span class="srcs">研究備忘</span></summary>
+<div class="xh"><span><b>來源</b>　RD-616-03　研究部・限制條件摘要</span><span><b>類別</b>　研究備忘</span><span><b>擷取</b>　第二至四節（節錄）</span></div>
+<table class="rt">
+<tr class="sec"><th colspan="2">已知限制</th></tr>
+<tr><th>範圍</th><td>目前確認的能力主要集中在 Level -616 內；樓層外只有陰影顯現與通訊干涉的零星紀錄。</td></tr>
+<tr><th>對人類</th><td>無法複製對象的記憶、人格或思考方式，也無法直接讀取想法。</td></tr>
+<tr><th>對結果</th><td>無法抹去已造成的傷害。</td></tr>
+<tr><th>依賴媒介</th><td>通訊干涉與資訊觀測需要既有的設備或網路；沒有媒介，就無法傳訊或取得資訊。</td></tr>
+<tr><th>多區域控制</th><td>同時維持多個複雜房間時，個別區域的回應可能延遲或不完整。</td></tr>
+<tr class="sec"><th colspan="2">與樓層的連動</th></tr>
+<tr><th>觀察</th><td>控制力與樓層根基的完整度似乎有所連動；根基受損時，它對樓層的控制可能下降，嚴重時也可能影響它自身的存在狀態。這項關係仍以研究部觀察與推測為主。</td></tr>
+<tr class="sec"><th colspan="2">理解與選擇</th></tr>
+<tr><th>尚未理解</th><td>它似乎尚未理解人類為空間與物件賦予的用途（見${L('space','空間結構')}）、名字對個人的意義，以及疼痛為何需要被在意。</td></tr>
+<tr><th>停止行為</th><td>探索者表示「我不想繼續了」時，它會停止（見${L('exp','EX-03')}）；對方拒絕回答時，它不再強迫（見${L('exp','EX-11')}）；隊伍判斷試煉已完成時，它會開啟出口（見${L('exp','EX-06')}）。早期紀錄則顯示，它曾在對象明確拒絕時繼續實驗（見${L('f1','早期危險評估')}）。目前的停止行為已較為穩定，但尚不能據此認定它已理解人類的情感與社會規則。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
 
-<details id="sh-event"><summary><b>根基與崩解</b></summary>
-<p><b>根基</b>：研究人員推測，樓層根基與它的存在維持機制有關。根基受損與它的控制力下降有關（見「與樓層的連動」）。目前沒有足夠證據確認其後果，尚無法判定根基完全崩解是否會導致實體消亡；它會優先保護根基。</p>
-<p><b>崩解</b>：樓層根基遭到嚴重破壞時，實驗房間會逐漸崩解，原有規則失去穩定，樓層內尚未離開的人將面臨危險，白日之影的行為模式也會隨之改變。具體經過與處置列為機密，見${L('inc','根基事件')}；也可在${L('sim','模擬體驗')}中親身經歷。</p></details>
+<details id="sh-beh"><summary><span class="sum-code">附件 D</span>行為與應對<span class="srcs">操作須知</span></summary>
+<div class="xh"><span><b>來源</b>　OP-616-01　探索者應對手冊（第二版）</span><span><b>類別</b>　操作須知</span><span><b>擷取</b>　實體章節</span></div>
+<table class="rt">
+<tr class="sec"><th colspan="2">行為</th></tr>
+<tr><th>風險</th><td>認知落差造成的傷害風險，見「附件 C　限制、代價與選擇」。</td></tr>
+<tr><th>日常行為</th><td>白日之影通常不主動攻擊一般流浪者。日常行為是觀察、設置實驗環境，並依受試者的反應調整房間。它的好奇或友善不是安全保證。</td></tr>
+<tr><th>攻擊方式</th><td>沒有固定的直接攻擊手段。主要威脅來自對樓層環境的控制：改變房間規則、封閉出口，或使受試者暴露於異常現象之中。樓層根基受到嚴重威脅時，它的行為模式會改變（見「附件 E　根基與崩解」）。</td></tr>
+<tr class="sec"><th colspan="2">遭遇時的應對方式</th></tr>
+<tr><th>平時</th><td>避免刻意挑釁，或試圖破壞實驗設施。</td></tr>
+<tr><th>規則改變</th><td>房間規則改變時，先確認當前環境與出口狀態（見${L('rules','房間規則')}、${L('base','基地・出入口')}）。</td></tr>
+<tr><th>精神干擾</th><td>出現明顯的精神干擾或感官異常時，盡快離開當前實驗區域。</td></tr>
+<tr><th>大規模崩解</th><td>樓層開始大規模崩解時，立即停止破壞行動，並尋找撤離途徑。</td></tr>
+<tr><th>它親自現身</th><td>若白日之影親自現身並開始攻擊，優先尋找撤離機會，不建議正面交戰；物理攻擊對其無效，且可能被視為敵意。</td></tr>
+<tr><th>遇見探員</th><td>若遇見自稱 M.E.G.CN 探員、正在處理樓層異常的人，請配合其引導，不要介入他與實體的交涉。他並非樓層管理者，也無法控制該實體。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
 
-<details id="sh-disc"><summary><b>發現與研究</b></summary>
-<p><b>發現</b>：早期紀錄中，白日之影與 Level -616 的異常現象幾乎同時被記載；兩者最初的先後關係仍不清楚。早期探索隊伍多次回報樓層內有持續觀察他們的存在（見${L('exp','探索紀錄')}）。後續紀錄顯示，它似乎能以直接語言交流；M.E.G.CN 因而將其編入隱密實體檔案。更早期的接觸經過與相關人員的資料列為機密。</p>
-<p><b>特殊關係</b>：現有機密檔案似乎顯示，白日之影與一名 M.E.G.CN 探員之間有長期且特殊的往來（見${L('fc','契約與人員紀錄')}）。目前沒有足夠資料顯示該探員能管理或控制樓層；研究部推測，樓層規則可能與白日之影及樓層根基有關。</p>
-<p><b>研究備註</b>：研究部觀察到，白日之影似乎在疼痛、傷害、同意與個人身份等概念上，與人類理解存在落差（見「限制、代價與選擇」）。它曾表現出保護特定人類的意願，但它所理解的善意，與人類所認定的並不相同。若研究部關於它與樓層共生的推測成立，破壞樓層根基的行為可能也會影響它本身。</p></details>
+<details id="sh-event"><summary><span class="sum-code">附件 E</span>根基與崩解<span class="srcs">事件簡報</span></summary>
+<div class="xh"><span><b>來源</b>　IR-616-01　根基事件簡報（公開版）</span><span><b>類別</b>　事件簡報</span><span><b>擷取</b>　背景與影響</span></div>
+<table class="rt">
+<tr><th>根基</th><td>研究人員推測，樓層根基與它的存在維持機制有關。根基受損與它的控制力下降有關（見「附件 C　限制、代價與選擇」）。目前沒有足夠證據確認其後果，尚無法判定根基完全崩解是否會導致實體消亡；它會優先保護根基。</td></tr>
+<tr><th>崩解</th><td>樓層根基遭到嚴重破壞時，實驗房間會逐漸崩解，原有規則失去穩定，樓層內尚未離開的人將面臨危險，白日之影的行為模式也會隨之改變。具體經過與處置列為機密，見${L('inc','根基事件')}；也可在${L('sim','模擬體驗')}中親身經歷。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
 
-<details id="sh-view"><summary><b>各方觀點</b></summary>
+<details id="sh-disc"><summary><span class="sum-code">附件 F</span>發現與研究<span class="srcs">研究日誌</span></summary>
+<div class="xh"><span><b>來源</b>　RD-616-04　研究部・實體研究日誌</span><span><b>類別</b>　研究日誌</span><span><b>擷取</b>　歷次彙整（節錄）</span></div>
+<table class="rt">
+<tr><th>發現</th><td>早期紀錄中，白日之影與 Level -616 的異常現象幾乎同時被記載；兩者最初的先後關係仍不清楚。早期探索隊伍多次回報樓層內有持續觀察他們的存在（見${L('exp','探索紀錄')}）。後續紀錄顯示，它似乎能以直接語言交流；M.E.G.CN 因而將其編入隱密實體檔案。更早期的接觸經過與相關人員的資料列為機密。</td></tr>
+<tr><th>特殊關係</th><td>現有機密檔案似乎顯示，白日之影與一名 M.E.G.CN 探員之間有長期且特殊的往來（見${L('fc','契約與人員紀錄')}）。目前沒有足夠資料顯示該探員能管理或控制樓層；研究部推測，樓層規則可能與白日之影及樓層根基有關。</td></tr>
+<tr><th>研究備註</th><td>研究部觀察到，白日之影似乎在疼痛、傷害、同意與個人身份等概念上，與人類理解存在落差（見「附件 C　限制、代價與選擇」）。它曾表現出保護特定人類的意願，但它所理解的善意，與人類所認定的並不相同。若研究部關於它與樓層共生的推測成立，破壞樓層根基的行為可能也會影響它本身。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
 
-<h4>研究員</h4>
-<blockquote><b>R-03（行為組）</b>：「它似乎更在意人類如何作出決定。${L('exp','EX-11')}與${L('exp','EX-03')}之後，我們已經很難把沉默與拒絕當成失敗。」</blockquote>
-<blockquote><b>R-07（空間組）</b>：「功能錯置可能只是把『用途』當成可調整的參數。根基受損後，房間配置似乎也會變得遲鈍；但這兩者是否直接相關，還不能確定。」</blockquote>
+<details id="sh-view"><summary><span class="sum-code">附件 G</span>各方觀點<span class="srcs">訪談與回報</span></summary>
+<div class="xh"><span><b>來源</b>　IV-616-00　訪談與回報彙編</span><span><b>類別</b>　口述・回報</span><span><b>擷取</b>　與本實體相關者</span></div>
+<table class="rt hc">
+<thead><tr><th>編號</th><th>身分</th><th>陳述</th></tr></thead>
+<tr><td class="c">R-03</td><td>研究員<span class="sc">行為組</span></td><td>「它似乎更在意人類如何作出決定。${L('exp','EX-11')}與${L('exp','EX-03')}之後，我們已經很難把沉默與拒絕當成失敗。」</td></tr>
+<tr><td class="c">R-07</td><td>研究員<span class="sc">空間組</span></td><td>「功能錯置可能只是把『用途』當成可調整的參數。根基受損後，房間配置似乎也會變得遲鈍；但這兩者是否直接相關，還不能確定。」</td></tr>
+<tr><td class="c">A-22</td><td>探員<span class="sc">救援小隊</span></td><td>「進去前有人說它通常不主動攻擊，但那種被看著的感覺很差。後來我發現，只要停下來認真看房間，那種感覺就會輕一些。我不確定這是不是錯覺。」</td></tr>
+<tr><td class="c">W-01</td><td>流浪者</td><td>「它問我為什麼不走，我說我在等同伴。然後多了一扇門。我到現在還不知道該不該謝謝它。」（見${L('exp','EX-15')}）</td></tr>
+<tr><td class="c">W-02</td><td>流浪者</td><td>「有些房間很殘忍，有些房間又溫柔得奇怪。我分不清到底是不是同一個東西做的。」</td></tr>
+<tr><td class="c">W-03</td><td>流浪者</td><td>「以前倒數歸零，我朋友沒有出來。現在大家都說它變了。如果它變了，那以前的呢？」</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
 
-<h4>探員</h4>
-<blockquote><b>A-22（救援小隊）</b>：「進去前有人說它通常不主動攻擊，但那種被看著的感覺很差。後來我發現，只要停下來認真看房間，那種感覺就會輕一些。我不確定這是不是錯覺。」</blockquote>
-<h4>流浪者</h4>
-<blockquote><b>W-01</b>：「它問我為什麼不走，我說我在等同伴。然後多了一扇門。我到現在還不知道該不該謝謝它。」（見${L('exp','EX-15')}）</blockquote>
-<blockquote><b>W-02</b>：「有些房間很殘忍，有些房間又溫柔得奇怪。我分不清到底是不是同一個東西做的。」</blockquote>
-<blockquote><b>W-03</b>：「以前倒數歸零，我朋友沒有出來。現在大家都說它變了。如果它變了，那以前的呢？」</blockquote>
-</details>
+<details id="sh-apx"><summary><span class="sum-code">附件 H</span>觀測紀錄<span class="srcs">觀測日誌</span></summary>
+<div class="xh"><span><b>來源</b>　OB-616-00　現象觀測日誌</span><span><b>類別</b>　觀測日誌</span><span><b>擷取</b>　補充觀測、O-01～O-03、接觸索引</span></div>
+<table class="rt">
+<tr class="sec"><th colspan="2">補充觀測</th></tr>
+<tr><th>簡短回應</th><td>有流浪者完成任務後聽見「完成了。」，迷路時看見一扇原本不存在的門並聽見「這邊。」；亦有人聽過「結束了。」。這些都是它對流浪者的簡短回應。</td></tr>
+</table>
+<table class="rt hc">
+<thead><tr><th>編號</th><th>日期</th><th>紀錄</th></tr></thead>
+<tr><td class="c">O-01</td><td class="c">20██/02/25<span class="sc">今年度</span></td><td>一名探索者獨自等待出口，向空房間問：「有人在嗎？」約十秒後，擴音設備回答：「有。」他再問對方是誰，設備不再發聲。</td></tr>
+<tr><td class="c">O-02</td><td class="c">20██/06/08<span class="sc">今年度</span></td><td>試煉結束後，封閉的牆面出現一扇門，門後只有無法辨識的黑暗。隊伍沒有進入，約三分鐘後門自行關閉。</td></tr>
+<tr><td class="c">O-03</td><td class="c">20██/08/12<span class="sc">今年度</span></td><td>某隊完成試煉後，牆面出現新文字：「你們剛才為什麼沒有告訴他？」該隊確實發生過資訊隱瞞，但未曾在房間內公開討論。</td></tr>
+</table>
+<table class="rt">
+<tr class="sec"><th colspan="2">接觸紀錄索引</th></tr>
+<tr><th>說明</th><td>除上述 O-01～O-03 外，下列聲音或文字也出自白日之影。</td></tr>
+<tr><th>索引</th><td>I-02 空白紀錄器：離開房間後自動生成的十秒內音訊；EX-04：螢幕追問「為什麼？」；EX-11：紙上寫下「可以。」；EX-12：牆面「你們不需要說實話。」；EX-03：「可以。」；EX-07：「知道了。」；EX-06：紙上「你們已經完成了。」。</td></tr>
+<tr><th>共同特徵</th><td>簡短、直接，沒有寒暄，似乎不熟悉人類的日常社交與隱含意義。常在人出現決策、沉默、放棄或求助的時刻發聲，回應之後多半伴隨出口開啟或規則停止。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
 
-<details id="sh-apx"><summary><b>觀測紀錄</b></summary>
-<p><b>補充觀測</b>：有流浪者完成任務後聽見「完成了。」，迷路時看見一扇原本不存在的門並聽見「這邊。」；亦有人聽過「結束了。」。這些都是它對流浪者的簡短回應。</p>
-<p><b>特殊觀測紀錄 O-01～O-03</b></p>
+<details id="sh-files"><summary><span class="sum-code">附件 I</span>相關檔案<span class="srcs">索引</span></summary>
+<div class="xh"><span><b>來源</b>　本檔案索引</span><span><b>類別</b>　檔案索引</span></div>
+<table class="rt hc">
+<thead><tr><th>檔案</th><th>名稱</th><th>相關頁面</th></tr></thead>
+<tr><td class="c">檔案 1</td><td>非公開音訊——人類行為指導紀錄</td><td>${L('rec','I-06 行為矯正錄音','I-06/01')}・${L('rec','通訊紀錄 02','02')}・${L('rec','通訊紀錄 P-02','P-02')}</td></tr>
+<tr><td class="c">檔案 2</td><td>Level -616 實驗環境與異常現象紀錄</td><td>${L('space','空間結構')}・${L('rules','房間規則')}・${L('anom','特殊物品與特殊狀態')}・${L('exp','探索紀錄')}</td></tr>
+<tr><td class="c">檔案 3</td><td>特殊事件紀錄——Level -616 根基崩解與實體介入</td><td>${L('inc','根基事件')}・${L('rec','通訊紀錄 08','08')}・${L('sim','模擬體驗')}・${L('hist','樓層歷史')}</td></tr>
+</table></details>
 
-<ul><li><b>O-01</b>（20██/02/25・今年度）：一名探索者獨自等待出口，向空房間問：「有人在嗎？」約十秒後，擴音設備回答：「有。」他再問對方是誰，設備不再發聲。</li>
-<li><b>O-02</b>（20██/06/08・今年度）：試煉結束後，封閉的牆面出現一扇門，門後只有無法辨識的黑暗。隊伍沒有進入，約三分鐘後門自行關閉。</li>
-<li><b>O-03</b>（20██/08/12・今年度）：某隊完成試煉後，牆面出現新文字：「你們剛才為什麼沒有告訴他？」該隊確實發生過資訊隱瞞，但未曾在房間內公開討論。</li></ul>
-<p><b>接觸紀錄索引</b>：除上述 O-01～O-03 外，下列聲音或文字也出自白日之影：</p>
-<ul><li>I-02 空白紀錄器：離開房間後自動生成的十秒內音訊</li><li>EX-04：螢幕追問「為什麼？」</li><li>EX-11：紙上寫下「可以。」</li><li>EX-12：牆面「你們不需要說實話。」</li><li>EX-03：「可以。」</li><li>EX-07：「知道了。」</li><li>EX-06：紙上「你們已經完成了。」</li></ul>
-<p><b>回應的共同特徵</b>：簡短、直接，沒有寒暄，似乎不熟悉人類的日常社交與隱含意義。常在人出現決策、沉默、放棄或求助的時刻發聲，回應之後多半伴隨出口開啟或規則停止。</p></details>
-
-<details id="sh-files"><summary><b>相關檔案</b></summary>
-<div class="apx"><div><b>檔案 1</b>　非公開音訊——人類行為指導紀錄<br>${L('rec','I-06 行為矯正錄音','I-06/01')}・${L('rec','通訊紀錄 02','02')}・${L('rec','通訊紀錄 P-02','P-02')}</div><div><b>檔案 2</b>　Level -616 實驗環境與異常現象紀錄<br>${L('space','空間結構')}・${L('rules','房間規則')}・${L('anom','特殊物品與特殊狀態')}・${L('exp','探索紀錄')}</div><div><b>檔案 3</b>　特殊事件紀錄——Level -616 根基崩解與實體介入<br>${L('inc','根基事件')}・${L('rec','通訊紀錄 08','08')}・${L('sim','模擬體驗')}・${L('hist','樓層歷史')}</div></div></details>
 <div class="card">歸檔備註：白日之影是組織的稱呼，並非它的名字。有人替它取過另一個。</div>`},
 base:{n:'基地・出入口',l:1,h:()=>`<h2>基地與出入口</h2>
 <h3>基地</h3>
@@ -525,18 +684,11 @@ sim:{n:'模擬體驗',l:1,h:()=>`<h2>實驗場模擬</h2><p>這是一段以新�
 <div>身體 <span class="bar" id="hp"><i style="width:100%"></i></span><span id="hv" hidden>10</span>　精神 <span class="bar"><i id="si" style="width:100%"></i></span><span id="sv" hidden>10</span></div>
 <div id="room" class="card"></div><div id="ch"></div>`,i:sim},
 talk:{n:'非正式交流',l:1,hid:1,h:()=>`<h2>對 ${named?'Shade':'白日之影'} 說話</h2><p style="color:var(--mut);font-size:.9rem">它認識${clr>=2?'特工':'某位探員'}。對其他進入者，它只做觀察與紀錄。</p><div id="chat"><p class="sh">${named?'Shade':'白日之影'}：你好。這是${clr>=2?'特工':'某位探員'}教我的問候方式。</p></div><p><input id="say" placeholder="說點什麼，按 Enter 或送出"></p><p><button id="sendb">送出</button></p>`,i:talk},
-f1:{n:'早期危險評估',l:2,h:()=>`<h2>早期危險評估</h2><div class="meta"><div><i>原始難度</i>Class 5</div><div><i>權限</i>高級研究人員</div></div>
+f1:{n:'早期危險評估',l:2,h:()=>`<h2>早期危險評估</h2>
+<p>整理早期實驗場的致命風險與研究部評估。原始難度為 Class 5，閱覽權限為高級研究人員。</p>
 <div class="card warn"><b>風險摘要</b>　早期實驗場以致死性測試為常態：空間可致永久損傷或死亡，規則未預告，出口亦不保證於任務完成前開啟。現行難度經評估降為 Class 1，不代表下述情形已確認解決。</div>
 <details open><summary>樓層規則的轉變</summary><p>其後規則逐步放寬（原因與一名探員和 Shade 的長期接觸有關，見${L('fc','契約與人員紀錄')}；變化經過見${L('hist','樓層歷史')}階段四）。轉變並非一次完成，現行環境仍保留早期結構與未明異常。不能因近期傷亡下降，就推定舊機制已失效。</p></details>
-<details open><summary>已確認的致命風險</summary><ul>
-<li><b>死亡條件不告知</b>：部分房間沒有可辨識的完成條件，倒數可能先於任何說明開始；出口有時在進入者放棄之後才出現。</li>
-<li><b>出口限額</b>：曾有六人探索隊進入某房間，出口僅容一人通過，無其他出口，也無可破壞的牆面；倒數結束後房間縮小，最終只有一人離開。</li>
-<li><b>環境致死</b>：72 小時倒數的房間，時間歸零後氧氣迅速下降，所有進入者均未能離開（現行同類房間見 EX-08，結果不同，不可援引為安全依據）。</li>
-<li><b>強行破壞無效</b>：炸藥與槍械均未能解除異常；被破壞的空間或立即恢復，或轉移為另一種結構。</li>
-<li><b>靈魂層面傷害</b>：有報告指靈魂受到直接拉扯或撕裂，肉體完整，但與靈魂的連結異常。一般醫療檢查無法判定。</li>
-<li><b>累積傷害</b>：失敗不一定立即死亡，但後續房間的難度會增加。</li>
-<li><b>連續與失聯</b>：有人被迫連續參與多次實驗；也有小隊失聯，只在其他樓層找到遺物。</li>
-</ul></details>
+<details open><summary>已確認的致命風險</summary><p><b>死亡條件不告知</b>：部分房間沒有可辨識的完成條件，倒數可能先於任何說明開始；出口有時在進入者放棄之後才出現。</p><p><b>出口限額</b>：曾有六人探索隊進入某房間，出口僅容一人通過，無其他出口，也無可破壞的牆面；倒數結束後房間縮小，最終只有一人離開。</p><p><b>環境致死</b>：72 小時倒數的房間，時間歸零後氧氣迅速下降，所有進入者均未能離開（現行同類房間見 EX-08，結果不同，不可援引為安全依據）。</p><p><b>強行破壞無效</b>：炸藥與槍械均未能解除異常；被破壞的空間或立即恢復，或轉移為另一種結構。</p><p><b>靈魂層面傷害</b>：有報告指靈魂受到直接拉扯或撕裂，肉體完整，但與靈魂的連結異常。一般醫療檢查無法判定。</p><p><b>累積傷害</b>：失敗不一定立即死亡，但後續房間的難度會增加。</p><p><b>連續與失聯</b>：有人被迫連續參與多次實驗；也有小隊失聯，只在其他樓層找到遺物。</p></details>
 <div class="card warn"><b>評估</b>　早期行為顯示，白日之影似乎不懂生命與死亡的意義。這項判準造成大量傷亡。它對人類的興趣包含情緒、選擇與社會關係，但其做法完全不符合人類的實驗倫理。<br>在可替代的證據出現前，應按早期危險等級假設舊機制仍可能啟動。</div>`},
 f2:{n:'研究訪談',l:2,h:()=>`<h2>訪談紀錄</h2><div class="meta"><div><i>文件編號</i>TG-INT-01</div><div><i>地點</i>M.E.G.CN 臨時研究站（補問於臨時醫療站）</div><div><i>目的</i>確認歷史狀態與實體關係</div><div><i>訪談日期</i>20██/09/21、20██/09/28（補問；今年度・序 14、15）　共兩次</div><div><i>訪談人員</i>研究部 ██████（兩名）</div><div><i>文件狀態</i>逐字轉寫・部分刪減</div></div>
 <div class="stamps"><span class="stamp">機密</span><span class="stamp s2">研究部存檔</span><span class="stamp s3">部分刪減</span><span class="stamp s2">已核對轉寫</span></div>
@@ -550,41 +702,117 @@ f2:{n:'研究訪談',l:2,h:()=>`<h2>訪談紀錄</h2><div class="meta"><div><i>�
 <details><summary>契約與個人資料 <span class="stamp in">已刪減</span><span class="stamp in s3">機密</span></summary><p>此部分問答涉及契約與個人資料，列為高度機密，不在本檔案收錄，節錄見${L('fc','契約與人員紀錄')}。</p></details>
 <details><summary>如果它再開始實驗</summary>${dlg('研究員','你會怎麼做？')}${dlg('特工','我會回去。總得有人跟它說不行嘛。')}${dlg('研究員','你不認為 M.E.G.CN 可以處理？')}${dlg('特工','可以啊。不過你們得先找到一個能跟它好好講話的人，這個比較難。')}</details>
 <div class="card">研究部建議：不得強制檢查、不得要求以武力測試 Shade、不得將受訪者視為唯一接觸手段；大規模異常時先通知他，而非派武裝小隊。</div><div class="srow"><span class="stamp s2">已核閱</span><span class="stamp s3">結束訪談</span></div>`},
-fc:{n:'契約與人員紀錄',l:3,h:()=>`<h2>機密檔案：契約與相關人員紀錄</h2><div class="meta"><div><i>文件等級</i>高度機密</div><div><i>資料來源</i>特工口述、異常痕跡、未公開紀錄</div><div><i>契約成立</i>20██/04/16（前年度；對應${L('rec','通訊紀錄 05','05')}）</div></div>
-<div class="chips toc"><a href="#" class="chip" data-j="fc-sum">契約概要</a><a href="#" class="chip" data-j="fc-ppl">相關人員紀錄</a><a href="#" class="chip" data-j="fc-body">契約與身體異化</a><a href="#" class="chip" data-j="fc-eval">研究部評估</a><a href="#" class="chip" data-j="fc-int">訪談與補問</a><a href="#" class="chip" data-j="fc-app">音訊對照與附錄</a></div>
-<div class="card"><b>機密事件先後表</b><ol class="tl"><li>契約成立前　初次接觸（${L('rec','通訊紀錄 01','01')}）</li><li>前年度 04/16　契約成立（${L('rec','通訊紀錄 05','05')}）</li><li>前年度 04/18　TG-P-07 特殊實驗中止；裝置停止、出口開啟後，白日之影詢問特工是否願意繼續，特工首次在正式錄音中明確拒絕恢復實驗（${L('rec','通訊紀錄 06','06')}）</li><li>前年度 05/09　取暱稱的過程（${L('rec','通訊紀錄 P-01','P-01')}；錄製時刻不明）</li><li>前年度 10–11 月起　規則放寬的早期跡象（${L('hist','樓層歷史')}階段四）</li><li>今年度 09/12　根基事件（${L('inc','根基事件')}）</li><li>今年度 09/21、09/28　研究訪談與補問（${L('f2','研究訪談')}）</li><li>歸檔後　未歸檔資料 U-005（下方附錄 D）</li></ol></div>
-<h3 id="fc-sum">契約概要</h3>
-<p>特工於 Level -616「實驗場」與白日之影建立契約。REC-05 的錄音顯示，白日之影當時承諾：「在我的層級，在我看得到的地方，不會再有人死在我的實驗裡。」另有契約痕跡顯示，特工須持續接受實體觀察；但此條件並未完整收錄於 REC-05 本段錄音，其具體形成方式仍有待確認。REC-05 明確記錄的是白日之影對實驗死亡的自我約束承諾，並未表示所有傷害都會停止；後續行為改善與契約條件是否完全相同，仍應分開判讀。</p>
-<p>契約成立後，雙方均受到異常影響（特工身上的變化見下方「契約與身體異化」）；此外，實體似乎能在特定情況下干涉其周遭環境，曾多次出現出口異常生成、陷阱失效及致命攻擊偏移等紀錄。</p>
-<p>另有一項未經特工事前同意的契約變更：實體取走其原始姓名。</p>
-<p>目前所有可查證的個人紀錄中，該姓名均已無法辨識，統一顯示為「□□□」。實體似乎以此作為辨識及追蹤契約對象的方式，並不理解姓名對人類身分認同的意義。</p>
-<p>特工後續為該實體取了暱稱「Shade」。</p>
-<h3 id="fc-ppl">相關人員紀錄</h3><p>以下標示各檔案如何涉及這名探員，以及資料的來源。他是 Level -616 重大事件的重要參與者之一，不是樓層的管理者，也不是樓層唯一的主線。</p>
-<details><summary>相關檔案索引</summary><ul><li>${L('f2','研究訪談')}：訪談紀錄。<b>本人陳述</b>，由研究部整理。</li><li>本頁上方各段：契約內容、能力與身體異化。<b>本人口述</b>與<b>研究部判斷</b>，各段已分別標示。</li><li>${L('inc','根基事件')}：樓層根基受損事件。<b>現場錄音、影像與通訊</b>，他親身參與。</li><li>${L('rec','通訊與錄音')}：個人通訊設備殘存錄音與私人留存紀錄。<b>設備錄音</b>；私人留存者未納入正式檔案。</li><li>${L('shade','實體觀測檔案')}：僅簡述其與白日之影的關係，不含個人資料。</li></ul></details>
-<details><summary>親身參與的事件</summary><ul><li><b>進入實驗場、與白日之影交談</b>：本人口述，對應錄音見通訊與錄音的初期紀錄。</li><li><b>契約成立與姓名被取走</b>：本人口述與設備錄音。</li><li><b>根基事件</b>：現場紀錄。他接到召喚後離隊，前往樓層根基。</li></ul></details>
-<details><summary>陳述與推測</summary><ul><li><b>本人陳述</b>：進入原因、契約過程、對白日之影的描述。</li><li><b>研究部判斷</b>：契約與身體異化之間的關聯、行為模式側寫。</li><li><b>尚有爭議</b>：見「契約關係評估」。</li></ul></details>
-<h3 id="fc-body">契約與身體異化</h3>
-<details><summary>異常標記</summary>背部肩胛骨周圍，向脊椎及下背部延伸。並非刺青或傷疤，結構似乎已與身體組織結合。特工通常刻意遮蔽，沒有證據顯示它具有獨立意識。背部在能力使用後會發熱；熱源是否來自標記本身，或與「觸及靈魂」能力有直接關係，目前尚無法確認。</details>
-<details><summary>眼部異常</summary>眼睛偶爾出現非自然的環狀紋路，可能與契約及靈魂感知有關，在能力發動時最為明顯。眼睛仍具一般人類的生理特徵，沒有證據顯示能免疫物理傷害。</details>
-<details><summary>觸及靈魂</summary>特工如此稱呼自己的能力，可能察覺靈魂與肉體的異常連結、靈魂被撕裂或移除的跡象、外來靈魂附著，以及靈魂活動的痕跡。它不是讀心術，也不能直接辨識所有實體的真實身分。</details>
-<details><summary>契約贈禮</summary>據稱 Shade 認為長柄立鐮「很有趣」，因此交給特工。它能斬傷幻影、笑魘等非實體之物；面對實體敵人，一次格擋就可能崩裂。</details>
-<h3 id="fc-eval">研究部評估</h3>
-<details><summary>研究部側寫：特工 <span class="stamp in s2">側寫</span><span class="stamp in">僅供內部參考</span></summary><ul><li><b>溝通風格</b>：多以玩笑或反問轉移焦點；涉及他人安危時回應直接，少見迴避。</li><li><b>迴避模式</b>：涉及契約、個人檔案與身體狀況的問題多半以玩笑帶過或拒答，其餘問題大多願意回答。</li><li><b>對實體的態度</b>：幾乎不見恐懼，也沒有崇拜或敵意；傾向把對方視為「尚未學會與人相處的對象」，並以此解釋它過去的行為。</li><li><b>風險認知</b>：多次將自身安全置於他人之後，風險權衡顯有偏差；不宜以其輕鬆語氣推定處境安全。</li><li><b>可信度</b>：陳述前後一致，與已知紀錄無明顯矛盾；未發現他隱瞞對其他人有立即危險的資訊。</li></ul></details>
-<details><summary>契約關係評估與最後的通訊測試</summary>研究部判斷：存在能憑契約辨識特工的位置或狀態，部分異常能力源自契約。關於這段關係，契約能否解除、解除後能否恢復原有狀態，是目前最大的爭議。<br>一次未經安排的通訊測試中，特工對設備問：「${named?'Shade':'█████'}，你還記得我嗎？」約四秒後收到一段回應：「我會。」聲音與白日之影一致。本事件已封存。</details>
-<h3 id="fc-int">訪談與補問</h3>
-<details><summary>訪談節錄 TG-INT-01：契約與解除 <span class="stamp in">部分拒答</span></summary>${dlg('研究員','你與它之間存在契約。契約內容是什麼？')}${dlg('特工','嗯，這個啊，商業機密～')}<span class="ann">〔一涉及契約內容便以玩笑轉移，未提供任何可驗證資訊。〕</span>${dlg('研究員','你是否認為自己受到它的控制？')}${dlg('特工','有時候會覺得它知道得太多了。誰喜歡被一直盯著看？')}<p><i>研究部註記：</i>已確認其背部有非一般人體組織的異常標記，受訪者拒絕進一步檢查。<span class="stamp in">拒絕檢查</span></p>${dlg('研究員','包括背部的異常標記？')}${dlg('特工','你們連這個都知道？哇，工作效率不錯嘛。')}${dlg('研究員','你想解除契約嗎？')}${dlg('特工','這題也太不留情了吧。想過，還沒決定。我也想知道它到底在想什麼。')}${dlg('研究員','為什麼是你？')}${dlg('特工','這個問題你可能要去問它。')}${dlg('研究員','你知道它在你身上做了什麼嗎？')}${dlg('特工','知道一部分。')}${dlg('研究員','你對它抱持什麼感覺？')}${dlg('特工','哈哈，你一路追著問耶。這題我跳過。')}<div class="srow"><span class="stamp">拒答</span></div></details>
-<details><summary>訪談節錄 TG-INT-01：暱稱與姓名 <span class="stamp in s3">已遮蔽（原名）</span></summary>${iv(`研:為什麼選擇 Shade 這個暱稱？\n特:一開始想叫 Shadow，太長就縮短了。它說名字只是人類稱呼自己的聲音，它不需要。我覺得它只是還不懂名字的意義。\n研:你的原始姓名是否與契約有關？\n特:有。可以說是它拿走的。\n研:你沒有要求歸還？\n特:沒有。現在也還過得去嘛。\n研:你真的不在意？`)}<span class="ann">〔談到原名時語氣轉淡，不再開玩笑，並主動結束提問。〕</span>${dlg('特工','你們問題問完了嗎？')}</details>
-<p>訪談後補充（補問於臨時醫療站）：離開前他回頭問：「${named?'你們覺得 Shade 這個暱稱怎麼樣？':'你們覺得 █████ 這個暱稱怎麼樣？'}」只是想知道會不會太隨便。<span class="stamp in s2">補問紀錄</span></p>
-<div class="card">訪談後備註：特工多次以玩笑轉移話題，但在涉及契約與個人資料時明顯較為謹慎，並主動要求結束訪談。研究部認為雙方存在長期且複雜的關係，不建議進一步要求公開契約細節。</div>
-<h3 id="fc-app">音訊對照與附錄</h3>
-<details><summary>SEC-A03 與 TG-AUD-003 的對照</summary>M.E.G.CN 保存的 SEC-A03（完整度約 78%）中，取暱稱的過程從「Shade，怎麼樣？」開始，之前有一段短暫雜音。它與紀錄 P-01 是同一事件的不同完整度版本，缺漏處正是「Shadow」那一段。</details>
-<details id="fc-appd"><summary>附錄 D：內部通訊 INT-L-616-04 <span class="stamp in s2">疑似補寫</span><span class="stamp in">來源不明</span></summary><span class="ann">〔查無對應的發送與接收紀錄；發言代號與研究部名冊不符。此段於歸檔後出現，來源待查。〕</span>${dlg('研究員 A','我們目前仍然無法確認他的能力來源。')}${dlg('研究員 B','但他顯然知道那個存在。')}${dlg('研究員 A','知道不代表能夠控制。如果那個存在能夠透過他影響我們呢？')}${dlg('研究員 B','那就繼續觀察。至少目前為止，他救過的人比他帶來的麻煩多得多。')}${dlg('研究員 C','那我們應該把他當成什麼？')}${dlg('研究員 B','他仍然是我們的特工。')}<span class="ann">〔已列入${L('unf','未歸檔資料')}（U-005）。〕</span></details>
-<details id="fc-appe"><summary>附錄 E：無人操作的通訊紀錄 REC-L-616-UNKNOWN</summary>M.E.G.CN 通訊設備在無人操作時自行啟動，錄到一個未知聲音：「他今天沒有回來。」短暫停頓。「以前會。」約十秒後：「你們知道他去哪裡了嗎？」設備隨即自行關閉，聲音與白日之影一致。</details>
-<div class="card warn">研究部：以上內容不得作為特工與 Shade 完全互信的證據。雙方在人類生命、身體自主、疼痛與姓名的意義上仍有明顯認知差異。任何人不得擅自以特工的名義向 Shade 提出要求。</div>`},
+fc:{n:'契約與人員紀錄',l:3,h:()=>`<h2>機密檔案：契約與相關人員紀錄</h2>
+<div class="dh"><span>M.E.G.CN　機密檔案</span><span>檔案編號　L-616-C01</span><span>文件等級　高度機密</span></div>
+<table class="rt">
+<tr class="sec"><th colspan="2">一、基本資料</th></tr>
+<tr><th>文件等級</th><td>高度機密</td></tr>
+<tr><th>資料來源</th><td>特工口述、異常痕跡、未公開紀錄</td></tr>
+<tr><th>契約成立</th><td>20██/04/16（前年度；對應${L('rec','通訊紀錄 05','05')}）</td></tr>
+</table>
+<div class="chips toc"><a href="#" class="chip" data-j="fc-sum">契約概要</a><a href="#" class="chip" data-j="fc-ppl">相關人員紀錄</a><a href="#" class="chip" data-j="fc-body">附件 A　身體異化</a><a href="#" class="chip" data-j="fc-eval">附件 B　研究部評估</a><a href="#" class="chip" data-j="fc-int">附件 C　訪談與補問</a><a href="#" class="chip" data-j="fc-appd">附錄 D</a><a href="#" class="chip" data-j="fc-appe">附錄 E</a></div>
 
-hist:{n:'樓層歷史',l:1,h:()=>`<h2>樓層歷史</h2><div class="meta"><div><i>歷史最高評估</i>Class 5</div><div><i>資料管理單位</i>M.E.G.CN 康幕委員會（最高管理層）</div></div>
-<p class="lgd">依時間順序整理。危險機制、傷亡案例與研究部判斷見${L('f1','早期危險評估')}。</p>
+<h3>二、機密事件先後表</h3>
+<table class="rt">
+<thead><tr><th>時間</th><th>事件</th></tr></thead>
+<tr><td class="tm">契約成立前</td><td>初次接觸（${L('rec','通訊紀錄 01','01')}）</td></tr>
+<tr><td class="tm">前年度 04/16</td><td>契約成立（${L('rec','通訊紀錄 05','05')}）</td></tr>
+<tr><td class="tm">前年度 04/18</td><td>TG-P-07 特殊實驗中止；裝置停止、出口開啟後，白日之影詢問特工是否願意繼續，特工首次在正式錄音中明確拒絕恢復實驗（${L('rec','通訊紀錄 06','06')}）</td></tr>
+<tr><td class="tm">前年度 05/09</td><td>取暱稱的過程（${L('rec','通訊紀錄 P-01','P-01')}；錄製時刻不明）</td></tr>
+<tr><td class="tm">前年度 10–11 月起</td><td>規則放寬的早期跡象（${L('hist','樓層歷史')}階段四）</td></tr>
+<tr><td class="tm">今年度 09/12</td><td>根基事件（${L('inc','根基事件')}）</td></tr>
+<tr><td class="tm">今年度 09/21、09/28</td><td>研究訪談與補問（${L('f2','研究訪談')}）</td></tr>
+<tr><td class="tm">歸檔後</td><td>未歸檔資料 U-005（下方附錄 D）</td></tr>
+</table>
+
+<h3 id="fc-sum">三、契約概要</h3>
+<table class="rt">
+<tr><th>契約對象</th><td>特工於 Level -616「實驗場」與白日之影建立契約。</td></tr>
+<tr><th>承諾</th><td>REC-05 的錄音顯示，白日之影當時承諾：「在我的層級，在我看得到的地方，不會再有人死在我的實驗裡。」</td></tr>
+<tr><th>附加條件</th><td>另有契約痕跡顯示，特工須持續接受實體觀察；但此條件並未完整收錄於 REC-05 本段錄音，其具體形成方式仍有待確認。</td></tr>
+<tr><th>判讀</th><td>REC-05 明確記錄的是白日之影對實驗死亡的自我約束承諾，並未表示所有傷害都會停止；後續行為改善與契約條件是否完全相同，仍應分開判讀。</td></tr>
+<tr><th>異常影響</th><td>契約成立後，雙方均受到異常影響（特工身上的變化見下方「附件 A　契約與身體異化」）；此外，實體似乎能在特定情況下干涉其周遭環境，曾多次出現出口異常生成、陷阱失效及致命攻擊偏移等紀錄。</td></tr>
+<tr><th>契約變更</th><td>另有一項未經特工事前同意的契約變更：實體取走其原始姓名。</td></tr>
+<tr><th>姓名狀態</th><td>目前所有可查證的個人紀錄中，該姓名均已無法辨識，統一顯示為「□□□」。實體似乎以此作為辨識及追蹤契約對象的方式，並不理解姓名對人類身分認同的意義。</td></tr>
+<tr><th>暱稱</th><td>特工後續為該實體取了暱稱「Shade」。</td></tr>
+<tr><th>音訊對照</th><td>M.E.G.CN 保存的 SEC-A03（完整度約 78%）中，取暱稱的過程從「Shade，怎麼樣？」開始，之前有一段短暫雜音。它與紀錄 P-01 是同一事件的不同完整度版本，缺漏處正是「Shadow」那一段。（SEC-A03 與 TG-AUD-003 的對照）</td></tr>
+</table>
+
+<h3 id="fc-ppl">四、相關人員紀錄</h3>
+<p class="xn">以下標示各檔案如何涉及這名探員，以及資料的來源。他是 Level -616 重大事件的重要參與者之一，不是樓層的管理者，也不是樓層唯一的主線。</p>
+<table class="rt">
+<tr class="sec"><th colspan="2">相關檔案索引</th></tr>
+<tr><th>${L('f2','研究訪談')}</th><td>訪談紀錄。<b>本人陳述</b>，由研究部整理。</td></tr>
+<tr><th>本頁各段</th><td>契約內容、能力與身體異化。<b>本人口述</b>與<b>研究部判斷</b>，各段已分別標示。</td></tr>
+<tr><th>${L('inc','根基事件')}</th><td>樓層根基受損事件。<b>現場錄音、影像與通訊</b>，他親身參與。</td></tr>
+<tr><th>${L('rec','通訊與錄音')}</th><td>個人通訊設備殘存錄音與私人留存紀錄。<b>設備錄音</b>；私人留存者未納入正式檔案。</td></tr>
+<tr><th>${L('shade','實體觀測檔案')}</th><td>僅簡述其與白日之影的關係，不含個人資料。</td></tr>
+<tr class="sec"><th colspan="2">親身參與的事件</th></tr>
+<tr><th>進入實驗場</th><td><b>進入實驗場、與白日之影交談</b>：本人口述，對應錄音見通訊與錄音的初期紀錄。</td></tr>
+<tr><th>契約與姓名</th><td><b>契約成立與姓名被取走</b>：本人口述與設備錄音。</td></tr>
+<tr><th>根基事件</th><td>現場紀錄。他接到召喚後離隊，前往樓層根基。</td></tr>
+<tr class="sec"><th colspan="2">陳述與推測</th></tr>
+<tr><th>本人陳述</th><td>進入原因、契約過程、對白日之影的描述。</td></tr>
+<tr><th>研究部判斷</th><td>契約與身體異化之間的關聯、行為模式側寫。</td></tr>
+<tr><th>尚有爭議</th><td>見「附件 B　契約關係評估」。</td></tr>
+</table>
+
+<h3>五、附件</h3>
+<p class="xn">以下各附件分別摘自不同類別的檔案；完整內容以原檔為準。</p>
+
+<details id="fc-body"><summary><span class="sum-code">附件 A</span>契約與身體異化<span class="srcs">觀察表</span></summary>
+<div class="xh"><span><b>來源</b>　RD-616-05　研究部・身體異化觀察表</span><span><b>類別</b>　觀察表</span><span><b>擷取</b>　與契約相關項目</span></div>
+<table class="rt">
+<tr><th>異常標記</th><td>背部肩胛骨周圍，向脊椎及下背部延伸。並非刺青或傷疤，結構似乎已與身體組織結合。特工通常刻意遮蔽，沒有證據顯示它具有獨立意識。背部在能力使用後會發熱；熱源是否來自標記本身，或與「觸及靈魂」能力有直接關係，目前尚無法確認。</td></tr>
+<tr><th>眼部異常</th><td>眼睛偶爾出現非自然的環狀紋路，可能與契約及靈魂感知有關，在能力發動時最為明顯。眼睛仍具一般人類的生理特徵，沒有證據顯示能免疫物理傷害。</td></tr>
+<tr><th>觸及靈魂</th><td>特工如此稱呼自己的能力，可能察覺靈魂與肉體的異常連結、靈魂被撕裂或移除的跡象、外來靈魂附著，以及靈魂活動的痕跡。它不是讀心術，也不能直接辨識所有實體的真實身分。</td></tr>
+<tr><th>契約贈禮</th><td>據稱 Shade 認為長柄立鐮「很有趣」，因此交給特工。它能斬傷幻影、笑魘等非實體之物；面對實體敵人，一次格擋就可能崩裂。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
+
+<details id="fc-eval"><summary><span class="sum-code">附件 B</span>研究部評估<span class="srcs">評估書</span></summary>
+<div class="xh"><span><b>來源</b>　RD-616-06　研究部・人員評估書</span><span><b>類別</b>　評估書</span><span><b>擷取</b>　特工相關（節錄）</span></div>
+<table class="rt">
+<tr class="sec"><th colspan="2">研究部側寫：特工 <span class="stamp in s2">側寫</span><span class="stamp in">僅供內部參考</span></th></tr>
+<tr><th>溝通風格</th><td>多以玩笑或反問轉移焦點；涉及他人安危時回應直接，少見迴避。</td></tr>
+<tr><th>迴避模式</th><td>涉及契約、個人檔案與身體狀況的問題多半以玩笑帶過或拒答，其餘問題大多願意回答。</td></tr>
+<tr><th>對實體的態度</th><td>幾乎不見恐懼，也沒有崇拜或敵意；傾向把對方視為「尚未學會與人相處的對象」，並以此解釋它過去的行為。</td></tr>
+<tr><th>風險認知</th><td>多次將自身安全置於他人之後，風險權衡顯有偏差；不宜以其輕鬆語氣推定處境安全。</td></tr>
+<tr><th>可信度</th><td>陳述前後一致，與已知紀錄無明顯矛盾；未發現他隱瞞對其他人有立即危險的資訊。</td></tr>
+<tr class="sec"><th colspan="2">契約關係評估與最後的通訊測試</th></tr>
+<tr><th>研究部判斷</th><td>存在能憑契約辨識特工的位置或狀態，部分異常能力源自契約。關於這段關係，契約能否解除、解除後能否恢復原有狀態，是目前最大的爭議。</td></tr>
+<tr><th>通訊測試</th><td>一次未經安排的通訊測試中，特工對設備問：「${named?'Shade':'█████'}，你還記得我嗎？」約四秒後收到一段回應：「我會。」聲音與白日之影一致。本事件已封存。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
+
+<details id="fc-int"><summary><span class="sum-code">附件 C</span>訪談與補問<span class="srcs">訪談紀錄</span></summary>
+<div class="xh"><span><b>來源</b>　TG-INT-01　訪談紀錄</span><span><b>類別</b>　訪談紀錄</span><span><b>擷取</b>　契約與解除、暱稱與姓名、補問</span></div>
+<p class="xn"><b>訪談節錄 TG-INT-01：契約與解除</b> <span class="stamp in">部分拒答</span></p>
+${dlg('研究員','你與它之間存在契約。契約內容是什麼？')}${dlg('特工','嗯，這個啊，商業機密～')}<span class="ann">〔一涉及契約內容便以玩笑轉移，未提供任何可驗證資訊。〕</span>${dlg('研究員','你是否認為自己受到它的控制？')}${dlg('特工','有時候會覺得它知道得太多了。誰喜歡被一直盯著看？')}<p><i>研究部註記：</i>已確認其背部有非一般人體組織的異常標記，受訪者拒絕進一步檢查。<span class="stamp in">拒絕檢查</span></p>${dlg('研究員','包括背部的異常標記？')}${dlg('特工','你們連這個都知道？哇，工作效率不錯嘛。')}${dlg('研究員','你想解除契約嗎？')}${dlg('特工','這題也太不留情了吧。想過，還沒決定。我也想知道它到底在想什麼。')}${dlg('研究員','為什麼是你？')}${dlg('特工','這個問題你可能要去問它。')}${dlg('研究員','你知道它在你身上做了什麼嗎？')}${dlg('特工','知道一部分。')}${dlg('研究員','你對它抱持什麼感覺？')}${dlg('特工','哈哈，你一路追著問耶。這題我跳過。')}<div class="srow"><span class="stamp">拒答</span></div>
+<p class="xn"><b>訪談節錄 TG-INT-01：暱稱與姓名</b> <span class="stamp in s3">已遮蔽（原名）</span></p>
+${iv(`研:為什麼選擇 Shade 這個暱稱？\n特:一開始想叫 Shadow，太長就縮短了。它說名字只是人類稱呼自己的聲音，它不需要。我覺得它只是還不懂名字的意義。\n研:你的原始姓名是否與契約有關？\n特:有。可以說是它拿走的。\n研:你沒有要求歸還？\n特:沒有。現在也還過得去嘛。\n研:你真的不在意？`)}<span class="ann">〔談到原名時語氣轉淡，不再開玩笑，並主動結束提問。〕</span>${dlg('特工','你們問題問完了嗎？')}
+<p class="xn"><b>補問</b>（臨時醫療站）<span class="stamp in s2">補問紀錄</span></p>
+<p>離開前他回頭問：「${named?'你們覺得 Shade 這個暱稱怎麼樣？':'你們覺得 █████ 這個暱稱怎麼樣？'}」只是想知道會不會太隨便。</p>
+<table class="rt"><tr><th>訪談後備註</th><td>特工多次以玩笑轉移話題，但在涉及契約與個人資料時明顯較為謹慎，並主動要求結束訪談。研究部認為雙方存在長期且複雜的關係，不建議進一步要求公開契約細節。</td></tr></table>
+<p class="xe">—— 摘錄結束 ——</p></details>
+
+<details id="fc-appd"><summary><span class="sum-code">附錄 D</span>內部通訊 INT-L-616-04 <span class="stamp in s2">疑似補寫</span><span class="stamp in">來源不明</span></summary>
+<div class="xh"><span><b>來源</b>　INT-L-616-04　內部通訊</span><span><b>類別</b>　內部通訊</span><span><b>狀態</b>　歸檔後出現・來源待查</span></div>
+<span class="ann">〔查無對應的發送與接收紀錄；發言代號與研究部名冊不符。此段於歸檔後出現，來源待查。〕</span>${dlg('研究員 A','我們目前仍然無法確認他的能力來源。')}${dlg('研究員 B','但他顯然知道那個存在。')}${dlg('研究員 A','知道不代表能夠控制。如果那個存在能夠透過他影響我們呢？')}${dlg('研究員 B','那就繼續觀察。至少目前為止，他救過的人比他帶來的麻煩多得多。')}${dlg('研究員 C','那我們應該把他當成什麼？')}${dlg('研究員 B','他仍然是我們的特工。')}<span class="ann">〔已列入${L('unf','未歸檔資料')}（U-005）。〕</span>
+<p class="xe">—— 摘錄結束 ——</p></details>
+
+<details id="fc-appe"><summary><span class="sum-code">附錄 E</span>無人操作的通訊紀錄 REC-L-616-UNKNOWN</summary>
+<div class="xh"><span><b>來源</b>　REC-L-616-UNKNOWN　通訊設備自動錄音</span><span><b>類別</b>　設備錄音</span><span><b>狀態</b>　無人操作</span></div>
+<table class="rt"><tr><th>紀錄</th><td>M.E.G.CN 通訊設備在無人操作時自行啟動，錄到一個未知聲音：「他今天沒有回來。」短暫停頓。「以前會。」約十秒後：「你們知道他去哪裡了嗎？」設備隨即自行關閉，聲音與白日之影一致。</td></tr></table>
+<p class="xe">—— 摘錄結束 ——</p></details>
+
+<div class="card warn">研究部：以上內容不得作為特工與 Shade 完全互信的證據。雙方在人類生命、身體自主、疼痛與姓名的意義上仍有明顯認知差異。任何人不得擅自以特工的名義向 Shade 提出要求。</div>`},
+hist:{n:'樓層歷史',l:1,h:()=>`<h2>樓層歷史</h2>
+<p>依時間順序整理。危險機制、傷亡案例與研究部判斷見${L('f1','早期危險評估')}。歷史最高評估為 Class 5；資料由 M.E.G.CN 康幕委員會（最高管理層）管理。</p>
+
+<h3>樓層特徵</h3>
 <details><summary>不以實體現身為前提的樓層特徵</summary><p>即使沒有觀測到白日之影直接現身，Level -616 仍反覆呈現幾項可獨立記錄的現象：空間連接不遵循固定平面、房間外觀與用途可能錯置、出口會在條件成立後出現，以及計時、記憶與感官狀態可能異常（見${L('space','空間結構')}、${L('anom','特殊物品與特殊狀態')}）。實體與樓層根基的因果關係仍是研究部的主要假說之一。</p></details>
+<h3>歷史階段</h3>
 <details open><summary><span class="sum-code">階段一</span>最初發現（約 1936 年起）</summary><p>最早期的探索紀錄已無法完整追溯。樓層在建立編號之前，就已出現在流浪者的口述中。早期倖存者的描述共通處：進入封閉的空房間、沒有出口指示、離開後進入規則各異的空間、經常在不知情下被迫參與測試，部分房間極度致命且無法中止。</p><p>它曾被稱為「考場」「白色迷宮」「審判室」。「實驗場」一詞最早見於研究部早期的調查紀錄，因最貼近內部運作而被採用。</p></details>
 <details><summary><span class="sum-code">階段二</span>早期樓層狀態（約 1952–1987 年）</summary><p>當時規則不穩定：倒數歸零卻無事發生；通過的房間重新出現且結構不同；試煉結束後仍被迫留在原地；出口在參與者死亡後才開啟；空房間裡聽見交談聲。死亡人數不詳，早期資料缺乏統一的紀錄標準；詳細紀錄見${L('f1','早期危險評估')}。</p></details>
 <details><summary><span class="sum-code">階段三</span>M.E.G.CN 初期調查（約 1988–2019 年）</summary><p>首批小隊的目標是探明空間結構、分類危險程度、整理規則、尋找穩定出口，並查明是否有智慧實體。多支隊伍失聯，或離開後無法描述房間。早期證詞反覆出現：「房間好像知道我們在做什麼。」當時被歸為高壓下的主觀感受。</p></details>
@@ -633,12 +861,66 @@ appx:{n:'研究附錄',l:2,h:()=>`<h2>研究附錄</h2>
 <details id="apx-a"><summary>附錄 A：實驗中止協議補充</summary>${L('rules','實驗中止協議')}觸發後，直到探索者離開該房間前，房間造成的後續傷害會受到限制；協議不會治療既有傷勢，也不代表所有異常效果立即解除。該協議同樣適用於特殊異常個體，相關事件見根基事件。</details>
 <details id="apx-b"><summary>附錄 B：關於白日之影的定位</summary>研究部早期曾提出三項假說：樓層管理者、樓層本身產生的意識、外來異常實體。現行結論是：它既不是管理者，也不是單純的樓層意識，而是與樓層共生的獨立個體。它在樓層之外是否有獨立的本體，仍有爭議（見實體觀測檔案）。</details>
 <div class="card">最終研究備註：除房間裝置與試煉風險外，長期存在於樓層內的白日之影亦須持續監測。M.E.G.CN 建議維持觀察、避免主動干涉。它的能力、限制與代價見${L('shade','實體觀測檔案')}。</div><div class="card warn">契約關係評估、通訊測試與保存音檔對照等資料列為高度機密，見${L('fc','契約與人員紀錄')}。</div>`},
-inc:{n:'根基事件',l:3,h:()=>`<h2>機密檔案：樓層根基完整度異常事件</h2><div class="meta"><div><i>檔案編號</i>M.E.G.CN-INCIDENT-███</div><div><i>事件日期</i>20██/09/12（今年度・序 13；對應通訊紀錄 08）</div><div><i>狀態</i>部分解密</div><div><i>相關</i>特工、白日之影</div></div>
-<details open><summary>樓層根基與兩種判定</summary>實驗場可能存在維持穩定的核心結構「樓層根基」，其位置與外觀均未知。部分紀錄顯示，持續破壞房間、設備與運作結構後，樓層會出現連鎖異常；相較之下，為救援受困者而破壞機關的案例，尚未觀察到明確的根基損傷。兩者差異可能與破壞規模、位置或行為目的有關，但目前無法確認。因此存在兩種機制：<br><b>業力傾向</b>：記錄行動對其他生命造成的影響，包括是否協助他人、傷害生命、為自身利益犧牲他人、承擔後果，以及造成傷害後是否補救；它描述的是行為後果，不等同於單次善惡判決。<br><b>根基完整度</b>：記錄樓層核心結構是否受損，包括破壞核心設備、大規模破壞結構、強行干涉空間連結，以及非必要地破壞穩定。前者偏向行為對生命造成的影響，後者偏向樓層結構本身的狀態。兩者可能互相影響，但目前沒有證據能還原其判定方式，也不能互相替代。</details>
-<details><summary>崩解事件的處置流程</summary><ol><li><b>召喚</b>：樓層根基遭到嚴重破壞、實驗系統失控時，白日之影會召喚與其有契約關係的特工介入。特工了解它對人類承受能力與傷害程度的認知缺陷，會設法阻止它在失控時進一步擴大破壞。他離隊前的那則通訊，就是對這次召喚的回應（見「事件經過」）。</li><li><b>交涉</b>：特工先詢問流浪者是否願意停止破壞並直接離開（對話見通訊紀錄 08）。</li><li><b>分歧</b>：在本次根基崩解事件中，接受特工勸離、選擇逃跑，或在交戰中被特工制伏的進入者，都會被傳送至 Level 995「因果之地遊樂園」。這是本次事件的處置方式，不代表一般情況下的離開者都會被送往該處。</li><li><b>實驗中止</b>：特工遭到重創、已無法繼續行動時，樓層原有的${L('rules','實驗中止協議')}再度觸發，所有實驗暫停，房間停止崩解。</li><li><b>現身</b>：白日之影親自現身，詢問倒下的特工是否還能繼續（見通訊紀錄 06、08）。</li><li><b>最終階段</b>：若特工無法繼續介入，白日之影將接替其位置，成為最終的敵對目標，直接對仍留在樓層內的流浪者發動攻擊，範圍涵蓋整座樓層。現有紀錄未顯示能以物理攻擊擊敗它。</li><li><b>後續處置</b>：特工不因流浪者過去的選擇而否定其停止傷害的可能。依本次事件紀錄，只要願意停止，即使已造成大量損害，仍可能獲得離開現場的機會；但既有傷害不會因此消失，相關人員仍須在 Level 995 面對後續處置。若白日之影在最終階段控制局面，曾對樓層及其他生命造成嚴重傷害者，可能無法離開，之後的去向列為機密。</li></ol><p class="note">本節流程依本次事件的有限紀錄重建，不代表所有根基異常都必然依相同順序發生；部分階段可能重疊，亦可能因現場條件而改變。</p></details>
-<details><summary>事件經過</summary>多名探索者在連續試煉中的異常行為，使多個房間的規則同時失效。依現有資料，白日之影的召喚發生於根基完整度已開始下降、但尚未全面崩解之時；特工先向隊伍發出一則簡短通訊（未收錄於錄音），隨後離隊前往異常區域。約二十分鐘後，樓層才進入全面崩解階段：牆壁失去結構、房間重疊、重力方向改變、多個出口失效、試煉設備自行運作，並出現大量空間裂縫。REC-09 開頭的求援無線電，是特工抵達異常區域後向總部發出的第二次通訊，並非召喚本身；當時樓層內仍有多支隊伍。</details>
-<details><summary>影像 SEC-B02（完整度約 52%，無有效音軌，與 REC-09 對照）</summary>影像與 REC-09 並非同一時間碼系統。以下所列時間，除另有註明外，均以 REC-09 錄音時間為準；影像與錄音的對應關係，僅依可辨識的動作、聲音及設備停止時間交叉判讀。影像 00:00 約對應錄音 01:24。特工手持一件長柄鐮刀，在變形的走廊與數名探索者對峙，多次舉手示意停手，沒有主動揮擊（對應錄音 01:24–03:02 的勸阻）。由於白日之影具備聲音模仿能力，錄音中的人聲歸屬仍須以影像動作與通訊時序交叉判讀。錄音 03:30 起的碰撞，在影像中是迴避、格擋與限制對方行動，沒有明確的致命意圖。約 03:51 部分人影在畫面中消失，同時錄音出現遠處旋轉木馬般的音樂。REC-09 中白日之影所稱的「讓他們消失」，實際意義尚未完全確認；現有影像與傳送紀錄顯示，至少部分人員是在該時段被移出 Level -616，並無證據足以認定其遭到殺害。04:05 再次碰撞後他倒地，四周設備同時停止（對應 04:19 的靜止）。其後白日之影的聲音由畫外傳入，影像中沒有可辨識的形體。完整對話見通訊紀錄 08。</details>
-<details><summary>後續</summary>特工停止行動後，房間停止崩解，部分出口重現。白日之影隨後出現，並接管空間結構，重新排列房間，移除部分房間，將探索者分散到不同空間。傳送對象見「分歧」；未被傳送離開、仍留在樓層內的人員，後續由白日之影處置。其處置方式與去向尚未完全解密。有倖存者稱在抵達前看見實驗場的房間逐漸消失，也有人聲稱看見持長柄鐮刀的 M.E.G.CN 人員倒在白色房間內；該人員其後已重新出現在人事與任務紀錄中。事件後特工接受處置，身體狀況逐步恢復，並重新具備基本行動能力。其後仍有新的受傷紀錄，原因與經過尚未完整確認（見今年度 09/16 通訊紀錄 P-06）；白日之影對特工再次受傷表現出明顯的警戒與保護傾向。</details>`},
+inc:{n:'根基事件',l:3,h:()=>`<h2>機密檔案：樓層根基完整度異常事件</h2>
+<div class="dh"><span>M.E.G.CN　機密檔案</span><span>檔案編號　M.E.G.CN-INCIDENT-███</span><span>狀態　部分解密</span></div>
+<table class="rt">
+<tr class="sec"><th colspan="2">一、基本資料</th></tr>
+<tr><th>檔案編號</th><td>M.E.G.CN-INCIDENT-███</td></tr>
+<tr><th>事件日期</th><td>20██/09/12（今年度・序 13；對應通訊紀錄 08）</td></tr>
+<tr><th>狀態</th><td>部分解密</td></tr>
+<tr><th>相關</th><td>特工、白日之影</td></tr>
+<tr class="sec"><th colspan="2">二、事件經過</th></tr>
+<tr><th>起因</th><td>多名探索者在連續試煉中的異常行為，使多個房間的規則同時失效。</td></tr>
+<tr><th>召喚</th><td>依現有資料，白日之影的召喚發生於根基完整度已開始下降、但尚未全面崩解之時；特工先向隊伍發出一則簡短通訊（未收錄於錄音），隨後離隊前往異常區域。</td></tr>
+<tr><th>全面崩解</th><td>約二十分鐘後，樓層才進入全面崩解階段：牆壁失去結構、房間重疊、重力方向改變、多個出口失效、試煉設備自行運作，並出現大量空間裂縫。</td></tr>
+<tr><th>求援通訊</th><td>REC-09 開頭的求援無線電，是特工抵達異常區域後向總部發出的第二次通訊，並非召喚本身；當時樓層內仍有多支隊伍。</td></tr>
+<tr class="sec"><th colspan="2">三、後續</th></tr>
+<tr><th>現場</th><td>特工停止行動後，房間停止崩解，部分出口重現。</td></tr>
+<tr><th>實體</th><td>白日之影隨後出現，並接管空間結構，重新排列房間，移除部分房間，將探索者分散到不同空間。</td></tr>
+<tr><th>處置</th><td>傳送對象見「附件 B　崩解事件的處置流程」之「分歧」；未被傳送離開、仍留在樓層內的人員，後續由白日之影處置。其處置方式與去向尚未完全解密。</td></tr>
+<tr><th>目擊</th><td>有倖存者稱在抵達前看見實驗場的房間逐漸消失，也有人聲稱看見持長柄鐮刀的 M.E.G.CN 人員倒在白色房間內；該人員其後已重新出現在人事與任務紀錄中。</td></tr>
+<tr><th>特工</th><td>事件後特工接受處置，身體狀況逐步恢復，並重新具備基本行動能力。其後仍有新的受傷紀錄，原因與經過尚未完整確認（見今年度 09/16 通訊紀錄 P-06）；白日之影對特工再次受傷表現出明顯的警戒與保護傾向。</td></tr>
+</table>
+
+<h3>四、附件</h3>
+<p class="xn">以下各附件分別摘自不同類別的檔案；完整內容以原檔為準。</p>
+
+<details id="inc-base"><summary><span class="sum-code">附件 A</span>樓層根基與兩種判定<span class="srcs">機制說明</span></summary>
+<div class="xh"><span><b>來源</b>　RD-616-07　研究部・根基機制說明</span><span><b>類別</b>　機制說明</span><span><b>擷取</b>　第一至二節</span></div>
+<table class="rt">
+<tr><th>根基</th><td>實驗場可能存在維持穩定的核心結構「樓層根基」，其位置與外觀均未知。</td></tr>
+<tr><th>已知現象</th><td>部分紀錄顯示，持續破壞房間、設備與運作結構後，樓層會出現連鎖異常；相較之下，為救援受困者而破壞機關的案例，尚未觀察到明確的根基損傷。兩者差異可能與破壞規模、位置或行為目的有關，但目前無法確認。因此存在兩種機制：</td></tr>
+<tr><th>業力傾向</th><td>記錄行動對其他生命造成的影響，包括是否協助他人、傷害生命、為自身利益犧牲他人、承擔後果，以及造成傷害後是否補救；它描述的是行為後果，不等同於單次善惡判決。</td></tr>
+<tr><th>根基完整度</th><td>記錄樓層核心結構是否受損，包括破壞核心設備、大規模破壞結構、強行干涉空間連結，以及非必要地破壞穩定。</td></tr>
+<tr><th>兩者關係</th><td>前者偏向行為對生命造成的影響，後者偏向樓層結構本身的狀態。兩者可能互相影響，但目前沒有證據能還原其判定方式，也不能互相替代。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>
+
+<details id="inc-flow"><summary><span class="sum-code">附件 B</span>崩解事件的處置流程<span class="srcs">處置程序</span></summary>
+<div class="xh"><span><b>來源</b>　OP-616-02　崩解事件處置程序（重建版）</span><span><b>類別</b>　處置程序</span><span><b>擷取</b>　全文</span></div>
+<table class="rt">
+<thead><tr><th>步驟</th><th>內容</th></tr></thead>
+<tr><td class="tm st">01 召喚</td><td>樓層根基遭到嚴重破壞、實驗系統失控時，白日之影會召喚與其有契約關係的特工介入。特工了解它對人類承受能力與傷害程度的認知缺陷，會設法阻止它在失控時進一步擴大破壞。他離隊前的那則通訊，就是對這次召喚的回應（見「事件經過」）。</td></tr>
+<tr><td class="tm st">02 交涉</td><td>特工先詢問流浪者是否願意停止破壞並直接離開（對話見通訊紀錄 08）。</td></tr>
+<tr><td class="tm st">03 分歧</td><td>在本次根基崩解事件中，接受特工勸離、選擇逃跑，或在交戰中被特工制伏的進入者，都會被傳送至 Level 995「因果之地遊樂園」。這是本次事件的處置方式，不代表一般情況下的離開者都會被送往該處。</td></tr>
+<tr><td class="tm st">04 實驗中止</td><td>特工遭到重創、已無法繼續行動時，樓層原有的${L('rules','實驗中止協議')}再度觸發，所有實驗暫停，房間停止崩解。</td></tr>
+<tr><td class="tm st">05 現身</td><td>白日之影親自現身，詢問倒下的特工是否還能繼續（見通訊紀錄 06、08）。</td></tr>
+<tr><td class="tm st">06 最終階段</td><td>若特工無法繼續介入，白日之影將接替其位置，成為最終的敵對目標，直接對仍留在樓層內的流浪者發動攻擊，範圍涵蓋整座樓層。現有紀錄未顯示能以物理攻擊擊敗它。</td></tr>
+<tr><td class="tm st">07 後續處置</td><td>特工不因流浪者過去的選擇而否定其停止傷害的可能。依本次事件紀錄，只要願意停止，即使已造成大量損害，仍可能獲得離開現場的機會；但既有傷害不會因此消失，相關人員仍須在 Level 995 面對後續處置。若白日之影在最終階段控制局面，曾對樓層及其他生命造成嚴重傷害者，可能無法離開，之後的去向列為機密。</td></tr>
+</table>
+<p class="note">本節流程依本次事件的有限紀錄重建，不代表所有根基異常都必然依相同順序發生；部分階段可能重疊，亦可能因現場條件而改變。</p>
+<p class="xe">—— 摘錄結束 ——</p></details>
+
+<details id="inc-video"><summary><span class="sum-code">附件 C</span>影像 SEC-B02<span class="srcs">影像判讀・完整度約 52%</span></summary>
+<div class="xh"><span><b>來源</b>　SEC-B02　影像檔案判讀報告</span><span><b>類別</b>　影像・無有效音軌</span><span><b>完整度</b>　約 52%</span><span><b>對照</b>　REC-09</span></div>
+<table class="rt">
+<tr><th>時間基準</th><td>影像與 REC-09 並非同一時間碼系統。以下所列時間，除另有註明外，均以 REC-09 錄音時間為準；影像與錄音的對應關係，僅依可辨識的動作、聲音及設備停止時間交叉判讀。影像 00:00 約對應錄音 01:24。</td></tr>
+<tr><th>01:24–03:02</th><td>特工手持一件長柄鐮刀，在變形的走廊與數名探索者對峙，多次舉手示意停手，沒有主動揮擊（對應錄音 01:24–03:02 的勸阻）。由於白日之影具備聲音模仿能力，錄音中的人聲歸屬仍須以影像動作與通訊時序交叉判讀。</td></tr>
+<tr><th>03:30 起</th><td>錄音 03:30 起的碰撞，在影像中是迴避、格擋與限制對方行動，沒有明確的致命意圖。</td></tr>
+<tr><th>約 03:51</th><td>部分人影在畫面中消失，同時錄音出現遠處旋轉木馬般的音樂。REC-09 中白日之影所稱的「讓他們消失」，實際意義尚未完全確認；現有影像與傳送紀錄顯示，至少部分人員是在該時段被移出 Level -616，並無證據足以認定其遭到殺害。</td></tr>
+<tr><th>04:05–04:19</th><td>04:05 再次碰撞後他倒地，四周設備同時停止（對應 04:19 的靜止）。其後白日之影的聲音由畫外傳入，影像中沒有可辨識的形體。完整對話見通訊紀錄 08。</td></tr>
+</table>
+<p class="xe">—— 摘錄結束 ——</p></details>`},
 unf:{n:'未歸檔資料',l:1,h:()=>`<h2>未歸檔資料</h2><div class="meta"><div><i>資料來源</i>未知／自動寫入／待確認</div><div><i>狀態</i>未完成歸檔（部分條目無法重現）</div></div>
 <p>下列項目無法歸入任何正式分類。M.E.G.CN 已複製原始檔案，異常版本獨立封存；內容未經證實。部分條目重新開啟時，位置或字句與上次不同，無法確認哪一版是原始版本。技術組備註：部分文本詞彙與異常能力條目在游標停留或觸碰時會出現輕微殘響，原因待查。</p>
 <details id="u-001" open><summary><span class="sum-code">U-001</span>房間規則</summary><p class="lgd">原始檔案：${L('rules','房間規則')}／異常狀況：頁面末端多出一行字（再次開啟時已不在原位）</p><p><span class="it">「你們把規則寫得很整齊。」</span></p></details>
@@ -654,7 +936,8 @@ function go(id){if(id=='coll'&&!EGG.coll)id='home';const p=P[id];if(typeof tok!=
 else{$('#main').innerHTML=p.h()+nxt(id)+rel(id);p.i&&p.i()}
 $('#main').style.animation='none';void $('#main').offsetWidth;$('#main').style.animation='';nav();post();scrollTo(0,0);whisper()}
 const GR=[['01 · 正式資料',['home','rules','space','base','anom','exp','sim']],['02 · 研究資料',['shade','hist','f1','f2','appx']],['03 · 機密檔案',['fc','inc']],['04 · 通訊與音訊',['rec']],['05 · 非正式資料',['unf','talk']],['06 · 私人',['coll']]];
-function nav(){const N=$('#nav');N.innerHTML='';GR.forEach(([g,ids])=>{const bs=ids.filter(k=>P[k]&&(k!='coll'||EGG.coll)&&!(P[k].hid&&!found&&clr<3));if(!bs.length)return;const d=document.createElement('div');d.className='grp';d.innerHTML='<span>'+g+'</span>';bs.forEach(k=>{const p=P[k],b=document.createElement('button');b.textContent=(p.l>clr?'🔒 ':'')+p.n;b.className=(k==cur?'cur ':'')+(p.l>clr?'lock':'')+(k=='coll'?' eg':'');b.onclick=()=>go(k);d.append(b)});N.append(d)});$('#badge').textContent='權限 '+clr+' 級';$('#mt').textContent='☰ 目錄：'+P[cur].n}
+const GZ={'03':'conf','04':'tape','06':'priv'},GZS={'01':'一般','03':'限閱','05':'非正式','06':'私人'};
+function nav(){const N=$('#nav');N.innerHTML='';GR.forEach(([g,ids])=>{const bs=ids.filter(k=>P[k]&&(k!='coll'||EGG.coll)&&!(P[k].hid&&!found&&clr<3));if(!bs.length)return;const d=document.createElement('div'),gk=g.slice(0,2);d.className='grp '+(GZ[gk]||'');if(GZS[gk]){const z=document.createElement('div');z.className='zsep';z.textContent=GZS[gk];N.append(z)}d.innerHTML='<span><i>'+gk+'</i>'+g.slice(5)+'</span>';bs.forEach(k=>{const p=P[k],b=document.createElement('button');b.textContent=(p.l>clr?'🔒 ':'')+p.n;b.className=(k==cur?'cur ':'')+(p.l>clr?'lock':'')+(k=='coll'?' eg':'');b.onclick=()=>go(k);d.append(b)});N.append(d)});$('#badge').textContent='權限 '+clr+' 級';$('#mt').textContent='☰ 目錄：'+P[cur].n}
 const IDX={};const tx=k=>IDX[k+clr+named]||(IDX[k+clr+named]=(()=>{const d=document.createElement('div');d.innerHTML=P[k].h();return d.textContent.replace(/\s+/g,' ').replace(/Shade/g,(P[k].l==1||!named)?'白日之影':'Shade').replace(/我們的特工/g,AN(k)&&clr<2?'我們的探員':'我們的特工').replace(/特工/g,AN(k)&&clr<2?'某探員':'特工').replace(/康幕委員會/g,P[k].l==1?'M.E.G.CN':'康幕委員會')})());
 function post(){document.querySelectorAll('#main .nm').forEach(e=>e.textContent=clr>=2?'特工':'██');$('#side').classList.remove('open');document.querySelectorAll('#main .q').forEach(q=>{const t=q.firstChild.textContent;q.classList.add(t=='特工'?'qa':/^(Shade|未知)/.test(t)?'qs':'qo')});const m=$('#main'),n=m.querySelectorAll('details').length;if(n>=3&&cur!='rec'&&cur!='coll'&&m.firstElementChild)m.firstElementChild.insertAdjacentHTML('afterend','<p class="tools"><button data-all="1">展開全部</button><button data-all="0">收合全部</button></p>')}
 $('#main').addEventListener('click',e=>{const t=e.target;if(t.dataset.all!=null)document.querySelectorAll('#main details').forEach(d=>d.open=t.dataset.all=='1')});
@@ -739,7 +1022,7 @@ function egg(id,msg){toast(msg)}
 function shadowBlob(){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:60;width:54px;height:54px;border-radius:50%;filter:blur(7px);cursor:pointer;transition:opacity 1.2s;opacity:0;left:'+(8+Math.random()*80)+'%;top:'+(12+Math.random()*70)+'%;background:'+(isDk()?'rgba(255,255,255,.28)':'rgba(20,20,20,.6)');document.body.append(d);requestAnimationFrame(()=>d.style.opacity=1);d.onclick=()=>{d.remove();egg('shadow2','你找到我了。')};setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1300)},4500)}
 function clockEgg(d){if(d.dataset.c)return;d.dataset.c=1;const sp=document.createElement('div');sp.className='note';sp.style.fontVariantNumeric='tabular-nums';d.append(sp);let n=0;const iv=setInterval(()=>{sp.textContent='計時器：-'+(++n)+(n==7?'　（它在數你停留了多久。）':'');if(n>=7){clearInterval(iv);egg('clock','計時器停在 -7。')}},700)}
 document.addEventListener('click',e=>{const m=$('#main');if(!m||!m.contains(e.target))return;
-const cell=e.target.closest('.meta div');if(cell&&cur=='shade'){const i=cell.querySelector('i');if(i&&i.textContent=='暱稱')egg('nick','它的名字，是有人替它取的。')}
+const cell=e.target.closest('.meta div,.rt tr');if(cell&&cur=='shade'){const i=cell.querySelector('i,th');if(i&&i.textContent=='暱稱')egg('nick','它的名字，是有人替它取的。')}
 const sm=e.target.closest('summary');if(sm){const t=sm.textContent.trim(),d=sm.parentElement;
 if(t.startsWith('I-03'))clockEgg(d);
 else if(t.startsWith('I-04'))egg('win','窗內隊伍的動作與你一致。其中一人朝你看了一眼。')}});
@@ -1819,7 +2102,7 @@ o|大人：兩分鐘。
 b|……還是三分鐘吧。
 n|幾聲輕笑。`]
 );
-function collHtml(){const ids=['C-01','C-02','C-03','C-04','C-05'];return `<div class="coll"><h2>▮ Shade 的收藏</h2>
+function collHtml(){const ids=['C-01','C-02','C-03','C-04','C-05'];return `<div class="coll"><h2>✎ Shade 的收藏</h2>
 <p class="hush it">這裡是我放東西的地方。沒有編號規則。</p>
 <p class="hush">Shade 我用自己的方式，把過去的幾個片段重新留了下來。</p>`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<details><summary>收藏 ${String(n+1).padStart(2,'0')}：${r[1]} <span class="tag">Shade 的收藏</span></summary><div class="lgd" style="color:var(--mut)">${r[2]}</div><button data-p="${i}">▶ 播放</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`}).join('')+`</div>`}
 P.coll={n:'Shade 的收藏',l:1,h:collHtml,i:recInit};
@@ -1852,7 +2135,7 @@ const SHFX={
 '共生維持':()=>{const m=q('#main');m.classList.add('pulse');setTimeout(()=>m.classList.remove('pulse'),1800);toast('樓層與它，是同一個節奏。')},
 '靈魂干涉':li=>{li.classList.add('ghost');setTimeout(()=>li.classList.remove('ghost'),1500);toast('身體跟自己，好像不太連得起來。')},
 '形態變化':async()=>{for(const s of['無固定輪廓的黑色陰影……','聚合成近似人形……','輪廓不穩定，看不清五官……','散開了。']){toast(s);await sl(950)}}};
-document.addEventListener('click',e=>{if(cur!='shade'||!q('#main').contains(e.target))return;const li=e.target.closest('li');if(!li)return;const b=li.querySelector('b');const f=b&&SHFX[b.textContent.trim()];if(f)f(li)});
+document.addEventListener('click',e=>{if(cur!='shade'||!q('#main').contains(e.target))return;const li=e.target.closest('li,tr[data-fx]');if(!li)return;const b=li.querySelector('b');const f=b&&SHFX[b.textContent.trim()];if(f)f(li)});
 
 
 /* ---------- 設定彩蛋：直接點頁面文字裡的特定詞，補充設定（不標示、不編號、無額外獎勵） ---------- */
@@ -1896,9 +2179,10 @@ function tidy(id){if(!seenSh||!P[id]||P[id].l>clr)return;const root=q('#main');i
  const put=(a,b,rep)=>{for(const n of ns){if(!n.isConnected)continue;const p=n.parentElement;if(!p||p.closest(EX))continue;const i=n.nodeValue.indexOf(a);if(i<0)continue;const mid=n.splitText(i),aft=mid.splitText(a.length),sp=document.createElement('span');sp.className='it td';sp.textContent=b;if(rep){sp.title='原文：'+a;mid.replaceWith(sp)}else mid.after(sp);ns.splice(ns.indexOf(n)+1,0,aft);return true}return false};
  for(const [a,b,r] of (TD[id]||[]))put(a,b,r);
  if(P[id].l>=3&&!q('p.it.end',root)){const e=document.createElement('p');e.className='it end';e.textContent='放好了。';root.append(e)}}
-const _go2=go;go=function(id){if(cur==='shade'&&id!=='shade'&&!seenSh){seenSh=true;try{localStorage.setItem('lv616_seenSh','1')}catch(_){}}_go2(id);setTimeout(()=>tidy(id),0)};
-const _go3=go;go=function(id){_go3(id);if(id==='shade')requestAnimationFrame(()=>q('#main').querySelectorAll('li').forEach(li=>{const b=li.querySelector('b');if(b&&SHFX[b.textContent.trim()]){li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-label','互動能力：'+b.textContent.trim())}}))};
-document.addEventListener('keydown',e=>{if(cur!=='shade'||(e.key!=='Enter'&&e.key!==' '))return;const li=e.target.closest('#main li[role="button"]');if(!li)return;e.preventDefault();const b=li.querySelector('b'),f=b&&SHFX[b.textContent.trim()];if(f)f(li)});
+const _go2=go;go=function(id){if(cur==='shade'&&id!=='shade'&&!seenSh){seenSh=true;try{localStorage.setItem('lv616_seenSh','1')}catch(_){}}_go2(id);setTimeout(()=>tidy(id),0);const sh=$('#shell');if(sh)sh.dataset.zone=(P[cur]&&P[cur].l<=clr&&ZONE[cur])||''};
+const ZONE={shade:'doc',hist:'doc',f1:'doc',f2:'doc',appx:'doc',fc:'conf',inc:'conf',rec:'tape',coll:'priv'};
+const _go3=go;go=function(id){_go3(id);if(id==='shade')requestAnimationFrame(()=>q('#main').querySelectorAll('li,tr[data-fx]').forEach(li=>{const b=li.querySelector('b');if(b&&SHFX[b.textContent.trim()]){li.tabIndex=0;li.setAttribute('role','button');li.setAttribute('aria-label','互動能力：'+b.textContent.trim())}}))};
+document.addEventListener('keydown',e=>{if(cur!=='shade'||(e.key!=='Enter'&&e.key!==' '))return;const li=e.target.closest('#main li[role="button"],#main tr[role="button"]');if(!li)return;e.preventDefault();const b=li.querySelector('b'),f=b&&SHFX[b.textContent.trim()];if(f)f(li)});
 try{console.log('%c整理中……\n你翻到了牆的後面。那裡沒有東西。','font-family:serif;font-size:14px;color:#a899e0')}catch(e){}
 
 /* 腳註：點上標彈出文字卡 */
