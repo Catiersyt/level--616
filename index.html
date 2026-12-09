@@ -1991,42 +1991,8 @@ function lab(){document.querySelectorAll('#main [data-p]').forEach(b=>{const i=+
 async function play(i,full,resume){const m=++tok,el=$('#lg'+i);let st=RS[i];if(!resume||!st||full){el.innerHTML='';st=RS[i]={l:0,c:0,sp:null}}curP=full?-1:i;lab();let fol=true;el.onscroll=()=>{fol=el.scrollHeight-el.scrollTop-el.clientHeight<48};el.scrollIntoView({block:'nearest'});const fl=()=>{if(fol)el.scrollTop=el.scrollHeight};const A=REC[i][3].split('\n');for(;st.l<A.length;st.l++,st.c=0,st.sp=null){if(m!=tok)return;const s=A[st.l];if(!st.sp){if(i==0&&!named&&(full||s.includes('那就 Shade 吧')))nameIt();st.sp=line(el,s)}const sp=st.sp,x=s[0]=='n'?'（'+s.slice(2)+'）':s[0]=='i'?'↳ '+s.slice(2):s.slice(2);if(full){sp.textContent=x;continue}if(st.c==0){fl();await sl(s[0]=='n'?700:450);if(m!=tok)return}while(st.c<x.length){if(m!=tok)return;st.c++;sp.textContent=x.slice(0,st.c);fl();await sl(26)}}if(m!=tok&&!full)return;RS[i]=null;if(curP===i)curP=-1;lab();if(full){el.scrollTop=0}else fl();document.dispatchEvent(new CustomEvent('rec:ended',{detail:{id:REC[i][0],index:i}}))}
 function recInit(){$('#main').onclick=e=>{const t=e.target;if(t.dataset.p!=null){const i=+t.dataset.p;if(curP===i){tok++;curP=-1;lab()}else play(i,0,!!RS[i])}if(t.dataset.f!=null)play(+t.dataset.f,1);if(t.dataset.x!=null){tok++;curP=-1;const d=t.closest('details'),p=d&&d.querySelector('[data-p]');if(p)RS[+p.dataset.p]=null;lab()}}}
 
-/* ===== Shade 的私人收藏：五段復現片段（非 M.E.G.CN 錄音）===== */
+/* ===== Shade 的私人收藏：復現片段（非 M.E.G.CN 錄音）===== */
 REC.push(
-['C-01','傷患','復現片段　無檔案代號<br>片段年代：特工幼年',`n|雨聲、遠處車輛呼嘯而過，偶爾傳來微弱的動物叫聲。雨落在傘上的窸窣、布料被拉住的聲音。
-o|大人：別過去，那邊很危險。
-b|可是牠流血了。
-o|大人：我知道。過來吧，晚點會找人處理。
-b|牠一直在叫……是不是很痛？
-o|大人：等等！不能碰！弄不好的話可能會造成二次傷害。
-n|短暫沉默，只有雨聲。
-b|那！可以拿毛巾嗎？
-o|大人：什麼？
-b|還有紙箱！把牠放進箱子裡帶走可以嗎？
-o|大人：……等我一下，你先在這裡看著，不要亂動。
-n|腳步聲遠去。像蹲下的衣物摩擦聲。
-b|沒事，沒事……不要害怕。
-n|一陣窸窣聲。而後是約5分鐘的雨聲。
-o|大人：這裡有毛巾和紙箱……你怎麼把外套脫了？
-b|因為，牠剛剛一直在發抖。
-o|大人：唉……真拿你沒辦法。會冷嗎？
-b|還好！先讓牠進去吧。
-n|紙箱與絨毛摩擦聲。
-o|大人：小心，別靠太近。讓我來。
-b|好。牠的腳好像不能動了。
-o|大人：沒事，我們會帶牠去找獸醫。
-b|牠會好起來嗎？
-o|大人：我不能保證，但大家都會盡力。
-n|短暫安靜。
-b|那就好。
-n|紙箱被抱起。衣物摩擦聲。
-b|等一下。
-o|大人：怎麼了？
-b|牠的耳朵還露在外面。
-o|大人：……我幫你弄好。
-b|謝謝。
-n|腳步聲逐漸遠去。深深吸了一大口氣的聲音。
-b|不要睡著喔！撐住！就快能看醫生了！`],
 ['C-02','喝醉','復現片段　無檔案代號<br>片段年代：不明（隊員聚餐）',`n|室內談笑聲、碗盤碰撞聲。
 o|隊員A：特工，我還以為你真的不喝酒。
 a|我是不太喝。
@@ -2195,9 +2161,29 @@ o|大人：三分鐘。
 b|四分鐘。
 o|大人：兩分鐘。
 b|……還是三分鐘吧。
-n|幾聲輕笑。`]
+n|幾聲輕笑。`],
+['C-06','倒下','復現片段　無檔案代號<br>片段年代：不明（戰鬥末段）',`n|00:00　牆面持續傳來碎裂聲，石塊一塊接一塊砸落。空氣裡是焦糊的粉塵味，混著鐵鏽。
+n|00:38　衣料順著剝落的牆皮向下滑的摩擦聲。綁帶靴的鞋跟在碎石上刮出一聲短促的聲響，隨即沒了動靜。
+n|01:02　粗重的喘息，每一次吸氣都夾著嘶啞的雜音。布料吸飽了液體、貼上皮膚的黏膩聲，疑似來自腰側。有什麼正緩慢滴落在積灰的地面。
+n|01:30　手套的指節在膝側微微顫了一下。幾步外的瓦礫堆裡橫臥著一柄長柄鐮刀，刃口暗沉，已經不再發出任何聲響。
+i|還是沒能把它拿回來。
+n|02:04　沒有玩笑話。若是再早半刻鐘，他大概還會用輕快的語氣，勸闖入者趁早轉身，去那座燈火長明的遊樂園裡尋條生路。這一段沒有。
+i|……你們到底，為什麼非得弄成這樣。
+n|02:31　他沒有說出口。紅髮被汗與血黏在額角，遮住半張臉。髮絲後那雙眼睛仍然亮著，視線有些渙散，卻始終望著對面沒有收手的人。
+n|02:50　周圍的聲音逐漸遠去，像收音被一點一點拉遠。
+n|03:12　頭頂傳來一聲電流嗡鳴，冷白燈管閃爍了一下。光線暗下去的瞬間，空間的溫度驟然降低。
+n|03:19　他背後的影子，隨呼吸而生的細微晃動停住了。
+n|03:27　一陣像布料緩慢攤開的細響，自他染血的後背漫開。撕裂的肩口之下，不對稱的紋樣隱隱閃動。
+n|03:46　牆面上的陰影開始變形。角落、石縫與天花板夾角裡的黑影，同時朝他靠攏、交疊、拉長。刮擦聲細密，卻沒有任何實體移動的痕跡。
+n|04:15　四周安靜下來。連呼吸聲都變得很輕。
+i|……偏偏是現在嗎。
+a|唔……
+n|04:33　一聲壓抑的悶哼從齒縫間擠出。他似乎想說些什麼，只發出一點破碎的氣音。
+n|04:49　失血的寒意仍在往下拽。但背後那股熟悉的沉重，把他的呼吸重新拉回清晰。
+n|05:07　那團龐大的黑影低伏下來，貼近他額前的髮絲，停頓約半秒。他臉側的血跡，像被某物輕輕抹過，留下一道消逝又延伸的暗痕。
+n|05:21　無數道漆黑的鋒芒自影中探出，緩緩抬起，細鳴如刃擦過空氣。它們同時調轉方向，對準了前方所有還站著的人。`]
 );
-function collHtml(){const ids=['C-01','C-02','C-03','C-04','C-05'];return `<div class="coll"><h2>Shade 的收藏</h2>
+function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'];return `<div class="coll"><h2>Shade 的收藏</h2>
 <p class="hush it">這裡是我放東西的地方。沒有編號規則。</p>
 <p class="hush">Shade 我用自己的方式，把過去的幾個片段重新留了下來。</p>`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<details><summary>收藏 ${String(n+1).padStart(2,'0')}：${r[1]} <span class="tag">Shade 的收藏</span></summary><div class="lgd" style="color:var(--mut)">${r[2]}</div><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`}).join('')+`</div>`}
 P.coll={n:'Shade 的收藏',l:1,h:collHtml,i:recInit};
