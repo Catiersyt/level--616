@@ -2421,4 +2421,22 @@ const _g=go;go=function(id){_g(id);setTimeout(build,120)};
 build();
 })();
 </script>
+<script>
+/* ===== 電腦端：側欄與本頁目錄的高度依目前可視範圍動態計算，確保能捲到最底 ===== */
+(function(){
+const side=document.getElementById('side'),shell=document.getElementById('shell'),toc=document.getElementById('toc');
+const desk=matchMedia('(min-width:861px)');let raf=0;
+function fit(){raf=0;
+ [side,toc].forEach(el=>{if(!el)return;
+  if(!desk.matches){el.style.maxHeight='';return}
+  const top=Math.max(10,shell.getBoundingClientRect().top);
+  el.style.maxHeight=Math.max(160,innerHeight-top-10)+'px';
+ });
+}
+const q=()=>{if(!raf)raf=requestAnimationFrame(fit)};
+addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+['main','nav'].forEach(id=>{const n=document.getElementById(id);if(n)new MutationObserver(q).observe(n,{childList:true})});
+fit();
+})();
+</script>
 </body></html>
