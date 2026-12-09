@@ -284,6 +284,7 @@ main{max-width:64em}
 @media(max-width:860px){#side{padding:10px}}
 
 /* ===== Shade 的收藏：貼滿東西的私人筆記本 ===== */
+/* ===== Shade 的收藏：貼滿東西的私人筆記本 ===== */
 #shell[data-zone=priv]{--sheet:#efe6d2;--pk:#3f3558;--pl:rgba(63,53,88,.16)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #shell[data-zone=priv]{--sheet:#1a1722;--pk:#b9acee;--pl:rgba(185,172,238,.14)}}
 :root[data-theme=dark] #shell[data-zone=priv]{--sheet:#1a1722;--pk:#b9acee;--pl:rgba(185,172,238,.14)}
@@ -304,13 +305,13 @@ main{max-width:64em}
 #shell[data-zone=priv] .coll .tag{border:0;border-radius:2px;background:color-mix(in srgb,var(--pk) 14%,transparent);transform:rotate(-2deg);margin-left:.6rem}
 #shell[data-zone=priv] .coll .lg{background:repeating-linear-gradient(180deg,transparent 0 27px,var(--pl) 27px 28px)}
 @media(max-width:860px){#shell[data-zone=priv] #main{border-left-width:16px}#shell[data-zone=priv] #main::before{left:-12px;width:8px}#shell[data-zone=priv] #main::after{right:-4px}}
+#shell[data-zone=priv] .coll details{border-radius:0}
 
 /* ===== 一般頁面：去圓角卡片，改成細線分欄 ===== */
 #side{background:none;border:0;border-right:1px solid var(--line);border-radius:0;padding:14px 18px 14px 4px}
 #main{border-radius:0}
 #shell:not([data-zone=conf]):not([data-zone=tape]):not([data-zone=priv]):not([data-zone=doc]) #main{background:none;border:0;box-shadow:none;overflow:visible;padding-left:calc(var(--px) + 4px);padding-right:4px}
 .grp button{border-radius:0}
-#shell[data-zone=priv] .coll details{border-radius:0}
 @media(max-width:860px){#side{border-right:0;border-bottom:1px solid var(--line);padding:6px 0 10px;margin-bottom:12px}#shell:not([data-zone=conf]):not([data-zone=tape]):not([data-zone=priv]):not([data-zone=doc]) #main{padding-left:0;padding-right:0}}
 
 /* ===== 研究資料：白色紙本文件 ===== */
@@ -385,7 +386,27 @@ body:has(#shell[data-zone=conf]) .grp.conf button.cur::before{box-shadow:0 0 6px
 #shell[data-zone=conf] #main details{border-left:3px solid var(--zc)}
 #shell[data-zone=conf] .sum-code{font:600 .78rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.08em;padding:.1em .55em;border:1px solid var(--zc);border-radius:2px;color:var(--zc);background:var(--zt)}
 #shell[data-zone=conf] .xh{--ink:#ffd9d9;--mut:#d3a3a3;color:var(--mut);background:radial-gradient(ellipse at 50% 0,#2a1212,#150a0a 75%);padding:.5em .9em;border:1px solid #2a0c0c;border-radius:3px;box-shadow:inset 0 2px 6px rgba(0,0,0,.6)}
-</style></head><body>
+
+
+
+/* ===== 筆記本美編：紙質、對齊橫線、貼上動畫、手繪按鈕 ===== */
+#shell[data-zone=priv] #main{background-color:var(--sheet);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .3 0 0 0 0 .25 0 0 0 0 .2 0 0 0 .1 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"),linear-gradient(90deg,transparent 23px,rgba(200,80,80,.34) 23px 24px,transparent 24px),linear-gradient(180deg,transparent 31px,var(--pl) 31px),linear-gradient(90deg,rgba(0,0,0,.14),transparent 30px);background-size:160px 160px,100% 100%,100% 32px,100% 100%;background-repeat:repeat,no-repeat,repeat-y,no-repeat;background-origin:padding-box,padding-box,content-box,padding-box}
+#shell[data-zone=priv] .coll{line-height:32px}
+#shell[data-zone=priv] .coll h2{line-height:32px;margin:0 0 4px;font-size:1.7rem;padding:0 .25em}
+#shell[data-zone=priv] .coll .hush{margin:0 0 6px;line-height:32px}
+#shell[data-zone=priv] .coll .lgd{font-family:"Zen Kurenaido","LXGW WenKai TC","BiauKai","標楷體",serif;font-size:.86rem;line-height:1.7}
+#shell[data-zone=priv] .coll summary{line-height:1.6}#shell[data-zone=priv] .coll summary:hover{color:var(--pk)}#shell[data-zone=priv] .coll summary::marker{color:var(--pk)}
+#shell[data-zone=priv] .coll details[open]{box-shadow:2px 5px 12px rgba(0,0,0,.2)}
+#shell[data-zone=priv] .coll .lg{padding:0 8px;background-image:linear-gradient(180deg,transparent 27px,var(--pl) 27px);background-size:100% 28px}
+#shell[data-zone=priv] .coll .lg .ln{margin:0;line-height:28px}
+#shell[data-zone=priv] .coll details:nth-of-type(n)::before{background-image:repeating-linear-gradient(135deg,rgba(255,255,255,.3) 0 5px,transparent 5px 10px)}
+#shell[data-zone=priv] #main::after{background-image:repeating-linear-gradient(90deg,rgba(255,255,255,.2) 0 6px,transparent 6px 12px);outline:1px dashed rgba(90,74,34,.35);outline-offset:-3px}
+#shell[data-zone=priv] #main button{font-family:"Zen Kurenaido","LXGW WenKai TC","BiauKai","標楷體",serif;font-size:.92rem;background:transparent;color:var(--pk);border:1.5px solid var(--pk);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:.2em 1em;line-height:1.6;box-shadow:none;transition:background .2s,color .2s,transform .2s}
+#shell[data-zone=priv] #main button:hover{background:var(--pk);color:var(--sheet);transform:rotate(-1.5deg)}
+@keyframes stick{from{opacity:0;transform:translateY(-16px) rotate(-4deg) scale(1.04)}}
+#shell[data-zone=priv] .coll details{animation:stick .65s cubic-bezier(.2,.8,.2,1) both}
+#shell[data-zone=priv] .coll details:nth-of-type(2){animation-delay:.1s}#shell[data-zone=priv] .coll details:nth-of-type(3){animation-delay:.2s}#shell[data-zone=priv] .coll details:nth-of-type(4){animation-delay:.3s}#shell[data-zone=priv] .coll details:nth-of-type(5){animation-delay:.4s}
+</style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
 <header><h1>Level <b id="redh">-616</b> 實驗場</h1><div><span id="badge"></span> <button id="authbtn">權限認證</button> <button id="thm">明暗</button></div></header>
@@ -1966,7 +1987,7 @@ let tok=0;const sl=ms=>new Promise(r=>setTimeout(r,ms));
 function recHtml(){for(const k in RS)delete RS[k];curP=-1;const privateIds=['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'];let stampIndex=0;const makeStamp=(label,cls='')=>{const angle=((((stampIndex++)*17)%41)-20)*0.2;return `<span class="stamp ${cls}" style="transform:rotate(${angle}deg)">${label}</span>`};const stp=r=>{if(privateIds.includes(r[0]))return '';const t=[makeStamp('正式存檔','s2'),makeStamp('已核閱','s3')];if(/降噪/.test(r[2]))t.push(makeStamp('已降噪','s2'));if(/部分損毀|殘缺/.test(r[2]))t.push(makeStamp('訊號殘缺'));return '<div class="stamps">'+t.join('')+'</div>'};return '<h2>通訊與私人留存紀錄</h2><p class="lgd"><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></p><p class="priv-note">標示「私人留存」者，為特工個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-10，檔案代號 PRV-██-nn）。</p>'+(()=>{const one=(r,i)=>`<details ${r[0]=='01'?'open':''}><summary>紀錄 ${r[0]}：${r[1]} ${privateIds.includes(r[0])?'<span class="priv-flag">私人留存</span>':''}</summary><div class="lgd" style="color:var(--mut)">${r[2]}</div>${stp(r)}<button data-p="${i}">▶ 播放</button> <button data-f="${i}">展示紀錄</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`;return [['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09']],['私人留存（P 系列・特工個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10']],['時間不明（I-06 行為矯正錄音）',['I-06/01','I-06/02','I-06/03','I-06/04','I-06/05','I-06/06','I-06/07']]].map(([g,ids],gi)=>`<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`).join('')})()}
 function line(el,s){const[k,...t]=s.split('|'),x=t.join('|'),d=document.createElement('div');d.className='ln '+(k=='u'?'s':k=='i'?'i it':k=='b'?'a':k);if(k=='a'||k=='s'||k=='u'||k=='b')d.innerHTML='<b>'+(k=='a'?'特工':k=='b'?'男孩':k=='u'?'白日之影':'Shade')+'：</b><span></span>';else d.innerHTML='<span></span>';el.append(d);return d.lastChild}
 const RS={};let curP=-1;
-function lab(){document.querySelectorAll('#main [data-p]').forEach(b=>{const i=+b.dataset.p;b.textContent=curP===i?'❚❚ 暫停':RS[i]?'▶ 繼續':'▶ 播放'})}
+function lab(){document.querySelectorAll('#main [data-p]').forEach(b=>{const i=+b.dataset.p;b.textContent=curP===i?'❚❚ 暫停':RS[i]?'▶ 繼續':b.closest('.coll')?'▶ 開始':'▶ 播放'})}
 async function play(i,full,resume){const m=++tok,el=$('#lg'+i);let st=RS[i];if(!resume||!st||full){el.innerHTML='';st=RS[i]={l:0,c:0,sp:null}}curP=full?-1:i;lab();let fol=true;el.onscroll=()=>{fol=el.scrollHeight-el.scrollTop-el.clientHeight<48};el.scrollIntoView({block:'nearest'});const fl=()=>{if(fol)el.scrollTop=el.scrollHeight};const A=REC[i][3].split('\n');for(;st.l<A.length;st.l++,st.c=0,st.sp=null){if(m!=tok)return;const s=A[st.l];if(!st.sp){if(i==0&&!named&&(full||s.includes('那就 Shade 吧')))nameIt();st.sp=line(el,s)}const sp=st.sp,x=s[0]=='n'?'（'+s.slice(2)+'）':s[0]=='i'?'↳ '+s.slice(2):s.slice(2);if(full){sp.textContent=x;continue}if(st.c==0){fl();await sl(s[0]=='n'?700:450);if(m!=tok)return}while(st.c<x.length){if(m!=tok)return;st.c++;sp.textContent=x.slice(0,st.c);fl();await sl(26)}}if(m!=tok&&!full)return;RS[i]=null;if(curP===i)curP=-1;lab();if(full){el.scrollTop=0}else fl();document.dispatchEvent(new CustomEvent('rec:ended',{detail:{id:REC[i][0],index:i}}))}
 function recInit(){$('#main').onclick=e=>{const t=e.target;if(t.dataset.p!=null){const i=+t.dataset.p;if(curP===i){tok++;curP=-1;lab()}else play(i,0,!!RS[i])}if(t.dataset.f!=null)play(+t.dataset.f,1);if(t.dataset.x!=null){tok++;curP=-1;const d=t.closest('details'),p=d&&d.querySelector('[data-p]');if(p)RS[+p.dataset.p]=null;lab()}}}
 
@@ -2176,9 +2197,9 @@ o|大人：兩分鐘。
 b|……還是三分鐘吧。
 n|幾聲輕笑。`]
 );
-function collHtml(){const ids=['C-01','C-02','C-03','C-04','C-05'];return `<div class="coll"><h2>✎ Shade 的收藏</h2>
+function collHtml(){const ids=['C-01','C-02','C-03','C-04','C-05'];return `<div class="coll"><h2>Shade 的收藏</h2>
 <p class="hush it">這裡是我放東西的地方。沒有編號規則。</p>
-<p class="hush">Shade 我用自己的方式，把過去的幾個片段重新留了下來。</p>`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<details><summary>收藏 ${String(n+1).padStart(2,'0')}：${r[1]} <span class="tag">Shade 的收藏</span></summary><div class="lgd" style="color:var(--mut)">${r[2]}</div><button data-p="${i}">▶ 播放</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`}).join('')+`</div>`}
+<p class="hush">Shade 我用自己的方式，把過去的幾個片段重新留了下來。</p>`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<details><summary>收藏 ${String(n+1).padStart(2,'0')}：${r[1]} <span class="tag">Shade 的收藏</span></summary><div class="lgd" style="color:var(--mut)">${r[2]}</div><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`}).join('')+`</div>`}
 P.coll={n:'Shade 的收藏',l:1,h:collHtml,i:recInit};
 nav();go('home');
 </script>
