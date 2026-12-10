@@ -421,6 +421,30 @@ body:has(#side.open) .shchip,body:has(#side.open) .shc{visibility:hidden;pointer
 #shell[data-zone=priv] .grp.priv button.cur::before{left:-16px;width:14px;height:9px;margin-top:-4px;border:0;border-radius:1px;background:rgba(214,190,120,.85);transform:rotate(-14deg);box-shadow:0 1px 1px rgba(0,0,0,.2)}
 /* ===== Shade 的收藏：心聲（i 行）改用橘色，與特工的顏色一致 ===== */
 #shell[data-zone=priv] .coll .ln.i{color:var(--ag)}
+
+/* ===== 探員個人資料表（人事登錄卡）===== */
+#prof{max-width:460px;width:94%;padding:0;border:1px solid var(--line);background:var(--card);color:var(--ink);overflow:auto}
+#prof::backdrop{background:rgba(20,6,6,.72)}
+#prof .pf-h{display:flex;justify-content:space-between;align-items:center;gap:.6em;padding:.55em 1em;font:600 .72rem ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;color:var(--warn);border-bottom:1px solid var(--warn);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--warn) 12%,transparent) 0 10px,transparent 10px 20px),color-mix(in srgb,var(--warn) 6%,var(--card))}
+#prof.deep .pf-h{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--warn) 26%,transparent) 0 10px,transparent 10px 20px),color-mix(in srgb,var(--warn) 12%,var(--card))}
+#prof .pf-b{padding:14px 16px 8px}
+#prof .pf-top{display:flex;gap:14px;margin-bottom:.4em}
+#prof .pf-ph{flex:none;width:84px;height:108px;display:grid;place-items:center;text-align:center;font-size:.72rem;letter-spacing:.2em;line-height:1.7;color:var(--mut);border:1px dashed var(--mut);border-radius:3px;background:repeating-linear-gradient(0deg,transparent 0 3px,color-mix(in srgb,var(--ink) 6%,transparent) 3px 4px)}
+#prof dl.pf{margin:0;flex:1;display:grid;grid-template-columns:5.4em 1fr;gap:.35em .8em;font-size:.92rem;align-content:start}
+#prof dt{color:var(--mut);font-size:.78rem;letter-spacing:.1em;padding-top:.15em}
+#prof dd{margin:0;padding-bottom:.3em;border-bottom:1px dashed var(--line);line-height:1.6}
+#prof .rd{display:inline-block;height:1em;vertical-align:-.15em;background:var(--ink);border-radius:2px}
+#prof .sub{display:block;margin-top:.15em;color:var(--mut);font-size:.76rem;line-height:1.5}
+#prof .lay{display:inline-block;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+#prof:focus,#prof .lay:focus{outline:none}#prof .lay:focus-visible{outline:1px dotted var(--mut);outline-offset:3px}
+#prof .lay.wipe>span{animation:lay .45s steps(14) both}
+#prof .lay .l1{display:none;color:var(--warn);font-weight:700}
+#prof .lay .l1 small{display:block;font-weight:400;font-size:.74rem;letter-spacing:.1em;color:var(--mut)}
+#prof .lay.on .l0{display:none}#prof .lay.on .l1{display:inline-block}
+@keyframes lay{from{clip-path:inset(0 100% 0 0)}}
+#prof .pf-st{position:absolute;right:16px;bottom:52px;transform:rotate(-8deg);padding:.1em .6em;border:2px solid var(--warn);color:var(--warn);font-weight:700;font-size:.8rem;letter-spacing:.12em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .35s}
+#prof.deep .pf-st{opacity:.85}
+#prof .pf-f{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:.5em 16px .8em;font-size:.76rem;color:var(--mut)}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
@@ -846,6 +870,7 @@ fc:{n:'契約與人員紀錄',l:3,h:()=>`<h2>機密檔案：契約與相關人�
 
 <h3 id="fc-ppl">四、相關人員紀錄</h3>
 <p class="xn">以下標示各檔案如何涉及這名探員，以及資料的來源。他是 Level -616 重大事件的重要參與者之一，不是樓層的管理者，也不是樓層唯一的主線。</p>
+<p><button data-prof>查看探員個人資料表</button><span class="xn" style="margin-left:.8em">依人事登錄整理，部分欄位已打碼。</span></p>
 <table class="rt">
 <tr class="sec"><th colspan="2">相關檔案索引</th></tr>
 <tr><th>${L('f2','研究訪談')}</th><td>訪談紀錄。<b>本人陳述</b>，由研究部整理。</td></tr>
@@ -2455,6 +2480,25 @@ new MutationObserver(q).observe(side,{attributes:true,attributeFilter:['class']}
 if(window.visualViewport)visualViewport.addEventListener('resize',q);
 ['main','nav'].forEach(id=>{const n=document.getElementById(id);if(n)new MutationObserver(q).observe(n,{childList:true})});
 fit();
+})();
+</script>
+<script>
+/* 探員個人資料表：所屬部門欄位有一層隱藏資料，點擊該欄切換 */
+(function(){
+const rd=w=>'<span class="rd" style="width:'+w+'em" aria-label="已打碼"></span>';
+const F1=[['姓名','□□□'],['行動代號','特工'],['性別','男'],['年齡','27']];
+const F2=[['出生年月日',rd(6.5)],['到職年月日',rd(6.5)],['聯絡電話',rd(7.5)],['血型','O 型'],['身高','183 公分'],['體重','78 公斤'],['婚姻狀態','未婚'],['所屬部門','LAY'],['職務','部隊代號「回收站」的一員<small class="sub">該部隊主要負責對流浪者與友善實體進行搜救和保護</small>'],['隸屬組織','M.E.G.CN'],['目前狀態','在職']];
+const row=([k,v])=>'<dt>'+k+'</dt><dd>'+(v==='LAY'?'<span class="lay" role="button" tabindex="0" aria-pressed="false"><span class="l0">「軍犬」｜快速反應部隊</span><span class="l1">康幕委員會<small>成員身分不對外公開</small></span></span>':v)+'</dd>';
+let dlg,ck=0,tm;
+function hit(){const l=dlg.querySelector('.lay');if(l.classList.contains('on')){tg();return}clearTimeout(tm);if(++ck>=3){ck=0;tg()}else tm=setTimeout(()=>ck=0,1200)}
+function tg(off){const l=dlg.querySelector('.lay'),on=off?false:!l.classList.contains('on');l.classList.toggle('on',on);l.classList.toggle('wipe',!off);l.setAttribute('aria-pressed',on);dlg.classList.toggle('deep',on);dlg.querySelector('#pfL').textContent='閱覽範圍　'+(on?'「引薦者」限定':'M.E.G.CN 內部')}
+function mk(){dlg=document.createElement('dialog');dlg.id='prof';dlg.setAttribute('aria-label','探員個人資料表');dlg.tabIndex=-1;
+dlg.innerHTML='<div class="pf-h"><span>M.E.G.CN　人事登錄表</span><span id="pfL">閱覽範圍　M.E.G.CN 內部</span></div><div class="pf-b"><div class="pf-top"><div class="pf-ph">照片<br>已隱去</div><dl class="pf">'+F1.map(row).join('')+'</dl></div><dl class="pf">'+F2.map(row).join('')+'</dl></div><div class="pf-st">The Calm Committee</div><div class="pf-f"><span>部分欄位依規定已打碼</span><button id="pfX">關閉</button></div>';
+document.body.append(dlg);
+dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.id==='pfX')dlg.close();else if(e.target.closest('.lay'))hit()});
+dlg.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.lay')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hit()}});
+dlg.addEventListener('close',()=>{ck=0;tg(true)})}
+document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-prof]')){if(!dlg)mk();dlg.showModal();dlg.focus()}});
 })();
 </script>
 </body></html>
