@@ -252,7 +252,8 @@ main{max-width:64em}
 #shell[data-zone=conf] .rt .sec th{background:var(--zt);color:var(--zc)}#shell[data-zone=conf] .dh{border-top-color:var(--zc)}
 /* 通訊與錄音：深色監聽台、掃描線、琥珀色 */
 /* 通訊與錄音：與機身同材質的面板，藍綠色為音檔代表色；逐字稿為 LCD 視窗 */
-#shell[data-zone=tape]{--sheet:#eaf0ee;--card:#dfe7e4;--sh:#4b3f72;--acc:var(--tp)}
+#shell[data-zone=tape]{--sheet:#eaf0ee;--card:#dfe7e4;--sh:#4b3f72}
+#shell[data-zone=tape] #main,#shell[data-zone=tape] #toc{--acc:var(--tp)}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) #shell[data-zone=tape]{--sheet:#101918;--card:#15211f;--sh:#a899e0}}
 :root[data-theme=dark] #shell[data-zone=tape]{--sheet:#101918;--card:#15211f;--sh:#a899e0}
 #shell[data-zone=tape] #main{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--tp) 5%,transparent) 0 1px,transparent 1px 4px),var(--sheet)}
@@ -411,6 +412,8 @@ body:has(#shell[data-zone=conf]) .grp.conf button.cur::before{box-shadow:0 0 6px
 body:has(#side.open) .shchip,body:has(#side.open) .shc{visibility:hidden;pointer-events:none}
 #side.open{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 }
+/* ===== 目錄：通訊與音訊的左線常駐上色（與機密組一致）===== */
+.grp.tape::before{background:color-mix(in srgb,var(--tp) 55%,var(--line))}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
