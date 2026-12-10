@@ -406,6 +406,11 @@ body:has(#shell[data-zone=conf]) .grp.conf button.cur::before{box-shadow:0 0 6px
 @keyframes stick{from{opacity:0;transform:translateY(-16px) rotate(-4deg) scale(1.04)}}
 #shell[data-zone=priv] .coll details{animation:stick .65s cubic-bezier(.2,.8,.2,1) both}
 #shell[data-zone=priv] .coll details:nth-of-type(2){animation-delay:.1s}#shell[data-zone=priv] .coll details:nth-of-type(3){animation-delay:.2s}#shell[data-zone=priv] .coll details:nth-of-type(4){animation-delay:.3s}#shell[data-zone=priv] .coll details:nth-of-type(5){animation-delay:.4s}
+/* ===== 手機端：目錄展開時，避免被 Shade 浮窗遮住、並貼合可視高度 ===== */
+@media(max-width:860px){
+body:has(#side.open) .shchip,body:has(#side.open) .shc{visibility:hidden;pointer-events:none}
+#side.open{padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
+}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
@@ -2428,13 +2433,15 @@ const side=document.getElementById('side'),shell=document.getElementById('shell'
 const desk=matchMedia('(min-width:861px)');let raf=0;
 function fit(){raf=0;
  [side,toc].forEach(el=>{if(!el)return;
-  if(!desk.matches){el.style.maxHeight='';return}
+  if(!desk.matches){if(el===side&&side.classList.contains('open')){const vh=window.visualViewport?visualViewport.height:innerHeight;const t=Math.max(0,side.getBoundingClientRect().top);el.style.maxHeight=Math.max(160,vh-t-8)+'px'}else el.style.maxHeight='';return}
   const top=Math.max(10,shell.getBoundingClientRect().top);
   el.style.maxHeight=Math.max(160,innerHeight-top-10)+'px';
  });
 }
 const q=()=>{if(!raf)raf=requestAnimationFrame(fit)};
 addEventListener('scroll',q,{passive:true});addEventListener('resize',q);
+new MutationObserver(q).observe(side,{attributes:true,attributeFilter:['class']});
+if(window.visualViewport)visualViewport.addEventListener('resize',q);
 ['main','nav'].forEach(id=>{const n=document.getElementById(id);if(n)new MutationObserver(q).observe(n,{childList:true})});
 fit();
 })();
