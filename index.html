@@ -405,8 +405,8 @@ body:has(#shell[data-zone=conf]) .grp.conf button.cur::before{box-shadow:0 0 6px
 #shell[data-zone=priv] #main button{font-family:"Zen Kurenaido","LXGW WenKai TC","BiauKai","標楷體",serif;font-size:.92rem;background:transparent;color:var(--pk);border:1.5px solid var(--pk);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:.2em 1em;line-height:1.6;box-shadow:none;transition:background .2s,color .2s,transform .2s}
 #shell[data-zone=priv] #main button:hover{background:var(--pk);color:var(--sheet);transform:rotate(-1.5deg)}
 @keyframes stick{from{opacity:0;transform:translateY(-16px) rotate(-4deg) scale(1.04)}}
-#shell[data-zone=priv] .coll details{animation:stick .65s cubic-bezier(.2,.8,.2,1) both}
-#shell[data-zone=priv] .coll details:nth-of-type(2){animation-delay:.1s}#shell[data-zone=priv] .coll details:nth-of-type(3){animation-delay:.2s}#shell[data-zone=priv] .coll details:nth-of-type(4){animation-delay:.3s}#shell[data-zone=priv] .coll details:nth-of-type(5){animation-delay:.4s}
+#shell[data-zone=priv] .coll details{animation:stick .45s cubic-bezier(.2,.8,.2,1) both}
+#shell[data-zone=priv] .coll details:nth-of-type(2){animation-delay:.06s}#shell[data-zone=priv] .coll details:nth-of-type(3){animation-delay:.12s}#shell[data-zone=priv] .coll details:nth-of-type(4){animation-delay:.18s}#shell[data-zone=priv] .coll details:nth-of-type(5){animation-delay:.24s}
 /* ===== 手機端：目錄展開時，避免被 Shade 浮窗遮住、並貼合可視高度 ===== */
 @media(max-width:860px){
 body:has(#side.open) .shchip,body:has(#side.open) .shc{visibility:hidden;pointer-events:none}
@@ -414,11 +414,10 @@ body:has(#side.open) .shchip,body:has(#side.open) .shc{visibility:hidden;pointer
 }
 /* ===== 目錄：通訊與音訊的左線常駐上色（與機密組一致）===== */
 .grp.tape::before{background:color-mix(in srgb,var(--tp) 55%,var(--line))}
-/* ===== 目錄：Shade 的收藏停留樣式（手寫筆記本：螢光筆 + 膠帶）===== */
-#shell[data-zone=priv] .grp.priv::before{left:2px;width:3px;background:repeating-linear-gradient(180deg,var(--pk) 0 4px,transparent 4px 7px)}
+/* ===== 目錄：Shade 的收藏停留樣式（手寫筆記本：螢光筆）===== */
 #shell[data-zone=priv] .grp.priv span i{color:var(--pk);border-color:var(--pk)}
-#shell[data-zone=priv] .grp.priv button.cur,#shell[data-zone=priv] .grp.priv button.cur:hover{font-weight:400;letter-spacing:.08em;background:none;transform:rotate(-.8deg);box-shadow:inset 3px 0 0 var(--pk),inset 0 -.55em 0 rgba(214,190,120,.5)}
-#shell[data-zone=priv] .grp.priv button.cur::before{left:-16px;width:14px;height:9px;margin-top:-4px;border:0;border-radius:1px;background:rgba(214,190,120,.85);transform:rotate(-14deg);box-shadow:0 1px 1px rgba(0,0,0,.2)}
+#shell[data-zone=priv] .grp.priv button.cur,#shell[data-zone=priv] .grp.priv button.cur:hover{font-weight:400;letter-spacing:.08em;background:linear-gradient(transparent 52%,rgba(214,190,120,.6) 52%);transform:rotate(-.8deg);box-shadow:none}
+#shell[data-zone=priv] .grp.priv button.cur::before{background:var(--pk);border-color:var(--pk)}
 /* ===== Shade 的收藏：心聲（i 行）改用橘色，與特工的顏色一致 ===== */
 #shell[data-zone=priv] .coll .ln.i{color:var(--ag)}
 
@@ -445,6 +444,119 @@ body:has(#side.open) .shchip,body:has(#side.open) .shc{visibility:hidden;pointer
 #prof .pf-st{position:absolute;right:16px;bottom:52px;transform:rotate(-8deg);padding:.1em .6em;border:2px solid var(--warn);color:var(--warn);font-weight:700;font-size:.8rem;letter-spacing:.12em;white-space:nowrap;opacity:0;pointer-events:none;transition:opacity .35s}
 #prof.deep .pf-st{opacity:.85}
 #prof .pf-f{display:flex;justify-content:space-between;align-items:center;gap:1em;padding:.5em 16px .8em;font-size:.76rem;color:var(--mut)}
+
+/* ===== Shade 的收藏：斷線邊框、重影、復現標記、逐漸顯現 ===== */
+#shell[data-zone=priv] .coll details{--bl:color-mix(in srgb,var(--pk) 55%,transparent);--paper:color-mix(in srgb,var(--sheet) 55%,#fff)}
+:root[data-theme=dark] #shell[data-zone=priv] .coll details{--paper:#221e2d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #shell[data-zone=priv] .coll details{--paper:#221e2d}}
+#shell[data-zone=priv] .coll details{border:0!important;box-shadow:none!important;background:
+ linear-gradient(90deg,var(--bl) 0 31%,transparent 31% 34%,var(--bl) 34% 79%,transparent 79% 83%,var(--bl) 83% 100%) top/100% 1px no-repeat,
+ linear-gradient(180deg,var(--bl) 0 48%,transparent 48% 53%,var(--bl) 53% 100%) right/1px 100% no-repeat,
+ linear-gradient(90deg,var(--bl) 0 14%,transparent 14% 18%,var(--bl) 18% 66%,transparent 66% 70%,var(--bl) 70% 100%) bottom/100% 1px no-repeat,
+ linear-gradient(180deg,var(--bl) 0 24%,transparent 24% 29%,var(--bl) 29% 100%) left/1px 100% no-repeat,
+ var(--paper)!important}
+#shell[data-zone=priv] .coll details::before,#shell[data-zone=priv] .coll details:nth-of-type(even)::before{content:"";position:absolute!important;inset:4px -4px -4px 4px!important;top:4px!important;left:auto!important;width:auto!important;height:auto!important;margin:0!important;transform:none!important;box-shadow:none!important;pointer-events:none;z-index:-1;opacity:.55;
+ background:
+ linear-gradient(90deg,var(--bl) 0 18%,transparent 18% 23%,var(--bl) 23% 71%,transparent 71% 74%,var(--bl) 74% 100%) top/100% 1px no-repeat,
+ linear-gradient(180deg,var(--bl) 0 38%,transparent 38% 42%,var(--bl) 42% 100%) right/1px 100% no-repeat,
+ linear-gradient(90deg,var(--bl) 0 47%,transparent 47% 52%,var(--bl) 52% 100%) bottom/100% 1px no-repeat,
+ linear-gradient(180deg,var(--bl) 0 66%,transparent 66% 71%,var(--bl) 71% 100%) left/1px 100% no-repeat!important}
+#shell[data-zone=priv] .coll details:nth-of-type(even)::before{inset:-3px 3px 3px -3px!important;top:-3px!important}
+#shell[data-zone=priv] .coll summary{text-shadow:1px 0 rgba(200,90,120,.3),-1px 0 rgba(90,150,200,.28)}
+#shell[data-zone=priv] #main{--bl:color-mix(in srgb,var(--pk) 55%,transparent);border-top:0;border-right:0;border-bottom:0;background:
+ linear-gradient(90deg,var(--bl) 0 27%,transparent 27% 30%,var(--bl) 30% 74%,transparent 74% 78%,var(--bl) 78% 100%) top/100% 1px no-repeat,
+ linear-gradient(180deg,var(--bl) 0 36%,transparent 36% 40%,var(--bl) 40% 83%,transparent 83% 87%,var(--bl) 87% 100%) right/1px 100% no-repeat,
+ linear-gradient(90deg,var(--bl) 0 11%,transparent 11% 15%,var(--bl) 15% 58%,transparent 58% 62%,var(--bl) 62% 100%) bottom/100% 1px no-repeat,
+ repeating-linear-gradient(180deg,transparent 0 31px,var(--pl) 31px 32px),var(--sheet)}
+#shell[data-zone=priv] #main::after{content:none}
+@keyframes emerge{from{opacity:0}to{opacity:1}}
+@keyframes opn{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
+#shell[data-zone=priv] .coll details[open]>:not(summary){animation:opn .26s ease-out both}
+#shell[data-zone=priv] .coll .lg .ln{animation:emerge 1.2s ease-out both}
+#shell[data-zone=priv] .coll .lg.inst .ln{animation:opn .3s ease-out both}
+@media(prefers-reduced-motion:reduce){#shell[data-zone=priv] #main::after,#shell[data-zone=priv] .coll details[open]>:not(summary),#shell[data-zone=priv] .coll .lg .ln{animation:none}}
+
+/* ===== 暗色模式：彩蛋微光 ===== */
+@keyframes glw{0%,100%{text-shadow:0 0 0 transparent}50%{text-shadow:0 0 7px rgba(168,153,224,.85),0 0 14px rgba(168,153,224,.35)}}
+@keyframes glb{0%,100%{box-shadow:inset 0 0 0 transparent}50%{box-shadow:inset 0 0 14px rgba(168,153,224,.22)}}
+.dk #redh,.dk .gl{animation:glw 5s ease-in-out infinite}
+.dk #redh{animation-duration:6s}
+.dk summary.gl,.dk .meta div.gl,.dk tr.gl>*{animation:glb 5s ease-in-out infinite;text-shadow:none}
+.dk .gl.lw{border-radius:2px}
+@media(prefers-reduced-motion:reduce){.dk #redh,.dk .gl{animation:none;text-shadow:0 0 6px rgba(168,153,224,.5)}.dk summary.gl,.dk .meta div.gl,.dk tr.gl>*{box-shadow:inset 0 0 10px rgba(168,153,224,.15)}}
+
+/* ===== 收藏目錄：編號章 + 標題 + 點線 + 標籤 ===== */
+#shell[data-zone=priv] .coll summary{display:flex;align-items:center;gap:.8em;list-style:none;padding:.95em 1em .85em .9em;cursor:pointer}
+#shell[data-zone=priv] .coll summary::-webkit-details-marker{display:none}
+#shell[data-zone=priv] .coll summary::marker{content:""}
+#shell[data-zone=priv] .coll summary .cn{flex:none;display:inline-flex;align-items:center;justify-content:center;width:2.3em;height:2.3em;border:1.5px solid var(--pk);border-radius:50%;color:var(--pk);font:400 1rem/1 "Zen Kurenaido","LXGW WenKai TC","BiauKai","標楷體",serif;letter-spacing:0;transform:rotate(-8deg);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--paper) 100%,transparent),inset 0 0 0 3px color-mix(in srgb,var(--pk) 35%,transparent);opacity:.88}
+#shell[data-zone=priv] .coll details:nth-of-type(even) summary .cn{transform:rotate(6deg)}
+#shell[data-zone=priv] .coll summary .ct{flex:1;min-width:0;display:flex;align-items:center;font-size:1.12rem;letter-spacing:.14em}
+#shell[data-zone=priv] .coll summary .ct::after{content:"";flex:1;min-width:1em;margin:0 .5em 0 .8em;border-bottom:1.5px dotted color-mix(in srgb,var(--pk) 45%,transparent);transform:translateY(.35em)}
+#shell[data-zone=priv] .coll summary .tag{flex:none;margin-left:0;font-size:.7rem;padding:.15em .6em}
+#shell[data-zone=priv] .coll summary::after{content:"＋";flex:none;color:var(--pk);font-size:1rem;opacity:.7;transition:transform .2s}
+#shell[data-zone=priv] .coll details[open]>summary::after{content:"－"}
+#shell[data-zone=priv] .coll details[open]>summary{border-bottom:1px dashed color-mix(in srgb,var(--pk) 40%,transparent)}
+#shell[data-zone=priv] .coll summary:hover .cn{opacity:1;background:color-mix(in srgb,var(--pk) 10%,transparent)}
+@media(max-width:560px){#shell[data-zone=priv] .coll summary{gap:.55em;padding-right:.7em}#shell[data-zone=priv] .coll summary .tag{display:none}#shell[data-zone=priv] .coll summary .ct{font-size:1.02rem;letter-spacing:.08em}}
+
+/* ===== 私人（收藏）：側邊目錄也換成筆記本風 ===== */
+.grp.priv{--pk:#3f3558;margin:14px 0 4px;padding:18px 10px 10px 14px;background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(63,53,88,.13) 31px 32px),#efe6d2;border:1px dashed color-mix(in srgb,var(--pk) 55%,transparent);transform:rotate(-.5deg);position:relative;box-shadow:1px 2px 4px rgba(0,0,0,.1)}
+:root[data-theme=dark] .grp.priv{--pk:#b9acee;background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(185,172,238,.13) 31px 32px),#1d1a27}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .grp.priv{--pk:#b9acee;background:repeating-linear-gradient(180deg,transparent 0 31px,rgba(185,172,238,.13) 31px 32px),#1d1a27}}
+.grp.priv::before{content:"";position:absolute;left:50%;top:-9px;width:64px;height:17px;margin-left:-32px;background:rgba(214,190,120,.65);box-shadow:0 1px 1px rgba(0,0,0,.12);transform:rotate(-2deg);bottom:auto;right:auto}
+.grp.priv span{margin:0 0 4px;color:var(--pk)}
+.grp.priv span i{border:1.5px solid var(--pk);color:var(--pk);border-radius:50%;width:1.9em;height:1.9em;display:inline-flex;align-items:center;justify-content:center;padding:0;background:none;transform:rotate(-8deg);font-family:"Zen Kurenaido","LXGW WenKai TC","BiauKai","標楷體",serif}
+.grp.priv button{font-size:1rem;line-height:32px;padding-top:0;padding-bottom:0;color:var(--ink)}
+.grp.priv button::before{display:none}
+.grp.priv button.cur,.grp.priv button.cur:hover{box-shadow:none;background:linear-gradient(transparent 52%,rgba(214,190,120,.6) 52%);font-weight:400}
+.grp.priv button:hover{background:linear-gradient(transparent 70%,rgba(214,190,120,.35) 70%)}
+/* 在收藏頁時，整條目錄像貼在同一本筆記本上 */
+#shell[data-zone=priv] #side{border-right:1px dashed color-mix(in srgb,var(--pk) 50%,transparent)}
+#shell[data-zone=priv] #sq{background:var(--sheet);border-style:dashed;font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體",serif}
+#shell[data-zone=priv] .grp:not(.priv) span i{border-style:dashed}
+@media(max-width:860px){.grp.priv{transform:none}}
+
+
+/* ===== 收藏頁全頁美編：整頁就是一本筆記本（布面封面＋內頁）===== */
+:root{--nb-cloth:#4e4468;--nb-paper:#ece3cd;--nb-paper2:#f6efdf;--nb-pk:#3f3558;--nb-line:rgba(63,53,88,.12)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--nb-cloth:#0c0a12;--nb-paper:#17141f;--nb-paper2:#211d2d;--nb-pk:#b9acee;--nb-line:rgba(185,172,238,.10)}}
+:root[data-theme=dark]{--nb-cloth:#0c0a12;--nb-paper:#17141f;--nb-paper2:#211d2d;--nb-pk:#b9acee;--nb-line:rgba(185,172,238,.10)}
+body:has(#shell[data-zone=priv]){background-color:var(--nb-cloth);background-image:repeating-linear-gradient(0deg,rgba(255,255,255,.035) 0 1px,transparent 1px 3px),repeating-linear-gradient(90deg,rgba(0,0,0,.09) 0 1px,transparent 1px 3px),radial-gradient(ellipse at 50% 20%,rgba(255,255,255,.1),transparent 70%)}
+body:has(#shell[data-zone=priv])::before{content:"";position:fixed;inset:8px;border:2px dashed rgba(255,255,255,.22);border-radius:6px;pointer-events:none;z-index:-1}
+body:has(#shell[data-zone=priv]) #app{position:relative;max-width:980px;margin:26px auto 40px;padding:0 24px 72px 64px;border-radius:3px 12px 12px 3px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 12px 32px rgba(0,0,0,.4),inset 8px 0 12px -8px rgba(0,0,0,.28);background:radial-gradient(circle at 22px 28px,var(--nb-cloth) 0 6px,rgba(0,0,0,.3) 6.5px 8px,transparent 8.5px) 0 0/44px 64px repeat-y,linear-gradient(90deg,transparent 43px,rgba(190,80,90,.35) 43px 44px,transparent 44px),repeating-linear-gradient(180deg,transparent 0 31px,var(--nb-line) 31px 32px),var(--nb-paper)}
+body:has(#shell[data-zone=priv]) #app::after{content:"";position:absolute;right:0;bottom:0;width:40px;height:40px;border-radius:0 0 12px 0;background:linear-gradient(135deg,color-mix(in srgb,var(--nb-paper2) 90%,#fff) 0 50%,var(--nb-cloth) 50% 100%)}
+body:has(#shell[data-zone=priv]) header{border-bottom:1.5px dashed color-mix(in srgb,var(--nb-pk) 50%,transparent)}
+body:has(#shell[data-zone=priv]) h1{display:inline-block;font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體","Noto Serif TC",serif;font-weight:400;letter-spacing:.1em;background:linear-gradient(transparent 66%,rgba(214,190,120,.5) 66%)}
+body:has(#shell[data-zone=priv]) #badge{font:.8rem "LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體","Noto Serif TC",serif;padding:.15em .8em;background:rgba(214,190,120,.7);color:#5a4a22;border-radius:1px;transform:rotate(1.5deg);box-shadow:0 1px 1px rgba(0,0,0,.14)}body:has(#shell[data-zone=priv]) #badge:empty{display:none}
+body:has(#shell[data-zone=priv]) header button{font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體","Noto Serif TC",serif;background:transparent;color:var(--nb-pk);border:1.5px dashed var(--nb-pk);border-radius:6px}
+body:has(#shell[data-zone=priv]) #side{font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體","Noto Serif TC",serif}
+body:has(#shell[data-zone=priv]) .grp.priv{background:repeating-linear-gradient(180deg,transparent 0 31px,var(--nb-line) 31px 32px),var(--nb-paper2)}
+#shell[data-zone=priv] #main{border:0;border-radius:0;background:linear-gradient(180deg,var(--bl) 0 36%,transparent 36% 40%,var(--bl) 40% 83%,transparent 83% 87%,var(--bl) 87% 100%) right/1px 100% no-repeat,linear-gradient(90deg,var(--bl) 0 11%,transparent 11% 15%,var(--bl) 15% 58%,transparent 58% 62%,var(--bl) 62% 100%) bottom/100% 1px no-repeat,linear-gradient(180deg,var(--bl) 0 24%,transparent 24% 29%,var(--bl) 29% 100%) left/1px 100% no-repeat}
+#shell[data-zone=priv] #main::before{content:none}
+#shell[data-zone=priv] #side{border-right:0}
+@media(max-width:860px){
+body:has(#shell[data-zone=priv]) #app{margin:10px 10px 24px;padding:0 12px 60px 38px;background:radial-gradient(circle at 14px 28px,var(--nb-cloth) 0 4.5px,rgba(0,0,0,.3) 5px 6.5px,transparent 7px) 0 0/28px 56px repeat-y,linear-gradient(90deg,transparent 27px,rgba(190,80,90,.35) 27px 28px,transparent 28px),repeating-linear-gradient(180deg,transparent 0 31px,var(--nb-line) 31px 32px),var(--nb-paper)}
+body:has(#shell[data-zone=priv])::before{inset:4px}
+body:has(#shell[data-zone=priv]) #side{background:var(--nb-paper);box-shadow:-10px 0 0 var(--nb-paper),12px 0 0 var(--nb-paper);border-bottom:1.5px dashed color-mix(in srgb,var(--nb-pk) 50%,transparent)}
+body:has(#shell[data-zone=priv]) #mt{font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體","Noto Serif TC",serif;background:transparent;color:var(--nb-pk);border:1.5px dashed var(--nb-pk);border-radius:6px}
+}
+#shell[data-zone=priv] .coll h2::before{content:"筆記本　·　復現";display:block;font-size:.62rem;font-weight:400;letter-spacing:.4em;color:var(--pk);opacity:.6;margin-bottom:.1em}
+#shell[data-zone=priv] .coll button{font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體","Noto Serif TC",serif;font-size:.92rem;background:transparent;color:var(--pk);border:1.5px solid var(--pk);border-radius:255px 18px 225px 18px/18px 225px 18px 255px;padding:.2em 1em;box-shadow:none;transition:background .2s,color .2s,transform .2s}
+#shell[data-zone=priv] .coll button:hover{background:var(--pk);color:var(--sheet);transform:rotate(-1.5deg)}
+
+/* ===== 短評便條（只顯示短評本身；窄版換到標題下一行）===== */
+#shell[data-zone=priv] .coll summary .tag{display:block;max-width:46%;line-height:1.5;font-size:.82rem;padding:.25em .75em;text-align:left;font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體","Noto Serif TC",serif;background:rgba(214,190,120,.5);color:#4a3d1c}
+#shell[data-zone=priv] .coll summary .tag:empty{display:none}
+#shell[data-zone=priv] .coll summary .tag{min-width:0;overflow-wrap:anywhere;box-sizing:border-box}
+:root[data-theme=dark] #shell[data-zone=priv] .coll summary .tag{background:rgba(214,190,120,.18);color:#e9dcb4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #shell[data-zone=priv] .coll summary .tag{background:rgba(214,190,120,.18);color:#e9dcb4}}
+#shell[data-zone=priv] .coll summary .cn{order:0}#shell[data-zone=priv] .coll summary .ct{order:1}#shell[data-zone=priv] .coll summary::after{order:2}#shell[data-zone=priv] .coll summary .tag{order:3}
+@media(max-width:700px){#shell[data-zone=priv] .coll summary{flex-wrap:wrap}#shell[data-zone=priv] .coll summary .tag{display:block;flex:0 0 calc(100% - 3.1em);max-width:none;margin:.1em 0 0 3.1em}#shell[data-zone=priv] .coll summary .tag:empty{display:none}}
+
+/* ===== 收藏項目標題字級 ===== */
+#shell[data-zone=priv] .coll summary .ct{font-size:.98rem;letter-spacing:.1em}
+@media(max-width:560px){#shell[data-zone=priv] .coll summary .ct{font-size:.92rem}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
@@ -2029,7 +2141,7 @@ function recHtml(){for(const k in RS)delete RS[k];curP=-1;const privateIds=['P-0
 function line(el,s){const[k,...t]=s.split('|'),x=t.join('|'),d=document.createElement('div');d.className='ln '+(k=='u'?'s':k=='i'?'i it':k=='b'?'a':k);if(k=='a'||k=='s'||k=='u'||k=='b')d.innerHTML='<b>'+(k=='a'?'特工':k=='b'?'男孩':k=='u'?'白日之影':'Shade')+'：</b><span></span>';else d.innerHTML='<span></span>';el.append(d);return d.lastChild}
 const RS={};let curP=-1;
 function lab(){document.querySelectorAll('#main [data-p]').forEach(b=>{const i=+b.dataset.p;b.textContent=curP===i?'❚❚ 暫停':RS[i]?'▶ 繼續':b.closest('.coll')?'▶ 開始':'▶ 播放'})}
-async function play(i,full,resume){const m=++tok,el=$('#lg'+i);let st=RS[i];if(!resume||!st||full){el.innerHTML='';st=RS[i]={l:0,c:0,sp:null}}curP=full?-1:i;lab();let fol=true;el.onscroll=()=>{fol=el.scrollHeight-el.scrollTop-el.clientHeight<48};el.scrollIntoView({block:'nearest'});const fl=()=>{if(fol)el.scrollTop=el.scrollHeight};const A=REC[i][3].split('\n');for(;st.l<A.length;st.l++,st.c=0,st.sp=null){if(m!=tok)return;const s=A[st.l];if(!st.sp){if(i==0&&!named&&(full||s.includes('那就 Shade 吧')))nameIt();st.sp=line(el,s)}const sp=st.sp,x=s[0]=='n'?'（'+s.slice(2)+'）':s[0]=='i'?'↳ '+s.slice(2):s.slice(2);if(full){sp.textContent=x;continue}if(st.c==0){fl();await sl(s[0]=='n'?700:450);if(m!=tok)return}while(st.c<x.length){if(m!=tok)return;st.c++;sp.textContent=x.slice(0,st.c);fl();await sl(26)}}if(m!=tok&&!full)return;RS[i]=null;if(curP===i)curP=-1;lab();if(full){el.scrollTop=0}else fl();document.dispatchEvent(new CustomEvent('rec:ended',{detail:{id:REC[i][0],index:i}}))}
+async function play(i,full,resume){const m=++tok,el=$('#lg'+i),soft=!!el.closest('.coll');el.classList.toggle('inst',!!full);let st=RS[i];if(!resume||!st||full){el.innerHTML='';st=RS[i]={l:0,c:0,sp:null}}curP=full?-1:i;lab();let fol=true;el.onscroll=()=>{fol=el.scrollHeight-el.scrollTop-el.clientHeight<48};el.scrollIntoView({block:'nearest'});const fl=()=>{if(fol)el.scrollTop=el.scrollHeight};const A=REC[i][3].split('\n');for(;st.l<A.length;st.l++,st.c=0,st.sp=null){if(m!=tok)return;const s=A[st.l];if(!st.sp){if(i==0&&!named&&(full||s.includes('那就 Shade 吧')))nameIt();st.sp=line(el,s)}const sp=st.sp,x=s[0]=='n'?'（'+s.slice(2)+'）':s[0]=='i'?'↳ '+s.slice(2):s.slice(2);if(full){sp.textContent=x;continue}if(soft&&st.c==0)sp.parentNode.style.display='none';if(st.c==0){fl();await sl(s[0]=='n'?950:650);if(m!=tok)return}if(soft){if(st.c<x.length){sp.parentNode.style.display='';sp.textContent=x;st.c=x.length;fl();await sl(Math.min(2400,400+x.length*50));if(m!=tok)return}continue}while(st.c<x.length){if(m!=tok)return;st.c++;sp.textContent=x.slice(0,st.c);fl();await sl(50)}}if(m!=tok&&!full)return;RS[i]=null;if(curP===i)curP=-1;lab();if(full){el.scrollTop=0}else fl();document.dispatchEvent(new CustomEvent('rec:ended',{detail:{id:REC[i][0],index:i}}))}
 function recInit(){$('#main').onclick=e=>{const t=e.target;if(t.dataset.p!=null){const i=+t.dataset.p;if(curP===i){tok++;curP=-1;lab()}else play(i,0,!!RS[i])}if(t.dataset.f!=null)play(+t.dataset.f,1);if(t.dataset.x!=null){tok++;curP=-1;const d=t.closest('details'),p=d&&d.querySelector('[data-p]');if(p)RS[+p.dataset.p]=null;lab()}}}
 
 /* ===== Shade 的私人收藏：復現片段（非 M.E.G.CN 錄音）===== */
@@ -2224,9 +2336,9 @@ n|02:15　失血的寒意仍在將意識往下拽。但背後那股熟悉的沉�
 n|02:23　那團龐大的黑影低伏下來，貼近他額前的髮絲，停頓約半秒。他臉側的血跡，像被某物輕輕抹過，留下一道消逝又延伸的暗痕。
 n|02:30　無數道漆黑的鋒芒自影中探出，緩緩抬起，細鳴如刃擦過空氣。它們同時調轉方向，對準了前方所有還站著的人。`]
 );
-function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'];return `<div class="coll"><h2>Shade 的收藏</h2>
+function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'那時就在想，怎麼帶人回家。','C-04':'笑得很大聲，但拍照那句，答得太快。','C-03':'燒到三十八點九，還在擔心下一組走錯路。','C-02':'道謝道得太完整，像在交代什麼。','C-06':'沒被叫，但我還是來了。'};return `<div class="coll"><h2>Shade 的收藏</h2>
 <p class="hush it">這裡是我放東西的地方。沒有編號規則。</p>
-<p class="hush">我用自己的方式，把這些片段留了下來。</p>`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<details><summary>收藏 ${String(n+1).padStart(2,'0')}：${r[1]} <span class="tag">Shade 的收藏</span></summary><div class="lgd" style="color:var(--mut)">${r[2]}</div><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`}).join('')+`</div>`}
+<p class="hush">我用自己的方式，把這些片段留了下來。</p>`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<details><summary><span class="cn">${String(n+1).padStart(2,'0')}</span><span class="ct">${r[1]}</span><span class="tag">${SC[id]||''}</span></summary><div class="lgd" style="color:var(--mut)">${r[2]}</div><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`}).join('')+`</div>`}
 P.coll={n:'Shade 的收藏',l:1,h:collHtml,i:recInit};
 nav();go('home');
 </script>
@@ -2284,6 +2396,32 @@ function caret(x,y){let n,o;if(document.caretRangeFromPoint){const r=document.ca
 document.addEventListener('click',e=>{const m=q('#main');if(!m||!m.contains(e.target)||e.target.closest('summary,a,button,input,.fx,#lore'))return;if(String(getSelection()).length)return;const c=caret(e.clientX,e.clientY);if(!c)return;const [n,o]=c,v=n.nodeValue;
  for(const [k,t,min,pgid] of LORE){if(clr<min||(pgid&&pgid!=cur))continue;let i=v.indexOf(k);while(i>=0){if(o>=i-1&&o<=i+k.length+1){loreShow(t);return}i=v.indexOf(k,i+1)}}});
 q('h1').addEventListener('click',e=>{if(e.target.id!='redh'&&q('#app').style.display=='block')loreShow('最早的口述裡，這裡叫「考場」。有人說在牆上看過考號，但沒有人記得自己的那一個。')});
+
+/* ---------- 暗色模式：彩蛋微光（只在暗色主題下出現；淺色不提示） ---------- */
+(function(){
+const root=document.documentElement;
+const sync=()=>root.classList.toggle('dk',isDk());
+function glowTag(){
+ sync();qa('#main .gl').forEach(e=>{if(e.classList.contains('lw')){const t=document.createTextNode(e.textContent);e.replaceWith(t)}else e.classList.remove('gl')});
+ const m=q('#main');if(!m||!P[cur]||P[cur].l>clr||['rec','talk','sim'].includes(cur))return;
+ if(cur=='shade'){qa('.meta div,.rt tr',m).forEach(c=>{const i=c.querySelector('i,th');if(i&&i.textContent=='暱稱')c.classList.add('gl')});qa('tr[data-fx] b',m).forEach(b=>b.classList.add('gl'))}
+ qa('summary',m).forEach(sm=>{const t=sm.textContent.trim();if(t.startsWith('I-03')||t.startsWith('I-04'))sm.classList.add('gl')});
+ /* 設定詞：每個詞每頁隨機標一處（每次進入重新抽），避開連結、標題、按鈕等 */
+ const SKIP='a,summary,h1,h2,h3,h4,button,.q,.it,.tools,.nm,.keep,[data-k],.gl,#lore,.fx';
+ const w=document.createTreeWalker(m,NodeFilter.SHOW_TEXT),nodes=[];while(w.nextNode())nodes.push(w.currentNode);
+ const cand={};
+ for(const n of nodes){const p=n.parentElement;if(!p||p.closest(SKIP))continue;
+  for(const [k,t,min,pg] of LORE){if(clr<min||(pg&&pg!=cur))continue;let i=n.nodeValue.indexOf(k);while(i>=0){(cand[k]=cand[k]||[]).push([n,i,k.length]);i=n.nodeValue.indexOf(k,i+1)}}}
+ const by=new Map();
+ for(const k in cand){const c=cand[k][Math.random()*cand[k].length|0];if(!by.has(c[0]))by.set(c[0],[]);by.get(c[0]).push(c)}
+ for(const [n,list] of by){list.sort((a,b)=>b[1]-a[1]);let lim=Infinity;
+  for(const [,i,len] of list){if(i+len>lim)continue;lim=i;const a=n.splitText(i);a.splitText(len);const sp=document.createElement('span');sp.className='gl lw';sp.style.animationDelay=(-Math.random()*5).toFixed(1)+'s';a.replaceWith(sp);sp.append(a)}}
+}
+const g1=window.go;window.go=function(){const r=g1.apply(this,arguments);try{glowTag()}catch(e){}return r};
+const th=document.getElementById('thm');if(th)th.addEventListener('click',()=>setTimeout(sync,0));
+try{matchMedia('(prefers-color-scheme:dark)').addEventListener('change',sync)}catch(e){}
+sync();
+})();
 
 /* ---------- 它在整理：被它動過手的地方，以手寫楷體標示 ---------- */
 const TD={
@@ -2499,6 +2637,40 @@ dlg.addEventListener('click',e=>{if(e.target===dlg||e.target.id==='pfX')dlg.clos
 dlg.addEventListener('keydown',e=>{if(e.target.closest&&e.target.closest('.lay')&&(e.key==='Enter'||e.key===' ')){e.preventDefault();hit()}});
 dlg.addEventListener('close',()=>{ck=0;tg(true)})}
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('[data-prof]')){if(!dlg)mk();dlg.showModal();dlg.focus()}});
+})();
+</script>
+<script>
+/* ===== 停留觀察：久留、反覆切換頁面、第一次進入未歸檔 ===== */
+(function(){
+const SK='lv616_seen_v1';
+let seen={};try{seen=JSON.parse(localStorage.getItem(SK)||'{}')||{}}catch(e){}
+const save=()=>{try{localStorage.setItem(SK,JSON.stringify(seen))}catch(e){}};
+let sw=[],swCool=0;let prev=null,dwell=null,dwellMs=0,dwellFired=false,timer=null;
+const say=(t,ms)=>setTimeout(()=>{if(!document.hidden)toast(t)},ms||900);
+/* 依字數決定停留門檻：約為閱讀時間的 1.6 倍，下限 50 秒、上限 5 分鐘 */
+const limitFor=n=>Math.round(Math.min(300,Math.max(50,n/6*1.6)))*1000;
+function arm(id){
+  clearInterval(timer);dwellMs=0;dwellFired=false;
+  const m=document.getElementById('main');const n=m?m.textContent.replace(/\s+/g,'').length:0;
+  dwell=limitFor(n);
+  timer=setInterval(()=>{
+    if(document.hidden||document.querySelector('dialog[open]'))return;
+    dwellMs+=1000;
+    if(!dwellFired&&dwellMs>=dwell){dwellFired=true;toast('還沒看完嗎？')}
+  },1000);
+}
+const g0=window.go;
+window.go=function(id){
+  const r=g0.apply(this,arguments);
+  const cid=typeof cur!=='undefined'?cur:id;
+  if(cid&&cid!==prev){
+    if(cid==='unf'&&!seen.unf){seen.unf=1;save();say('你找到這裡了。',1100)}
+    /* 反覆切換頁面：平均每 5 秒內換一頁、累計超過 3 次（連續 4 次切換）；跳出後 60 秒內不再出現 */
+    if(prev!==null){const n=Date.now();sw.push(n);if(sw.length>4)sw.shift();if(sw.length===4&&(sw[3]-sw[0])/3<=5000&&n>swCool){swCool=n+60000;sw=[];say('你在找什麼？',1300)}}
+  }
+  prev=cid;arm(cid);
+  return r;
+};
 })();
 </script>
 </body></html>
