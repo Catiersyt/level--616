@@ -557,6 +557,64 @@ body:has(#shell[data-zone=priv]) #mt{font-family:"LXGW WenKai TC","Zen Kurenaido
 /* ===== 收藏項目標題字級 ===== */
 #shell[data-zone=priv] .coll summary .ct{font-size:.98rem;letter-spacing:.1em}
 @media(max-width:560px){#shell[data-zone=priv] .coll summary .ct{font-size:.92rem}}
+/* ===== Shade 收藏頁：目錄列整理（統一格線，備註固定在標題下方）===== */
+#shell[data-zone=priv] .coll summary{display:grid;grid-template-columns:2.3em minmax(0,1fr) auto;grid-template-areas:"cn ct mk" ". tg tg";column-gap:.8em;row-gap:.4em;align-items:center;padding:.95em 1em .9em .9em}
+#shell[data-zone=priv] .coll summary .cn{grid-area:cn;order:0}
+#shell[data-zone=priv] .coll summary .ct{grid-area:ct;order:0;flex:none;font-size:1.08rem;letter-spacing:.12em;min-width:0}
+#shell[data-zone=priv] .coll summary::after{grid-area:mk;order:0}
+#shell[data-zone=priv] .coll summary .tag{grid-area:tg;order:0;display:block;justify-self:start;max-width:100%;width:fit-content;margin:0;flex:none;line-height:1.6;font-size:.82rem;padding:.2em .75em}
+#shell[data-zone=priv] .coll summary .tag:empty{display:none}
+#shell[data-zone=priv] .coll details[open]>summary{padding-bottom:.8em}
+#shell[data-zone=priv] .coll .lgd{margin:.7em 0 .8em;padding-left:.2em}
+#shell[data-zone=priv] .coll details>button{margin:0 .35em .2em 0}
+#shell[data-zone=priv] .coll .lg:empty{display:none}
+#shell[data-zone=priv] .coll .lg{margin-top:.9em}
+@media(max-width:560px){#shell[data-zone=priv] .coll details>button{font-size:.8rem;padding:.15em .4em;margin-right:.15em;letter-spacing:0;white-space:nowrap}#shell[data-zone=priv] .coll summary{column-gap:.6em;padding-right:.8em}#shell[data-zone=priv] .coll summary .ct{font-size:1rem;letter-spacing:.08em}#shell[data-zone=priv] .coll summary .tag{font-size:.8rem}}
+/* ===== Shade 收藏頁：雙頁書（左目次、右內頁；備註靠右）===== */
+#shell[data-zone=priv] .bk{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);margin-top:.8em;position:relative;background:color-mix(in srgb,var(--sheet) 55%,#fff);border:1px solid color-mix(in srgb,var(--pk) 30%,var(--line));border-radius:3px 9px 9px 3px;box-shadow:1px 4px 14px rgba(0,0,0,.16),0 0 0 3px color-mix(in srgb,var(--sheet) 80%,transparent)}
+:root[data-theme=dark] #shell[data-zone=priv] .bk{background:#221e2d}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #shell[data-zone=priv] .bk{background:#221e2d}}
+#shell[data-zone=priv] .bk-l{padding:1.1em 1em 1.2em 1.2em}
+#shell[data-zone=priv] .bk-r{position:relative;padding:1.1em 1.3em 1em 1.5em;min-width:0;border-left:1px solid color-mix(in srgb,var(--pk) 25%,transparent)}
+#shell[data-zone=priv] .bk-r::before{content:"";position:absolute;left:-1px;top:0;bottom:0;width:22px;background:linear-gradient(90deg,rgba(60,45,30,.2),rgba(60,45,30,.06) 55%,transparent);pointer-events:none}
+#shell[data-zone=priv] .bk-eye{font-size:.78rem;letter-spacing:.5em;color:var(--pk);opacity:.7;margin:0 0 .6em .2em;padding-bottom:.5em;border-bottom:1px dashed color-mix(in srgb,var(--pk) 40%,transparent)}
+#shell[data-zone=priv] .bk-idx{list-style:none;margin:0;padding:0}
+#shell[data-zone=priv] .bk-idx li{margin:0}
+#shell[data-zone=priv] #main .bk-idx button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:2.3em minmax(0,1fr);align-items:center;gap:.7em;width:100%;padding:.55em .5em;cursor:pointer;border-bottom:1.5px dotted color-mix(in srgb,var(--pk) 38%,transparent);font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體","Noto Serif TC",serif;color:var(--ink);letter-spacing:.12em;font-size:1.05rem;transition:background .2s}
+#shell[data-zone=priv] #main .bk-idx button{border:0!important;border-bottom:1.5px dotted color-mix(in srgb,var(--pk) 38%,transparent)!important;border-radius:0!important;padding:.55em .5em!important;transform:none!important;background:transparent;color:var(--ink)}
+#shell[data-zone=priv] #main .bk-idx button:hover{background:color-mix(in srgb,var(--pk) 8%,transparent);color:var(--ink);transform:none}
+#shell[data-zone=priv] #main .bk-idx button:focus-visible{outline:2px solid var(--pk);outline-offset:2px}
+#shell[data-zone=priv] #main .bk-idx button.on,#shell[data-zone=priv] #main .bk-idx button.on:hover{background:color-mix(in srgb,var(--pk) 12%,transparent);color:var(--pk);box-shadow:inset 3px 0 var(--pk)}
+#shell[data-zone=priv] .bk .cn{display:inline-flex;align-items:center;justify-content:center;width:2.3em;height:2.3em;border:1.5px solid var(--pk);border-radius:50%;color:var(--pk);font:400 1rem/1 "Zen Kurenaido","LXGW WenKai TC","BiauKai","標楷體",serif;letter-spacing:0;transform:rotate(-8deg);opacity:.9;box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--pk) 18%,transparent)}
+#shell[data-zone=priv] .bk-idx li:nth-child(even) .cn{transform:rotate(6deg)}
+#shell[data-zone=priv] .bk-pg[hidden]{display:none}
+#shell[data-zone=priv] .bk-pg{scroll-margin-top:64px}
+#shell[data-zone=priv] .bk-hd{display:flex;align-items:center;gap:.8em;padding-bottom:.55em;border-bottom:1px dashed color-mix(in srgb,var(--pk) 40%,transparent)}
+#shell[data-zone=priv] .bk-hd h3{margin:0;padding:0;border:0;font:400 1.4rem/1.4 "LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體",serif;letter-spacing:.16em;color:var(--ink)}
+#shell[data-zone=priv] .bk-note{margin:.7em 0 .2em;text-align:right}
+#shell[data-zone=priv] .bk-note span{display:inline-block;max-width:88%;text-align:left;line-height:1.6;font-size:.84rem;padding:.25em .8em;background:rgba(214,190,120,.5);color:#4a3d1c;transform:rotate(1.2deg);font-family:"LXGW WenKai TC","Zen Kurenaido","BiauKai","標楷體","Noto Serif TC",serif;font-weight:700}
+:root[data-theme=dark] #shell[data-zone=priv] .bk-note span{background:rgba(214,190,120,.18);color:#e9dcb4}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #shell[data-zone=priv] .bk-note span{background:rgba(214,190,120,.18);color:#e9dcb4}}
+#shell[data-zone=priv] .bk .lgd{margin:.6em 0 .7em}
+#shell[data-zone=priv] .bk-ctl{display:flex;flex-wrap:wrap;gap:.45em}
+#shell[data-zone=priv] .bk .lg:empty{display:block;min-height:32px;border-left-color:transparent;background-image:none}
+#shell[data-zone=priv] .bk .lg{margin-top:.9em}
+#shell[data-zone=priv] .bk-ft{display:flex;align-items:center;justify-content:space-between;gap:.6em;margin-top:1.1em;padding-top:.6em;border-top:1px dashed color-mix(in srgb,var(--pk) 35%,transparent);color:var(--pk);font-size:.8rem;letter-spacing:.2em}
+#shell[data-zone=priv] .bk-ft button{min-height:0;font-size:.85rem;padding:.15em .8em}
+#shell[data-zone=priv] .bk-ft button:disabled{opacity:.3;cursor:default;pointer-events:none}
+@media(max-width:860px){
+#shell[data-zone=priv] .bk{grid-template-columns:minmax(0,1fr)}
+#shell[data-zone=priv] .bk-l{padding:1em 1em .6em}
+#shell[data-zone=priv] .bk-r{border-left:0;border-top:1px solid color-mix(in srgb,var(--pk) 25%,transparent);padding:1.1em 1em 1em}
+#shell[data-zone=priv] .bk-r::before{left:0;right:0;top:-1px;bottom:auto;width:auto;height:14px;background:linear-gradient(180deg,rgba(60,45,30,.16),transparent)}
+#shell[data-zone=priv] .bk-hd h3{font-size:1.2rem}
+}
+@media(max-width:560px){#shell[data-zone=priv] .bk-ctl button{font-size:.8rem;padding:.15em .45em;white-space:nowrap}}
+
+/* ===== 收藏頁：目錄欄收窄，內容區加寬（分隔線整體左移，線條樣式與對齊不變）===== */
+@media(min-width:861px){#shell[data-zone=priv]{grid-template-columns:196px minmax(0,1fr);gap:24px}}
+@media(min-width:1200px){#shell[data-zone=priv]{grid-template-columns:212px minmax(0,1fr);gap:40px}}
+@media(min-width:1680px){#shell[data-zone=priv]{grid-template-columns:236px minmax(0,1fr);gap:44px}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
@@ -2336,10 +2394,14 @@ n|02:15　失血的寒意仍在將意識往下拽。但背後那股熟悉的沉�
 n|02:23　那團龐大的黑影低伏下來，貼近他額前的髮絲，停頓約半秒。他臉側的血跡，像被某物輕輕抹過，留下一道消逝又延伸的暗痕。
 n|02:30　無數道漆黑的鋒芒自影中探出，緩緩抬起，細鳴如刃擦過空氣。它們同時調轉方向，對準了前方所有還站著的人。`]
 );
-function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'那時就在想，怎麼帶人回家。','C-04':'笑得很大聲，但拍照那句，答得太快。','C-03':'燒到三十八點九，還在擔心下一組走錯路。','C-02':'道謝道得太完整，像在交代什麼。','C-06':'沒被叫，但我還是來了。'};return `<div class="coll"><h2>Shade 的收藏</h2>
-<p class="hush it">這裡是我放東西的地方。沒有編號規則。</p>
-<p class="hush">我用自己的方式，把這些片段留了下來。</p>`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<details><summary><span class="cn">${String(n+1).padStart(2,'0')}</span><span class="ct">${r[1]}</span><span class="tag">${SC[id]||''}</span></summary><div class="lgd" style="color:var(--mut)">${r[2]}</div><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`}).join('')+`</div>`}
-P.coll={n:'Shade 的收藏',l:1,h:collHtml,i:recInit};
+function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'那時就在想，怎麼帶人回家。','C-04':'笑得很大聲，但拍照那句，答得太快。','C-03':'燒到三十八點九，還在擔心下一組走錯路。','C-02':'道謝道得太完整，像在交代什麼。','C-06':'沒被叫，但我還是來了。'},nn=k=>String(k+1).padStart(2,'0');
+return `<div class="coll"><h2>Shade 的收藏</h2>
+<p class="hush"><span class="it">這裡是我放東西的地方。沒有編號規則。</span></p>
+<p class="hush">我用自己的方式，把這些片段留了下來。</p>
+<div class="bk" data-ids="${ids.join(',')}"><nav class="bk-l" aria-label="收藏目次"><div class="bk-eye">目　次</div><ol class="bk-idx">`+ids.map((id,n)=>`<li><button type="button" data-k="${id}"><span class="cn">${nn(n)}</span><span class="ct">${REC[REC.findIndex(r=>r[0]==id)][1]}</span></button></li>`).join('')+`</ol></nav><div class="bk-r">`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<article class="bk-pg" data-k="${id}"${n?' hidden':''}><header class="bk-hd"><span class="cn">${nn(n)}</span><h3>${r[1]}</h3></header>${SC[id]?`<p class="bk-note"><span>${SC[id]}</span></p>`:''}<div class="lgd">${r[2]}</div><div class="bk-ctl"><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button></div><div class="lg" id="lg${i}"></div><footer class="bk-ft"><button type="button" data-bk="-1"${n==0?' disabled':''}>‹ 上一篇</button><span>${nn(n)} / ${nn(ids.length-1)}</span><button type="button" data-bk="1"${n==ids.length-1?' disabled':''}>下一篇 ›</button></footer></article>`}).join('')+`</div></div></div>`}
+function collInit(){recInit();const b=$('#main .bk');if(!b)return;const ids=b.dataset.ids.split(',');let cur=ids[0];const sel=k=>{cur=k;b.querySelectorAll('.bk-pg').forEach(p=>p.hidden=p.dataset.k!=k);b.querySelectorAll('.bk-idx button').forEach(x=>{const on=x.dataset.k==k;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});if(matchMedia('(max-width:860px)').matches){const p=b.querySelector('.bk-pg:not([hidden])');p&&p.scrollIntoView({block:'start',behavior:'smooth'})}};
+b.addEventListener('click',e=>{const x=e.target.closest('[data-k],[data-bk]');if(!x||x.disabled)return;if(x.dataset.bk){const n=ids.indexOf(cur)+ +x.dataset.bk;if(ids[n])sel(ids[n])}else sel(x.dataset.k)});sel(cur)}
+P.coll={n:'Shade 的收藏',l:1,h:collHtml,i:collInit};
 nav();go('home');
 </script>
 <script>
