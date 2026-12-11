@@ -722,7 +722,7 @@ function linkIds(){if(!P[cur]||['talk','sim','rec'].includes(cur))return;const r
 const dlg=(a,b)=>`<p class="q"><b>${a}</b>：${b}</p>`;
 const P={
 home:{n:'樓層概述',l:1,h:()=>`<h2>實驗場（The Testing Ground）</h2>
-<div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/10</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
+<div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/12</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
 <div class="card"><b>致進入者</b><br>恭喜。如果你正身處本樓層，請不要慌張。<br>據統計，本樓層的生存率逼近100%！</div>
 <p>Level -616，暫稱「實驗場」，是由大量房間、走廊構成的非線性層級。因空間異常，樓層缺乏固定平面圖<sup class="fn">[1]</sup>（見${LJ('space','空間結構','space-topology')}）。</p>
 <h3>樓層簡述</h3>
@@ -2394,9 +2394,9 @@ n|02:15　失血的寒意仍在將意識往下拽。但背後那股熟悉的沉�
 n|02:23　那團龐大的黑影低伏下來，貼近他額前的髮絲，停頓約半秒。他臉側的血跡，像被某物輕輕抹過，留下一道消逝又延伸的暗痕。
 n|02:30　無數道漆黑的鋒芒自影中探出，緩緩抬起，細鳴如刃擦過空氣。它們同時調轉方向，對準了前方所有還站著的人。`]
 );
-function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'那時就在想，怎麼帶人回家。','C-04':'笑得很大聲，但拍照那句，答得太快。','C-03':'燒到三十八點九，還在擔心下一組走錯路。','C-02':'道謝道得太完整，像在交代什麼。','C-06':'沒被叫，但我還是來了。'},nn=k=>String(k+1).padStart(2,'0');
+function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'從小到大都一模一樣。','C-04':'很熱鬧的樣子。','C-03':'很擔心下一組走錯路？','C-02':'道謝得很完整。','C-06':'我來了。'},nn=k=>String(k+1).padStart(2,'0');
 return `<div class="coll"><h2>Shade 的收藏</h2>
-<p class="hush"><span class="it">這裡是我放東西的地方。沒有編號規則。</span></p>
+<p class="hush"><span class="it">這是我放東西的地方。</span></p>
 <p class="hush">我用自己的方式，把這些片段留了下來。</p>
 <div class="bk" data-ids="${ids.join(',')}"><nav class="bk-l" aria-label="收藏目次"><div class="bk-eye">目　次</div><ol class="bk-idx">`+ids.map((id,n)=>`<li><button type="button" data-k="${id}"><span class="cn">${nn(n)}</span><span class="ct">${REC[REC.findIndex(r=>r[0]==id)][1]}</span></button></li>`).join('')+`</ol></nav><div class="bk-r">`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<article class="bk-pg" data-k="${id}"${n?' hidden':''}><header class="bk-hd"><span class="cn">${nn(n)}</span><h3>${r[1]}</h3></header>${SC[id]?`<p class="bk-note"><span>${SC[id]}</span></p>`:''}<div class="lgd">${r[2]}</div><div class="bk-ctl"><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button></div><div class="lg" id="lg${i}"></div><footer class="bk-ft"><button type="button" data-bk="-1"${n==0?' disabled':''}>‹ 上一篇</button><span>${nn(n)} / ${nn(ids.length-1)}</span><button type="button" data-bk="1"${n==ids.length-1?' disabled':''}>下一篇 ›</button></footer></article>`}).join('')+`</div></div></div>`}
 function collInit(){recInit();const b=$('#main .bk');if(!b)return;const ids=b.dataset.ids.split(',');let cur=ids[0];const sel=k=>{cur=k;b.querySelectorAll('.bk-pg').forEach(p=>p.hidden=p.dataset.k!=k);b.querySelectorAll('.bk-idx button').forEach(x=>{const on=x.dataset.k==k;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});if(matchMedia('(max-width:860px)').matches){const p=b.querySelector('.bk-pg:not([hidden])');p&&p.scrollIntoView({block:'start',behavior:'smooth'})}};
@@ -2428,7 +2428,7 @@ const SHFX={
 '空間干涉':li=>{li.classList.add('stretch');setTimeout(()=>li.classList.remove('stretch'),1600);toast('走廊變長了。你還在原地。')},
 '環境調整':()=>{document.body.classList.add('dim');setTimeout(()=>document.body.classList.remove('dim'),1800);toast('亮度被調低了一些。')},
 '遠距察覺':li=>{li.classList.add('gz');setTimeout(()=>li.classList.remove('gz'),2600);toast('它看見了你此刻停留的這一行。')},
-'共生維持':()=>{const m=q('#main');m.classList.add('pulse');setTimeout(()=>m.classList.remove('pulse'),1800);toast('樓層與它，是同一個節奏。')},
+'共生維持':()=>{const m=q('#main');m.classList.add('pulse');setTimeout(()=>m.classList.remove('pulse'),1800);toast('樓層與它是同一個節奏。')},
 '靈魂干涉':li=>{li.classList.add('ghost');setTimeout(()=>li.classList.remove('ghost'),1500);toast('身體跟自己，好像不太連得起來。')},
 '形態變化':async()=>{for(const s of['無固定輪廓的黑色陰影……','聚合成近似人形……','輪廓不穩定，看不清五官……','散開了。']){toast(s);await sl(950)}}};
 document.addEventListener('click',e=>{if(cur!='shade'||!q('#main').contains(e.target))return;const li=e.target.closest('li,tr[data-fx]');if(!li)return;const b=li.querySelector('b');const f=b&&SHFX[b.textContent.trim()];if(f)f(li)});
@@ -2439,17 +2439,17 @@ const LORE=[
 ['白日之影','房間沒有光源，也沒有影子。唯一的影子，就是它。——據說，這是最早一批探索者替它取名的理由。（未證實）',1],
 ['實驗場','最早的口述裡，這裡叫「考場」。有人說在牆上看過考號，但沒有人記得自己是哪一個。',1],
 ['紀錄器','有探索者把紀錄器帶出了房間。它在走廊上自己錄了十秒：內容是腳步聲，數起來有兩個人。',1,'anom'],
-['負數','早期的計時器是往下數的。改成往上數，是出口變多以後的事。',1,'anom'],
-['玻璃窗','有人隔著窗，對裡面的自己揮手。窗內的人沒有回應，但他身後的椅子，轉了過來。',1,'anom'],
+['負數','早期的計時器是往下數的。改成往上數是出口變多以後的事。',1,'anom'],
+['玻璃窗','有人隔著窗，對裡面的自己揮手。窗內的人沒有回應，但他身後的椅子轉了過來。',1,'anom'],
 ['門框','看得見門框的人都說，框內側的牆紙花紋，是自己小時候住過的家。',1,'anom'],
-['門鎖','鑰匙的齒紋，每個人數出來的數目都不同。離開房間後，沒有人記得它是怎麼到手的。',1,'anom'],
-['七項','「七」是探索者們。摸索數出來的。',1],
-['Level 995','因果之地遊樂園的旋轉木馬音樂，只在有人被送去的時候響起。',1],
+['門鎖','鑰匙的齒紋每個人看到的都不同。離開房間後，沒有人記得它是怎麼到手的。',1,'anom'],
+['七項','「七」是探索者們摸索數出來的。',1],
+['Level 995','因果之地遊樂園的旋轉木馬音樂，只在有人被送過去的時候響起。',1],
 ['實驗中止','中止的瞬間，所有人都聽見同一個很小的聲音，像有人把筆放下。',1],
 ['白色立方體','牆面的白色，每個人看見的色溫都不同。它似乎在配合進入者。',1],
-['沒有腳印','重複開門的人說，那些房間的地板，其實有過腳印，是被擦掉的，不是本來就沒有。',1],
+['沒有腳印','重複開門的人說，那些房間的地板其實有過腳印。是被擦掉的，不是本來就沒有。',1],
 ['還能繼續嗎','最早的時候，它的語氣不像問話。',2],
-['長柄','鐮刃上的缺口，每一處，都對應一場惡戰。',2],
+['長柄','鐮刃上的缺口，每一處都對應著一場惡戰。',2],
 ['原始姓名','姓名被取走的時候沒有任何感覺。只是在某一天，他發現沒有人再用那個名字叫他。',3]];
 function loreShow(t){let e=q('#lore');if(!e){e=document.createElement('div');e.id='lore';e.onclick=()=>e.classList.remove('on');document.body.append(e)}
  if(P[cur]&&(P[cur].l==1||!named))t=t.replace(/Shade/g,'白日之影');if(P[cur]&&P[cur].l==1)t=t.replace(/特工/g,'某探員');
@@ -2493,7 +2493,7 @@ shade:[['一般流浪者','來訪的人',1]],
 base:[['物資存放處可能在無預警時被隔離','（拿走的東西，放在別處了）']],
 exp:[['約六分鐘後右側出現門','（為什麼是六）']],
 f2:[['未給出任何定義','（隱含，是藏起來的意思？）']],
-inc:[['所有實驗暫停，房間停止崩解','（捧著了，不會掉）']]};
+inc:[['所有實驗暫停，房間停止崩解','（捧著了，放心）']]};
 let seenSh=false;try{seenSh=localStorage.getItem('lv616_seenSh')==='1'}catch(_){}
 function tidy(id){if(!seenSh||!P[id]||P[id].l>clr)return;const root=q('#main');if(!root||q('.it.td',root))return;
  const EX='summary,h1,h2,h3,h4,a,button,.q,.meta,.fx,.it,.tools,.rel,.nm,.keep,[data-k],#lore,.stamp,.red';
@@ -2565,7 +2565,7 @@ async function say(lines){
 }
 async function start(){
   if(!active())return;build();show(true);
-  if(!EGG.log.length)await say(['你把它們都聽完了。','從頭到尾，一段不漏。很少有人這樣。','……聽完，有什麼想說的嗎？隨便說什麼都行。']);
+  if(!EGG.log.length)await say(['你把它們都聽完了。','從頭到尾，一段不漏。很少有人這樣。','……聽完，有什麼想說的嗎？隨便什麼都行。']);
 }
 
 const CAT=/貓|猫|喵|咪|\bcats?\b|kitt|meow|P-?0?8\b/i;
@@ -2582,7 +2582,7 @@ async function handle(t){
     if(cat)return confess();
     if(NEAR.test(t)&&nearN<2){nearN++;return say(['你說的是哪一段？'])}
     misses++;
-    if(misses>=9){await say(['我去看一下別的。','你想到什麼，再來說。']);return show(false)}
+    if(misses>=9){await say(['我去看一下別的。','你想到什麼的話，再來說。']);return show(false)}
     if(misses===5)return say(['……我本來以為，會有人問起什麼的。','算了，也不一定。']);
     const s=SOFT.find(x=>x[0].test(t));
     return say([s?s[1]:POOL[misses%POOL.length]]);
@@ -2601,11 +2601,11 @@ async function handle(t){
 }
 async function confess(){
   EGG.stage='offer';eggSave();
-  await say(['啊。','……你注意到了。','那一段，是我放進去的。','其他的錄音，都要人審過、要有人歸檔。那一段蠻有趣的，所以我自己放進去了。','因為覺得好玩。也可能是……可愛吧。他蹲下去的時候，連說話的聲音都變小了。','我很喜歡那個，所以特地留著。','其實不只那一段。我還留了別的。','不是什麼重要的東西，就是我自己喜歡的。','你想看看嗎？']);
+  await say(['啊。','……你注意到了。','那一段，是我放進去的。','因為覺得好玩。也可能是……可愛吧。他蹲下去的時候，連說話的聲音都變小了。','我很喜歡那個，所以特地留著。','其實不只那一段。我還留了別的。','不是什麼重要的東西，就是我自己喜歡的。','你想看看嗎？']);
 }
 async function giveKey(){
   EGG.stage='key';EGG.gotKey=true;eggSave();
-  await say(['好。','那個地方不在你們的目錄裡。我不太會做門鎖，所以只想到一個辦法。','去你們那個輸入驗證的小視窗，對它說：「再看一眼」。','他在箱子旁邊說過的。我覺得很適合。','……慢慢看。有些很短。']);
+  await say(['好。','那個地方不在你們的目錄裡。我不太會做鎖，所以只想到一個辦法。','去你們那個輸入驗證的小視窗，對它說：「再看一眼」。','他在箱子旁邊說過的。我覺得很適合。','……可以慢慢看。有些很短。']);
   setTimeout(()=>{if(isOpen&&!busy)show(false)},4500);
 }
 
