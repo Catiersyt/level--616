@@ -378,6 +378,7 @@ body:has(#shell[data-zone=conf]) header{border-bottom:1px solid var(--warn);box-
 body:has(#shell[data-zone=conf]) h1::after{content:"";display:inline-block;width:42px;height:9px;margin-left:.9em;vertical-align:middle;background:repeating-linear-gradient(90deg,var(--warn) 0 3px,transparent 3px 5px) 0 0/42px 100% no-repeat}
 body:has(#shell[data-zone=conf]) #badge{font:.76rem ui-monospace,SFMono-Regular,Menlo,monospace;padding:.2em .7em;border-radius:3px;background:#1a0d0d;color:#ff9a9a;box-shadow:inset 0 1px 3px rgba(0,0,0,.65)}body:has(#shell[data-zone=conf]) #badge:empty{display:none}
 body:has(#shell[data-zone=conf]) button{border-bottom-width:2px;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 40%,transparent)}
+body:has(#shell[data-zone=conf]) header button,body:has(#shell[data-zone=tape]) header button{border-bottom-width:1px;box-shadow:inset 0 1px 0 color-mix(in srgb,#fff 40%,transparent),inset 0 -2px 0 color-mix(in srgb,var(--ink) 14%,transparent)}
 body:has(#shell[data-zone=conf]) .grp.conf::before{left:2px;width:3px;background:repeating-linear-gradient(180deg,color-mix(in srgb,var(--warn) 70%,var(--line)) 0 4px,transparent 4px 7px)}
 body:has(#shell[data-zone=conf]) .grp.conf button.cur::before{box-shadow:0 0 6px var(--warn)}
 #shell[data-zone=conf] #main{background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--zc) 4%,transparent) 0 1px,transparent 1px 4px),var(--sheet)}
@@ -615,6 +616,95 @@ body:has(#shell[data-zone=priv]) #mt{font-family:"LXGW WenKai TC","Zen Kurenaido
 @media(min-width:861px){#shell[data-zone=priv]{grid-template-columns:196px minmax(0,1fr);gap:24px}}
 @media(min-width:1200px){#shell[data-zone=priv]{grid-template-columns:212px minmax(0,1fr);gap:40px}}
 @media(min-width:1680px){#shell[data-zone=priv]{grid-template-columns:236px minmax(0,1fr);gap:44px}}
+
+.htl{position:relative;margin:.6em 0 1em;padding-left:30px}
+.htl::before{content:"";position:absolute;left:8px;top:1.5em;bottom:1.5em;width:2px;background:linear-gradient(180deg,var(--ink),color-mix(in srgb,var(--ink) 35%,var(--line)));opacity:.75}
+.htl>details{position:relative;margin:0 0 14px}
+.htl>details:last-child{margin-bottom:0}
+.htl>details::before{content:"";position:absolute;left:-29px;top:.95em;width:10px;height:10px;box-sizing:content-box;border:2px solid var(--ink);border-radius:50%;background:var(--card);transition:background .2s,box-shadow .2s}
+.htl>details::after{content:"";position:absolute;left:-17px;top:calc(.95em + 6px);width:16px;height:0;border-top:2px solid color-mix(in srgb,var(--ink) 55%,transparent)}
+.htl>details[open]::before{background:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 18%,transparent)}
+.htl>details:last-child::before{border-style:double;border-width:4px;width:6px;height:6px;left:-30px}
+@media(max-width:560px){.htl{padding-left:24px}.htl>details::before{left:-23px}.htl>details:last-child::before{left:-24px}.htl>details::after{left:-11px;width:10px}.htl::before{left:6px}}
+
+.htl>details>summary{list-style:none;display:flex;align-items:center;gap:.2em;padding:.5em 2em .5em 0;position:relative;cursor:pointer;transition:color .2s}
+.htl>details>summary::-webkit-details-marker{display:none}
+.htl>details>summary::marker{content:""}
+.htl>details>summary .sum-code{flex:none;margin-right:.7em;padding:.12em .7em;font-size:.8rem;letter-spacing:.12em;border:1px solid color-mix(in srgb,var(--ink) 55%,transparent);border-radius:999px;color:var(--ink);background:color-mix(in srgb,var(--ink) 8%,transparent);transition:background .2s,color .2s}
+.htl>details>summary::after{content:"";position:absolute;right:.5em;top:50%;width:.5em;height:.5em;border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:translateY(-70%) rotate(45deg);transition:transform .25s;opacity:.8}
+.htl>details[open]>summary::after{transform:translateY(-30%) rotate(-135deg)}
+.htl>details[open]>summary .sum-code{background:var(--ink);color:var(--card)}
+@media(hover:hover){.htl>details>summary:hover .sum-code{background:var(--ink);color:var(--card)}}
+.htl>details>summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:4px}
+.htl>details:hover{border-color:color-mix(in srgb,var(--ink) 50%,var(--line))}
+.htl>details[open]{box-shadow:inset 3px 0 var(--ink)}
+.htl>details:last-child>summary .sum-code{border-style:double;border-width:3px}
+@media(max-width:560px){.htl>details>summary{flex-wrap:wrap;row-gap:.2em}}
+/* ===== 目錄：檔案索引卡式（取代時間軸的直線 + 圓點）===== */
+.grp{--zcol:var(--ink)}
+.grp.conf{--zcol:var(--warn)}
+.grp.tape{--zcol:var(--tp)}
+body .grp:not(.priv){margin:10px 0 0;padding:0;border:1px solid color-mix(in srgb,var(--zcol) 28%,var(--line));border-radius:6px;overflow:hidden}
+body .grp:not(.priv):has(button.cur){border-color:var(--zcol)}
+body .grp:not(.priv)::before,body .grp:not(.priv) button::before{display:none!important}
+body .grp:not(.priv) span{margin:0;padding:.5em .65em;align-items:center;color:var(--zcol);background:color-mix(in srgb,var(--zcol) 9%,transparent);border-bottom:1px solid color-mix(in srgb,var(--zcol) 28%,var(--line))}
+body .grp:not(.priv) span i{border:0;border-radius:2px;padding:.12em .45em;color:var(--bg);background:var(--zcol)}
+body .grp:not(.priv) button{display:flex;align-items:center;gap:.5em;margin:0;padding:.5em .7em .5em .8em;border-radius:0;border-bottom:1px dotted var(--line);box-shadow:none}
+body .grp:not(.priv) button:last-child{border-bottom:0}
+body .grp:not(.priv) button::after{content:"›";margin-left:auto;color:var(--mut);opacity:.55;transition:transform .15s,opacity .15s}
+body .grp:not(.priv) button:hover{background:color-mix(in srgb,var(--zcol) 8%,transparent)}
+body .grp:not(.priv) button:hover::after{transform:translateX(2px);opacity:1}
+body .grp:not(.priv) button.cur,body .grp:not(.priv) button.cur:hover{background:var(--zcol);color:var(--bg);font-weight:600;box-shadow:none}
+body .grp:not(.priv) button.cur::after{color:var(--bg);opacity:1}
+/* 目錄：點到權限不足的項目時，用「被拒絕」樣式，而不是已進入的實心高亮 */
+body .grp:not(.priv) button.cur.lock,body .grp:not(.priv) button.cur.lock:hover{background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--zcol) 15%,transparent) 0 5px,transparent 5px 10px),var(--bg);color:var(--zcol);font-weight:600;box-shadow:none;outline:1px dashed color-mix(in srgb,var(--zcol) 70%,transparent);outline-offset:-6px}
+body .grp:not(.priv) button.cur.lock::after{content:"未授權";margin-left:auto;font-size:.62rem;font-weight:700;letter-spacing:.14em;padding:.1em .45em;border:1px solid var(--zcol);border-radius:2px;color:var(--zcol);background:var(--bg);opacity:1;display:inline-block;transform:none}
+body .grp:not(.priv) button.cur.lock .lock-mark{opacity:1}
+/* 目錄：檔案樹結構 + 麵包屑 */
+body .grp:not(.priv){border:0;border-radius:0;overflow:visible;margin:14px 0 0;padding:0}
+body .grp:not(.priv):has(button.cur){border:0}
+body .grp:not(.priv) span{background:none;border:0;padding:.2em .3em;margin:0 0 2px;letter-spacing:.12em;font-weight:700;color:var(--ink)}
+body .grp:not(.priv) span::before{content:"▾";font-size:.7rem;color:var(--zcol);margin-right:.1em}
+body .grp:not(.priv) span i{background:none;color:var(--zcol);padding:0;font-weight:600}
+body .grp:not(.priv) span i::after{content:" /";opacity:.5}
+body .grp:not(.priv)>button{position:relative;margin:0 0 0 1.5em;width:calc(100% - 1.5em);padding:.38em .5em .38em .7em;border:0;border-bottom:0;border-radius:3px;font-size:.9rem}
+body .grp:not(.priv)>button::before{display:block!important;content:"";position:absolute;left:-.55em;top:50%;width:.6em;height:1px;margin:0;border:0;border-radius:0;background:color-mix(in srgb,var(--zcol) 40%,var(--line))}
+body .grp:not(.priv)::before{display:block!important;content:"";position:absolute;left:.9em;top:1.9em;bottom:1.1em;width:1px;background:color-mix(in srgb,var(--zcol) 40%,var(--line))}
+body .grp:not(.priv)>button.cur::before{background:var(--zcol);height:2px;margin-top:-1px}
+body:has(#shell) .grp:not(.priv):not(.z)::before{left:.9em;width:1px;background:color-mix(in srgb,var(--zcol) 40%,var(--line))}
+body:has(#shell) .grp:not(.priv):not(.z)>button.cur::before{box-shadow:none;border:0;border-radius:0;width:.6em}
+body .grp:not(.priv)>button::after{display:none}
+body .grp:not(.priv)>button>.lock-mark,body .grp:not(.priv)>button{gap:.4em}
+body .grp:not(.priv)>button:hover{background:color-mix(in srgb,var(--zcol) 7%,transparent)}
+body .grp:not(.priv)>button.cur,body .grp:not(.priv)>button.cur:hover{background:color-mix(in srgb,var(--zcol) 10%,transparent);color:var(--zcol);font-weight:700}
+body .grp:not(.priv)>button.cur::after{display:none}
+body .grp:not(.priv)>button.cur.lock::after{display:inline-block}
+.crumb{display:flex;flex-wrap:wrap;align-items:center;gap:.15em .5em;margin:0 0 14px;padding:0 0 8px;border-bottom:1px solid var(--line);font-size:.76rem;letter-spacing:.08em;color:var(--mut)}
+.crumb a,.crumb b{color:inherit;font-weight:400;text-decoration:none}
+.crumb a:hover{color:var(--ink);text-decoration:underline}
+.crumb b{color:var(--ink);font-weight:600}
+.crumb i{font-style:normal;opacity:.5}
+.crumb .lock-mark{margin-right:.2em}
+/* 權限不足頁 */
+#main .card.deny{--dz:var(--ink);padding:0 0 1.1em;border:1px solid color-mix(in srgb,var(--dz) 55%,var(--line));border-left:1px solid color-mix(in srgb,var(--dz) 55%,var(--line));border-radius:6px;background:var(--bg);overflow:hidden;max-width:34rem}
+#main .card.deny.hi{--dz:var(--warn)}
+#main .deny .dn-h{display:flex;justify-content:space-between;align-items:center;padding:.5em .9em;font:700 .72rem/1 ui-monospace,Menlo,monospace;letter-spacing:.2em;color:var(--dz);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--dz) 16%,transparent) 0 5px,transparent 5px 10px);border-bottom:1px dashed color-mix(in srgb,var(--dz) 60%,transparent)}
+#main .deny .dn-h span:last-child{letter-spacing:.3em}
+#main .deny h2{margin:.9em .9em .5em;padding:0;border:0;font-size:1.35rem;color:var(--dz)}
+#main .deny h2::before{display:none}
+#main .deny .dn-m{margin:0 .9em;display:grid;gap:0;border-top:1px solid var(--line)}
+#main .deny .dn-m div{display:flex;gap:1em;padding:.5em 0;border-bottom:1px dotted var(--line);font-size:.92rem}
+#main .deny .dn-m dt{flex:0 0 5.5em;color:var(--mut);letter-spacing:.1em}
+#main .deny .dn-m dd{margin:0;font-weight:600}
+#main .deny .dn-p{margin:.9em .9em .8em;color:var(--mut);font-size:.9rem;line-height:1.7}
+#main .deny #ga{margin:0 .9em}
+/* 目錄：未解鎖項目 */
+body .grp:not(.priv)>button.lock:not(.cur){color:color-mix(in srgb,var(--mut) 88%,transparent);background:none}
+body .grp:not(.priv)>button.lock:not(.cur)::before{background:repeating-linear-gradient(90deg,color-mix(in srgb,var(--zcol) 45%,var(--line)) 0 2px,transparent 2px 4px)}
+body .grp:not(.priv)>button.lock:not(.cur)::after{display:inline-block;content:attr(data-lv);margin-left:auto;padding:.05em .4em;font:600 .62rem/1.4 ui-monospace,Menlo,monospace;letter-spacing:.08em;color:var(--mut);border:1px dashed color-mix(in srgb,var(--mut) 55%,transparent);border-radius:2px;opacity:.85;transform:none}
+body .grp:not(.priv)>button.lock:not(.cur):hover{color:var(--zcol);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--zcol) 9%,transparent) 0 5px,transparent 5px 10px)}
+body .grp:not(.priv)>button.lock:not(.cur):hover::after{color:var(--zcol);border-color:var(--zcol);opacity:1}
+body .grp:not(.priv)>button.lock:not(.cur) .lock-mark{opacity:.7}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
@@ -722,7 +812,7 @@ function linkIds(){if(!P[cur]||['talk','sim','rec'].includes(cur))return;const r
 const dlg=(a,b)=>`<p class="q"><b>${a}</b>：${b}</p>`;
 const P={
 home:{n:'樓層概述',l:1,h:()=>`<h2>實驗場（The Testing Ground）</h2>
-<div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/12</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
+<div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/10</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
 <div class="card"><b>致進入者</b><br>恭喜。如果你正身處本樓層，請不要慌張。<br>據統計，本樓層的生存率逼近100%！</div>
 <p>Level -616，暫稱「實驗場」，是由大量房間、走廊構成的非線性層級。因空間異常，樓層缺乏固定平面圖<sup class="fn">[1]</sup>（見${LJ('space','空間結構','space-topology')}）。</p>
 <h3>樓層簡述</h3>
@@ -1114,11 +1204,13 @@ hist:{n:'樓層歷史',l:1,h:()=>`<h2>樓層歷史</h2>
 <h3>樓層特徵</h3>
 <details><summary>不以實體現身為前提的樓層特徵</summary><p>即使沒有觀測到白日之影直接現身，Level -616 仍反覆呈現幾項可獨立記錄的現象：空間連接不遵循固定平面、房間外觀與用途可能錯置、出口會在條件成立後出現，以及計時、記憶與感官狀態可能異常（見${L('space','空間結構')}、${L('anom','特殊物品與特殊狀態')}）。實體與樓層根基的因果關係仍是研究部的主要假說之一。</p></details>
 <h3>歷史階段</h3>
+<div class="htl">
 <details open><summary><span class="sum-code">階段一</span>最初發現（約 1936 年起）</summary><p>最早期的探索紀錄已無法完整追溯。樓層在建立編號之前，就已出現在流浪者的口述中。早期倖存者的描述共通處：進入封閉的空房間、沒有出口指示、離開後進入規則各異的空間、經常在不知情下被迫參與測試，部分房間極度致命且無法中止。</p><p>它曾被稱為「考場」「白色迷宮」「審判室」。「實驗場」一詞最早見於研究部早期的調查紀錄，因最貼近內部運作而被採用。</p></details>
 <details><summary><span class="sum-code">階段二</span>早期樓層狀態（約 1952–1987 年）</summary><p>當時規則不穩定：倒數歸零卻無事發生；通過的房間重新出現且結構不同；試煉結束後仍被迫留在原地；出口在參與者死亡後才開啟；空房間裡聽見交談聲。死亡人數不詳，早期資料缺乏統一的紀錄標準；詳細紀錄見${L('f1','早期危險評估')}。</p></details>
 <details><summary><span class="sum-code">階段三</span>M.E.G.CN 初期調查（約 1988–2019 年）</summary><p>首批小隊的目標是探明空間結構、分類危險程度、整理規則、尋找穩定出口，並查明是否有智慧實體。多支隊伍失聯，或離開後無法描述房間。早期證詞反覆出現：「房間好像知道我們在做什麼。」當時被歸為高壓下的主觀感受。</p></details>
 <details><summary><span class="sum-code">階段四</span>危險程度變化（前年度起，延續至今年度 8 月）</summary><p>致命機關停止、倒數允許放棄、嚴重傷害前提早中止試煉、需犧牲人員的出口出現其他通過方式。這些變化並非同時發生，也沒有設備可解釋。研究部認為這些變化出自白日之影自身態度的轉變，原因列為機密。</p></details>
 <details><summary><span class="sum-code">階段五</span>現行狀態（今年度 9 月起）</summary><p>現行評估為 Class 1，多數房間不再以致命結果作為完成條件，實驗可在極限處中止（見${L('rules','房間規則')}）；部分房間呈現新的功能配置（見${L('space','空間結構')}），早期實驗的結構也仍有保留。今年度 9 月發生過一次樓層根基受損的事件，詳細經過列為機密（見${L('inc','根基事件')}）。</p></details>
+</div>
 `},
 exp:{n:'探索紀錄',l:1,i(){$('#rd').onclick=e=>{e.target.textContent='不要把一個人當成整個樓層的保證。';e.target.classList.add('on')}},h:()=>`<h2>探索紀錄</h2><p class="lgd">探索者回報與回收影像整理。早期（階段一至三）的探索資料過少，且大部分已遺失；以下登錄紀錄自前年度起。</p><div class="card"><b>資料判讀原則</b><ul><li><b>直接觀察</b>：回報、影像或錄音中可辨識的動作、文字與時間。</li><li><b>研究部判讀</b>：由多筆觀察推導的可能機制，除非另有驗證，不視為已確認規則。</li><li><b>未確認</b>：資料缺失、時間碼無法對照，或存在其他合理解釋的部分。</li></ul>本頁保留原始回報的敘述方式；「房間在評估什麼」等解釋均屬暫定判讀，不代表已證實的樓層意圖。</div>
 <details id="ex-01" open><summary>EX-01 多餘的房間</summary><p class="lgd"><span class="sq">前年度・序 1</span>房間：重複房間　日期：20██/10/08　來源：探索者回報<br>人數 3　結果 全員離開　耗時 約 8 小時　傷亡 無</p>連開六扇門，每間都是相同的白色房間，地上沒有腳印。停止開門約二十分鐘後，牆面裂開，出現一扇灰色門。研究部推測，停止重複開門可能是該次出口出現的條件；現有紀錄不足以證明這是唯一的通過方式。</details>
@@ -1233,12 +1325,12 @@ unf:{n:'未歸檔資料',l:1,h:()=>`<h2>未歸檔資料</h2><div class="meta"><d
 <details id="u-007"><summary><span class="sum-code">U-007</span>（標題缺失）</summary><p class="lgd">原始檔案：無法確認／異常狀況：目錄中有此條目，內容無法開啟；每次查閱時列出的位置不同</p><p><span class="it">（空白。）</span></p></details>`},
 rec:{n:'通訊與錄音',l:3,h:()=>recHtml(),i:recInit},
 };
-function go(id){if(id=='coll'&&!EGG.coll)id='home';const p=P[id];if(typeof tok!=='undefined')tok++;cur=id;if(p.l>clr){$('#main').innerHTML=`<div class="card warn"><h2>▮ 權限不足</h2>此頁需要權限 ${p.l} 級。你目前為 ${clr} 級。<br><button id="ga">進行認證</button></div>`;$('#ga').onclick=()=>$('#auth').showModal()}
+function go(id){if(id=='coll'&&!EGG.coll)id='home';const p=P[id];if(typeof tok!=='undefined')tok++;cur=id;if(p.l>clr){$('#main').innerHTML=`<div class="card warn deny${p.l>=3?' hi':''}"><div class="dn-h"><span>ACCESS DENIED</span><span>存取遭拒</span></div><h2>權限不足</h2><dl class="dn-m"><div><dt>檔案</dt><dd>${p.n}</dd></div><div><dt>所需權限</dt><dd>${p.l} 級</dd></div><div><dt>目前權限</dt><dd>${clr} 級</dd></div></dl><p class="dn-p">此頁內容尚未對你目前的權限開放。完成認證後可再次嘗試。</p><button id="ga">進行認證</button></div>`;$('#ga').onclick=()=>$('#auth').showModal()}
 else{$('#main').innerHTML=p.h()+nxt(id)+rel(id);p.i&&p.i()}
 $('#main').style.animation='none';void $('#main').offsetWidth;$('#main').style.animation='';nav();post();scrollTo(0,0);whisper()}
 const GR=[['01 · 正式資料',['home','rules','space','base','anom','exp','sim']],['02 · 研究資料',['shade','hist','f1','f2','appx']],['03 · 機密檔案',['fc','inc']],['04 · 通訊與音訊',['rec']],['05 · 非正式資料',['unf','talk']],['06 · 私人',['coll']]];
 const GZ={'03':'conf','04':'tape','06':'priv'},GZS={'01':'一般','03':'限閱','05':'非正式','06':'私人'};
-function nav(){const N=$('#nav');N.innerHTML='';GR.forEach(([g,ids])=>{const bs=ids.filter(k=>P[k]&&(k!='coll'||EGG.coll)&&!(P[k].hid&&!found&&clr<3));if(!bs.length)return;const d=document.createElement('div'),gk=g.slice(0,2);d.className='grp '+(GZ[gk]||'');if(GZS[gk]){const z=document.createElement('div');z.className='zsep';z.textContent=GZS[gk];N.append(z)}d.innerHTML='<span><i>'+gk+'</i>'+g.slice(5)+'</span>';bs.forEach(k=>{const p=P[k],b=document.createElement('button');b.className=(k==cur?'cur ':'')+(p.l>clr?'lock':'')+(k=='coll'?' eg':'');if(p.l>clr){const mark=document.createElement('span');mark.innerHTML=LOCK_ICON;b.append(mark.firstElementChild)}b.append(document.createTextNode(p.n));b.onclick=()=>go(k);d.append(b)});N.append(d)});$('#badge').textContent='權限 '+clr+' 級';$('#mt').textContent='☰ 目錄：'+P[cur].n}
+function nav(){const N=$('#nav');N.innerHTML='';GR.forEach(([g,ids])=>{const bs=ids.filter(k=>P[k]&&(k!='coll'||EGG.coll)&&!(P[k].hid&&!found&&clr<3));if(!bs.length)return;const d=document.createElement('div'),gk=g.slice(0,2);d.className='grp '+(GZ[gk]||'');if(GZS[gk]){const z=document.createElement('div');z.className='zsep';z.textContent=GZS[gk];N.append(z)}d.innerHTML='<span><i>'+gk+'</i>'+g.slice(5)+'</span>';bs.forEach(k=>{const p=P[k],b=document.createElement('button');b.className=(k==cur?'cur ':'')+(p.l>clr?'lock':'')+(k=='coll'?' eg':'');if(p.l>clr){b.dataset.lv='L'+p.l;const mark=document.createElement('span');mark.innerHTML=LOCK_ICON;b.append(mark.firstElementChild)}b.append(document.createTextNode(p.n));b.onclick=()=>go(k);d.append(b)});N.append(d)});$('#badge').textContent='權限 '+clr+' 級';$('#mt').textContent='☰ 目錄：'+P[cur].n}
 const IDX={};const tx=k=>IDX[k+clr+named]||(IDX[k+clr+named]=(()=>{const d=document.createElement('div');d.innerHTML=P[k].h();return d.textContent.replace(/\s+/g,' ').replace(/Shade/g,(P[k].l==1||!named)?'白日之影':'Shade').replace(/我們的特工/g,AN(k)&&clr<2?'我們的探員':'我們的特工').replace(/特工/g,AN(k)&&clr<2?'某探員':'特工').replace(/康幕委員會/g,P[k].l==1?'M.E.G.CN':'康幕委員會')})());
 function post(){document.querySelectorAll('#main .nm').forEach(e=>e.textContent=clr>=2?'特工':'██');$('#side').classList.remove('open');document.querySelectorAll('#main .q').forEach(q=>{const t=q.firstChild.textContent;q.classList.add(t=='特工'?'qa':/^(Shade|未知)/.test(t)?'qs':'qo')});const m=$('#main'),n=m.querySelectorAll('details').length;if(n>=3&&cur!='rec'&&cur!='coll'&&m.firstElementChild)m.firstElementChild.insertAdjacentHTML('afterend','<p class="tools"><button data-all="1">展開全部</button><button data-all="0">收合全部</button></p>')}
 $('#main').addEventListener('click',e=>{const t=e.target;if(t.dataset.all!=null)document.querySelectorAll('#main details').forEach(d=>d.open=t.dataset.all=='1')});
@@ -2254,7 +2346,7 @@ a|喔。
 n|停頓、笑聲。
 a|那就好。
 n|衣物摩擦聲，似乎有人趴在桌上。`],
-['C-03','發燒','復現片段　無檔案代號<br>片段年代：不明（基地休息）',`n|摀住的咳嗽聲。清脆鍵盤敲擊聲。腳步聲。
+['C-03','發燒','復現片段　無檔案代號<br>片段年代：不明（休整期間）',`n|摀住的咳嗽聲。清脆鍵盤敲擊聲。腳步聲。
 o|隊員A：你怎麼還在這裡？
 a|不要著急～就快好了～
 o|隊員A：你半小時前就說過這句話了。
@@ -2336,7 +2428,7 @@ a|這個嘛～料理可以公開製作，攝影服務不提供。商業機密！
 o|隊員B：小氣。
 a|沒辦法呀，開店不容易。
 n|05:52　眾人嬉鬧聲。夾雜一陣衣料拉扯聲，疑似有人在整理衣服下襬。`],
-['C-05','小時候','復現片段　無檔案代號<br>片段年代：不明（特工幼年）',`n|悶悶的雨聲。低聲的交談。
+['C-05','小時候','復現片段　無檔案代號<br>片段年代：特工幼年',`n|悶悶的雨聲。低聲的交談。
 o|大人：你怎麼還沒睡？
 b|睡不著。
 o|大人：小孩子要早點睡……你在做什麼？
@@ -2394,9 +2486,9 @@ n|02:15　失血的寒意仍在將意識往下拽。但背後那股熟悉的沉�
 n|02:23　那團龐大的黑影低伏下來，貼近他額前的髮絲，停頓約半秒。他臉側的血跡，像被某物輕輕抹過，留下一道消逝又延伸的暗痕。
 n|02:30　無數道漆黑的鋒芒自影中探出，緩緩抬起，細鳴如刃擦過空氣。它們同時調轉方向，對準了前方所有還站著的人。`]
 );
-function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'從小到大都一模一樣。','C-04':'很熱鬧的樣子。','C-03':'很擔心下一組走錯路？','C-02':'道謝得很完整。','C-06':'我來了。'},nn=k=>String(k+1).padStart(2,'0');
+function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'那時就在想，怎麼帶人回家。','C-04':'笑得很大聲，但拍照那句，答得太快。','C-03':'燒到三十八點九，還在擔心下一組走錯路。','C-02':'道謝道得太完整，像在交代什麼。','C-06':'沒被叫，但我還是來了。'},nn=k=>String(k+1).padStart(2,'0');
 return `<div class="coll"><h2>Shade 的收藏</h2>
-<p class="hush"><span class="it">這是我放東西的地方。</span></p>
+<p class="hush"><span class="it">這裡是我放東西的地方。沒有編號規則。</span></p>
 <p class="hush">我用自己的方式，把這些片段留了下來。</p>
 <div class="bk" data-ids="${ids.join(',')}"><nav class="bk-l" aria-label="收藏目次"><div class="bk-eye">目　次</div><ol class="bk-idx">`+ids.map((id,n)=>`<li><button type="button" data-k="${id}"><span class="cn">${nn(n)}</span><span class="ct">${REC[REC.findIndex(r=>r[0]==id)][1]}</span></button></li>`).join('')+`</ol></nav><div class="bk-r">`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<article class="bk-pg" data-k="${id}"${n?' hidden':''}><header class="bk-hd"><span class="cn">${nn(n)}</span><h3>${r[1]}</h3></header>${SC[id]?`<p class="bk-note"><span>${SC[id]}</span></p>`:''}<div class="lgd">${r[2]}</div><div class="bk-ctl"><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button></div><div class="lg" id="lg${i}"></div><footer class="bk-ft"><button type="button" data-bk="-1"${n==0?' disabled':''}>‹ 上一篇</button><span>${nn(n)} / ${nn(ids.length-1)}</span><button type="button" data-bk="1"${n==ids.length-1?' disabled':''}>下一篇 ›</button></footer></article>`}).join('')+`</div></div></div>`}
 function collInit(){recInit();const b=$('#main .bk');if(!b)return;const ids=b.dataset.ids.split(',');let cur=ids[0];const sel=k=>{cur=k;b.querySelectorAll('.bk-pg').forEach(p=>p.hidden=p.dataset.k!=k);b.querySelectorAll('.bk-idx button').forEach(x=>{const on=x.dataset.k==k;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});if(matchMedia('(max-width:860px)').matches){const p=b.querySelector('.bk-pg:not([hidden])');p&&p.scrollIntoView({block:'start',behavior:'smooth'})}};
@@ -2428,7 +2520,7 @@ const SHFX={
 '空間干涉':li=>{li.classList.add('stretch');setTimeout(()=>li.classList.remove('stretch'),1600);toast('走廊變長了。你還在原地。')},
 '環境調整':()=>{document.body.classList.add('dim');setTimeout(()=>document.body.classList.remove('dim'),1800);toast('亮度被調低了一些。')},
 '遠距察覺':li=>{li.classList.add('gz');setTimeout(()=>li.classList.remove('gz'),2600);toast('它看見了你此刻停留的這一行。')},
-'共生維持':()=>{const m=q('#main');m.classList.add('pulse');setTimeout(()=>m.classList.remove('pulse'),1800);toast('樓層與它是同一個節奏。')},
+'共生維持':()=>{const m=q('#main');m.classList.add('pulse');setTimeout(()=>m.classList.remove('pulse'),1800);toast('樓層與它，是同一個節奏。')},
 '靈魂干涉':li=>{li.classList.add('ghost');setTimeout(()=>li.classList.remove('ghost'),1500);toast('身體跟自己，好像不太連得起來。')},
 '形態變化':async()=>{for(const s of['無固定輪廓的黑色陰影……','聚合成近似人形……','輪廓不穩定，看不清五官……','散開了。']){toast(s);await sl(950)}}};
 document.addEventListener('click',e=>{if(cur!='shade'||!q('#main').contains(e.target))return;const li=e.target.closest('li,tr[data-fx]');if(!li)return;const b=li.querySelector('b');const f=b&&SHFX[b.textContent.trim()];if(f)f(li)});
@@ -2439,17 +2531,17 @@ const LORE=[
 ['白日之影','房間沒有光源，也沒有影子。唯一的影子，就是它。——據說，這是最早一批探索者替它取名的理由。（未證實）',1],
 ['實驗場','最早的口述裡，這裡叫「考場」。有人說在牆上看過考號，但沒有人記得自己是哪一個。',1],
 ['紀錄器','有探索者把紀錄器帶出了房間。它在走廊上自己錄了十秒：內容是腳步聲，數起來有兩個人。',1,'anom'],
-['負數','早期的計時器是往下數的。改成往上數是出口變多以後的事。',1,'anom'],
-['玻璃窗','有人隔著窗，對裡面的自己揮手。窗內的人沒有回應，但他身後的椅子轉了過來。',1,'anom'],
+['負數','早期的計時器是往下數的。改成往上數，是出口變多以後的事。',1,'anom'],
+['玻璃窗','有人隔著窗，對裡面的自己揮手。窗內的人沒有回應，但他身後的椅子，轉了過來。',1,'anom'],
 ['門框','看得見門框的人都說，框內側的牆紙花紋，是自己小時候住過的家。',1,'anom'],
-['門鎖','鑰匙的齒紋每個人看到的都不同。離開房間後，沒有人記得它是怎麼到手的。',1,'anom'],
-['七項','「七」是探索者們摸索數出來的。',1],
-['Level 995','因果之地遊樂園的旋轉木馬音樂，只在有人被送過去的時候響起。',1],
+['門鎖','鑰匙的齒紋，每個人數出來的數目都不同。離開房間後，沒有人記得它是怎麼到手的。',1,'anom'],
+['七項','「七」是探索者們。摸索數出來的。',1],
+['Level 995','因果之地遊樂園的旋轉木馬音樂，只在有人被送去的時候響起。',1],
 ['實驗中止','中止的瞬間，所有人都聽見同一個很小的聲音，像有人把筆放下。',1],
 ['白色立方體','牆面的白色，每個人看見的色溫都不同。它似乎在配合進入者。',1],
-['沒有腳印','重複開門的人說，那些房間的地板其實有過腳印。是被擦掉的，不是本來就沒有。',1],
+['沒有腳印','重複開門的人說，那些房間的地板，其實有過腳印，是被擦掉的，不是本來就沒有。',1],
 ['還能繼續嗎','最早的時候，它的語氣不像問話。',2],
-['長柄','鐮刃上的缺口，每一處都對應著一場惡戰。',2],
+['長柄','鐮刃上的缺口，每一處，都對應一場惡戰。',2],
 ['原始姓名','姓名被取走的時候沒有任何感覺。只是在某一天，他發現沒有人再用那個名字叫他。',3]];
 function loreShow(t){let e=q('#lore');if(!e){e=document.createElement('div');e.id='lore';e.onclick=()=>e.classList.remove('on');document.body.append(e)}
  if(P[cur]&&(P[cur].l==1||!named))t=t.replace(/Shade/g,'白日之影');if(P[cur]&&P[cur].l==1)t=t.replace(/特工/g,'某探員');
@@ -2493,7 +2585,7 @@ shade:[['一般流浪者','來訪的人',1]],
 base:[['物資存放處可能在無預警時被隔離','（拿走的東西，放在別處了）']],
 exp:[['約六分鐘後右側出現門','（為什麼是六）']],
 f2:[['未給出任何定義','（隱含，是藏起來的意思？）']],
-inc:[['所有實驗暫停，房間停止崩解','（捧著了，放心）']]};
+inc:[['所有實驗暫停，房間停止崩解','（捧著了，不會掉）']]};
 let seenSh=false;try{seenSh=localStorage.getItem('lv616_seenSh')==='1'}catch(_){}
 function tidy(id){if(!seenSh||!P[id]||P[id].l>clr)return;const root=q('#main');if(!root||q('.it.td',root))return;
  const EX='summary,h1,h2,h3,h4,a,button,.q,.meta,.fx,.it,.tools,.rel,.nm,.keep,[data-k],#lore,.stamp,.red';
@@ -2565,7 +2657,7 @@ async function say(lines){
 }
 async function start(){
   if(!active())return;build();show(true);
-  if(!EGG.log.length)await say(['你把它們都聽完了。','從頭到尾，一段不漏。很少有人這樣。','……聽完，有什麼想說的嗎？隨便什麼都行。']);
+  if(!EGG.log.length)await say(['你把它們都聽完了。','從頭到尾，一段不漏。很少有人這樣。','……聽完，有什麼想說的嗎？隨便說什麼都行。']);
 }
 
 const CAT=/貓|猫|喵|咪|\bcats?\b|kitt|meow|P-?0?8\b/i;
@@ -2582,7 +2674,7 @@ async function handle(t){
     if(cat)return confess();
     if(NEAR.test(t)&&nearN<2){nearN++;return say(['你說的是哪一段？'])}
     misses++;
-    if(misses>=9){await say(['我去看一下別的。','你想到什麼的話，再來說。']);return show(false)}
+    if(misses>=9){await say(['我去看一下別的。','你想到什麼，再來說。']);return show(false)}
     if(misses===5)return say(['……我本來以為，會有人問起什麼的。','算了，也不一定。']);
     const s=SOFT.find(x=>x[0].test(t));
     return say([s?s[1]:POOL[misses%POOL.length]]);
@@ -2601,11 +2693,11 @@ async function handle(t){
 }
 async function confess(){
   EGG.stage='offer';eggSave();
-  await say(['啊。','……你注意到了。','那一段，是我放進去的。','因為覺得好玩。也可能是……可愛吧。他蹲下去的時候，連說話的聲音都變小了。','我很喜歡那個，所以特地留著。','其實不只那一段。我還留了別的。','不是什麼重要的東西，就是我自己喜歡的。','你想看看嗎？']);
+  await say(['啊。','……你注意到了。','那一段，是我放進去的。','其他的錄音，都要人審過、要有人歸檔。那一段蠻有趣的，所以我自己放進去了。','因為覺得好玩。也可能是……可愛吧。他蹲下去的時候，連說話的聲音都變小了。','我很喜歡那個，所以特地留著。','其實不只那一段。我還留了別的。','不是什麼重要的東西，就是我自己喜歡的。','你想看看嗎？']);
 }
 async function giveKey(){
   EGG.stage='key';EGG.gotKey=true;eggSave();
-  await say(['好。','那個地方不在你們的目錄裡。我不太會做鎖，所以只想到一個辦法。','去你們那個輸入驗證的小視窗，對它說：「再看一眼」。','他在箱子旁邊說過的。我覺得很適合。','……可以慢慢看。有些很短。']);
+  await say(['好。','那個地方不在你們的目錄裡。我不太會做門鎖，所以只想到一個辦法。','去你們那個輸入驗證的小視窗，對它說：「再看一眼」。','他在箱子旁邊說過的。我覺得很適合。','……慢慢看。有些很短。']);
   setTimeout(()=>{if(isOpen&&!busy)show(false)},4500);
 }
 
@@ -2734,5 +2826,8 @@ window.go=function(id){
   return r;
 };
 })();
+
+;(function(){const _g=go;go=function(id){_g(id);try{const k=cur,m=document.querySelector('#main');if(!m||!P[k])return;m.querySelectorAll('.crumb').forEach(e=>e.remove());const g=GR.find(([n,ids])=>ids.includes(k));const gn=g?g[0].slice(5):'',lk=P[k].l>clr;const h='<nav class="crumb" aria-label="目前位置"><a href="#" data-crumb="home">M.E.G.CN</a>'+(k=='home'?'':'<i>/</i><span>'+gn+'</span><i>/</i><b>'+(lk?LOCK_ICON:'')+P[k].n+'</b>')+'</nav>';if(k=='home')return;m.insertAdjacentHTML('afterbegin',h)}catch(e){}};
+document.addEventListener('click',e=>{const a=e.target.closest&&e.target.closest('[data-crumb]');if(a){e.preventDefault();go('home')}})})();
 </script>
 </body></html>
