@@ -2540,9 +2540,9 @@ n|02:15　失血的寒意仍在將意識往下拽。但背後那股熟悉的沉�
 n|02:23　那團龐大的黑影低伏下來，貼近他額前的髮絲，停頓約半秒。他臉側的血跡，像被某物輕輕抹過，留下一道消逝又延伸的暗痕。
 n|02:30　無數道漆黑的鋒芒自影中探出，緩緩抬起，細鳴如刃擦過空氣。它們同時調轉方向，對準了前方所有還站著的人。`]
 );
-function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'那時就在想，怎麼帶人回家。','C-04':'笑得很大聲，但拍照那句，答得太快。','C-03':'燒到三十八點九，還在擔心下一組走錯路。','C-02':'道謝道得太完整，像在交代什麼。','C-06':'沒被叫，但我還是來了。'},nn=k=>String(k+1).padStart(2,'0');
+function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'同樣的人類幾十年前只有這麼小隻？','C-04':'他笑得很大聲。','C-03':'體溫三十九度算異常。','C-02':'酒精是有趣的東西。','C-06':'我來了。'},nn=k=>String(k+1).padStart(2,'0');
 return `<div class="coll"><h2>Shade 的收藏</h2>
-<p class="hush"><span class="it">這裡是我放東西的地方。沒有編號規則。</span></p>
+<p class="hush"><span class="it">這裡是我放東西的地方。</span></p>
 <p class="hush">我用自己的方式，把這些片段留了下來。</p>
 <div class="bk" data-ids="${ids.join(',')}"><nav class="bk-l" aria-label="收藏目次"><div class="bk-eye">目　次</div><ol class="bk-idx">`+ids.map((id,n)=>`<li><button type="button" data-k="${id}"><span class="cn">${nn(n)}</span><span class="ct">${REC[REC.findIndex(r=>r[0]==id)][1]}</span></button></li>`).join('')+`</ol></nav><div class="bk-r">`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<article class="bk-pg" data-k="${id}"${n?' hidden':''}><header class="bk-hd"><span class="cn">${nn(n)}</span><h3>${r[1]}</h3></header>${SC[id]?`<p class="bk-note"><span>${SC[id]}</span></p>`:''}<div class="lgd">${r[2]}</div><div class="bk-ctl"><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button></div><div class="lg" id="lg${i}"></div><footer class="bk-ft"><button type="button" data-bk="-1"${n==0?' disabled':''}>‹ 上一篇</button><span>${nn(n)} / ${nn(ids.length-1)}</span><button type="button" data-bk="1"${n==ids.length-1?' disabled':''}>下一篇 ›</button></footer></article>`}).join('')+`</div></div></div>`}
 function collInit(){recInit();const b=$('#main .bk');if(!b)return;const ids=b.dataset.ids.split(',');let cur=ids[0];const sel=k=>{cur=k;b.querySelectorAll('.bk-pg').forEach(p=>p.hidden=p.dataset.k!=k);b.querySelectorAll('.bk-idx button').forEach(x=>{const on=x.dataset.k==k;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});if(matchMedia('(max-width:860px)').matches){const p=b.querySelector('.bk-pg:not([hidden])');p&&p.scrollIntoView({block:'start',behavior:'smooth'})}};
@@ -2559,7 +2559,7 @@ const sl=ms=>new Promise(r=>setTimeout(r,ms)),pk=a=>a[Math.random()*a.length|0],
 /* ---------- 全域：它在觀察你的停留 ---------- */
 const held=()=>!!q('dialog[open]')||!!document.querySelector('input:focus,textarea:focus,[contenteditable=true]:focus');
 let last=Date.now(),idleN=0;['mousemove','keydown','scroll','touchstart','click'].forEach(x=>addEventListener(x,()=>{last=Date.now();idleN=0},{passive:true}));
-const IDLE=['停下來了。你停住的時候，呼吸會比較輕。','很久沒有動。牆也是。','還能繼續嗎？這裡允許停止。'];
+const IDLE=['停下來了？你停住的時候，呼吸會比較輕。','很久沒有動。牆也是。','還能繼續嗎？這裡允許停止。'];
 setInterval(()=>{const app=q('#app');if(!app||app.style.display!='block'||document.hidden||held()||cur=='rec'||cur=='talk')return;if(Date.now()-last>75000){toast(IDLE[idleN++%IDLE.length]);last=Date.now()}},5000);
 const SQ={'出口':'出口在你右手邊。','你是誰':'我是這裡的。','還能繼續嗎':'不想的話，可以停下來。','救命':'我在。你可以先坐下。','門':'門沒有鎖。','杏仁水':'……背包深處，有人留了一瓶。','特工':'他今天沒有來，椅子有幫他留著。','探員':'他今天沒有來，椅子有幫他留著。','那位探員':'他今天沒有來，椅子有幫他留著。'};
 q('#sq').addEventListener('input',e=>{const v=e.target.value.trim();if(SQ[v])toast(SQ[v])});
@@ -2582,20 +2582,20 @@ document.addEventListener('click',e=>{if(cur!='shade'||!q('#main').contains(e.ta
 
 /* ---------- 設定彩蛋：直接點頁面文字裡的特定詞，補充設定（不標示、不編號、無額外獎勵） ---------- */
 const LORE=[
-['白日之影','房間沒有光源，也沒有影子。唯一的影子，就是它。——據說，這是最早一批探索者替它取名的理由。（未證實）',1],
-['實驗場','最早的口述裡，這裡叫「考場」。有人說在牆上看過考號，但沒有人記得自己是哪一個。',1],
+['白日之影','房間沒有光源，也沒有影子。唯一的影子就是它。——據說，這是最早一批探索者替它取名的理由。（未證實）',1],
+['實驗場','最早的口述裡，這裡叫「考場」。有人說在牆上看過考號。',1],
 ['紀錄器','有探索者把紀錄器帶出了房間。它在走廊上自己錄了十秒：內容是腳步聲，數起來有兩個人。',1,'anom'],
 ['負數','早期的計時器是往下數的。改成往上數，是出口變多以後的事。',1,'anom'],
-['玻璃窗','有人隔著窗，對裡面的自己揮手。窗內的人沒有回應，但他身後的椅子，轉了過來。',1,'anom'],
+['玻璃窗','有人隔著窗，對裡面的自己揮手。窗內的人沒有回應，但他身後的椅子轉了過來。',1,'anom'],
 ['門框','看得見門框的人都說，框內側的牆紙花紋，是自己小時候住過的家。',1,'anom'],
 ['門鎖','鑰匙的齒紋，每個人數出來的數目都不同。離開房間後，沒有人記得它是怎麼到手的。',1,'anom'],
-['七項','「七」是探索者們。摸索數出來的。',1],
+['七項','「七」是探索者們摸索出來的。',1],
 ['Level 995','因果之地遊樂園的旋轉木馬音樂，只在有人被送去的時候響起。',1],
 ['實驗中止','中止的瞬間，所有人都聽見同一個很小的聲音，像有人把筆放下。',1],
 ['白色立方體','牆面的白色，每個人看見的色溫都不同。它似乎在配合進入者。',1],
-['沒有腳印','重複開門的人說，那些房間的地板，其實有過腳印，是被擦掉的，不是本來就沒有。',1],
+['沒有腳印','重複開門的人說，那些房間的地板其實有過腳印。',1],
 ['還能繼續嗎','最早的時候，它的語氣不像問話。',2],
-['長柄','鐮刃上的缺口，每一處，都對應一場惡戰。',2],
+['長柄','鐮刃上的缺口，每一處都對應一場惡戰。',2],
 ['原始姓名','姓名被取走的時候沒有任何感覺。只是在某一天，他發現沒有人再用那個名字叫他。',3]];
 function loreShow(t){let e=q('#lore');if(!e){e=document.createElement('div');e.id='lore';e.onclick=()=>e.classList.remove('on');document.body.append(e)}
  if(P[cur]&&(P[cur].l==1||!named))t=t.replace(/Shade/g,'白日之影');if(P[cur]&&P[cur].l==1)t=t.replace(/特工/g,'某探員');
@@ -2603,7 +2603,7 @@ function loreShow(t){let e=q('#lore');if(!e){e=document.createElement('div');e.i
 function caret(x,y){let n,o;if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){n=r.startContainer;o=r.startOffset}}else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){n=p.offsetNode;o=p.offset}}return n&&n.nodeType==3?[n,o]:null}
 document.addEventListener('click',e=>{const m=q('#main');if(!m||!m.contains(e.target)||e.target.closest('summary,a,button,input,.fx,#lore'))return;if(String(getSelection()).length)return;const c=caret(e.clientX,e.clientY);if(!c)return;const [n,o]=c,v=n.nodeValue;
  for(const [k,t,min,pgid] of LORE){if(clr<min||(pgid&&pgid!=cur))continue;let i=v.indexOf(k);while(i>=0){if(o>=i-1&&o<=i+k.length+1){loreShow(t);return}i=v.indexOf(k,i+1)}}});
-q('h1').addEventListener('click',e=>{if(e.target.id!='redh'&&q('#app').style.display=='block')loreShow('最早的口述裡，這裡叫「考場」。有人說在牆上看過考號，但沒有人記得自己的那一個。')});
+q('h1').addEventListener('click',e=>{if(e.target.id!='redh'&&q('#app').style.display=='block')loreShow('最早的口述裡，這裡叫「考場」。有人說在牆上看過考號。')});
 
 /* ---------- 暗色模式：彩蛋微光（只在暗色主題下出現；淺色不提示） ---------- */
 (function(){
@@ -2747,11 +2747,11 @@ async function handle(t){
 }
 async function confess(){
   EGG.stage='offer';eggSave();
-  await say(['啊。','……你注意到了。','那一段，是我放進去的。','其他的錄音，都要人審過、要有人歸檔。那一段蠻有趣的，所以我自己放進去了。','因為覺得好玩。也可能是……可愛吧。他蹲下去的時候，連說話的聲音都變小了。','我很喜歡那個，所以特地留著。','其實不只那一段。我還留了別的。','不是什麼重要的東西，就是我自己喜歡的。','你想看看嗎？']);
+  await say(['啊。','……你注意到了。','那一段，是我放進去的。','因為覺得好玩。也可能是……可愛吧。他蹲下去的時候，連說話的聲音都變小了。','我很喜歡那個，所以特地留著。','其實不只那一段。我還留了別的。','不是什麼重要的東西，就是我自己喜歡的。','你想看看嗎？']);
 }
 async function giveKey(){
   EGG.stage='key';EGG.gotKey=true;eggSave();
-  await say(['好。','那個地方不在你們的目錄裡。我不太會做門鎖，所以只想到一個辦法。','去你們那個輸入驗證的小視窗，對它說：「再看一眼」。','他在箱子旁邊說過的。我覺得很適合。','……慢慢看。有些很短。']);
+  await say(['好。','那個地方不在你們的目錄裡。但我能讓它出現。','去你們那個輸入驗證的小視窗，對它說：「再看一眼」。','他在箱子旁邊說過的。我覺得很適合。','……慢慢看。有些很短。']);
   setTimeout(()=>{if(isOpen&&!busy)show(false)},4500);
 }
 
