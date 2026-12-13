@@ -705,6 +705,60 @@ body .grp:not(.priv)>button.lock:not(.cur)::after{display:inline-block;content:a
 body .grp:not(.priv)>button.lock:not(.cur):hover{color:var(--zcol);background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--zcol) 9%,transparent) 0 5px,transparent 5px 10px)}
 body .grp:not(.priv)>button.lock:not(.cur):hover::after{color:var(--zcol);border-color:var(--zcol);opacity:1}
 body .grp:not(.priv)>button.lock:not(.cur) .lock-mark{opacity:.7}
+
+.htl>details>summary .sum-t{font-weight:600;letter-spacing:.02em}
+.htl>details>summary .sum-d{margin-left:.8em;font:400 .76rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.03em;color:var(--mut);white-space:nowrap}
+.htl>details:last-child>summary .sum-d::after{content:"NOW";margin-left:.7em;padding:.05em .5em;font-size:.64rem;font-weight:700;letter-spacing:.16em;border-radius:2px;background:var(--ink);color:var(--card);vertical-align:.08em}
+.htl>details:last-child::before{animation:htlPulse 2.4s ease-out infinite}
+@keyframes htlPulse{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--ink) 40%,transparent)}70%,100%{box-shadow:0 0 0 8px transparent}}
+.htl>details[open]>*:not(summary){animation:htlIn .28s ease-out}
+@keyframes htlIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){.htl>details:last-child::before,.htl>details[open]>*:not(summary){animation:none}}
+@media(max-width:560px){.htl>details>summary .sum-d{flex-basis:100%;margin-left:0;padding-top:.15em;white-space:normal}.htl>details:last-child>summary .sum-d::after{margin-left:.6em}}
+
+/* 歷史階段 v3：去框、編輯風 */
+.htl{padding-left:34px;margin:1em 0 1.2em}
+.htl::before{left:9px;top:46px;bottom:2.4em;width:1px;background:color-mix(in srgb,var(--ink) 35%,transparent);opacity:1}
+.htl>details,.htl>details:hover,.htl>details[open]{border:0;background:transparent;box-shadow:none;padding:0;margin:0 0 6px}
+.htl>details::after{display:none}
+.htl>details::before{left:-30px;top:39px;width:8px;height:8px;border:1.5px solid var(--ink);background:var(--bg,var(--card));box-sizing:content-box}
+.htl>details[open]::before{background:var(--ink);box-shadow:0 0 0 4px color-mix(in srgb,var(--ink) 14%,transparent)}
+.htl>details:last-child::before{left:-30px;width:8px;height:8px;border:1.5px solid var(--ink);background:var(--ink)}
+.htl>details>summary{flex-wrap:wrap;align-items:baseline;padding:.6em 2.2em .6em 0;border:0}
+.htl>details>summary .sum-code,.htl>details[open]>summary .sum-code,.htl>details>summary:hover .sum-code,.htl>details:last-child>summary .sum-code{flex:0 0 100%;margin:0 0 .15em;padding:0;border:0;border-radius:0;background:none;color:var(--mut);font:600 .68rem/1.4 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.22em}
+.htl>details[open]>summary .sum-code{color:var(--ink)}
+.htl>details>summary .sum-t{font-size:1.1rem;font-weight:700;letter-spacing:.02em}
+.htl>details>summary .sum-d{margin-left:.9em}
+.htl>details>summary::after{display:block;right:.4em;top:2.45em;width:.45em;height:.45em;border-color:var(--mut);opacity:1}
+.htl>details[open]>summary::after{border-color:var(--ink)}
+.htl>details>summary:hover .sum-t{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.28em}
+.htl>details>*:not(summary){margin-left:0;padding:0 0 .5em;max-width:62em}
+.htl>details[open]>summary{border-bottom:0}
+@media(max-width:560px){.htl{padding-left:26px}.htl::before{left:6px}.htl>details::before{left:-24px}.htl>details:last-child::before{left:-24px}.htl>details>summary .sum-d{margin-left:0}}
+
+/* 研究資料：折疊卡片 → 紙本檔案＋書籤 */
+#shell[data-zone=doc] #main details:not(.htl>details){--fl:color-mix(in srgb,var(--ink) 20%,var(--line));position:relative;margin:4px 0 16px;padding:0 1em;border:1px solid var(--fl);border-radius:2px;background:var(--sheet,transparent);box-shadow:0 2px 0 -1px var(--sheet,#fff),0 3px 0 -1px var(--fl);transition:transform .2s,box-shadow .25s,border-color .2s}
+#shell[data-zone=doc] #main details:not(.htl>details)::before{content:"";position:absolute;top:-1px;right:-1px;width:15px;height:15px;pointer-events:none;background:linear-gradient(225deg,var(--sheet,#fff) 0 50%,color-mix(in srgb,var(--ink) 13%,var(--sheet,#fff)) 50% 100%);box-shadow:-1px 1px 2px color-mix(in srgb,var(--ink) 12%,transparent);border-radius:0 0 0 2px}
+#shell[data-zone=doc] #main details:not(.htl>details)>summary{display:flex;align-items:center;gap:.9em;margin:0 -1em;padding:0 3.8em 0 1em;min-height:3.1em;border:0;list-style:none;letter-spacing:.02em}
+#shell[data-zone=doc] #main details:not(.htl>details)>summary::-webkit-details-marker{display:none}
+#shell[data-zone=doc] #main details:not(.htl>details)>summary::marker{content:""}
+#shell[data-zone=doc] #main details:not(.htl>details)>summary::before{display:none}
+#shell[data-zone=doc] #main details:not(.htl>details)>summary:has(.sum-code){padding-left:.9em}
+#shell[data-zone=doc] #main details:not(.htl>details)>summary::after{content:"";position:absolute;right:1.9em;top:1.35em;width:.42em;height:.42em;border-right:1.5px solid var(--mut);border-bottom:1.5px solid var(--mut);transform:rotate(45deg);transition:transform .25s,border-color .2s}
+#shell[data-zone=doc] #main details:not(.htl>details)>summary .sum-code{align-self:stretch;display:flex;align-items:center;justify-content:center;min-width:4.7em;margin:-1px 0 -11px -.1em;padding:0 .7em 10px;background:color-mix(in srgb,var(--ink) 14%,var(--sheet,#fff));clip-path:polygon(0 0,100% 0,100% 100%,50% calc(100% - 7px),0 100%);font:600 .74rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.1em;color:color-mix(in srgb,var(--ink) 70%,var(--sheet,#fff));white-space:nowrap;transition:background .2s,color .2s}
+#shell[data-zone=doc] #main details:not(.htl>details)>summary .srcs{margin:0 0 0 auto;padding:.08em .6em;font-size:.68rem;letter-spacing:.14em;border:1px solid var(--fl);border-radius:2px;color:var(--mut);white-space:nowrap;transform:rotate(-1.5deg)}
+@media(hover:hover){#shell[data-zone=doc] #main details:not(.htl>details):not([open]):hover{transform:translateY(-1px);box-shadow:0 2px 0 -1px var(--sheet,#fff),0 3px 0 -1px var(--fl),0 6px 12px color-mix(in srgb,var(--ink) 8%,transparent)}#shell[data-zone=doc] #main details:not(.htl>details)>summary:hover{color:var(--ink)}#shell[data-zone=doc] #main details:not(.htl>details)>summary:hover::after{border-color:var(--ink)}}
+#shell[data-zone=doc] #main details:not(.htl>details)[open]{padding-bottom:1em;border-color:color-mix(in srgb,var(--ink) 45%,var(--line));box-shadow:0 8px 20px -6px color-mix(in srgb,var(--ink) 18%,transparent)}
+#shell[data-zone=doc] #main details:not(.htl>details)[open]>summary{font-weight:600;margin-bottom:1em;border-bottom:1px solid var(--fl)}
+#shell[data-zone=doc] #main details:not(.htl>details)[open]>summary .sum-code{background:var(--ink);color:var(--sheet,#fff)}
+#shell[data-zone=doc] #main details:not(.htl>details)[open]>summary::after{top:1.6em;transform:rotate(-135deg);border-color:var(--ink)}
+#shell[data-zone=doc] #main details:not(.htl>details)[open]>:not(summary){animation:htlIn .28s ease-out}
+@media(prefers-reduced-motion:reduce){#shell[data-zone=doc] #main details:not(.htl>details)[open]>:not(summary){animation:none;transition:none}}
+@media(max-width:560px){#shell[data-zone=doc] #main details:not(.htl>details)>summary{flex-wrap:nowrap;gap:.6em;padding-right:3.2em}#shell[data-zone=doc] #main details:not(.htl>details)>summary .sum-code{min-width:4em;padding:0 .5em 10px}#shell[data-zone=doc] #main details:not(.htl>details)>summary .srcs{flex:none}#shell[data-zone=doc] #main details:not(.htl>details)>summary::after{right:1.6em}}
+/* ===== 實體觀測檔案：附件 A–I 標籤（單色細框，不做書籤）===== */
+#shell[data-zone=doc] #main details[id^=sh-]:not(.htl>details)>summary .sum-code{display:inline-flex;align-items:center;align-self:center;min-width:0;margin:0 .2em 0 0;padding:.14em .65em;border:1px solid color-mix(in srgb,var(--ink) 30%,var(--line));border-radius:3px;clip-path:none;background:transparent;font:600 .74rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.08em;color:color-mix(in srgb,var(--ink) 75%,var(--sheet,#fff));white-space:nowrap;transition:background .2s,color .2s,border-color .2s}
+#shell[data-zone=doc] #main details[id^=sh-]:not(.htl>details)[open]>summary .sum-code{background:var(--ink);border-color:var(--ink);color:var(--sheet,#fff)}
+@media(hover:hover){#shell[data-zone=doc] #main details[id^=sh-]:not(.htl>details)>summary:hover .sum-code{border-color:var(--ink)}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>請稍候。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">略過等待</button></div>
 <div id="app">
@@ -1205,11 +1259,11 @@ hist:{n:'樓層歷史',l:1,h:()=>`<h2>樓層歷史</h2>
 <details><summary>不以實體現身為前提的樓層特徵</summary><p>即使沒有觀測到白日之影直接現身，Level -616 仍反覆呈現幾項可獨立記錄的現象：空間連接不遵循固定平面、房間外觀與用途可能錯置、出口會在條件成立後出現，以及計時、記憶與感官狀態可能異常（見${L('space','空間結構')}、${L('anom','特殊物品與特殊狀態')}）。實體與樓層根基的因果關係仍是研究部的主要假說之一。</p></details>
 <h3>歷史階段</h3>
 <div class="htl">
-<details open><summary><span class="sum-code">階段一</span>最初發現（約 1936 年起）</summary><p>最早期的探索紀錄已無法完整追溯。樓層在建立編號之前，就已出現在流浪者的口述中。早期倖存者的描述共通處：進入封閉的空房間、沒有出口指示、離開後進入規則各異的空間、經常在不知情下被迫參與測試，部分房間極度致命且無法中止。</p><p>它曾被稱為「考場」「白色迷宮」「審判室」。「實驗場」一詞最早見於研究部早期的調查紀錄，因最貼近內部運作而被採用。</p></details>
-<details><summary><span class="sum-code">階段二</span>早期樓層狀態（約 1952–1987 年）</summary><p>當時規則不穩定：倒數歸零卻無事發生；通過的房間重新出現且結構不同；試煉結束後仍被迫留在原地；出口在參與者死亡後才開啟；空房間裡聽見交談聲。死亡人數不詳，早期資料缺乏統一的紀錄標準；詳細紀錄見${L('f1','早期危險評估')}。</p></details>
-<details><summary><span class="sum-code">階段三</span>M.E.G.CN 初期調查（約 1988–2019 年）</summary><p>首批小隊的目標是探明空間結構、分類危險程度、整理規則、尋找穩定出口，並查明是否有智慧實體。多支隊伍失聯，或離開後無法描述房間。早期證詞反覆出現：「房間好像知道我們在做什麼。」當時被歸為高壓下的主觀感受。</p></details>
-<details><summary><span class="sum-code">階段四</span>危險程度變化（前年度起，延續至今年度 8 月）</summary><p>致命機關停止、倒數允許放棄、嚴重傷害前提早中止試煉、需犧牲人員的出口出現其他通過方式。這些變化並非同時發生，也沒有設備可解釋。研究部認為這些變化出自白日之影自身態度的轉變，原因列為機密。</p></details>
-<details><summary><span class="sum-code">階段五</span>現行狀態（今年度 9 月起）</summary><p>現行評估為 Class 1，多數房間不再以致命結果作為完成條件，實驗可在極限處中止（見${L('rules','房間規則')}）；部分房間呈現新的功能配置（見${L('space','空間結構')}），早期實驗的結構也仍有保留。今年度 9 月發生過一次樓層根基受損的事件，詳細經過列為機密（見${L('inc','根基事件')}）。</p></details>
+<details open><summary><span class="sum-code">階段一</span><span class="sum-t">最初發現</span><span class="sum-d">（約 1936 年起）</span></summary><p>最早期的探索紀錄已無法完整追溯。樓層在建立編號之前，就已出現在流浪者的口述中。早期倖存者的描述共通處：進入封閉的空房間、沒有出口指示、離開後進入規則各異的空間、經常在不知情下被迫參與測試，部分房間極度致命且無法中止。</p><p>它曾被稱為「考場」「白色迷宮」「審判室」。「實驗場」一詞最早見於研究部早期的調查紀錄，因最貼近內部運作而被採用。</p></details>
+<details><summary><span class="sum-code">階段二</span><span class="sum-t">早期樓層狀態</span><span class="sum-d">（約 1952–1987 年）</span></summary><p>當時規則不穩定：倒數歸零卻無事發生；通過的房間重新出現且結構不同；試煉結束後仍被迫留在原地；出口在參與者死亡後才開啟；空房間裡聽見交談聲。死亡人數不詳，早期資料缺乏統一的紀錄標準；詳細紀錄見${L('f1','早期危險評估')}。</p></details>
+<details><summary><span class="sum-code">階段三</span><span class="sum-t">M.E.G.CN 初期調查</span><span class="sum-d">（約 1988–2019 年）</span></summary><p>首批小隊的目標是探明空間結構、分類危險程度、整理規則、尋找穩定出口，並查明是否有智慧實體。多支隊伍失聯，或離開後無法描述房間。早期證詞反覆出現：「房間好像知道我們在做什麼。」當時被歸為高壓下的主觀感受。</p></details>
+<details><summary><span class="sum-code">階段四</span><span class="sum-t">危險程度變化</span><span class="sum-d">（前年度起，延續至今年度 8 月）</span></summary><p>致命機關停止、倒數允許放棄、嚴重傷害前提早中止試煉、需犧牲人員的出口出現其他通過方式。這些變化並非同時發生，也沒有設備可解釋。研究部認為這些變化出自白日之影自身態度的轉變，原因列為機密。</p></details>
+<details><summary><span class="sum-code">階段五</span><span class="sum-t">現行狀態</span><span class="sum-d">（今年度 9 月起）</span></summary><p>現行評估為 Class 1，多數房間不再以致命結果作為完成條件，實驗可在極限處中止（見${L('rules','房間規則')}）；部分房間呈現新的功能配置（見${L('space','空間結構')}），早期實驗的結構也仍有保留。今年度 9 月發生過一次樓層根基受損的事件，詳細經過列為機密（見${L('inc','根基事件')}）。</p></details>
 </div>
 `},
 exp:{n:'探索紀錄',l:1,i(){$('#rd').onclick=e=>{e.target.textContent='不要把一個人當成整個樓層的保證。';e.target.classList.add('on')}},h:()=>`<h2>探索紀錄</h2><p class="lgd">探索者回報與回收影像整理。早期（階段一至三）的探索資料過少，且大部分已遺失；以下登錄紀錄自前年度起。</p><div class="card"><b>資料判讀原則</b><ul><li><b>直接觀察</b>：回報、影像或錄音中可辨識的動作、文字與時間。</li><li><b>研究部判讀</b>：由多筆觀察推導的可能機制，除非另有驗證，不視為已確認規則。</li><li><b>未確認</b>：資料缺失、時間碼無法對照，或存在其他合理解釋的部分。</li></ul>本頁保留原始回報的敘述方式；「房間在評估什麼」等解釋均屬暫定判讀，不代表已證實的樓層意圖。</div>
