@@ -789,7 +789,7 @@ html:has(#shell[data-zone=priv]){overscroll-behavior-y:none}
 const $=s=>document.querySelector(s);
 /* 彩蛋狀態：獨立儲存，不影響原本的權限／主題存檔 */
 const EGG_KEY='lv616_egg_v1';
-const EGG_ORD=['01','02','03','04','05','06','07','08','09','P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'];/* 「普通音檔」：官方 01–09 與私人 P-01–P-10；I-06 異常音訊不計 */
+const EGG_ORD=['01','02','03','04','05','06','07','08','09','P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'];/* 「普通音檔」：官方 01–09 與私人 P-01–P-10；I-05 異常音訊不計 */
 const EGG_SECRET='再看一眼';
 let EGG=(()=>{const d={heard:[],trig:false,stage:'',gotKey:false,coll:false,log:[]};try{const v=JSON.parse(localStorage.getItem(EGG_KEY)||'{}');if(v&&typeof v==='object'){for(const k in d)if(k in v&&typeof v[k]===typeof d[k])d[k]=v[k]}}catch(_){}return d})();
 const eggSave=()=>{try{localStorage.setItem(EGG_KEY,JSON.stringify(EGG))}catch(_){}};
@@ -879,7 +879,7 @@ function nxt(k){const i=ROUTE.findIndex(r=>r[0]==k);if(i<0)return '';const a=ROU
 function rel(k){const a=(REL[k]||[]).filter(x=>P[x]&&!(P[x].hid&&!found&&clr<3));return a.length?'<div class="rel"><span>相關頁面</span>'+a.map(x=>{const c=P[x].l>clr;return `<a href="#" class="chip${c?' lc':''}" data-go="${x}">${c?LOCK_ICON:''}${P[x].n}</a>`}).join('')+'</div>':''}
 const KW=[['白日之影','shade'],['Level 995','base'],['TG-P-12','rec','08'],['TG-P-07','rec','06'],['實驗中止','rules'],['中止機制','rules'],['中止協議','rules'],['房間規則','rules'],['空間結構','space'],['樓層歷史','hist'],['探索紀錄','exp'],['模擬體驗','sim'],['契約與人員紀錄','fc'],['訪談紀錄','f2'],['根基事件','inc'],['樓層根基','inc'],['通訊紀錄','rec'],['特殊物品','anom'],['特殊狀態','anom'],['早期危險評估','f1'],['契約','fc']];
 function linkify(){if(!P[cur]||['talk','sim','rec','shade'].includes(cur))return;const root=$('#main'),seen=new Set();root.querySelectorAll('a[data-go]:not(.chip)').forEach(a=>seen.add(a.dataset.go+(a.dataset.rec||'')));const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);for(let i=0;i<ns.length;i++){const n=ns[i],p=n.parentElement;if(!p||p.closest('a,summary,h1,h2,h3,h4,button,.q,[data-k],.stamp,.chip,.tools,.rel,.nm,.keep,.red'))continue;let b=null;for(const [t,k,r] of KW){if(k==cur)continue;const key=k+(r||'');if(seen.has(key))continue;const ix=n.nodeValue.indexOf(t);if(ix>=0&&(!b||ix<b.ix))b={ix,t,k,r,key}}if(!b)continue;seen.add(b.key);const mid=n.splitText(b.ix),after=mid.splitText(b.t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[b.k].l>clr?' lc':'');a.dataset.go=b.k;if(b.r)a.dataset.rec=b.r;if(P[b.k].l>clr)a.title='需要更高權限';a.textContent=b.t;mid.replaceWith(a);ns.splice(i+1,0,after)}}
-function linkIds(){if(!P[cur]||['talk','sim','rec'].includes(cur))return;const root=$('#main');if(!root)return;const SK='a,summary,h1,h2,h3,h4,button,.q,.meta,.chip,.tools,.rel,.nm,.keep,.red,.it,[data-k],.stamp';const RE=/(I-06\/\d\d|REC-(?:██-)?\d\d|PRV-(?:██-)?\d\d|TG-AUD-003|SEC-A0[13]|INT-L-616-04|附錄 [A-E]|EX-\d\d|I-0\d(?!\d)|S-0\d(?!\d)|FD-0\d|U-00\d|通訊紀錄 \d\d)/;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!n.isConnected)return;const p=n.parentElement;if(!p||p.closest(SK))return;let node=n,m;while(node&&(m=RE.exec(node.nodeValue))){const t=m[1],pre=t.slice(0,2);let k,r,j;if(/^REC-/.test(t)){k='rec';r=t.slice(-2)}else if(/^PRV-/.test(t)){k='rec';r='P-'+t.slice(-2)}else if(t==='TG-AUD-003'||t==='SEC-A03'){k='rec';r='P-01'}else if(t==='SEC-A01'){k='rec';r='01'}else if(/^I-06\//.test(t)){k='rec';r=t}else if(t==='附錄 D'||t==='INT-L-616-04'){k='fc';j='fc-appd'}else if(t==='附錄 E'){k='fc';j='fc-appe'}else if(t==='附錄 A'){k='appx';j='apx-a'}else if(t==='附錄 B'){k='appx';j='apx-b'}else if(t.startsWith('EX'))k='exp',j=t.toLowerCase();else if(t.startsWith('I-')||t.startsWith('S-'))k='anom',j=t.toLowerCase();else if(t.startsWith('FD'))k='space',j=t.toLowerCase();else if(t.startsWith('U-'))k='unf',j=t.toLowerCase();else{k='rec';r=t.slice(-2)}const mid=node.splitText(m.index),after=mid.splitText(t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[k].l>clr?' lc':'');a.dataset.go=k;if(r)a.dataset.rec=r;if(j)a.dataset.j=j;if(P[k].l>clr)a.title='需要更高權限';a.textContent=t;mid.replaceWith(a);node=after}})}
+function linkIds(){if(!P[cur]||['talk','sim','rec'].includes(cur))return;const root=$('#main');if(!root)return;const SK='a,summary,h1,h2,h3,h4,button,.q,.meta,.chip,.tools,.rel,.nm,.keep,.red,.it,[data-k],.stamp';const RE=/(I-05\/\d\d|REC-(?:██-)?\d\d|PRV-(?:██-)?\d\d|TG-AUD-003|SEC-A0[13]|INT-L-616-04|附錄 [A-E]|EX-\d\d|I-0\d(?!\d)|S-0\d(?!\d)|FD-0\d|U-00\d|通訊紀錄 \d\d)/;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!n.isConnected)return;const p=n.parentElement;if(!p||p.closest(SK))return;let node=n,m;while(node&&(m=RE.exec(node.nodeValue))){const t=m[1],pre=t.slice(0,2);let k,r,j;if(/^REC-/.test(t)){k='rec';r=t.slice(-2)}else if(/^PRV-/.test(t)){k='rec';r='P-'+t.slice(-2)}else if(t==='TG-AUD-003'||t==='SEC-A03'){k='rec';r='P-01'}else if(t==='SEC-A01'){k='rec';r='01'}else if(/^I-05\//.test(t)){k='rec';r=t}else if(t==='附錄 D'||t==='INT-L-616-04'){k='fc';j='fc-appd'}else if(t==='附錄 E'){k='fc';j='fc-appe'}else if(t==='附錄 A'){k='appx';j='apx-a'}else if(t==='附錄 B'){k='appx';j='apx-b'}else if(t.startsWith('EX'))k='exp',j=t.toLowerCase();else if(t.startsWith('I-')||t.startsWith('S-'))k='anom',j=t.toLowerCase();else if(t.startsWith('FD'))k='space',j=t.toLowerCase();else if(t.startsWith('U-'))k='unf',j=t.toLowerCase();else{k='rec';r=t.slice(-2)}const mid=node.splitText(m.index),after=mid.splitText(t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[k].l>clr?' lc':'');a.dataset.go=k;if(r)a.dataset.rec=r;if(j)a.dataset.j=j;if(P[k].l>clr)a.title='需要更高權限';a.textContent=t;mid.replaceWith(a);node=after}})}
 const dlg=(a,b)=>`<p class="q"><b>${a}</b>：${b}</p>`;
 const P={
 home:{n:'樓層概述',l:1,h:()=>`<h2>實驗場（The Testing Ground）</h2>
@@ -1103,7 +1103,7 @@ shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <div class="xh"><span><b>來源</b>　本檔案索引</span><span><b>類別</b>　檔案索引</span></div>
 <table class="rt hc">
 <thead><tr><th>檔案</th><th>名稱</th><th>相關頁面</th></tr></thead>
-<tr><td class="c">檔案 1</td><td>非公開音訊——人類行為指導紀錄</td><td>${L('rec','I-06 行為矯正錄音','I-06/01')}・${L('rec','通訊紀錄 02','02')}・${L('rec','通訊紀錄 P-02','P-02')}</td></tr>
+<tr><td class="c">檔案 1</td><td>非公開音訊——人類行為指導紀錄</td><td>${L('rec','I-05 行為矯正錄音','I-05/01')}・${L('rec','通訊紀錄 02','02')}・${L('rec','通訊紀錄 P-02','P-02')}</td></tr>
 <tr><td class="c">檔案 2</td><td>Level -616 實驗環境與異常現象紀錄</td><td>${L('space','空間結構')}・${L('rules','房間規則')}・${L('anom','特殊物品與特殊狀態')}・${L('exp','探索紀錄')}</td></tr>
 <tr><td class="c">檔案 3</td><td>特殊事件紀錄——Level -616 根基崩解與實體介入</td><td>${L('inc','根基事件')}・${L('rec','通訊紀錄 08','08')}・${L('sim','模擬體驗')}・${L('hist','樓層歷史')}</td></tr>
 </table></details>
@@ -1312,8 +1312,7 @@ anom:{n:'特殊物品與特殊狀態',l:1,h:()=>`<h2>特殊物品與特殊狀態
 <details id="i-02"><summary>I-02 空白紀錄器</summary>外觀似一般紀錄器，研究部推測可能與白日之影有關，目前尚未確認設置者；只能錄音。探索者離開房間後，部分設備會自動生成不超過十秒的音訊：「他沒有回答。」「這次不一樣。」「還可以繼續。」「已經結束了。」「下一個。」</details>
 <details id="i-03"><summary>I-03 停止的計時器</summary>顯示時間與外界不一致：倒數停止但人可正常活動；歸零後無事發生；顯示持續增加的負數；拆除後仍在原處顯示數字；不同人看見不同的時間。</details>
 <details id="i-04"><summary>I-04 觀測窗口</summary>普通玻璃窗，另一側是獨立的房間，可看見其他隊伍試煉，對方似乎無法察覺觀測者。部分畫面並非即時：窗內隊伍的動作與數小時前回收的影像完全一致。</details>
-<details id="i-05"><summary>I-05 多餘的鑰匙</summary>無法對應任何已知門鎖，不開啟房間內原有的門，但持有期間，所在房間的部分異常會暫時停止活動。</details>
-<details id="i-06"><summary>I-06 行為矯正錄音</summary>一組共七段的音訊檔案，格式不明，無建立日期、錄製設備或持有者資訊，僅以 01 至 07 編號。可正常播放，但無法複製到實驗場以外的儲存設備；部分檔案播放結束後會自行重新排列。內容為一名男性與未知實體的對話，音檔收錄於通訊紀錄「I-06 行為矯正錄音」。</details>
+<details id="i-05"><summary>I-05 行為矯正錄音</summary>一組共七段的音訊檔案，格式不明，無建立日期、錄製設備或持有者資訊，僅以 01 至 07 編號。可正常播放，但無法複製到實驗場以外的儲存設備；部分檔案播放結束後會自行重新排列。內容為一名男性與未知實體的對話，音檔收錄於通訊紀錄「I-05 行為矯正錄音」。</details>
 <h2 style="margin-top:1.6em">特殊狀態</h2>
 <details id="s-01"><summary>S-01 被注視</summary><p class="lgd">感官干涉　觸發：長時間處於具觀察性質的房間，或被未知存在持續注視</p><p><b>症狀</b>：覺得牆上的畫像在注視自己、身後有人移動、物體位置與記憶不同。<b>效果</b>：可能提前察覺異常，也會把正常現象誤判為危險，越來越難分辨真異常與錯覺。<b>解除</b>：離開該房間，並暫停觀察異常物件。</p></details>
 <details id="s-02"><summary>S-02 記憶錯位</summary><p class="lgd">認知干涉　觸發：接觸具記憶重組性質的房間或物品</p><p><b>症狀</b>：把隊友的經歷當成自己的，或記得沒發生過的對話。<b>效果</b>：對錯誤記憶高度確信；多人受影響時記憶會互相矛盾。<b>解除</b>：以外部紀錄、通訊設備或未受影響的隊員確認經歷。</p></details>
@@ -1392,7 +1391,7 @@ unf:{n:'未歸檔資料',l:1,h:()=>`<h2>未歸檔資料</h2><div class="meta"><d
 <details id="u-003"><summary><span class="sum-code">U-003</span>特殊物品</summary><p class="lgd">原始檔案：${L('anom','I-02 空白紀錄器')}／異常狀況：備註欄出現額外文字，數小時後欄位恢復空白</p><p><span class="it">「我也想錄下來。」</span></p></details>
 <details id="u-004"><summary><span class="sum-code">U-004</span>探索紀錄</summary><p class="lgd">原始檔案：${L('home','Level -616')}／${L('exp','探索紀錄')}／異常狀況：文件末尾出現額外文字；已發現兩個版本，最後一句不同</p><p><span class="it">「你們把這些東西放在一起。」<br>「我可以看。」<br>「……為什麼要記錄。」</span></p></details>
 <details id="u-005"><summary><span class="sum-code">U-005</span>內部通訊</summary><p class="lgd">原始檔案：${L('fc','契約與人員紀錄')}／附錄 D：INT-L-616-04／異常狀況：歸檔後多出整段對話，發言者不在研究部名冊</p><p><span class="it">「他仍然是我們的特工。」</span></p></details>
-<details id="u-006"><summary><span class="sum-code">U-006</span>I-06 行為矯正錄音</summary><p class="lgd">原始檔案：${L('rec','I-06 行為矯正錄音','I-06/01')}／異常狀況：第七段結束後，目錄偶爾多出一個未編號的音訊檔</p><p><span class="it">（四秒。一聲短促的咳嗽，之後是很輕的吸氣聲。無法辨識發聲者。）</span></p></details>
+<details id="u-006"><summary><span class="sum-code">U-006</span>I-05 行為矯正錄音</summary><p class="lgd">原始檔案：${L('rec','I-05 行為矯正錄音','I-05/01')}／異常狀況：第七段結束後，目錄偶爾多出一個未編號的音訊檔</p><p><span class="it">（四秒。一聲短促的咳嗽，之後是很輕的吸氣聲。無法辨識發聲者。）</span></p></details>
 <details id="u-007"><summary><span class="sum-code">U-007</span>（標題缺失）</summary><p class="lgd">原始檔案：無法確認／異常狀況：目錄中有此條目，內容無法開啟；每次查閱時列出的位置不同</p><p><span class="it">（空白。）</span></p></details>`},
 rec:{n:'通訊與錄音',l:3,h:()=>recHtml(),i:recInit},
 };
@@ -2194,7 +2193,7 @@ n|01:31　衣料摩擦聲，腳步重新站起。該探員往外走了幾步，�
 a|……好吧，再看一眼。
 n|01:40　很輕的一聲笑。紙箱邊緣傳來幾下細碎的爪子聲，錄音在背景人聲中結束。
 i|這段不屬於哪一類。可是我想放進來，就放進來了。`],
-['I-06/01','關於突然出現','異常音訊紀錄　I-06 行為矯正錄音<br>檔案：I-06-01　時長：02:17<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好　備註：僅能於實驗場內播放，無法複製；部分檔案播放結束後會自行重新排列',`n|00:00　錄音開始。底噪平穩，像空曠房間裡的空調聲。
+['I-05/01','關於突然出現','異常音訊紀錄　I-05 行為矯正錄音<br>檔案：I-05-01　時長：02:17<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好　備註：僅能於實驗場內播放，無法複製；部分檔案播放結束後會自行重新排列',`n|00:00　錄音開始。底噪平穩，像空曠房間裡的空調聲。
 a|首先，不要突然出現在別人背後。
 u|為什麼？
 a|因為會嚇到人啊。
@@ -2212,7 +2211,7 @@ a|很好！就是這樣！
 u|你現在很高興。
 a|因為你學得很快嘛。
 n|02:17　錄音結束。`],
-['I-06/02','關於眼睛','異常音訊紀錄　I-06 行為矯正錄音<br>檔案：I-06-02　時長：03:41<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。電流聲極輕，隨即穩定。
+['I-05/02','關於眼睛','異常音訊紀錄　I-05 行為矯正錄音<br>檔案：I-05-02　時長：03:41<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。電流聲極輕，隨即穩定。
 a|第二件事，不要一直盯著人看。
 u|我在觀察。
 a|我知道，但你已經盯著那個人二十三分鐘了。
@@ -2232,7 +2231,7 @@ a|不要測量。你只要看見對方開始發抖、尖叫、逃跑，就代表
 u|如果他只是不動？
 a|那就更不要用你的方式確認了。
 n|03:41　錄音結束。`],
-['I-06/03','關於聲音','異常音訊紀錄　I-06 行為矯正錄音<br>檔案：I-06-03　時長：04:06<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。底噪比前一段略低。
+['I-05/03','關於聲音','異常音訊紀錄　I-05 行為矯正錄音<br>檔案：I-05-03　時長：04:06<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。底噪比前一段略低。
 a|還有，不要同時從四面八方說話。
 u|這樣比較有效率。
 a|但人類會以為自己腦袋裡有四個人在講話！
@@ -2254,7 +2253,7 @@ a|嘴巴。
 u|我沒有嘴巴。
 a|……還是隨便找個正常的地方發出聲音？
 n|04:06　錄音結束。`],
-['I-06/04','關於實驗','異常音訊紀錄　I-06 行為矯正錄音<br>檔案：I-06-04　時長：05:52<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。遠處有規律的機械運轉聲，約每秒一次。
+['I-05/04','關於實驗','異常音訊紀錄　I-05 行為矯正錄音<br>檔案：I-05-04　時長：05:52<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。遠處有規律的機械運轉聲，約每秒一次。
 u|我想知道人類在恐懼時會發生什麼變化。
 a|你可以觀察，但不要故意把人逼到崩潰。
 u|如果不施加刺激，結果便沒有意義。
@@ -2271,7 +2270,7 @@ n|04:46　約二十秒沒有人說話，機械運轉聲的間隔慢慢拉長。
 u|我想知道他們會怎麼繼續。
 a|那也得讓他們有機會繼續嘛。
 n|05:52　錄音結束。`],
-['I-06/05','關於善意','異常音訊紀錄　I-06 行為矯正錄音<br>檔案：I-06-05　時長：03:28<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。底噪平穩。
+['I-05/05','關於善意','異常音訊紀錄　I-05 行為矯正錄音<br>檔案：I-05-05　時長：03:28<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。底噪平穩。
 u|我按照你的方式，讓三名人類離開了房間。
 a|喔？很棒啊！他們有說什麼嗎？
 u|其中一人哭了。
@@ -2294,7 +2293,7 @@ n|02:59　約十秒內，背景的嗡鳴聲緩緩降低，又慢慢回升。
 u|我會再試一次。
 a|好啊。這次先不要碰他的影子。
 n|03:28　錄音結束。`],
-['I-06/06','關於人類的極限','異常音訊紀錄　I-06 行為矯正錄音<br>檔案：I-06-06　時長：06:13<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。底噪略有起伏。
+['I-05/06','關於人類的極限','異常音訊紀錄　I-05 行為矯正錄音<br>檔案：I-05-06　時長：06:13<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。底噪略有起伏。
 u|我觀察到，人類在精神狀態接近崩潰時，仍然可能繼續行動。
 a|那不代表他們還能承受更多。
 u|他們沒有停止。
@@ -2315,7 +2314,7 @@ a|因為我還有事情要做啊。
 u|你總是這樣說。
 a|就當作個體差異吧。
 n|06:13　錄音結束。`],
-['I-06/07','測驗結果','異常音訊紀錄　I-06 行為矯正錄音<br>檔案：I-06-07　時長：02:54<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。底噪平穩，比前幾段更安靜。
+['I-05/07','測驗結果','異常音訊紀錄　I-05 行為矯正錄音<br>檔案：I-05-07　時長：02:54<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好',`n|00:00　錄音開始。底噪平穩，比前幾段更安靜。
 u|我已經記住了。
 a|記住什麼？
 u|不從牆壁裡突然出現。不從多個方向同時說話。不讓影子自行移動。不能將人類逼至精神崩潰。
@@ -2358,7 +2357,7 @@ a|你不也在說話嗎？
 n|00:47　錄音在此中斷，後續約四分鐘無法還原。`]
 ];
 let tok=0;const sl=ms=>new Promise(r=>setTimeout(r,ms));
-function recHtml(){for(const k in RS)delete RS[k];curP=-1;const privateIds=['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'];let stampIndex=0;const makeStamp=(label,cls='')=>{const angle=((((stampIndex++)*17)%41)-20)*0.2;return `<span class="stamp ${cls}" style="transform:rotate(${angle}deg)">${label}</span>`};const stp=r=>{if(privateIds.includes(r[0]))return '';const t=[makeStamp('正式存檔','s2'),makeStamp('已核閱','s3')];if(/降噪/.test(r[2]))t.push(makeStamp('已降噪','s2'));if(/部分損毀|殘缺/.test(r[2]))t.push(makeStamp('訊號殘缺'));return '<div class="stamps">'+t.join('')+'</div>'};return '<h2>通訊與私人留存紀錄</h2><p class="lgd"><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></p><p class="priv-note">標示「私人留存」者，為該探員個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-10，檔案代號 PRV-██-nn）。</p>'+(()=>{const one=(r,i)=>`<details ${r[0]=='01'?'open':''}><summary>紀錄 ${r[0]}：${r[1]} ${privateIds.includes(r[0])?'<span class="priv-flag">私人留存</span>':''}</summary><div class="lgd" style="color:var(--mut)">${r[2]}</div>${stp(r)}<button data-p="${i}">▶ 播放</button> <button data-f="${i}">展示紀錄</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`;return [['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09']],['私人留存（P 系列・探員個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10']],['時間不明（I-06 行為矯正錄音）',['I-06/01','I-06/02','I-06/03','I-06/04','I-06/05','I-06/06','I-06/07']]].map(([g,ids],gi)=>`<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`).join('')})()}
+function recHtml(){for(const k in RS)delete RS[k];curP=-1;const privateIds=['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'];let stampIndex=0;const makeStamp=(label,cls='')=>{const angle=((((stampIndex++)*17)%41)-20)*0.2;return `<span class="stamp ${cls}" style="transform:rotate(${angle}deg)">${label}</span>`};const stp=r=>{if(privateIds.includes(r[0]))return '';const t=[makeStamp('正式存檔','s2'),makeStamp('已核閱','s3')];if(/降噪/.test(r[2]))t.push(makeStamp('已降噪','s2'));if(/部分損毀|殘缺/.test(r[2]))t.push(makeStamp('訊號殘缺'));return '<div class="stamps">'+t.join('')+'</div>'};return '<h2>通訊與私人留存紀錄</h2><p class="lgd"><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></p><p class="priv-note">標示「私人留存」者，為該探員個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-10，檔案代號 PRV-██-nn）。</p>'+(()=>{const one=(r,i)=>`<details ${r[0]=='01'?'open':''}><summary>紀錄 ${r[0]}：${r[1]} ${privateIds.includes(r[0])?'<span class="priv-flag">私人留存</span>':''}</summary><div class="lgd" style="color:var(--mut)">${r[2]}</div>${stp(r)}<button data-p="${i}">▶ 播放</button> <button data-f="${i}">展示紀錄</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`;return [['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09']],['私人留存（P 系列・探員個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10']],['時間不明（I-05 行為矯正錄音）',['I-05/01','I-05/02','I-05/03','I-05/04','I-05/05','I-05/06','I-05/07']]].map(([g,ids],gi)=>`<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`).join('')})()}
 function line(el,s){const[k,...t]=s.split('|'),x=t.join('|'),d=document.createElement('div');d.className='ln '+(k=='u'?'s':k=='i'?'i it':k=='b'?'a':k);if(k=='a'||k=='s'||k=='u'||k=='b')d.innerHTML='<b>'+(k=='a'?'特工':k=='b'?'男孩':k=='u'?'白日之影':'Shade')+'：</b><span></span>';else d.innerHTML='<span></span>';el.append(d);return d.lastChild}
 const RS={};let curP=-1;
 function lab(){document.querySelectorAll('#main [data-p]').forEach(b=>{const i=+b.dataset.p;b.textContent=curP===i?'❚❚ 暫停':RS[i]?'▶ 繼續':b.closest('.coll')?'▶ 開始':'▶ 播放'})}
@@ -2686,7 +2685,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});})();
 /* ===== 隱藏彩蛋：聽完所有普通音檔 → Shade 搭話 → 私人收藏 =====
    - 以 'rec:ended'（站內逐字稿「播放」自然結束）與原生 <audio> 的 ended 事件作為「完整播放」依據
    - 狀態存於 localStorage：lv616_egg_v1（heard / trig / stage / gotKey / coll / log）
-   - 普通音檔清單見 EGG_ORD；I-06 異常音訊不計入 */
+   - 普通音檔清單見 EGG_ORD；I-05 異常音訊不計入 */
 (function(){
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 let panel,logEl,inp,chip,busy=false,isOpen=false,misses=0,nearN=0;
