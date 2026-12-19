@@ -918,7 +918,7 @@ function linkIds(){if(!P[cur]||['talk','sim','rec'].includes(cur))return;const r
 const dlg=(a,b)=>`<p class="q"><b>${a}</b>：${b}</p>`;
 const P={
 home:{n:'樓層概述',l:1,h:()=>`<h2>實驗場（The Testing Ground）</h2>
-<div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/18</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
+<div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/19</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
 <div class="card"><b>致進入者</b><br>恭喜。如果你正身處本樓層，請不要慌張。據統計，本樓層的生存率逼近100%！</div>
 <p>Level -616，暫稱「實驗場」，是由大量房間、走廊構成的非線性層級。因空間異常，樓層缺乏固定平面圖<sup class="fn">[1]</sup>（見${LJ('space','空間結構','space-topology')}）。</p>
 <h3>樓層簡述</h3>
@@ -998,7 +998,7 @@ rules:{n:'房間規則',l:1,h:()=>`<h2>房間規則</h2>
 <div class="card"><b>實驗中止協議</b>：現行紀錄顯示，部分實驗在探索者的身體或精神狀態瀕臨極限時會停止運作，結構穩定並重新開啟出口。此機制僅會中止部分實驗流程，無法治療傷勢或消除已造成的傷害。現有紀錄未發現 M.E.G.CN 的設置痕跡，亦無法由人員主動啟動；目前僅有部分房間確認具備此機制。請勿將其列入安全保障。切勿為了觸發中止而刻意承受傷害。</div>
 <p><button onclick="go('sim')">進入模擬體驗</button></p>`},
 shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
-<div class="dh"><span>M.E.G.CN　隱密實體檔案</span><span>檔案編號　L-616-E01</span><span>最後更新　20██/12/07</span></div>
+<div class="dh"><span>M.E.G.CN　隱密實體檔案</span><span>檔案編號　L-616-E01</span><span>最後更新　20██/12/19</span></div>
 <table class="rt">
 <tr class="sec"><th colspan="2">一、基本資料</th></tr>
 <tr><th>實體名稱</th><td>白日之影</td></tr>
@@ -2975,11 +2975,11 @@ function openNotebook(){
   R.forEach((row,ri)=>{h+='<div class="nr">';row.forEach(f=>{const rot=(rnd()*5-2.5).toFixed(2),sc=(.94+rnd()*.3).toFixed(2),dx=(rnd()*10-5).toFixed(1),dy=(rnd()*3-1.5).toFixed(1),o=(ri>=5?.9-(ri-5)*.24:.95).toFixed(2),idx=n++;h+='<button type="button" class="nw'+(f?' x':'')+'" aria-label="查看這處字跡的心聲" data-thought="'+idx+'" style="--r:'+rot+'deg;--s:'+sc+';--dx:'+dx+'px;--dy:'+dy+'px;--o:'+o+';--d:'+(idx*.07).toFixed(2)+'s">特工</button>'});h+='</div>'});
   h+='<div class="nr"><button type="button" class="nw part" aria-label="查看未寫完字跡的心聲" data-thought="23" style="--r:-3deg;--s:1;--dx:2px;--dy:0px;--o:.38;--d:'+(n*.07+.1).toFixed(2)+'s">特<i></i></button></div>';
   d.innerHTML='<div class="nb-pg"><button type="button" class="nb-x" aria-label="合上">合上</button><div class="nb-rows">'+h+'</div><p class="nb-thought" aria-live="polite"></p><span class="nb-no">1</span></div>';
-  const thoughtBox=d.querySelector('.nb-thought'),steps={};
+  const thoughtBox=d.querySelector('.nb-thought'),steps={};d._reset=()=>{thoughtBox.textContent='';Object.keys(steps).forEach(k=>delete steps[k])};
   d.querySelectorAll('.nw').forEach(b=>b.addEventListener('click',()=>{const idx=Number(b.dataset.thought),pair=thoughts[idx];steps[idx]=(steps[idx]||0)%pair.length;thoughtBox.textContent=pair[steps[idx]++];}));
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.nb-x'))d.close()});
   document.body.append(d)}
- d.showModal();d.querySelector('.nb-pg').scrollTop=0;
+ if(d._reset)d._reset();d.showModal();d.querySelector('.nb-pg').scrollTop=0;
 }
 </script>
 </body></html>
