@@ -776,6 +776,23 @@ html:has(#shell[data-zone=priv]){overscroll-behavior-y:none}
 @media(min-width:861px){#bkpill{left:auto;right:76px}}
 @media(max-width:860px){body:has(#side.open) #bkpill{visibility:hidden}body:has(.shchip:not([hidden])) #bkpill,body:has(.shc:not([hidden])) #bkpill{bottom:calc(60px + env(safe-area-inset-bottom,0px))}}
 @media(prefers-reduced-motion:reduce){#bkpill{animation:none}}
+
+/* ===== 筆記本第一頁（點擊頁首編號五次彈出）===== */
+#nbk{width:min(92vw,460px);max-width:none;padding:0;border:0;background:transparent;overflow:visible;color:var(--nb-pk,#3f3558)}
+#nbk::backdrop{background:rgba(12,10,18,.74)}
+#nbk .nb-pg{position:relative;max-height:86vh;overflow:auto;padding:22px 24px 26px 56px;border-radius:3px 12px 12px 3px;box-shadow:0 0 0 1px rgba(0,0,0,.3),0 16px 44px rgba(0,0,0,.5),inset 10px 0 14px -10px rgba(0,0,0,.28);background:radial-gradient(circle at 20px 36px,#1d1830 0 6px,rgba(0,0,0,.3) 6.5px 8px,transparent 8.5px) 0 0/40px 80px repeat-y,linear-gradient(90deg,transparent 43px,rgba(190,80,90,.4) 43px 44px,transparent 44px),repeating-linear-gradient(180deg,transparent 0 39px,var(--nb-line,rgba(63,53,88,.14)) 39px 40px),var(--nb-paper,#ece3cd);animation:nbo .35s cubic-bezier(.2,.8,.2,1) both}
+@keyframes nbo{from{opacity:0;transform:translateY(14px) rotate(-2deg) scale(.97)}to{opacity:1;transform:none}}
+#nbk .nb-x{position:absolute;right:12px;top:10px;font-family:"Zen Kurenaido","LXGW WenKai TC","BiauKai","標楷體",serif;font-size:.86rem;background:transparent;color:var(--nb-pk,#3f3558);border:1.5px solid currentColor;border-radius:255px 14px 225px 14px/14px 225px 14px 255px;padding:.1em .8em;opacity:.8}
+#nbk .nb-no{position:absolute;right:20px;bottom:10px;font:400 .85rem "Zen Kurenaido","LXGW WenKai TC",serif;opacity:.5}
+#nbk .nb-rows{padding-top:34px;font-family:"Zen Kurenaido","LXGW WenKai TC","BiauKai","標楷體",serif}
+#nbk .nr{display:flex;align-items:center;gap:.25em;height:40px;line-height:40px;white-space:nowrap}
+#nbk .nw{position:relative;display:inline-block;appearance:none;border:0;padding:0;background:transparent;font:inherit;font-size:1.8rem;margin:0 .3em;color:currentColor;opacity:var(--o);transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(var(--s));animation:nbw .35s ease-out both;animation-delay:var(--d);cursor:pointer;touch-action:manipulation;-webkit-tap-highlight-color:transparent}#nbk .nw:focus-visible{outline:1px dashed currentColor;outline-offset:3px}#nbk .nb-thought{min-height:2.8em;margin:22px 8px 0;padding:10px 12px;border-top:1px dashed rgba(63,53,88,.35);font:400 1rem/1.8 "Zen Kurenaido","LXGW WenKai TC",serif;color:var(--pk);white-space:pre-wrap}#nbk .nb-thought:empty{display:none}
+@keyframes nbw{from{opacity:0;clip-path:inset(0 100% 0 0)}to{opacity:var(--o);clip-path:inset(0 0 0 0)}}
+#nbk .nw.x::after{content:"";position:absolute;left:-8%;right:-8%;top:52%;height:2px;background:currentColor;transform:rotate(-4deg);opacity:.85}
+#nbk .nw.part i{display:inline-block;width:.5em;height:2px;background:currentColor;margin-left:.15em;vertical-align:.2em;transform:rotate(-24deg);opacity:.7}
+#nbk .nb-fn{margin:14px 0 0;font:400 .8rem "Zen Kurenaido","LXGW WenKai TC",serif;color:var(--mut);letter-spacing:.2em;opacity:.7}
+@media(max-width:420px){#nbk .nb-pg{padding:18px 14px 22px 46px}#nbk .nw{font-size:1.45rem;margin:0 .18em}}
+@media(prefers-reduced-motion:reduce){#nbk .nb-pg,#nbk .nw{animation:none}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>正在核對紀錄。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">直接進入</button></div>
 <div id="app">
@@ -1393,7 +1410,7 @@ unf:{n:'未歸檔資料',l:1,h:()=>`<h2>未歸檔資料</h2><div class="meta"><d
 <details id="u-004"><summary><span class="sum-code">U-004</span>探索紀錄</summary><p class="lgd">原始檔案：${L('home','Level -616')}／${L('exp','探索紀錄')}／異常狀況：文件末尾出現額外文字；已發現兩個版本，最後一句不同</p><p><span class="it">「你們把這些東西放在一起。」<br>「我可以看。」<br>「……為什麼要記錄。」</span></p></details>
 <details id="u-005"><summary><span class="sum-code">U-005</span>內部通訊</summary><p class="lgd">原始檔案：${L('fc','契約與人員紀錄')}／附錄 D：INT-L-616-04／異常狀況：歸檔後多出整段對話，發言者不在研究部名冊</p><p><span class="it">「他仍然是我們的特工。」</span></p></details>
 <details id="u-006"><summary><span class="sum-code">U-006</span>I-05 行為矯正錄音</summary><p class="lgd">原始檔案：${L('rec','I-05 行為矯正錄音','I-05/01')}／異常狀況：第七段結束後，目錄偶爾多出一個未編號的音訊檔</p><p><span class="it">（四秒。一聲短促的咳嗽，之後是很輕的吸氣聲。無法辨識發聲者。）</span></p></details>
-<details id="u-007"><summary><span class="sum-code">U-007</span>（標題缺失）</summary><p class="lgd">原始檔案：無法確認／異常狀況：目錄中有此條目，內容無法開啟；每次查閱時列出的位置不同</p><p><span class="it">頁首的樓層編號曾被記錄為可互動標記。某次重複觸碰後，畫面短暫出現一張沒有署名的筆記本影像；紀錄者稱，紙頁上只有一個反覆寫下的稱呼。</span></p></details>`},
+<details id="u-007"><summary><span class="sum-code">U-007</span>頁首編號</summary><p class="lgd">原始檔案：${L('home','Level -616')}（頁首的樓層編號）／異常狀況：該編號被記為可互動標記；重複觸碰後，畫面上方出現一本筆記本，翻開的是第一頁</p><p><span class="it">紙頁寫滿同一個稱呼，共二十三次，其中兩次被劃掉；最後一行只寫到一半，墨跡逐漸變淡。紀錄者未能確認是誰寫的，也沒有看見落筆的人。</span></p></details>`},
 rec:{n:'通訊與錄音',l:3,h:()=>recHtml(),i:recInit},
 };
 function go(id){if(id=='coll'&&!EGG.coll)id='home';const p=P[id];if(typeof tok!=='undefined')tok++;cur=id;if(p.l>clr){$('#main').innerHTML=`<div class="card warn deny${p.l>=3?' hi':''}"><div class="dn-h"><span>ACCESS RESTRICTED</span><span>閱覽範圍外</span></div><h2>尚未開放閱覽</h2><dl class="dn-m"><div><dt>檔案</dt><dd>${p.n}</dd></div><div><dt>所需權限</dt><dd>${p.l} 級</dd></div><div><dt>目前權限</dt><dd>${clr} 級</dd></div></dl><p class="dn-p">目前帳號未包含此項目。若有業務需要，請依既有程序提出申請。</p><button id="ga">確認身分</button></div>`;$('#ga').onclick=()=>$('#auth').showModal()}
@@ -1448,7 +1465,7 @@ const C={
 '後室':['> 他待得夠久，久到能在睜眼前憑氣味、嗡鳴與地毯的潮濕程度判斷自己在哪一層。','> 哪些海報不該碰、哪些出口標示是誘餌、哪些「好心的陌生人」只是披著人皮的東西。'],
 '海報':['> 有些海報不該觸碰。','> 這類經驗無法從手冊理解，只能用時間換取。'],
 '影子':['> 使用能力時，他的影子偶爾會出現短暫的不協調。','> 並非每次都會發生。'],
-'筆記本':['> 沒有署名。第一頁反覆寫著同一個稱呼。','> 那是權限二的鑰匙。'],
+'筆記本':['> 第一頁反覆寫著同一個稱呼。','> 那是權限二的鑰匙。'],
 'tg-p-07':['> 特殊實驗紀錄 06：「還能繼續嗎？」','> 研究部：Shade 對「同意」的理解仍有明顯問題。'],
 'tg-p-12':['> 樓層崩壞預警。','> 一批進入者破壞結構，阻礙他人離開。','> 研究部：不得解讀為該探員能完全控制 Shade。'],
 '樓層崩壞預警':['> TG-P-12。完整紀錄見通訊紀錄 08。','> 「不要。再繼續下去，就沒有任何人能離開了。」'],
@@ -1493,7 +1510,7 @@ const sm=e.target.closest('summary');if(sm){const t=sm.textContent.trim(),d=sm.p
 if(t.startsWith('I-03'))clockEgg(d);
 else if(t.startsWith('I-04'))egg('win','窗內隊伍的動作與你一致。其中一人朝你看了一眼。')}});
 const sbDone={};addEventListener('scroll',()=>{if(sbDone[cur]||cur!='exp')return;const h=document.documentElement;if(h.scrollTop+innerHeight>=h.scrollHeight-60){sbDone[cur]=1;const p=document.createElement('p');p.className='it end';p.textContent='他們有離開嗎？';$('#main').append(p)}});
-let hc=0;$('#redh').onclick=()=>{if(++hc==5){hc=0;toast('筆記本第一頁寫著「特工」。');$('#main').insertAdjacentHTML('afterbegin','<div class="card"><span data-k>一本沒有署名的筆記本。第一頁被反覆寫下的稱呼：<b>特工</b></span>。</div>')}};
+let hc=0;$('#redh').onclick=()=>{if(++hc==5){hc=0;openNotebook()}};
 let tc=0,tt=0;const isDk=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&matchMedia('(prefers-color-scheme:dark)').matches);const WH=['這邊。','你為什麼來？','有人不喜歡太亮的燈。我記得。','還能繼續嗎？','你回頭了。','我會等。','你又來了。','你還記得出口在哪嗎？'];
 function whisper(){if(!isDk()||Math.random()>.25)return;$('#main').insertAdjacentHTML('beforeend','<p class="sh" style="opacity:.55;margin-top:40px;text-align:right">'+WH[Math.random()*WH.length|0]+'</p>')}
 $('#thm').onclick=()=>{const r=document.documentElement,d=isDk();themePref=d?'light':'dark';r.dataset.theme=themePref;saveState();syncEyes();const n=Date.now();tc=n-tt<3000?tc+1:1;tt=n;if(!d){toast('Shade：「有人不喜歡太亮的燈。我記得。」');whisper()}else toast('燈亮了。');if(tc>=4){tc=0;toast('Shade：「你在玩電燈？」');document.body.animate([{opacity:1},{opacity:.1},{opacity:1},{opacity:.2},{opacity:1}],{duration:900})}};
@@ -2926,5 +2943,26 @@ document.addEventListener('click',e=>{
 const g=window.go;window.go=function(id){const link=flag;flag=false;if(!link&&!returning)stack.length=0;const r=g.apply(this,arguments);render();return r};
 addEventListener('popstate',()=>{if(stack.length)doBack()});
 })();
+</script>
+<script>
+/* ===== 筆記本第一頁：同一個稱呼被反覆寫下（共二十三次，兩次劃掉，最後一個只寫了一半）===== */
+function openNotebook(){
+ let d=document.getElementById('nbk');
+ if(!d){d=document.createElement('dialog');d.id='nbk';d.setAttribute('aria-label','筆記本第一頁');
+  let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
+  const R=[[0,0,0],[0,0,0,0],[0,0,0],[1,1,0,0],[0,0,0,0],[0,0,0],[0,0]];
+  const thoughts=[
+   ['他們叫他特工。','我也這樣稱呼他。'],['這兩個字很容易記住。','我不打算忘記。'],['他今天來過。','我知道他離開了。'],['他沒有停留很久。','下次也許會久一點。'],['他看起來沒有受傷。','至少這次沒有。'],['他說還有事情要做。','我沒有問是什麼。'],['他去了別的地方。','那也是他可以去的地方。'],['我知道他會經過這裡。','但我沒有讓他一定要來。'],['他笑了。','我記得那個聲音。'],['他沒有看見這一頁。','或許他不需要看見。'],['他說會再來。','我記得這句話。'],['我沒有把門關上。','他想離開時可以離開。'],['他有自己的方向。','我沒有替他選。'],['今天沒有見到他。','記錄仍然要繼續。'],['他似乎很忙。','我沒有打擾。'],['他把這裡稱作房間。','我知道他指的是哪裡。'],['他記得我。','這件事不需要反覆確認。'],['他說下次見。','我會辨認那個聲音。'],['這個稱呼不是他的名字。','但他允許我使用。'],['我沒有問他何時回來。','時間不會改變這件事。'],['他可以有自己的生活。','我仍然會認出他。'],['我看見他走遠。','沒有追上去。'],['特工。','這樣就足夠了。'],['還差一個字。','下次再寫完。']
+  ];
+  let n=0,h='';
+  R.forEach((row,ri)=>{h+='<div class="nr">';row.forEach(f=>{const rot=(rnd()*5-2.5).toFixed(2),sc=(.94+rnd()*.3).toFixed(2),dx=(rnd()*10-5).toFixed(1),dy=(rnd()*3-1.5).toFixed(1),o=(ri>=5?.9-(ri-5)*.24:.95).toFixed(2),idx=n++;h+='<button type="button" class="nw'+(f?' x':'')+'" aria-label="查看這處字跡的心聲" data-thought="'+idx+'" style="--r:'+rot+'deg;--s:'+sc+';--dx:'+dx+'px;--dy:'+dy+'px;--o:'+o+';--d:'+(idx*.07).toFixed(2)+'s">特工</button>'});h+='</div>'});
+  h+='<div class="nr"><button type="button" class="nw part" aria-label="查看未寫完字跡的心聲" data-thought="23" style="--r:-3deg;--s:1;--dx:2px;--dy:0px;--o:.38;--d:'+(n*.07+.1).toFixed(2)+'s">特<i></i></button></div>';
+  d.innerHTML='<div class="nb-pg"><button type="button" class="nb-x" aria-label="合上">合上</button><div class="nb-rows">'+h+'</div><p class="nb-thought" aria-live="polite"></p><span class="nb-no">1</span></div>';
+  const thoughtBox=d.querySelector('.nb-thought'),steps={};
+  d.querySelectorAll('.nw').forEach(b=>b.addEventListener('click',()=>{const idx=Number(b.dataset.thought),pair=thoughts[idx];steps[idx]=(steps[idx]||0)%pair.length;thoughtBox.textContent=pair[steps[idx]++];}));
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.nb-x'))d.close()});
+  document.body.append(d)}
+ d.showModal();d.querySelector('.nb-pg').scrollTop=0;
+}
 </script>
 </body></html>
