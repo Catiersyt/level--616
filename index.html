@@ -2966,7 +2966,7 @@ addEventListener('popstate',()=>{if(stack.length)doBack()});
 /* ===== 筆記本第一頁：同一個稱呼被反覆寫下（共二十三次，兩次劃掉，最後一個只寫了一半）===== */
 function openNotebook(){
  let d=document.getElementById('nbk');
- if(!d){d=document.createElement('dialog');d.id='nbk';d.setAttribute('aria-label','筆記本第一頁');
+ if(!d){d=document.creat但我eElement('dialog');d.id='nbk';d.setAttribute('aria-label','筆記本第一頁');
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const R=[[0,0,0],[0,0,0,0],[0,0,0],[1,1,0,0],[0,0,0,0],[0,0],[0,0]];
   const thoughts=[
@@ -2975,8 +2975,8 @@ function openNotebook(){
    ['他今天來過。','我知道他離開了。'],
    ['他沒有停留很久。','下次也許會久一點。'],
    ['他看起來沒有受傷。','幸好。'],
-   ['他說還有事情要做。','我沒有問。'],
-   ['他去了別的地方。','他可以去。'],
+   ['他說還有事情要做。','我沒有問是什麼。'],
+   ['他去了別的地方。','他是自由的。'],
    ['我知道他會經過這裡。','沒有要求他一定要來。'],
    ['他笑了。','我記得那個聲音。'],
    ['他沒有看見這一頁。','這樣也好。'],
