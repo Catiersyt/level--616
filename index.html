@@ -811,39 +811,11 @@ html:has(#shell[data-zone=priv]){overscroll-behavior-y:none}
 #auth .au-act{display:flex;gap:.6em;justify-content:flex-end;margin-top:1.1em}
 #auth .au-act button{min-width:5.5em;padding:.5em 1.2em}
 #auth #ok{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
-
-/* 目錄整欄收合（≥861px）：往左收起，主頁面變寬 */
-#navx,#navo{display:none}
-@media(min-width:861px){
-#navx{display:flex;align-items:center;gap:.4em;margin:0 0 8px auto;padding:.2em .7em;font-size:.78rem;line-height:1.6;letter-spacing:.08em;color:var(--mut);background:transparent;border:1px solid var(--line);border-radius:99px;cursor:pointer;box-shadow:none}
-#navx:hover{color:var(--ink);border-color:var(--ink)}
-#shell.nav-off{grid-template-columns:minmax(0,1fr)!important}
-#shell.has-toc.nav-off{grid-template-columns:minmax(0,1fr) 150px!important;gap:24px!important}
-#shell.has-toc.nav-off #toc{display:block;position:sticky;top:10px;max-height:calc(100vh - 20px);overflow:auto;padding:14px 0;line-height:1.5;scrollbar-width:thin}
-#shell.nav-off #toc span{display:block;font-size:.72rem;letter-spacing:.16em;color:var(--mut);margin:0 0 6px;padding-left:.8em}
-#shell.nav-off #toc a{display:block;border-left:2px solid var(--line);color:var(--mut);text-decoration:none}
-#shell.nav-off #toc a:hover{color:var(--acc)}
-#shell.nav-off #toc a.cur{border-left-color:var(--acc);color:var(--ink)}
-#shell.nav-off #toc{font-size:.78rem}
-#shell.nav-off #toc a{padding:.28em .6em}
-#shell.nav-off #main{--px:28px}
-#shell.nav-off #side{display:none}
-#shell.nav-off #main{max-width:none}
-#shell.nav-off .meta{grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr))}
-#shell.nav-off #main p,#shell.nav-off #main li,#shell.nav-off #main blockquote,#shell.nav-off #main .bk,#shell.nav-off #main details{max-width:none}
-body.nav-off #app{max-width:none}
-#navo{position:fixed;left:0;top:132px;z-index:30;padding:.7em .5em .7em .4em;font-size:.8rem;line-height:1.3;letter-spacing:.12em;writing-mode:vertical-rl;color:var(--ink);background:var(--card);border:1px solid var(--line);border-left:0;border-radius:0 10px 10px 0;cursor:pointer;box-shadow:2px 2px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
-body.nav-off #navo{display:block}
-#navo:hover{background:var(--ink);color:var(--bg)}
-#shell.navanim #main{animation:navIn .28s ease}
-}
-@keyframes navIn{from{opacity:.4;transform:translateX(-14px)}to{opacity:1;transform:none}}
-@media(prefers-reduced-motion:reduce){#shell.navanim #main{animation:none}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>正在核對紀錄。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">直接進入</button></div>
 <div id="app">
 <header><h1>Level <b id="redh">-616</b> 實驗場</h1><div><span id="badge"></span> <button id="authbtn">權限認證</button> <button id="thm">明暗</button></div></header>
-<div id="pg"></div><button id="navo" type="button" title="展開目錄" aria-label="展開目錄">› 目錄</button><div id="shell"><aside id="side"><button id="navx" type="button" title="收起目錄，讓頁面更寬" aria-label="收起目錄">‹ 收起</button><button id="mt">☰ 目錄</button><input id="sq" type="search" inputmode="search" autocomplete="off" placeholder="搜尋檔案內容…" aria-label="搜尋檔案內容"><div id="sr"></div><nav id="nav"></nav></aside><main id="main" tabindex="-1" aria-live="polite"></main></div></div>
+<div id="pg"></div><div id="shell"><aside id="side"><button id="mt">☰ 目錄</button><input id="sq" type="search" inputmode="search" autocomplete="off" placeholder="搜尋檔案內容…" aria-label="搜尋檔案內容"><div id="sr"></div><nav id="nav"></nav></aside><main id="main" tabindex="-1" aria-live="polite"></main></div></div>
 <dialog id="auth"><div class="au-h"><span>AUTHENTICATION</span><span>識別碼輸入</span></div><div class="au-b"><h3>M.E.G.CN　存取確認</h3>
 <p class="au-p">請輸入識別碼。系統將依認證結果，調整你可閱覽的範圍。</p><input id="code" autocomplete="off" placeholder="識別碼"><div id="alog"></div>
 <div class="au-act"><button id="cl">關閉</button><button id="ok">驗證</button></div></div></dialog>
@@ -1209,11 +1181,11 @@ sim:{n:'模擬體驗',l:1,h:()=>`<h2>實驗場模擬</h2><p>這是一段以新�
 <div id="room" class="card"></div><div id="ch"></div>`,i:sim},
 talk:{n:'非正式交流',l:1,hid:1,h:()=>`<h2>對 ${named?'Shade':'白日之影'} 說話</h2><p style="color:var(--mut);font-size:.9rem">它認識${clr>=2?'特工':'某位探員'}。對其他進入者，它只做觀察與紀錄。</p><div id="chat"><p class="sh">${named?'Shade':'白日之影'}：你好。這是${clr>=2?'特工':'某位探員'}教我的問候方式。</p></div><p class="sayrow"><input id="say" placeholder="說點什麼，按 Enter 或送出"><button id="sendb">送出</button></p>`,i:talk},
 f1:{n:'早期危險評估',l:2,h:()=>`<h2>早期危險評估</h2>
-<p>整理早期實驗場的致命風險與研究部評估。原始難度為 Class 5，閱覽權限為高級研究人員。</p>
-<div class="card warn"><b>風險摘要</b>　早期實驗場以致死性測試為常態：空間可致永久損傷或死亡，規則未預告，出口亦不保證於任務完成前開啟。現行難度經評估降為 Class 1，不代表下述情形已確認解決。</div>
-<details open><summary>樓層規則的轉變</summary><p>其後規則逐步放寬（原因與一名探員和 Shade 的長期接觸有關，見${L('fc','契約與人員紀錄')}；變化經過見${L('hist','樓層歷史')}階段四）。規則經過多個階段逐步轉變，現行環境仍保留早期結構與未明異常。不能因近期傷亡下降，就推定舊機制已失效。</p></details>
-<details open><summary>已確認的致命風險</summary><p><b>死亡條件不告知</b>：部分房間沒有可辨識的完成條件，倒數可能先於任何說明開始；出口有時在進入者放棄之後才出現。</p><p><b>出口限額</b>：曾有六人探索隊進入某房間，出口僅容一人通過，無其他出口，也無可破壞的牆面；倒數結束後房間縮小，最終只有一人離開。</p><p><b>環境致死</b>：72 小時倒數的房間，時間歸零後氧氣迅速下降，所有進入者均未能離開（現行同類房間見 EX-08，結果不同，不可援引為安全依據）。</p><p><b>強行破壞無效</b>：炸藥與槍械均未能解除異常；被破壞的空間或立即恢復，或轉移為另一種結構。</p><p><b>靈魂層面傷害</b>：有報告指靈魂受到直接拉扯或撕裂，肉體完整，但與靈魂的連結異常。一般醫療檢查無法判定。</p><p><b>累積傷害</b>：失敗不一定立即死亡，但後續房間的難度會增加。</p><p><b>連續與失聯</b>：有人被迫連續參與多次實驗；也有小隊失聯，只在其他樓層找到遺物。</p></details>
-<div class="card warn"><b>評估</b>　早期行為顯示，白日之影似乎不懂生命與死亡的意義。這項判準造成大量傷亡。它對人類的興趣包含情緒、選擇與社會關係，但其做法完全不符合人類的實驗倫理。<br>在可替代的證據出現前，應按早期危險等級假設舊機制仍可能啟動。</div>`},
+<p>早期實驗場風險彙整。原始難度：Class 5。閱覽權限：高級研究人員。</p>
+<div class="card warn"><b>現行評級</b>　Class 1。此為近期探索結果的評級，不構成對早期紀錄的撤銷。</div>
+<details open><summary>樓層規則的轉變</summary><p>規則其後逐步放寬，與一名探員和 Shade 的長期接觸有關（見${L('fc','契約與人員紀錄')}；變化經過見${L('hist','樓層歷史')}階段四）。現行環境仍保留早期結構；舊機制是否完全失效，尚無結論。</p></details>
+<details open><summary>早期事件紀錄</summary><p><b>完成條件</b>：部分房間未提供可辨識條件；倒數先於說明開始。出口出現時間不固定。</p><p><b>出口容量</b>：六人隊伍；出口容量一人；未發現第二出口或可破壞牆面。倒數結束後房間縮小，紀錄僅確認一人離開。</p><p><b>環境變化</b>：72 小時倒數；歸零後氧氣下降；全隊未離開。現行同類房間見 EX-08，結果不同。</p><p><b>破壞測試</b>：炸藥、槍械均未解除異常。受損結構恢復，或轉換為另一種結構。</p><p><b>身心反應</b>：有肉體完整、但靈魂連結異常的報告；一般醫療檢查未能判定。</p><p><b>累積效應</b>：部分失敗案例的後續房間難度增加。</p><p><b>失聯</b>：有小隊未返回；僅於其他樓層尋獲遺物。</p></details>
+<div class="card warn"><b>研究部判斷</b>　早期紀錄顯示，白日之影未能辨識部分人類傷害的後果。其研究動機涉及情緒、選擇與社會關係；執行方式不符合人類實驗倫理。現階段仍以舊機制可能重啟為前提制定措施。</div>`},
 f2:{n:'研究訪談',l:2,h:()=>`<h2>訪談紀錄</h2><div class="meta"><div><i>文件編號</i>TG-INT-01</div><div><i>地點</i>M.E.G.CN 臨時研究站（補問於臨時醫療站）</div><div><i>目的</i>確認歷史狀態與實體關係</div><div><i>訪談日期</i>20██/09/21、20██/09/28（補問；今年度・序 14、15）　共兩次</div><div><i>訪談人員</i>研究部 ██████（兩名）</div><div><i>文件狀態</i>逐字轉寫・部分刪減</div></div>
 <div class="stamps"><span class="stamp">機密</span><span class="stamp s2">研究部存檔</span><span class="stamp s3">部分刪減</span><span class="stamp s2">已核對轉寫</span></div>
 <details open><summary>第一次進入 <span class="stamp in s2">轉寫完成</span></summary>${dlg('研究員','你第一次進來的時候，這裡就長這樣嗎？')}${dlg('特工','沒有。一開始那間房是差不多，讓人覺得像還沒裝潢完；可門一打開，就完全不是那回事了。')}${dlg('特工','限時、二選一、合作、逃生什麼都有。像走十分鐘回頭還站在原地，那還算客氣的了。')}</details>
@@ -1455,7 +1427,7 @@ unf:{n:'未歸檔資料',l:1,h:()=>`<h2>未歸檔資料</h2><div class="meta"><d
 <details id="u-004"><summary><span class="sum-code">U-004</span>探索紀錄</summary><p class="lgd">原始檔案：${L('home','Level -616')}／${L('exp','探索紀錄')}／異常狀況：文件末尾出現額外文字；已發現兩個版本，最後一句不同</p><p><span class="it">「你們把這些東西放在一起。」<br>「我可以看。」<br>「……為什麼要記錄。」</span></p></details>
 <details id="u-005"><summary><span class="sum-code">U-005</span>內部通訊</summary><p class="lgd">原始檔案：${L('fc','契約與人員紀錄')}／附錄 D：INT-L-616-04／異常狀況：歸檔後多出整段對話，發言者不在研究部名冊</p><p><span class="it">「他仍然是我們的特工。」</span></p></details>
 <details id="u-006"><summary><span class="sum-code">U-006</span>I-05 行為矯正錄音</summary><p class="lgd">原始檔案：${L('rec','I-05 行為矯正錄音','I-05/01')}／異常狀況：第七段結束後，目錄偶爾多出一個未編號的音訊檔</p><p><span class="it">（四秒。一聲短促的咳嗽，之後是很輕的吸氣聲。無法辨識發聲者。）</span></p></details>
-<details id="u-007"><summary><span class="sum-code">U-007</span>頁首編號</summary><p class="lgd">原始檔案：${L('home','Level -616')}（頁首的樓層編號）／異常狀況：該編號被記為可互動標記；重複觸碰後，畫面上方出現一本筆記本，翻開的是第一頁</p><p><span class="it">紙頁寫滿同一個稱呼，共二十三次，其中兩次被劃掉；最後一行只寫到一半，墨跡逐漸變淡。</span></p></details>`},
+<details id="u-007"><summary><span class="sum-code">U-007</span>頁首編號</summary><p class="lgd">原始檔案：${L('home','Level -616')}（頁首的樓層編號）／異常狀況：該編號被記為可互動標記；重複觸碰後，畫面上方出現一本筆記本，翻開的是第一頁</p><p><span class="it">紙頁寫滿同一個稱呼，共二十四次，其中兩次被劃掉；最後一行只寫到一半，墨跡逐漸變淡。</span></p></details>`},
 rec:{n:'通訊與錄音',l:3,h:()=>recHtml(),i:recInit},
 };
 function go(id){if(id=='coll'&&!EGG.coll)id='home';const p=P[id];if(typeof tok!=='undefined')tok++;cur=id;if(p.l>clr){$('#main').innerHTML=`<div class="card warn deny${p.l>=3?' hi':''}"><div class="dn-h"><span>ACCESS RESTRICTED</span><span>閱覽範圍外</span></div><h2>尚未開放閱覽</h2><dl class="dn-m"><div><dt>檔案</dt><dd>${p.n}</dd></div><div><dt>所需權限</dt><dd>${p.l} 級</dd></div><div><dt>目前權限</dt><dd>${clr} 級</dd></div></dl><p class="dn-p">目前帳號未包含此項目。若有業務需要，請依既有程序提出申請。</p><button id="ga">確認身分</button>${p.l==2?`<div class="dn-n"><b>【權限管理附註】</b><p>部分舊式認證系統仍保留以代號作為識別依據的機制。<br>該機制不接受個人姓名、編號或所屬部門名稱。<br>備註：此項設定不適用於一般人員帳號。</p></div>`:p.l==3?`<div class="dn-n"><b>【權限管理附註】</b><p>認證紀錄顯示，三級閱覽的認證詞曾在歸檔後被人為改設，並非系統配發。更動者不明，推測為一名前線探員；新設的詞彙是對實體的暱稱。組織內部仍沿用『白日之影』作為正式稱呼。</p></div>`:''}</div>`;$('#ga').onclick=()=>$('#auth').showModal()}
@@ -1543,7 +1515,7 @@ if(eggNorm(v)===EGG_SECRET&&EGG.gotKey){if(EGG.coll)return type(['> 門已經開
 const L=v=='特工'?2:u=='shade'?3:0;
 if(!L)return type(['> 代碼無效。','> 有人注視著這次嘗試。']);
 if(L<=clr)return type(['> 已具有同等或更高權限。']);
-clr=L;if(L==3)named=true;saveState();await type(['> 比對完成。','> 權限提升至 '+L+' 級。','> 歡迎，探員。']);setTimeout(()=>{$('#auth').close();go(cur)},700)};
+clr=L;if(L==3)named=true;saveState();await type(['> 認證成功。','> 權限變更：L'+L+'.','> 目錄已更新。']);setTimeout(()=>{$('#auth').close();go(cur)},700)};
 $('#code').addEventListener('keydown',e=>e.key=='Enter'&&$('#ok').click());
 document.addEventListener('click',e=>{const a=e.target.closest('a[data-go],a[data-j]');if(!a)return;e.preventDefault();if(a.dataset.go){go(a.dataset.go);const r=a.dataset.rec;const jj=a.dataset.j||((a.textContent.trim().match(/^(EX-\d\d|I-0\d|S-0\d|FD-0\d|U-00\d)$/)||[])[1]||'').toLowerCase();if(jj&&!r)setTimeout(()=>{const t=document.getElementById(jj);if(t){let n=t;while(n&&n.id!='main'){if(n.tagName=='DETAILS')n.open=true;n=n.parentElement}t.scrollIntoView({behavior:'smooth',block:'start'})}},150);if(r&&P[a.dataset.go].l<=clr)setTimeout(()=>{const d=[...document.querySelectorAll('#main details')].find(x=>x.querySelector('summary')&&x.querySelector('summary').textContent.trim().startsWith('紀錄 '+r));if(d){let n=d;while(n&&n.id!='main'){if(n.tagName=='DETAILS')n.open=true;n=n.parentElement}d.scrollIntoView({behavior:'smooth',block:'start'})}},150)}else{const t=document.getElementById(a.dataset.j);if(t){let n=t;while(n&&n.id!='main'){if(n.tagName=='DETAILS')n.open=true;n=n.parentElement}t.scrollIntoView({behavior:'smooth',block:'start'})}}});
 function egg(id,msg){toast(msg)}
@@ -2079,11 +2051,11 @@ a|希望如此。
 n|03:40　特工低咳數聲。錄音在此中斷。
 o|研究部：該探員仍保有拒絕權，但白日之影對「同意」的理解和人類仍有明顯差距。
 o|該探員的呼吸聲與語速在 02:44 前後有明顯改變，推測他是在這時才恢復到能夠正常說話的狀態。`],
-['08','TG-P-12 樓層結構崩解事件通訊紀錄','M.E.G.CN 通訊紀錄　完整<br>檔案：REC-██-08（TG-P-12）　錄製：20██/09/12　時間不明　時長：07:54<br>來源：探員隨身無線電（開放頻道，總部同步收錄）　訊號：弱，受空間扭曲影響',`n|00:00　空間重疊的低鳴聲壓過無線電底噪，其間夾著混凝土被緩慢拉扯的悶響，反覆錯位。
+['08','TG-P-12 樓層結構崩解事件通訊紀錄','M.E.G.CN 通訊紀錄　完整<br>檔案：REC-██-08（TG-P-12）　錄製：20██/09/12　時間不明　時長：07:54<br>來源：探員隨身無線電（開放頻道，總部同步收錄）　訊號：弱，受空間扭曲影響',`n|00:00　背景低頻持續；波形多次重疊。無線電底噪未能分離。
 a|【開放頻道】這裡是特工，我現在位於異常區域，空間結構正在崩壞，請求支援，收到請回答，OVER。
 n|00:19　無線電無回應，只有雜訊，約4秒。
 a|……收不到嗎？算了，我繼續記錄。OVER。
-n|00:31　空間低鳴聲變大。
+n|00:31　低頻訊號振幅上升。
 a|喂，Shade！
 s|你好，特工。
 a|這次是怎麼回事？
@@ -2114,16 +2086,16 @@ o|進入者：那是你們的問題！
 a|不是喔。這裡的空間已經開始崩壞了。你們再繼續破壞下去，連出口都會一起消失。
 o|進入者：我們不相信你。
 a|好吧，那我換個方式問。你們願不願意先停手，跟我一起離開？
-n|03:02　對話中斷約8秒，通風口的送風聲低低地響著。
+n|03:02　對話中斷 8 秒。未辨識到其他語音。
 a|我不打算在這裡殺任何人。你們現在停下來，還有機會離開。
 o|進入者：我們不需要你幫忙。
 a|哎呀，這可真難辦。
-n|03:30　肢體碰撞聲持續約20秒，夾雜〔無法辨識〕的喊叫。
-n|03:51　數個腳步聲與呼喊聲同時消失。遠處隱約傳來旋轉木馬般的音樂與人群嬉鬧聲，與樓層其他聲音格格不入，收音端出現爆音。
+n|03:30　碰撞聲持續約 20 秒；另有語音，無法辨識。
+n|03:51　多組腳步聲及語音同時中斷。背景新增音樂與人群聲；收音端爆音。
 o|此段與 Level 995 的傳送紀錄一致（見根基事件）。
-n|04:05　肢體碰撞聲再度響起，夾雜金屬摩擦聲與腳步拖行聲，時斷時續，持續約一分鐘。
+n|04:05　碰撞聲再次出現，間有金屬摩擦與拖行聲；持續約一分鐘。
 n|05:05　最後一輪碰撞聲，約10多秒，隨後一聲悶響。
-n|05:19　所有房間同時停止運作。機械聲、低鳴聲與遠處的呼喊一併斷掉，只剩該探員急促而吃力的喘息。
+n|05:19　房間設備同時停止。機械聲、低頻及遠處語音中斷；僅保留該探員呼吸聲。
 s|還能繼續嗎？你受傷了。我可以修好。
 a|先……不用。
 s|他們傷害了你。我可以讓他們消失。
@@ -2132,8 +2104,8 @@ s|為什麼？
 a|因為……已經結束了。
 s|但他們做了不好的事。
 a|我知道。但再這樣下去，就沒有任何人能離開了。
-n|06:48　牆壁深處傳來沉重的摩擦聲，像整座建築正在重新咬合。一連串門板闔上的悶響由近至遠，遠處的呼喊被拉長、扭曲，最後驟然中斷。
-n|07:51　無線電重新接通，只有雜訊，約3秒。錄音結束。
+n|06:48　出現持續摩擦聲；多組門扇依序閉合。遠處語音頻率偏移，隨後中斷。
+n|07:51　無線電訊號恢復；僅收錄雜訊 3 秒。錄音結束。
 o|該探員在 00:19 向總部發出的求援沒有收到任何回應；總部端錄音中亦未出現回覆。推測在此區域無線電只能單向發送。
 o|研究部：不得解讀為該探員能完全控制 Shade。\no|補充：傳送的對象與去向見根基事件。事件後樓層逐步恢復可通行狀態，但恢復過程沒有完整紀錄。
 i|三個人一起講話那段，我一句一句拆開聽了。有一句，到現在還是沒聽懂。`],
@@ -2174,6 +2146,7 @@ s|你的再次回來。對我很重要。
 n|02:33　約15秒只有紙張與衣料的細響，沒有人說話。
 n|02:48　紙張被合起，椅腳在地面上挪動了一下。
 a|……好吧。這個先不記了。
+i|他沒有接話。我原本想把那句刪掉。後來沒有。
 n|03:28　錄音停止。`],
 ['07','聲音模仿能力觀察紀錄','特工聯絡對講機　日常交流<br>檔案：REC-██-07　錄製：20██/02/11 16:20　時長：01:52<br>來源：探員聯絡對講機　訊號：良好',`n|00:00　開機提示音響起，背景有細微的電流聲。
 a|欸，Shade。你會模仿聲音嗎？
@@ -2990,29 +2963,46 @@ addEventListener('popstate',()=>{if(stack.length)doBack()});
 })();
 </script>
 <script>
-/* ===== 筆記本第一頁：同一個稱呼被反覆寫下（共二十三次，兩次劃掉，最後一個只寫了一半）===== */
+/* ===== 筆記本第一頁：同一個稱呼被反覆寫下（共二十四次，兩次劃掉，最後一個只寫了一半）===== */
 function openNotebook(){
  let d=document.getElementById('nbk');
  if(!d){d=document.createElement('dialog');d.id='nbk';d.setAttribute('aria-label','筆記本第一頁');
   let seed=7;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;
   const R=[[0,0,0],[0,0,0,0],[0,0,0],[1,1,0,0],[0,0,0,0],[0,0,0],[0,0]];
   const thoughts=[
-   ['他們叫他特工。','我也這樣稱呼他。'],['這兩個字很容易記住。','我不打算忘記。'],['他今天來過。','我知道他離開了。'],['他沒有停留很久。','下次也許會久一點。'],['他看起來沒有受傷。','至少這次沒有。'],['他說還有事情要做。','我沒有問是什麼。'],['他去了別的地方。','他是自由的。'],['我知道他會經過這裡。','但我沒有讓他一定要來。'],['他笑了。','我記得那個聲音。'],['他沒有看見這一頁。','或許他不需要看見。'],['他說會再來。','我記得這句話。'],['我沒有把門關上。','他想離開時可以離開。'],['他有自己的方向。','我沒有替他決定。'],['今天沒有見到他。','記錄仍然要繼續。'],['他似乎很忙。','我沒有打擾。'],['他把這裡稱作房間。','我知道他指的是哪裡。'],['他記得我。','這件事不需要反覆確認。'],['他說下次見。','我會辨認那個聲音。'],['這個稱呼不是他的名字。','但他允許我使用。'],['我沒有問他何時回來。','時間不會改變這件事。'],['他可以有自己的生活。','我仍然會認出他。'],['我看見他走遠。','沒有追上去。'],['特工。','這樣就足夠了。'],['還差一個字。','下次再寫完。']
+   ['他們叫他特工。','我也這樣稱呼他。'],
+   ['這兩個字很容易記住。','我不打算忘記。'],
+   ['他今天來過。','我知道他離開了。'],
+   ['他沒有停留很久。','下次也許會久一點。'],
+   ['他看起來沒有受傷。','幸好。'],
+   ['他說還有事情要做。','我沒有問是什麼。'],
+   ['他去了別的地方。','他是自由的。'],
+   ['我知道他會經過這裡。','沒有要求他一定要來。'],
+   ['他笑了。','我記得那個聲音。'],
+   ['他沒有看見這一頁。','這樣也好。'],
+   ['他說會再來。','我記得。'],
+   ['我沒有把門關上。','他想走時可以走。'],
+   ['他有自己的方向。','我沒有替他決定。'],
+   ['今天沒有見到他。','記錄日期：＿＿。'],
+   ['他似乎很忙。','我沒有打擾。'],
+   ['今天要不要……','他醒了，算了。'],
+   ['他記得我。','這件事不必確認。'],
+   ['他說下次見。','我會辨認那個聲音。'],
+   ['特工。','這樣就足夠了。'],
+   ['我又寫了一次。','這兩個字我已經寫得很熟了。'],
+   ['我沒有問他何時回來。','時間不會改變這件事。'],
+   ['他可以有自己的生活。','我不該——'],
+   ['我看見他走遠。','沒有追上去。']
   ];
   let n=0,h='';
-  R.forEach((row,ri)=>{h+='<div class="nr">';row.forEach(f=>{const rot=(rnd()*5-2.5).toFixed(2),sc=(.94+rnd()*.3).toFixed(2),dx=(rnd()*10-5).toFixed(1),dy=(rnd()*3-1.5).toFixed(1),o=(ri>=5?.9-(ri-5)*.24:.95).toFixed(2),idx=n++;h+='<button type="button" class="nw'+(f?' x':'')+'" aria-label="查看這處字跡的心聲" data-thought="'+idx+'" style="--r:'+rot+'deg;--s:'+sc+';--dx:'+dx+'px;--dy:'+dy+'px;--o:'+o+';--d:'+(idx*.07).toFixed(2)+'s">特工</button>'});h+='</div>'});
-  h+='<div class="nr"><button type="button" class="nw part" aria-label="查看未寫完字跡的心聲" data-thought="23" style="--r:-3deg;--s:1;--dx:2px;--dy:0px;--o:.38;--d:'+(n*.07+.1).toFixed(2)+'s">特<i></i></button></div>';
+  R.forEach((row,ri)=>{h+='<div class="nr">';row.forEach(f=>{const idx=n++,rot=(rnd()*5-2.5).toFixed(2),sc=(.94+rnd()*.3).toFixed(2),dx=(rnd()*10-5).toFixed(1),dy=(rnd()*3-1.5).toFixed(1),o=(.96-idx*.024).toFixed(2);h+='<button type="button" class="nw'+(f?' x':'')+'" aria-label="查看這處字跡的心聲" data-thought="'+idx+'" style="--r:'+rot+'deg;--s:'+sc+';--dx:'+dx+'px;--dy:'+dy+'px;--o:'+o+';--d:'+(idx*.07).toFixed(2)+'s">特工</button>'});h+='</div>'});
+  h+='<div class="nr"><button type="button" class="nw part" aria-label="查看未寫完字跡的心聲" data-thought="partial" style="--r:-3deg;--s:1;--dx:2px;--dy:0px;--o:.38;--d:'+(n*.07+.1).toFixed(2)+'s">特<i></i></button></div>';
   d.innerHTML='<div class="nb-pg"><button type="button" class="nb-x" aria-label="合上">合上</button><div class="nb-rows">'+h+'</div><p class="nb-thought" aria-live="polite"></p><span class="nb-no">1</span></div>';
   const thoughtBox=d.querySelector('.nb-thought'),steps={};d._reset=()=>{thoughtBox.textContent='';Object.keys(steps).forEach(k=>delete steps[k])};
-  d.querySelectorAll('.nw').forEach(b=>b.addEventListener('click',()=>{const idx=Number(b.dataset.thought),pair=thoughts[idx];steps[idx]=(steps[idx]||0)%pair.length;thoughtBox.textContent=pair[steps[idx]++];}));
+  d.querySelectorAll('.nw').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.thought==='partial'){thoughtBox.textContent='特……';return;}const idx=Number(b.dataset.thought),pair=thoughts[idx];steps[idx]=(steps[idx]||0)%pair.length;thoughtBox.textContent=pair[steps[idx]++];}));
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.nb-x'))d.close()});
   document.body.append(d)}
  if(d._reset)d._reset();d.showModal();d.querySelector('.nb-pg').scrollTop=0;
 }
 </script>
-<script>(function(){var K='lv616_navoff',sh=document.getElementById('shell'),b=document.body;
-function set(v,an){sh.classList.toggle('nav-off',v);b.classList.toggle('nav-off',v);if(an){sh.classList.remove('navanim');void sh.offsetWidth;sh.classList.add('navanim')}document.getElementById('navx').setAttribute('aria-expanded',!v);try{localStorage.setItem(K,v?'1':'0')}catch(e){}}
-document.getElementById('navx').onclick=function(){set(true,1);document.getElementById('navo').focus()};
-document.getElementById('navo').onclick=function(){set(false,1);document.getElementById('navx').focus()};
-var v=0;try{v=localStorage.getItem(K)==='1'}catch(e){}set(v,0);})();</script>
 </body></html>
