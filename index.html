@@ -2,7 +2,7 @@
 <!-- 整理中。拿了 M.E.G.CN 與某探員的東西。還沒還。排得不整齊，請不要翻。 -->
 <html lang="zh-Hant"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Level -616 實驗場 · M.E.G.CN</title>
+<title>Level -616 盲區 · M.E.G.CN</title>
 <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@400;700&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kurenaido&display=swap" rel="stylesheet">
@@ -814,7 +814,7 @@ html:has(#shell[data-zone=priv]){overscroll-behavior-y:none}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>正在核對紀錄。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">直接進入</button></div>
 <div id="app">
-<header><h1>Level <b id="redh">-616</b> 實驗場</h1><div><span id="badge"></span> <button id="authbtn">權限認證</button> <button id="thm">明暗</button></div></header>
+<header><h1>Level <b id="redh">-616</b> 盲區</h1><div><span id="badge"></span> <button id="authbtn">權限認證</button> <button id="thm">明暗</button></div></header>
 <div id="pg"></div><div id="shell"><aside id="side"><button id="mt">☰ 目錄</button><input id="sq" type="search" inputmode="search" autocomplete="off" placeholder="搜尋檔案內容…" aria-label="搜尋檔案內容"><div id="sr"></div><nav id="nav"></nav></aside><main id="main" tabindex="-1" aria-live="polite"></main></div></div>
 <dialog id="auth"><div class="au-h"><span>AUTHENTICATION</span><span>識別碼輸入</span></div><div class="au-b"><h3>M.E.G.CN　存取確認</h3>
 <p class="au-p">請輸入識別碼。系統將依認證結果，調整你可閱覽的範圍。</p><input id="code" autocomplete="off" placeholder="識別碼"><div id="alog"></div>
@@ -917,13 +917,13 @@ function linkify(){if(!P[cur]||['talk','sim','rec','shade'].includes(cur))return
 function linkIds(){if(!P[cur]||['talk','sim','rec'].includes(cur))return;const root=$('#main');if(!root)return;const SK='a,summary,h1,h2,h3,h4,button,.q,.meta,.chip,.tools,.rel,.nm,.keep,.red,.it,[data-k],.stamp';const RE=/(I-05\/\d\d|REC-(?:██-)?\d\d|PRV-(?:██-)?\d\d|TG-AUD-003|SEC-A0[13]|INT-L-616-04|附錄 [A-E]|EX-\d\d|I-0\d(?!\d)|S-0\d(?!\d)|FD-0\d|U-00\d|通訊紀錄 \d\d)/;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!n.isConnected)return;const p=n.parentElement;if(!p||p.closest(SK))return;let node=n,m;while(node&&(m=RE.exec(node.nodeValue))){const t=m[1],pre=t.slice(0,2);let k,r,j;if(/^REC-/.test(t)){k='rec';r=t.slice(-2)}else if(/^PRV-/.test(t)){k='rec';r='P-'+t.slice(-2)}else if(t==='TG-AUD-003'||t==='SEC-A03'){k='rec';r='P-01'}else if(t==='SEC-A01'){k='rec';r='01'}else if(/^I-05\//.test(t)){k='rec';r=t}else if(t==='附錄 D'||t==='INT-L-616-04'){k='fc';j='fc-appd'}else if(t==='附錄 E'){k='fc';j='fc-appe'}else if(t==='附錄 A'){k='appx';j='apx-a'}else if(t==='附錄 B'){k='appx';j='apx-b'}else if(t.startsWith('EX'))k='exp',j=t.toLowerCase();else if(t.startsWith('I-')||t.startsWith('S-'))k='anom',j=t.toLowerCase();else if(t.startsWith('FD'))k='space',j=t.toLowerCase();else if(t.startsWith('U-'))k='unf',j=t.toLowerCase();else{k='rec';r=t.slice(-2)}const mid=node.splitText(m.index),after=mid.splitText(t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[k].l>clr?' lc':'');a.dataset.go=k;if(r)a.dataset.rec=r;if(j)a.dataset.j=j;if(P[k].l>clr)a.title='需要更高權限';a.textContent=t;mid.replaceWith(a);node=after}})}
 const dlg=(a,b)=>`<p class="q"><b>${a}</b>：${b}</p>`;
 const P={
-home:{n:'樓層概述',l:1,h:()=>`<h2>實驗場（The Testing Ground）</h2>
+home:{n:'樓層概述',l:1,h:()=>`<h2>盲區（The Blind Spot）</h2>
 <div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/21</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
 <div class="card"><b>致進入者</b><br>恭喜。如果你正身處本樓層，請不要慌張。據統計，本樓層的生存率逼近100%！</div>
-<p>Level -616，暫稱「實驗場」，是由大量房間、走廊構成的非線性層級。因空間異常，樓層缺乏固定平面圖<sup class="fn">[1]</sup>（見${LJ('space','空間結構','space-topology')}）。</p>
+<p>Level -616，暫稱「盲區」，是由大量房間、走廊構成的非線性層級。因空間異常，樓層缺乏固定平面圖<sup class="fn">[1]</sup>（見${LJ('space','空間結構','space-topology')}）。</p>
 <h3>樓層簡述</h3>
 <p>進入者多自初始房間出發，經約七個規則各異的空間後尋得出口。房間外觀、建築構件與物件的用途可能彼此錯置（見${LJ('space','空間功能錯置','space-displacement')}）；進入者在房間內遇到的限時、選擇、合作或觀察條件，則另見${LJ('rules','房間規則','rules-interaction')}。出口多以原本不存在的門出現，且目的地無法預測。此層級無法維持常設基地，通訊與物資同樣不可靠（見${L('base','基地・出入口')}）。</p>
-<p>房間配置、規則與出口的變化，曾多次與隱密實體「白日之影」的活動紀錄重合。兩者是否存在直接因果關係，尚無法由現有資料確認；該實體與樓層根基的關聯另見${L('shade','實體觀測檔案')}。早期實驗場以高致死率著稱，現已明顯降級，演變詳見${L('hist','樓層歷史')}。</p>
+<p>房間配置、規則與出口的變化，曾多次與隱密實體「白日之影」的活動紀錄重合。兩者是否存在直接因果關係，尚無法由現有資料確認；該實體與樓層根基的關聯另見${L('shade','實體觀測檔案')}。早期盲區以高致死率著稱，現已明顯降級，演變詳見${L('hist','樓層歷史')}。</p>
 <h3>初始房間</h3>
 <p>一間空曠、乾淨的立方體房間，邊長約五至六公尺。六面均為淺色的平整材料。沒有可辨識的光源，但照明均勻明亮，足以閱讀與行走。以敲擊與聲波探測牆體、地板與天花板，均未發現空腔結構<sup class="fn">[2]</sup>。</p>
 <p>也有部分人員回報其被送往辦公室、住宅、長廊或與自身記憶相關的房間，這類個案的紀錄列為機密（見${L('f2','研究訪談')}、${L('fc','契約與人員紀錄')}）。信息處理部門曾提出，初始空間可能與進入者過往的接觸紀錄有關；目前樣本數不足，尚不能排除巧合。</p>
@@ -941,7 +941,7 @@ space:{n:'空間結構',l:1,h:()=>`<h2>空間結構</h2>
 
 <h3 id="space-topology">空間拓樸與連接</h3>
 <p>此樓層由大量房間與走廊拼接而成，但不存在可長期維持的固定平面圖。空間連接似乎可隨時變動，不符合一般建築的內外、上下或遠近拓樸。</p>
-<p>實驗場的門沒有固定方位。同一扇門不一定通往相同地點；曾有小隊同時進門後被分配到不同房間，彼此仍能聽見對方聲音，卻無法互相接觸。走廊的長度、方向與出口數量也可能在進入者轉身後改變。</p>
+<p>盲區的門沒有固定方位。同一扇門不一定通往相同地點；曾有小隊同時進門後被分配到不同房間，彼此仍能聽見對方聲音，卻無法互相接觸。走廊的長度、方向與出口數量也可能在進入者轉身後改變。</p>
 
 <h3 id="space-physical">尺度、物理與環境條件</h3>
 <p>各空間的尺度與物理條件不一。已回報的異常包括重力方向改變、地面移動、物體位置錯位，以及聲音傳遞方式不符合一般空間經驗。若出現持續低鳴、牆面重疊或視野扭曲，請將該區域標記為異常狀態，並回報現場變化。</p>
@@ -1005,7 +1005,7 @@ shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <tr><th>暱稱</th><td><span class="keep">${named?'Shade':'█████'}</span></td></tr>
 <tr><th>分類</th><td>隱密實體（個體）</td></tr>
 <tr><th>性質</th><td>樓層共生型異常存在</td></tr>
-<tr><th>摘要</th><td>與 Level -616 共生的隱密實體，被視為實驗場的運作核心。</td></tr>
+<tr><th>摘要</th><td>與 Level -616 共生的隱密實體，被視為盲區的運作核心。</td></tr>
 <tr class="sec"><th colspan="2">二、範圍與威脅</th></tr>
 <tr><th>主要活動範圍</th><td>${L('home','Level -616')}</td></tr>
 <tr><th>其他區域</th><td>曾有透過陰影顯現及通訊設備干涉的紀錄；實際活動範圍與能力限制尚未確認。</td></tr>
@@ -1021,7 +1021,7 @@ shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <div class="xh"><span><b>來源</b>　RD-616-01　研究部・實體觀測彙編</span><span><b>類別</b>　研究報告</span><span><b>擷取</b>　第一章（節錄）</span></div>
 <table class="rt">
 <tr class="sec"><th colspan="2">概述</th></tr>
-<tr><th>定位</th><td>白日之影是與 Level -616 共生的隱密實體，也是這座實驗場的運作核心：樓層的空間結構、規則與根基都與它直接相連，樓層的運作與它的存在狀態互相影響。</td></tr>
+<tr><th>定位</th><td>白日之影是與 Level -616 共生的隱密實體，也是這座盲區的運作核心：樓層的空間結構、規則與根基都與它直接相連，樓層的運作與它的存在狀態互相影響。</td></tr>
 <tr><th>互動方式</th><td>它通常不以完整形體直接現身，而是透過空間變化、環境異常、通訊設備及其他可利用的媒介與外界互動。必要時，也能藉由環境中的陰影顯現自身。Level -616 內實驗室般的房間、特殊規則與異常現象（見${L('space','空間結構')}、${L('rules','房間規則')}），都由它設置與調整。</td></tr>
 <tr><th>研究興趣</th><td>它對人類在不同環境、心理壓力及特殊情境下的反應有強烈的觀察與研究興趣，並依受試者的行為調整實驗。</td></tr>
 <tr><th>主要爭議</th><td>（關於實體本身）它在樓層之外是否還有獨立的本體。</td></tr>
@@ -1146,7 +1146,7 @@ shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <div class="card">研究部另附一則未正式歸檔的旁註：曾有探員在私人紀錄中，以一個五個字母的英文單字指稱本實體，字面意思近於「影子」。該詞未被組織採用，正式稱呼仍為「白日之影」。</div>`},
 base:{n:'基地・出入口',l:1,h:()=>`<h2>基地與出入口</h2>
 <h3>基地</h3>
-<p>實驗場無法維持常設基地。空間連接會自行重組，既有路線難以長期保留；物資點可能在無預警下遭隔離、移位或切斷返回原區的路徑。</p>
+<p>盲區無法維持常設基地。空間連接會自行重組，既有路線難以長期保留；物資點可能在無預警下遭隔離、移位或切斷返回原區的路徑。</p>
 <p>M.E.G.CN 曾多次在樓層內設置補給點與通訊中繼，均在數日內失效<sup class="fn">[1]</sup>。目前僅保留少量可供短暫休整與聯絡的標記點，且不保證每次進入時都能找到。</p>
 <h3>入口</h3>
 <p>通往 Level -616 的入口皆屬偶發現象，出現位置與時間缺乏固定規律，目前仍無法穩定重現。</p>
@@ -1160,7 +1160,7 @@ base:{n:'基地・出入口',l:1,h:()=>`<h2>基地與出入口</h2>
 <h4 class="sub">特殊狀態與出現機率</h4>
 <p>此類門扉的出現機率與人員攜帶的特殊狀態正相關：外來未解除狀態愈多，機率愈高。</p>
 <p>這裡所指的，是探索者在別的樓層取得的持續性影響，例如被實體標記、遭受感染、感官被改寫或身分被錯置。它們與 Level -616 自身的特殊狀態無關，後者只會在進入樓層之後才取得。</p>
-<p>沒有任何特殊狀態的探索者仍可能遇見門，只是機率很低；狀態被清除後，機率隨之回落。身上帶著多種狀態的人，比同行者更容易被門「選中」，也更容易在毫無準備下進入實驗場。</p>
+<p>沒有任何特殊狀態的探索者仍可能遇見門，只是機率很低；狀態被清除後，機率隨之回落。身上帶著多種狀態的人，比同行者更容易被門「選中」，也更容易在毫無準備下進入盲區。</p>
 <h3>出口</h3>
 <p><b>常規出口</b>：多數探索紀錄顯示，完成約七個房間後可獲得離開資格。「七」為歷次紀錄彙整之常見空間數，非固定門檻；實際數量與順序依人員及房間條件而異，也有未滿七個便離開的案例（見${L('exp','EX-06')}）。</p>
 <p>出口多以原本不存在的門扉出現，通常在房間任務完成、等待條件成立，或${L('rules','實驗中止協議')}啟動之後。門後可能通往相對安全的區域，也可能連接至其他異常樓層，目的地無法事先選擇。</p>
@@ -1173,15 +1173,15 @@ base:{n:'基地・出入口',l:1,h:()=>`<h2>基地與出入口</h2>
 <p>收不到回覆不代表總部沒有收到訊息；同樣地，聽見回覆也不代表訊號來自真正的總部。應預先約定失聯後的撤離原則，不要在樓層內無限期等待支援。</p>
 <div class="fnb"><b>註釋</b><ol>
 <li>補給點與通訊中繼失效的詳細紀錄未能完整保存；「數日內失效」為多次設置經驗的彙整。</li>
-<li>本次樓層根基崩解事件中，接受特工勸離、選擇逃跑，或在交戰中遭特工制伏的進入者，均被傳送至 Level 995「因果之地遊樂園」。此為該次事件中的特殊處置方式，並非實驗場的一般出口機制；未參與該事件者不會因此被送往 Level 995。事件經過與後續處置詳見${L('inc','根基事件')}。</li>
+<li>本次樓層根基崩解事件中，接受特工勸離、選擇逃跑，或在交戰中遭特工制伏的進入者，均被傳送至 Level 995「因果之地遊樂園」。此為該次事件中的特殊處置方式，並非盲區的一般出口機制；未參與該事件者不會因此被送往 Level 995。事件經過與後續處置詳見${L('inc','根基事件')}。</li>
 </ol></div>
 `},
-sim:{n:'模擬體驗',l:1,h:()=>`<h2>實驗場模擬</h2><p>這是一段以新進入者視角呈現的 Level -616 互動模擬，情境與結果僅供體驗。</p>
+sim:{n:'模擬體驗',l:1,h:()=>`<h2>盲區模擬</h2><p>這是一段以新進入者視角呈現的 Level -616 互動模擬，情境與結果僅供體驗。</p>
 <div>身體 <span class="bar" id="hp"><i style="width:100%"></i></span><span id="hv" hidden>10</span>　精神 <span class="bar"><i id="si" style="width:100%"></i></span><span id="sv" hidden>10</span></div>
 <div id="room" class="card"></div><div id="ch"></div>`,i:sim},
 talk:{n:'非正式交流',l:1,hid:1,h:()=>`<h2>對 ${named?'Shade':'白日之影'} 說話</h2><p style="color:var(--mut);font-size:.9rem">它認識${clr>=2?'特工':'某位探員'}。對其他進入者，它只做觀察與紀錄。</p><div id="chat"><p class="sh">${named?'Shade':'白日之影'}：你好。這是${clr>=2?'特工':'某位探員'}教我的問候方式。</p></div><p class="sayrow"><input id="say" placeholder="說點什麼，按 Enter 或送出"><button id="sendb">送出</button></p>`,i:talk},
 f1:{n:'早期危險評估',l:2,h:()=>`<h2>早期危險評估</h2>
-<p>早期實驗場風險彙整。原始難度：Class 5。閱覽權限：高級研究人員。</p>
+<p>早期盲區風險彙整。原始難度：Class 5。閱覽權限：高級研究人員。</p>
 <div class="card warn"><b>現行評級</b>　Class 1。此為近期探索結果的評級，不構成對早期紀錄的撤銷。</div>
 <details open><summary>樓層規則的轉變</summary><p>規則其後逐步放寬，與一名探員和 Shade 的長期接觸有關（見${L('fc','契約與人員紀錄')}；變化經過見${L('hist','樓層歷史')}階段四）。現行環境仍保留早期結構；舊機制是否完全失效，尚無結論。</p></details>
 <details open><summary>早期事件紀錄</summary><p><b>完成條件</b>：部分房間未提供可辨識條件；倒數先於說明開始。出口出現時間不固定。</p><p><b>出口容量</b>：六人隊伍；出口容量一人；未發現第二出口或可破壞牆面。倒數結束後房間縮小，紀錄僅確認一人離開。</p><p><b>環境變化</b>：72 小時倒數；歸零後氧氣下降；全隊未離開。現行同類房間見 EX-08，結果不同。</p><p><b>破壞測試</b>：炸藥、槍械均未解除異常。受損結構恢復，或轉換為另一種結構。</p><p><b>身心反應</b>：有肉體完整、但靈魂連結異常的報告；一般醫療檢查未能判定。</p><p><b>累積效應</b>：部分失敗案例的後續房間難度增加。</p><p><b>失聯</b>：有小隊未返回；僅於其他樓層尋獲遺物。</p></details>
@@ -1223,7 +1223,7 @@ fc:{n:'契約與人員紀錄',l:3,h:()=>`<h2>機密檔案：契約與相關人�
 
 <h3 id="fc-sum">三、契約概要</h3>
 <table class="rt">
-<tr><th>契約對象</th><td>該探員於 Level -616「實驗場」與白日之影建立契約。</td></tr>
+<tr><th>契約對象</th><td>該探員於 Level -616「盲區」與白日之影建立契約。</td></tr>
 <tr><th>承諾</th><td>REC-05 的錄音顯示，白日之影當時承諾：「在我的層級，在我看得到的地方，不會再有人死在我的實驗裡。」</td></tr>
 <tr><th>附加條件</th><td>另有契約痕跡顯示，該探員須持續接受實體觀察；但此條件並未完整收錄於 REC-05 本段錄音，其具體形成方式仍有待確認。</td></tr>
 <tr><th>判讀</th><td>REC-05 明確記錄的是白日之影對實驗死亡的自我約束承諾，並未表示所有傷害都會停止；後續行為改善與契約條件是否完全相同，仍應分開判讀。</td></tr>
@@ -1245,7 +1245,7 @@ fc:{n:'契約與人員紀錄',l:3,h:()=>`<h2>機密檔案：契約與相關人�
 <tr><th>${L('rec','通訊與錄音')}</th><td>個人通訊設備殘存錄音與私人留存紀錄。<b>設備錄音</b>；私人留存者未納入正式檔案。</td></tr>
 <tr><th>${L('shade','實體觀測檔案')}</th><td>僅簡述其與白日之影的關係，不含個人資料。</td></tr>
 <tr class="sec"><th colspan="2">親身參與的事件</th></tr>
-<tr><th>進入實驗場</th><td><b>進入實驗場、與白日之影交談</b>：本人口述，對應錄音見通訊與錄音的初期紀錄。</td></tr>
+<tr><th>進入盲區</th><td><b>進入盲區、與白日之影交談</b>：本人口述，對應錄音見通訊與錄音的初期紀錄。</td></tr>
 <tr><th>契約與姓名</th><td><b>契約成立與姓名被取走</b>：本人口述與設備錄音。</td></tr>
 <tr><th>根基事件</th><td>現場紀錄。他接到召喚後離隊，前往樓層根基。</td></tr>
 <tr class="sec"><th colspan="2">陳述與推測</th></tr>
@@ -1311,7 +1311,7 @@ hist:{n:'樓層歷史',l:1,h:()=>`<h2>樓層歷史</h2>
 <details><summary>不以實體現身為前提的樓層特徵</summary><p>即使沒有觀測到白日之影直接現身，Level -616 仍反覆呈現幾項可獨立記錄的現象：空間連接不遵循固定平面、房間外觀與用途可能錯置、出口會在條件成立後出現，以及計時、記憶與感官狀態可能異常（見${L('space','空間結構')}、${L('anom','特殊物品與特殊狀態')}）。實體與樓層根基的因果關係仍是研究部的主要假說之一。</p></details>
 <h3>歷史階段</h3>
 <div class="htl">
-<details open><summary><span class="sum-code">階段一</span><span class="sum-t">最初發現</span><span class="sum-d">（約 1936 年起）</span></summary><p>最早期的探索紀錄已無法完整追溯。樓層在建立編號之前，就已出現在流浪者的口述中。早期倖存者的描述共通處：進入封閉的空房間、沒有出口指示、離開後進入規則各異的空間、經常在不知情下被迫參與測試，部分房間極度致命且無法中止。</p><p>它曾被稱為「考場」「白色迷宮」「審判室」。「實驗場」一詞最早見於研究部早期的調查紀錄，因最貼近內部運作而被採用。</p></details>
+<details open><summary><span class="sum-code">階段一</span><span class="sum-t">最初發現</span><span class="sum-d">（約 1936 年起）</span></summary><p>最早期的探索紀錄已無法完整追溯。樓層在建立編號之前，就已出現在流浪者的口述中。早期倖存者的描述共通處：進入封閉的空房間、沒有出口指示、離開後進入規則各異的空間、經常在不知情下被迫參與測試，部分房間極度致命且無法中止。</p><p>它曾被稱為「考場」「白色迷宮」「審判室」「實驗場」。檔案改為電子紀錄後，樓層名稱受到不明影響，這些稱呼皆無法再登錄，只能以「盲區」作為樓層名。</p></details>
 <details><summary><span class="sum-code">階段二</span><span class="sum-t">早期樓層狀態</span><span class="sum-d">（約 1952–1987 年）</span></summary><p>當時規則不穩定：倒數歸零卻無事發生；通過的房間重新出現且結構不同；試煉結束後仍被迫留在原地；出口在參與者死亡後才開啟；空房間裡聽見交談聲。死亡人數不詳，早期資料缺乏統一的紀錄標準；詳細紀錄見${L('f1','早期危險評估')}。</p></details>
 <details><summary><span class="sum-code">階段三</span><span class="sum-t">M.E.G.CN 初期調查</span><span class="sum-d">（約 1988–2019 年）</span></summary><p>首批小隊的目標是探明空間結構、分類危險程度、整理規則、尋找穩定出口，並查明是否有智慧實體。多支隊伍失聯，或離開後無法描述房間。早期證詞反覆出現：「房間好像知道我們在做什麼。」當時被歸為高壓下的主觀感受。</p></details>
 <details><summary><span class="sum-code">階段四</span><span class="sum-t">危險程度變化</span><span class="sum-d">（前年度起，延續至今年度 8 月）</span></summary><p>致命機關停止、倒數允許放棄、嚴重傷害前提早中止試煉、需犧牲人員的出口出現其他通過方式。這些變化分別出現在不同時期，現有設備紀錄仍無法說明其成因。研究部認為這些變化出自白日之影自身態度的轉變，原因列為機密。</p></details>
@@ -1347,7 +1347,7 @@ anom:{n:'特殊物品與特殊狀態',l:1,h:()=>`<h2>特殊物品與特殊狀態
 <details id="i-02"><summary>I-02 空白紀錄器</summary>外觀似一般紀錄器，研究部推測可能與白日之影有關，目前尚未確認設置者；只能錄音。探索者離開房間後，部分設備會自動生成不超過十秒的音訊：「他沒有回答。」「這次不一樣。」「還可以繼續。」「已經結束了。」「下一個。」</details>
 <details id="i-03"><summary>I-03 停止的計時器</summary>顯示時間與外界不一致：倒數停止但人可正常活動；歸零後無事發生；顯示持續增加的負數；拆除後仍在原處顯示數字；不同人看見不同的時間。</details>
 <details id="i-04"><summary>I-04 觀測窗口</summary>普通玻璃窗，另一側是獨立的房間，可看見其他隊伍試煉，對方似乎無法察覺觀測者。部分畫面存在延遲；窗內隊伍的動作與數小時前回收的影像完全一致。</details>
-<details id="i-05"><summary>I-05 行為矯正錄音</summary>一組共七段的音訊檔案，格式不明，無建立日期、錄製設備或持有者資訊，僅以 01 至 07 編號。可正常播放，但無法複製到實驗場以外的儲存設備；部分檔案播放結束後會自行重新排列。內容為一名男性與未知實體的對話，音檔收錄於通訊紀錄「I-05 行為矯正錄音」。</details>
+<details id="i-05"><summary>I-05 行為矯正錄音</summary>一組共七段的音訊檔案，格式不明，無建立日期、錄製設備或持有者資訊，僅以 01 至 07 編號。可正常播放，但無法複製到盲區以外的儲存設備；部分檔案播放結束後會自行重新排列。內容為一名男性與未知實體的對話，音檔收錄於通訊紀錄「I-05 行為矯正錄音」。</details>
 <h2 style="margin-top:1.6em">特殊狀態</h2>
 <details id="s-01"><summary>S-01 被注視</summary><p class="lgd">感官干涉　觸發：長時間處於具觀察性質的房間，或被未知存在持續注視</p><p><b>症狀</b>：覺得牆上的畫像在注視自己、身後有人移動、物體位置與記憶不同。<b>效果</b>：可能提前察覺異常，也會把正常現象誤判為危險，越來越難分辨真異常與錯覺。<b>解除</b>：離開該房間，並暫停觀察異常物件。</p></details>
 <details id="s-02"><summary>S-02 記憶錯位</summary><p class="lgd">認知干涉　觸發：接觸具記憶重組性質的房間或物品</p><p><b>症狀</b>：把隊友的經歷當成自己的，或記得沒發生過的對話。<b>效果</b>：對錯誤記憶高度確信；多人受影響時記憶會互相矛盾。<b>解除</b>：以外部紀錄、通訊設備或未受影響的隊員確認經歷。</p></details>
@@ -1376,7 +1376,7 @@ inc:{n:'根基事件',l:3,h:()=>`<h2>機密檔案：樓層根基完整度異常�
 <tr><th>現場</th><td>該探員停止行動後，房間停止崩解，部分出口重現。</td></tr>
 <tr><th>實體</th><td>白日之影隨後出現，並接管空間結構，重新排列房間，移除部分房間，將探索者分散到不同空間。</td></tr>
 <tr><th>處置</th><td>傳送對象見「附件 B　崩解事件的處置流程」之「分歧」；未被傳送離開、仍留在樓層內的人員，後續由白日之影處置。其處置方式與去向尚未完全解密。</td></tr>
-<tr><th>目擊</th><td>有倖存者稱在抵達前看見實驗場的房間逐漸消失，也有人聲稱看見持長柄鐮刀的 M.E.G.CN 人員倒在白色房間內；該人員其後已重新出現在人事與任務紀錄中。</td></tr>
+<tr><th>目擊</th><td>有倖存者稱在抵達前看見盲區的房間逐漸消失，也有人聲稱看見持長柄鐮刀的 M.E.G.CN 人員倒在白色房間內；該人員其後已重新出現在人事與任務紀錄中。</td></tr>
 <tr><th>特工</th><td>事件後該探員接受處置，身體狀況逐步恢復，並重新具備基本行動能力。其後仍有新的受傷紀錄，原因與經過尚未完整確認（見今年度 09/16 通訊紀錄 P-06）；白日之影對其再次受傷表現出明顯的警戒與保護傾向。</td></tr>
 </table>
 
@@ -1386,7 +1386,7 @@ inc:{n:'根基事件',l:3,h:()=>`<h2>機密檔案：樓層根基完整度異常�
 <details id="inc-base"><summary><span class="sum-code">附件 A</span>樓層根基與兩種判定<span class="srcs">機制說明</span></summary>
 <div class="xh"><span><b>來源</b>　RD-616-07　研究部・根基機制說明</span><span><b>類別</b>　機制說明</span><span><b>擷取</b>　第一至二節</span></div>
 <table class="rt">
-<tr><th>根基</th><td>實驗場可能存在維持穩定的核心結構「樓層根基」，其位置與外觀均未知。</td></tr>
+<tr><th>根基</th><td>盲區可能存在維持穩定的核心結構「樓層根基」，其位置與外觀均未知。</td></tr>
 <tr><th>已知現象</th><td>部分紀錄顯示，持續破壞房間、設備與運作結構後，樓層會出現連鎖異常；相較之下，為救援受困者而破壞機關的案例，尚未觀察到明確的根基損傷。兩者差異可能與破壞規模、位置或行為目的有關，但目前無法確認。因此存在兩種機制：</td></tr>
 <tr><th>業力傾向</th><td>記錄行動對其他生命造成的影響，包括是否協助他人、傷害生命、為自身利益犧牲他人、承擔後果，以及造成傷害後是否補救；它描述的是行為後果，不等同於單次善惡判決。</td></tr>
 <tr><th>根基完整度</th><td>記錄樓層核心結構是否受損，包括破壞核心設備、大規模破壞結構、強行干涉空間連結，以及非必要地破壞穩定。</td></tr>
@@ -1465,7 +1465,7 @@ const C={
 'entp':['> MBTI：ENTP。','> 愛鬧、愛笑、愛搞怪。','> 擅長安慰別人，卻從不讓別人安撫自己。'],
 '看一眼':['> 「就看一眼，真的就一眼。」','> 同伴撤退前，會先數一遍人頭。','> 通常缺的那個，正蹲在某個洞口前。'],
 '模仿':['> 他會學各種聲音，包括難以名狀的生物。','> M.E.G.CN 內部共識：聽見怪聲，先確認「某人」在不在場。','> 如果在，先揍他。'],
-'995':['> Level 995：因果之地遊樂園。','> 僅在樓層根基崩解事件中，接受特工勸離、逃跑或被特工制伏的進入者，才會被送往此處。','> 此處不屬於實驗場的常規出口。'],
+'995':['> Level 995：因果之地遊樂園。','> 僅在樓層根基崩解事件中，接受特工勸離、逃跑或被特工制伏的進入者，才會被送往此處。','> 此處不屬於盲區的常規出口。'],
 '七':['> 「七」是探索者與 M.E.G.CN 從紀錄中整理出的常見主題數。','> 樓層沒有公布固定關卡數；每支隊伍經歷的房間數量與順序都可能不同。'],
 '72':['> 倒數 72 小時的房間。','> 現行版本可能在歸零前出現替代出口；EX-08 的出口約在剩餘三小時時出現。'],
 '迷失':['> 「活著出去，聽見沒有？」'],
@@ -1486,7 +1486,7 @@ const C={
 'tg-p-07':['> 特殊實驗紀錄 06：「還能繼續嗎？」','> 研究部：Shade 對「同意」的理解仍有明顯問題。'],
 'tg-p-12':['> 樓層崩壞預警。','> 一批進入者破壞結構，阻礙他人離開。','> 研究部：不得解讀為該探員能完全控制 Shade。'],
 '樓層崩壞預警':['> TG-P-12。完整紀錄見通訊紀錄 08。','> 「不要。再繼續下去，就沒有任何人能離開了。」'],
-'實驗場':['> 空房間。六面平整的牆。你被注視著。','> 從第二間房開始，每處都有不同的規則與難題。'],
+'盲區':['> 空房間。六面平整的牆。你被注視著。','> 從第二間房開始，每處都有不同的規則與難題。'],
 '中止':['> 身體或精神狀態到達極限時，裝置停止、結構穩定、出口重開。','> 該機制會停止部分傷害流程，但無法治療已形成的傷勢。現有紀錄未發現 M.E.G.CN 的設置痕跡。'],
 '完成了':['> 它說過的話之一。','> 另外兩句：「這邊。」「結束了。」'],
 '敏捷':['> 力量1　敏捷5　體質2　感知5　智力0　魅力0','> 他很少與活物正面交鋒：能繞就繞，能哄就哄，能跑就跑。'],
@@ -1501,7 +1501,7 @@ const AL={'康幕':'megcn','康幕委員會':'megcn','almondwater':'杏仁水','
 '虹膜':'眼睛','帥不帥':'眼睛','隱形眼鏡':'眼睛','認得':'認人','贗品':'認人','擬態':'認人','複製':'認人',
 '後室的夜':'後室','backrooms':'後室','出口標示':'海報','好心的陌生人':'海報',
 '影子不協調':'影子','tgp12':'tg-p-12','tgp07':'tg-p-07',
-'崩壞預警':'樓層崩壞預警','樓層崩壞':'樓層崩壞預警','紀錄08':'樓層崩壞預警','白房間':'實驗場','空房間':'實驗場','testingground':'實驗場',
+'崩壞預警':'樓層崩壞預警','樓層崩壞':'樓層崩壞預警','紀錄08':'樓層崩壞預警','白房間':'盲區','空房間':'盲區','testingground':'盲區','blindspot':'盲區','theblindspot':'盲區','實驗場':'盲區',
 '實驗中止':'中止','中止機制':'中止','結束了':'完成了','這邊':'完成了','感知':'敏捷','屬性':'敏捷','數值':'敏捷',
 '魂':'靈魂','靈魂干涉':'靈魂','打架':'不喜歡打架','使命':'宣言','組織宣言':'宣言','太亮':'燈','燈光':'燈'};
 const al=$('#alog');$('#authbtn').onclick=()=>{al.textContent='';$('#auth').showModal()};$('#cl').onclick=()=>$('#auth').close();
@@ -2026,7 +2026,7 @@ n|04:12　約9秒的空白，偶爾夾著細小的電流雜訊。該探員吞嚥
 a|第五，通常能自己找到出口。有時它也會直接開門，省得我找。當然，不是每次都這麼方便啦。
 n|05:20　短促的笑聲。
 a|……先這樣。剩下的，等下次確認過再補。`],
-['06','TG-P-07 特殊實驗中止紀錄','特殊實驗紀錄　已中止<br>檔案：REC-██-06（TG-P-07）　錄製：20██/04/18　時間不明　時長：03:51（節錄）<br>來源：實驗場固定收音　訊號：不穩定',`n|00:00　空間持續變化、重疊的低鳴聲。金屬摩擦聲，約10秒。
+['06','TG-P-07 特殊實驗中止紀錄','特殊實驗紀錄　已中止<br>檔案：REC-██-06（TG-P-07）　錄製：20██/04/18　時間不明　時長：03:51（節錄）<br>來源：盲區固定收音　訊號：不穩定',`n|00:00　空間持續變化、重疊的低鳴聲。金屬摩擦聲，約10秒。
 n|00:38　裝置停止運作，低鳴聲隨之消失。出口重新開啟的聲響。
 n|00:52　有人坐倒在地面，重物落地聲。此後再沒有移動的聲音。
 u|結束了。
@@ -2229,7 +2229,7 @@ n|01:31　衣料摩擦聲，腳步重新站起。該探員往外走了幾步，�
 a|……好吧，再看一眼。
 n|01:40　很輕的一聲笑。紙箱邊緣傳來幾下細碎的爪子聲，錄音在背景人聲中結束。
 i|這段不屬於哪一類。可是我想放進來，就放進來了。`],
-['I-05/01','關於突然出現','異常音訊紀錄　I-05 行為矯正錄音<br>檔案：I-05-01　時長：02:17<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好　備註：僅能於實驗場內播放，無法複製；部分檔案播放結束後會自行重新排列',`n|00:00　錄音開始。底噪平穩，像空曠房間裡的空調聲。
+['I-05/01','關於突然出現','異常音訊紀錄　I-05 行為矯正錄音<br>檔案：I-05-01　時長：02:17<br>來源：不明（無建立日期、錄製設備與持有者資訊）　訊號：良好　備註：僅能於盲區內播放，無法複製；部分檔案播放結束後會自行重新排列',`n|00:00　錄音開始。底噪平穩，像空曠房間裡的空調聲。
 a|首先，不要突然出現在別人背後。
 u|為什麼？
 a|因為會嚇到人啊。
@@ -2374,8 +2374,8 @@ n|02:31　兩秒內只有底噪。
 u|……咳。
 a|哈哈哈哈！你還真的記得！
 n|02:54　錄音結束。
-o|M.E.G.CN 研究備註：音檔可能記錄了某位探員與實驗場未知實體之間的長期接觸。
-o|音檔提及的多項行為，與實驗場早期探索紀錄中的異常現象高度吻合。目前無法確認錄製時間早於或晚於早期危險事件。
+o|M.E.G.CN 研究備註：音檔可能記錄了某位探員與盲區未知實體之間的長期接觸。
+o|音檔提及的多項行為，與盲區早期探索紀錄中的異常現象高度吻合。目前無法確認錄製時間早於或晚於早期危險事件。
 o|第七段結束後，檔案目錄偶爾會多出一個未編號的音訊檔，長度四秒，內容為一段短促的咳嗽聲，來源不明。`],
 ['01','初次接觸','M.E.G.CN 保存檔案 SEC-A01　樓層內回收音檔<br>檔案：SEC-A01　錄製：20██/03/08　時間不明　時長：不明（殘缺）<br>來源：回收裝置　訊號：部分損毀，完整度約 41%，經降噪處理',`n|00:00　錄音開始。背景有輕微的低頻嗡鳴，與腳步的迴響。
 u|你很吵。
@@ -2635,7 +2635,7 @@ document.addEventListener('click',e=>{if(cur!='shade'||!q('#main').contains(e.ta
 /* ---------- 設定彩蛋：直接點頁面文字裡的特定詞，補充設定（不標示、不編號、無額外獎勵） ---------- */
 const LORE=[
 ['白日之影','房間沒有光源，也沒有影子。唯一的影子，就是它。——據說，這是最早一批探索者替它取名的理由。（未證實）',1],
-['實驗場','最早的口述裡，這裡叫「考場」。有人說在牆上看過考號，但沒有人記得自己是哪一個。',1],
+['盲區','最早的口述裡，這裡叫「考場」。有人說在牆上看過代表自己的號碼。',1],
 ['紀錄器','有探索者把紀錄器帶出了房間。它在走廊上自己錄了十秒：內容是腳步聲，數起來有兩個人。',1,'anom'],
 ['負數','早期的計時器是往下數的。改成往上數，是出口變多以後的事。',1,'anom'],
 ['玻璃窗','有人隔著窗，對裡面的自己揮手。窗內的人沒有回應，但他身後的椅子，轉了過來。',1,'anom'],
@@ -2655,7 +2655,7 @@ function loreShow(t){let e=q('#lore');if(!e){e=document.createElement('div');e.i
 function caret(x,y){let n,o;if(document.caretRangeFromPoint){const r=document.caretRangeFromPoint(x,y);if(r){n=r.startContainer;o=r.startOffset}}else if(document.caretPositionFromPoint){const p=document.caretPositionFromPoint(x,y);if(p){n=p.offsetNode;o=p.offset}}return n&&n.nodeType==3?[n,o]:null}
 document.addEventListener('click',e=>{const m=q('#main');if(!m||!m.contains(e.target)||e.target.closest('summary,a,button,input,.fx,#lore'))return;if(String(getSelection()).length)return;const c=caret(e.clientX,e.clientY);if(!c)return;const [n,o]=c,v=n.nodeValue;
  for(const [k,t,min,pgid] of LORE){if(clr<min||(pgid&&pgid!=cur))continue;let i=v.indexOf(k);while(i>=0){if(o>=i-1&&o<=i+k.length+1){loreShow(t);return}i=v.indexOf(k,i+1)}}});
-q('h1').addEventListener('click',e=>{if(e.target.id!='redh'&&q('#app').style.display=='block')loreShow('最早的口述裡，這裡叫「考場」。有人說在牆上看過考號，但沒有人記得自己的那一個。')});
+q('h1').addEventListener('click',e=>{if(e.target.id!='redh'&&q('#app').style.display=='block')loreShow('最早的口述裡，這裡叫「考場」。有人說在牆上看過代表自己的號碼。')});
 
 /* ---------- 暗色模式：彩蛋微光（只在暗色主題下出現；淺色不提示） ---------- */
 (function(){
