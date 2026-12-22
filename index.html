@@ -828,6 +828,18 @@ body #sq,#sr button{font-size:var(--ui-fs)}
 .chip{font-size:var(--ui-fs);min-height:var(--ui-h)}}
 /* 手機：筆記本字跡靠左，但離左側紅線留一點距離 */
 @media(max-width:560px){#nbk .nr{justify-content:flex-start;padding-left:16px}}
+/* 手機：頁首資訊表改成「左標籤．右內容」的緊湊列 */
+@media(max-width:560px){
+body #main .meta{display:block;background:transparent;border:0;border-top:0;border-bottom:1px solid var(--line);margin:4px 0 18px;padding:0}
+body #main .meta div{display:block;position:relative;padding:8px 2px 8px calc(6.2em + 12px);background:transparent;font-size:.92rem;line-height:1.45;border-bottom:1px dotted var(--line)}
+body #main .meta div:last-child{border-bottom:0}
+body #main .meta i{position:absolute;left:2px;top:8px;line-height:1.9;margin:0;font-size:.76rem;letter-spacing:.06em;color:var(--mut);white-space:nowrap}
+}
+@media(max-width:560px){body #shell #main>h2:first-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 35%,var(--line))!important;padding-bottom:6px}}
+/* 手機：左右留白加寬 */
+@media(max-width:560px){body #app{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}body:has(#shell[data-zone=doc]) #app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}body #shell[data-zone=doc] #main{--px:24px}}
+/* 手機：開始／展示片段／停止 排成同一行 */
+@media(max-width:560px){#shell[data-zone=priv] .bk-ctl{flex-wrap:nowrap;gap:.3em}#shell[data-zone=priv] #main .bk-ctl button{flex:1 1 auto;min-width:0;padding:.15em .3em;font-size:.8rem;white-space:nowrap;text-align:center}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>正在核對紀錄。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">直接進入</button></div>
 <div id="app">
