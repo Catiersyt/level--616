@@ -840,6 +840,8 @@ body #main .meta i{position:absolute;left:2px;top:8px;line-height:1.9;margin:0;f
 @media(max-width:560px){body #app{padding-left:max(22px,env(safe-area-inset-left));padding-right:max(22px,env(safe-area-inset-right))}body:has(#shell[data-zone=doc]) #app{padding-left:max(14px,env(safe-area-inset-left));padding-right:max(14px,env(safe-area-inset-right))}body #shell[data-zone=doc] #main{--px:24px}}
 /* 手機：開始／展示片段／停止 排成同一行 */
 @media(max-width:560px){#shell[data-zone=priv] .bk-ctl{flex-wrap:nowrap;gap:.3em}#shell[data-zone=priv] #main .bk-ctl button{flex:1 1 auto;min-width:0;padding:.15em .3em;font-size:.8rem;white-space:nowrap;text-align:center}}
+/* 手機：有專屬外框的分區頁（研究／限閱／通訊／私人）與目錄列保持距離 */
+@media(max-width:860px){body:has(#shell[data-zone]:not([data-zone=""])) #side{margin-bottom:14px}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>正在核對紀錄。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">直接進入</button></div>
 <div id="app">
