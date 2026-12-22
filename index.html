@@ -811,6 +811,23 @@ html:has(#shell[data-zone=priv]){overscroll-behavior-y:none}
 #auth .au-act{display:flex;gap:.6em;justify-content:flex-end;margin-top:1.1em}
 #auth .au-act button{min-width:5.5em;padding:.5em 1.2em}
 #auth #ok{background:var(--ink);color:var(--bg);border-color:var(--ink);font-weight:600}
+/* 手機：標題列按鈕縮小 */
+@media(max-width:860px){header #authbtn,header #thm{min-height:32px;padding:.2em .7em;font-size:.8rem;line-height:1.4;letter-spacing:.02em;border-radius:5px}header>div{display:flex;align-items:center;gap:6px}header #badge{font-size:.7rem}}
+/* 手機：目錄列高度縮小 */
+@media(max-width:860px){body .grp>button,body .grp:not(.priv)>button{min-height:34px}body .grp>button{padding-top:.2em;padding-bottom:.2em}}
+/* 手機：☰ 目錄列變窄（固定在頂端時少占空間） */
+@media(max-width:860px){body #mt{min-height:36px;padding:.2em .8em;font-size:.92rem;line-height:1.4;margin-bottom:0}body #side{padding-top:max(4px,env(safe-area-inset-top,0px));padding-bottom:4px}body #side.open #mt{margin-bottom:6px}header{padding-top:calc(6px + env(safe-area-inset-top,0px));padding-bottom:6px}}
+/* 手機：目錄列與頁標題之間的間距縮小 */
+@media(max-width:860px){body #side{margin-bottom:2px}body #shell #main{padding-top:10px}body #shell #main>h2:first-child{margin-top:2px!important}}
+/* 手機：介面小字統一為一個大小（同交叉索引膠囊 .8rem），控制項高度統一 36px */
+@media(max-width:860px){:root{--ui-fs:.8rem;--ui-h:36px}
+header #authbtn,header #thm,body #mt{min-height:var(--ui-h);font-size:var(--ui-fs);padding-top:.2em;padding-bottom:.2em}
+body #mt{font-size:16.5px}
+body .grp>button,body .grp:not(.priv)>button,nav button{font-size:.92rem;min-height:38px;padding-top:.1em;padding-bottom:.1em}
+body #sq,#sr button{font-size:var(--ui-fs)}
+.chip{font-size:var(--ui-fs);min-height:var(--ui-h)}}
+/* 手機：筆記本字跡靠左，但離左側紅線留一點距離 */
+@media(max-width:560px){#nbk .nr{justify-content:flex-start;padding-left:16px}}
 </style></head><body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><filter id="ink" x="-8%" y="-30%" width="116%" height="160%"><feTurbulence type="fractalNoise" baseFrequency=".022 .045" numOctaves="3" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter><filter id="smoke" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".012" numOctaves="3" seed="3" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="60" xChannelSelector="R" yChannelSelector="G" result="d"/><feGaussianBlur in="d" stdDeviation="2.2"/></filter></defs></svg>
 <div id="intro"><div class="t">LEVEL -616<small>正在核對紀錄。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">直接進入</button></div>
 <div id="app">
