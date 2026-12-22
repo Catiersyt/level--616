@@ -2565,7 +2565,7 @@ a|這個嘛～料理可以公開製作，攝影服務不提供。商業機密！
 o|隊員B：小氣。
 a|沒辦法呀，開店不容易。
 n|05:52　眾人嬉鬧聲。夾雜一陣衣料拉扯聲，疑似有人在整理衣服下襬。`],
-['C-05','小時候','復現片段　無檔案代號<br>片段年代：特工幼年',`n|悶悶的雨聲。低聲的交談。
+['C-05','小時候','復現片段　無檔案代號<br>片段年代：不明（特工幼年）',`n|悶悶的雨聲。低聲的交談。
 o|大人：你怎麼還沒睡？
 b|睡不著。
 o|大人：小孩子要早點睡……你在做什麼？
@@ -2623,7 +2623,7 @@ n|02:15　失血的寒意仍在將意識往下拽。但背後那股熟悉的沉�
 n|02:23　那團龐大的黑影低伏下來，貼近他額前的髮絲，停頓約半秒。他臉側的血跡，像被某物輕輕抹過，留下一道消逝又延伸的暗痕。
 n|02:30　無數道漆黑的鋒芒自影中探出，緩緩抬起，細鳴如刃擦過空氣。它們同時調轉方向，對準了前方所有還站著的人。`]
 );
-function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'那時就在想，怎麼帶人回家。','C-04':'笑得很大聲，但拍照那句，答得太快。','C-03':'燒到三十八點九，還在擔心下一組走錯路。','C-02':'道謝道得太完整，像在交代什麼。','C-06':'沒被叫，但我還是來了。'},nn=k=>String(k+1).padStart(2,'0');
+function collHtml(){const ids=['C-05','C-04','C-03','C-02','C-06'],SC={'C-05':'同樣的人類幾十年前這麼小。','C-04':'很有創意。','C-03':'體溫三十九為異常。','C-02':'酒精是有趣的東西','C-06':'我來了。'},nn=k=>String(k+1).padStart(2,'0');
 return `<div class="coll"><h2>Shade 的收藏</h2>
 <p class="hush"><span class="it">這裡是我放東西的地方。沒有編號規則。</span></p>
 <p class="hush">我用自己的方式，把這些片段留了下來。</p>
@@ -2642,7 +2642,7 @@ const sl=ms=>new Promise(r=>setTimeout(r,ms)),pk=a=>a[Math.random()*a.length|0],
 /* ---------- 全域：它在觀察你的停留 ---------- */
 const held=()=>!!q('dialog[open]')||!!document.querySelector('input:focus,textarea:focus,[contenteditable=true]:focus');
 let last=Date.now(),idleN=0;['mousemove','keydown','scroll','touchstart','click'].forEach(x=>addEventListener(x,()=>{last=Date.now();idleN=0},{passive:true}));
-const IDLE=['停下來了。你停住的時候，呼吸會比較輕。','很久沒有動。牆也是。','還能繼續嗎？這裡允許停止。'];
+const IDLE=['停下來了？你停住的時候，呼吸會比較輕。','很久沒有動。牆也是。','還能繼續嗎？這裡允許停止。'];
 setInterval(()=>{const app=q('#app');if(!app||app.style.display!='block'||document.hidden||held()||cur=='rec'||cur=='talk')return;if(Date.now()-last>75000){toast(IDLE[idleN++%IDLE.length]);last=Date.now()}},5000);
 const SQ={'出口':'出口在你右手邊。','你是誰':'我是這裡的。','還能繼續嗎':'不想的話，可以停下來。','救命':'我在。你可以先坐下。','門':'門沒有鎖。','杏仁水':'……背包深處，有人留了一瓶。','特工':'他今天沒有來，椅子有幫他留著。','探員':'他今天沒有來，椅子有幫他留著。','那位探員':'他今天沒有來，椅子有幫他留著。'};
 q('#sq').addEventListener('input',e=>{const v=e.target.value.trim();if(SQ[v])toast(SQ[v])});
@@ -2678,7 +2678,7 @@ const LORE=[
 ['白色立方體','牆面的白色，每個人看見的色溫都不同。它似乎在配合進入者。',1],
 ['沒有腳印','重複開門的人說，那些房間的地板，其實有過腳印，是被擦掉的，不是本來就沒有。',1],
 ['還能繼續嗎','最早的時候，它的語氣不像問話。',2],
-['長柄','鐮刃上的缺口，每一處，都對應一場惡戰。',2],
+['長柄','鐮刃上的缺口，每一處都對應一場惡戰。',2],
 ['原始姓名','姓名被取走的時候沒有任何感覺。只是在某一天，他發現沒有人再用那個名字叫他。',3]];
 function loreShow(t){let e=q('#lore');if(!e){e=document.createElement('div');e.id='lore';e.onclick=()=>e.classList.remove('on');document.body.append(e)}
  if(P[cur]&&(P[cur].l==1||!named))t=t.replace(/Shade/g,'白日之影');if(P[cur]&&P[cur].l==1)t=t.replace(/特工/g,'某探員');
@@ -2721,7 +2721,7 @@ rules:[['不一定存在正確答案','（人類通常先看左邊）']],
 shade:[['一般流浪者','來訪的人',1]],
 base:[['物資存放處可能在無預警時被隔離','（拿走的東西，放在別處了）']],
 exp:[['約六分鐘後右側出現門','（為什麼是六）']],
-f2:[['未給出任何定義','（隱含，是藏起來的意思？）']],
+f2:[['未給出任何定義','（是藏起來的意思？）']],
 inc:[['所有實驗暫停，房間停止崩解','（捧著了，不會掉）']]};
 let seenSh=false;try{seenSh=localStorage.getItem('lv616_seenSh')==='1'}catch(_){}
 function tidy(id){if(!seenSh||!P[id]||P[id].l>clr)return;const root=q('#main');if(!root||q('.it.td',root))return;
@@ -2830,7 +2830,7 @@ async function handle(t){
 }
 async function confess(){
   EGG.stage='offer';eggSave();
-  await say(['啊。','……你注意到了。','那一段，是我放進去的。','其他的錄音，都要人審過、要有人歸檔。那一段蠻有趣的，所以我自己放進去了。','因為覺得好玩。也可能是……可愛吧。他蹲下去的時候，連說話的聲音都變小了。','我很喜歡那個，所以特地留著。','其實不只那一段。我還留了別的。','不是什麼重要的東西，就是我自己喜歡的。','你想看看嗎？']);
+  await say(['啊。','……你注意到了。','那一段，是我放進去的。','其他的錄音，都要人審過或歸檔。那一段蠻有趣的，所以我自己放進去了。','因為覺得好玩。也可能是……可愛吧。他蹲下去的時候，連說話的聲音都變小了。','我很喜歡那個，所以特地留著。','其實不只那一段。我還留了別的。','不是什麼重要的東西，就是我自己喜歡的。','你想看看嗎？']);
 }
 async function giveKey(){
   EGG.stage='key';EGG.gotKey=true;eggSave();
