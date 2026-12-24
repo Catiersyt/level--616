@@ -826,10 +826,7 @@ a.chip.lc { opacity: .7; }
 }
 #fncard b { display: block; color: var(--acc); font-size: .78rem; letter-spacing: .1em; margin-bottom: 2px; }
 
-/* 模擬器與交流室元件 */
-.bar { display: inline-block; width: 110px; height: 8px; background: var(--line); vertical-align: middle; margin: 0 8px; }
-.bar i { display: block; height: 100%; background: var(--acc); transition: width .4s; }
-#hp i { background: var(--warn); }
+/* 互動與交流室元件 */
 .cor { height: 26px; background: var(--line); margin: 10px 0; transition: width .7s; position: relative; }
 .cor span { position: absolute; right: 4px; top: 0; font-size: .8rem; }
 .red { background: var(--ink); color: var(--ink); cursor: pointer; border-radius: 2px; padding: 0 .3em; }
@@ -2279,7 +2276,8 @@ const darkMedia=matchMedia('(prefers-color-scheme:dark)');
 const EGG_KEY='lv616_egg_v1';
 const EGG_ORD=['01','02','03','04','05','06','07','08','09','P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'];/* 「普通音檔」：官方 01–09 與私人 P-01–P-10；I-05 異常音訊不計 */
 const EGG_SECRET='再看一眼';
-let EGG=(()=>{const d={heard:[],trig:false,stage:'',gotKey:false,coll:false,log:[]};try{const v=JSON.parse(localStorage.getItem(EGG_KEY)||'{}');if(v&&typeof v==='object'){for(const k in d)if(k in v&&typeof v[k]===typeof d[k])d[k]=v[k]}}catch(_){}return d})();
+const COLL_IDS=['C-05','C-04','C-03','C-02','C-06'];
+let EGG=(()=>{const d={heard:[],trig:false,stage:'',gotKey:false,coll:false,collSeen:[],log:[]};try{const v=JSON.parse(localStorage.getItem(EGG_KEY)||'{}');if(v&&typeof v==='object'){for(const k in d)if(k in v&&typeof v[k]===typeof d[k])d[k]=v[k]}}catch(_){}return d})();
 const eggSave=()=>{try{localStorage.setItem(EGG_KEY,JSON.stringify(EGG))}catch(_){}};
 const eggNorm=t=>String(t).replace(/[\s.．。…·、，,!！?？「」『』"'“”~～_\-—]/g,'');
 
@@ -2292,7 +2290,7 @@ const saveState=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify({clr,foun
 let clr=[1,2,3].includes(Number(savedState.clr))?Number(savedState.clr):1,found=!!savedState.found,cur='home',named=!!savedState.named||Number(savedState.clr)===3;
 const isDk=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&darkMedia.matches);
 const syncDarkClass=()=>document.documentElement.classList.toggle('dk',isDk());
-const toast=t=>{if(typeof P!=='undefined'&&P[cur]&&(P[cur].l==1||!named))t=t.replace(/Shade/g,'白日之影');if(typeof P!=='undefined'&&P[cur]&&P[cur].l==1&&!['talk','sim'].includes(cur)&&!t.startsWith('筆記本'))t=t.replace(/特工/g,'某探員');const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._timer);toast._timer=setTimeout(()=>e.classList.remove('on'),2800)};
+const toast=t=>{if(typeof P!=='undefined'&&P[cur]&&(P[cur].l==1||!named))t=t.replace(/Shade/g,'白日之影');if(typeof P!=='undefined'&&P[cur]&&P[cur].l==1&&cur!=='talk'&&!t.startsWith('筆記本'))t=t.replace(/特工/g,'某探員');const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._timer);toast._timer=setTimeout(()=>e.classList.remove('on'),2800)};
 
 /* ---------- 頁面切換鉤子 ---------- */
 const hooks={beforeGo:[],afterGo:[],onEnterApp:[]};
@@ -2381,13 +2379,13 @@ const iv=t=>t.split('\n').filter(Boolean).map(l=>dlg(l[0]=='研'?'研究員':'�
 const LOCK_ICON='<svg class="lock-mark" viewBox="0 0 18 20" aria-hidden="true" focusable="false"><path d="M4.5 8V5.8a4.5 4.5 0 0 1 9 0V8" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><rect x="2.5" y="8" width="13" height="10" rx="1.4" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.25"/><circle cx="9" cy="12" r="1.05" fill="currentColor"/><path d="M9 13v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
 const L=(k,t,r)=>{const c=P[k].l>clr;return `<a href="#" class="lk${c?' lc':''}" data-go="${k}"${r?` data-rec="${r}"`:''}${c?' title="需要更高權限"':''}>${c?LOCK_ICON:''}${t}</a>`};
 const LJ=(k,t,j)=>{const c=P[k].l>clr;return `<a href="#" class="lk${c?' lc':''}" data-go="${k}" data-j="${j}"${c?' title="需要更高權限"':''}>${c?LOCK_ICON:''}${t}</a>`};
-const REL={home:['space','rules','base','hist','shade','exp'],space:['home','rules','anom','base'],rules:['home','space','sim','anom','appx','shade'],shade:['home','hist','rules','inc','fc','f2','rec','sim'],base:['home','rules','inc','rec'],sim:['rules','shade','inc','rec'],talk:['shade','f2'],f1:['hist','shade','fc','f2','appx'],appx:['shade','rules','fc','inc','rec'],f2:['shade','fc','f1','rec'],fc:['f2','inc','shade','rec','appx'],hist:['home','f1','shade','exp'],anom:['rules','space','rec','exp'],exp:['home','rules','anom','hist','f1'],inc:['shade','fc','rec','sim','base'],rec:['shade','fc','f2','inc','anom']};
+const REL={home:['space','rules','base','hist','shade','exp'],space:['home','rules','anom','base'],rules:['home','space','anom','appx','shade'],shade:['home','hist','rules','inc','fc','f2','rec'],base:['home','rules','inc','rec'],talk:['shade','f2'],f1:['hist','shade','fc','f2','appx'],appx:['shade','rules','fc','inc','rec'],f2:['shade','fc','f1','rec'],fc:['f2','inc','shade','rec','appx'],hist:['home','f1','shade','exp'],anom:['rules','space','rec','exp'],exp:['home','rules','anom','hist','f1'],inc:['shade','fc','rec','base'],rec:['shade','fc','f2','inc','anom']};
 const ROUTE=[['home','生存'],['rules','生存'],['space','生存'],['base','生存'],['exp','案例'],['anom','案例'],['shade','背景'],['hist','背景'],['f1','背景'],['f2','背景'],['appx','背景'],['fc','機密'],['inc','機密'],['rec','機密']];
 function nxt(k){const i=ROUTE.findIndex(r=>r[0]==k);if(i<0)return '';const a=ROUTE[i-1],b=ROUTE[i+1],ch=(r,t)=>{const c=P[r[0]].l>clr;return `<a href="#" class="chip${c?' lc':''}" data-go="${r[0]}">${t} ${c?LOCK_ICON:''}${P[r[0]].n}</a>`};return `<div class="nxt"><span>主線 ${i+1}/${ROUTE.length}・${ROUTE[i][1]}</span>${a?ch(a,'‹'):''}${b?ch(b,'›'):''}</div>`}
-function rel(k){const a=(REL[k]||[]).filter(x=>P[x]&&!(P[x].hid&&!found&&clr<3));return a.length?'<div class="rel"><span>交叉索引</span>'+a.map(x=>{const c=P[x].l>clr;return `<a href="#" class="chip${c?' lc':''}" data-go="${x}">${c?LOCK_ICON:''}${P[x].n}</a>`}).join('')+'</div>':''}
-const KW=[['白日之影','shade'],['Level 995','base'],['TG-P-12','rec','08'],['TG-P-07','rec','06'],['實驗中止','rules'],['中止機制','rules'],['中止協議','rules'],['房間規則','rules'],['空間結構','space'],['樓層歷史','hist'],['探索紀錄','exp'],['模擬體驗','sim'],['契約與人員紀錄','fc'],['訪談紀錄','f2'],['根基事件','inc'],['樓層根基','inc'],['通訊紀錄','rec'],['特殊物品','anom'],['特殊狀態','anom'],['早期危險評估','f1'],['契約','fc']];
-function linkify(){if(!P[cur]||['talk','sim','rec','shade','coll'].includes(cur))return;const root=$('#main'),seen=new Set();root.querySelectorAll('a[data-go]:not(.chip)').forEach(a=>seen.add(a.dataset.go+(a.dataset.rec||'')));const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);for(let i=0;i<ns.length;i++){const n=ns[i],p=n.parentElement;if(!p||p.closest('a,summary,h1,h2,h3,h4,button,.q,[data-k],.stamp,.chip,.tools,.rel,.nm,.keep,.red'))continue;let b=null;for(const [t,k,r] of KW){if(k==cur)continue;const key=k+(r||'');if(seen.has(key))continue;const ix=n.nodeValue.indexOf(t);if(ix>=0&&(!b||ix<b.ix))b={ix,t,k,r,key}}if(!b)continue;seen.add(b.key);const mid=n.splitText(b.ix),after=mid.splitText(b.t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[b.k].l>clr?' lc':'');a.dataset.go=b.k;if(b.r)a.dataset.rec=b.r;if(P[b.k].l>clr)a.title='需要更高權限';a.textContent=b.t;mid.replaceWith(a);ns.splice(i+1,0,after)}}
-function linkIds(){if(!P[cur]||['talk','sim','rec','coll'].includes(cur))return;const root=$('#main');if(!root)return;const SK='a,summary,h1,h2,h3,h4,button,.q,.meta,.chip,.tools,.rel,.nm,.keep,.red,.it,[data-k],.stamp';const RE=/(I-05\/\d\d|REC-(?:██-)?\d\d|PRV-(?:██-)?\d\d|TG-AUD-003|SEC-A0[13]|INT-L-616-04|附錄 [ABDE]|EX-\d\d|I-0\d(?!\d)|S-0\d(?!\d)|FD-0\d|U-00\d|通訊紀錄 (?:P-)?\d\d)/;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!n.isConnected)return;const p=n.parentElement;if(!p||p.closest(SK))return;let node=n,m;while(node&&(m=RE.exec(node.nodeValue))){const t=m[1];let k,r,j;if(/^REC-/.test(t)){k='rec';r=t.slice(-2)}else if(/^PRV-/.test(t)){k='rec';r='P-'+t.slice(-2)}else if(t==='TG-AUD-003'||t==='SEC-A03'){k='rec';r='P-01'}else if(t==='SEC-A01'){k='rec';r='01'}else if(/^I-05\//.test(t)){k='rec';r=t}else if(t==='附錄 D'||t==='INT-L-616-04'){k='fc';j='fc-appd'}else if(t==='附錄 E'){k='fc';j='fc-appe'}else if(t==='附錄 A'){k='appx';j='apx-a'}else if(t==='附錄 B'){k='appx';j='apx-b'}else if(t.startsWith('EX'))k='exp',j=t.toLowerCase();else if(t.startsWith('I-')||t.startsWith('S-'))k='anom',j=t.toLowerCase();else if(t.startsWith('FD'))k='space',j=t.toLowerCase();else if(t.startsWith('U-'))k='unf',j=t.toLowerCase();else{k='rec';r=t.replace(/^通訊紀錄\s*/,'')}const mid=node.splitText(m.index),after=mid.splitText(t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[k].l>clr?' lc':'');a.dataset.go=k;if(r)a.dataset.rec=r;if(j)a.dataset.j=j;if(P[k].l>clr)a.title='需要更高權限';a.textContent=t;mid.replaceWith(a);node=after}})}
+function rel(k){const a=(REL[k]||[]).filter(x=>P[x]&&!(P[x].hid&&!found));return a.length?'<div class="rel"><span>交叉索引</span>'+a.map(x=>{const c=P[x].l>clr;return `<a href="#" class="chip${c?' lc':''}" data-go="${x}">${c?LOCK_ICON:''}${P[x].n}</a>`}).join('')+'</div>':''}
+const KW=[['白日之影','shade'],['Level 995','base'],['TG-P-12','rec','08'],['TG-P-07','rec','06'],['實驗中止','rules'],['中止機制','rules'],['中止協議','rules'],['房間規則','rules'],['空間結構','space'],['樓層歷史','hist'],['探索紀錄','exp'],['契約與人員紀錄','fc'],['訪談紀錄','f2'],['根基事件','inc'],['樓層根基','inc'],['通訊紀錄','rec'],['特殊物品','anom'],['特殊狀態','anom'],['早期危險評估','f1'],['契約','fc']];
+function linkify(){if(!P[cur]||['talk','rec','shade','coll'].includes(cur))return;const root=$('#main'),seen=new Set();root.querySelectorAll('a[data-go]:not(.chip)').forEach(a=>seen.add(a.dataset.go+(a.dataset.rec||'')));const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);for(let i=0;i<ns.length;i++){const n=ns[i],p=n.parentElement;if(!p||p.closest('a,summary,h1,h2,h3,h4,button,.q,[data-k],.stamp,.chip,.tools,.rel,.nm,.keep,.red'))continue;let b=null;for(const [t,k,r] of KW){if(k==cur)continue;const key=k+(r||'');if(seen.has(key))continue;const ix=n.nodeValue.indexOf(t);if(ix>=0&&(!b||ix<b.ix))b={ix,t,k,r,key}}if(!b)continue;seen.add(b.key);const mid=n.splitText(b.ix),after=mid.splitText(b.t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[b.k].l>clr?' lc':'');a.dataset.go=b.k;if(b.r)a.dataset.rec=b.r;if(P[b.k].l>clr)a.title='需要更高權限';a.textContent=b.t;mid.replaceWith(a);ns.splice(i+1,0,after)}}
+function linkIds(){if(!P[cur]||['talk','rec','coll'].includes(cur))return;const root=$('#main');if(!root)return;const SK='a,summary,h1,h2,h3,h4,button,.q,.meta,.chip,.tools,.rel,.nm,.keep,.red,.it,[data-k],.stamp';const RE=/(I-05\/\d\d|REC-(?:██-)?\d\d|PRV-(?:██-)?\d\d|TG-AUD-003|SEC-A0[13]|INT-L-616-04|附錄 [ABDE]|EX-\d\d|I-0\d(?!\d)|S-0\d(?!\d)|FD-0\d|U-00\d|通訊紀錄 (?:P-)?\d\d)/;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!n.isConnected)return;const p=n.parentElement;if(!p||p.closest(SK))return;let node=n,m;while(node&&(m=RE.exec(node.nodeValue))){const t=m[1];let k,r,j;if(/^REC-/.test(t)){k='rec';r=t.slice(-2)}else if(/^PRV-/.test(t)){k='rec';r='P-'+t.slice(-2)}else if(t==='TG-AUD-003'||t==='SEC-A03'){k='rec';r='P-01'}else if(t==='SEC-A01'){k='rec';r='01'}else if(/^I-05\//.test(t)){k='rec';r=t}else if(t==='附錄 D'||t==='INT-L-616-04'){k='fc';j='fc-appd'}else if(t==='附錄 E'){k='fc';j='fc-appe'}else if(t==='附錄 A'){k='appx';j='apx-a'}else if(t==='附錄 B'){k='appx';j='apx-b'}else if(t.startsWith('EX'))k='exp',j=t.toLowerCase();else if(t.startsWith('I-')||t.startsWith('S-'))k='anom',j=t.toLowerCase();else if(t.startsWith('FD'))k='space',j=t.toLowerCase();else if(t.startsWith('U-'))k='unf',j=t.toLowerCase();else{k='rec';r=t.replace(/^通訊紀錄\s*/,'')}const mid=node.splitText(m.index),after=mid.splitText(t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[k].l>clr?' lc':'');a.dataset.go=k;if(r)a.dataset.rec=r;if(j)a.dataset.j=j;if(P[k].l>clr)a.title='需要更高權限';a.textContent=t;mid.replaceWith(a);node=after}})}
 const dlg=(a,b)=>`<p class="q"><b>${a}</b>：${b}</p>`;
 
 /* ---------- 頁面資料 ---------- */
@@ -2431,12 +2429,12 @@ space:{n:'空間結構',l:1,h:()=>`<h2>空間結構</h2>
 
 <h4>已記錄的功能錯置案例</h4>
 <details id="fd-01"><summary><span class="sum-code">FD-01</span>授課廚房</summary><p class="lgd">類型：空間用途錯置</p>附有中島的家庭廚房，未接瓦斯管線，爐面仍維持微溫。料理台上擺著生鮮食材與廚具，放久也不會腐敗。探索者必須依現場反應完成指定步驟，牆面才會開出出口；曾有小隊切菜到一半，砧板表面浮出了紅色的角度校正線<sup class="fn">[2]</sup>。</details>
-<details id="fd-02"><summary><span class="sum-code">FD-02</span>盥洗室</summary><p class="lgd">類型：空間與物件錯置</p>大型公共澡堂，磁磚迴音明顯，但室內乾燥、沒有積水，水龍頭也轉不出水。水盆、塑膠凳與浴簾的擺放位置會影響通道開合；有隊伍只是把板凳挪開半公尺，進來的門就在身後封死了<sup class="fn">[3]</sup>。</details>
-<details id="fd-03"><summary><span class="sum-code">FD-03</span>住宿檔案室</summary><p class="lgd">類型：空間與物件錯置</p>鋪設整齊的單人臥室，床頭燈亮著。打開衣櫃、抽屜或枕套，裡頭沒有衣物，只有按日期整理的紙條、舊收據與手寫紀錄。上面多半是陌生字跡，內容卻寫著探索者還沒走到的房間配置<sup class="fn">[4]</sup>。</details>
+<details id="fd-02"><summary><span class="sum-code">FD-02</span>盥洗室</summary><p class="lgd">類型：空間用途錯置／物件功能錯置</p>大型公共澡堂，磁磚迴音明顯，但室內乾燥、沒有積水，水龍頭也轉不出水。水盆、塑膠凳與浴簾的擺放位置會影響通道開合；有隊伍只是把板凳挪開半公尺，進來的門就在身後封死了<sup class="fn">[3]</sup>。</details>
+<details id="fd-03"><summary><span class="sum-code">FD-03</span>住宿檔案室</summary><p class="lgd">類型：空間用途錯置／物件功能錯置</p>鋪設整齊的單人臥室，床頭燈亮著。打開衣櫃、抽屜或枕套，裡頭沒有衣物，只有按日期整理的紙條、舊收據與手寫紀錄。上面多半是陌生字跡，內容卻寫著探索者還沒走到的房間配置<sup class="fn">[4]</sup>。</details>
 <details id="fd-04"><summary><span class="sum-code">FD-04</span>結帳大廳</summary><p class="lgd">類型：空間用途錯置</p>貨架全空的無人超市，冰櫃還在運轉，只有一條結帳通道亮燈。進入者須將隨身物品逐件放上傳送帶掃描；收銀螢幕不會顯示金額，只會跳出空白欄、步數或零碎時數，等收據印完後，出口閘門才會打開<sup class="fn">[5]</sup>。</details>
 <details id="fd-05"><summary><span class="sum-code">FD-05</span>候診室</summary><p class="lgd">類型：物件功能錯置</p>冷白色的普通候診區，牆上掛鐘有走動聲。只有被叫號機點名的人能正常行動；其餘同行者動作會明顯變慢，說話被拉長、聽不清楚，要等到下一次叫號才會恢復<sup class="fn">[6]</sup>。</details>
 <details id="fd-06"><summary><span class="sum-code">FD-06</span>閱覽室</summary><p class="lgd">類型：物件功能錯置</p>安靜的圖書室，書架上的書都沒有書脊文字。翻頁可以改變門框位置，在頁邊寫字能讓牆面移動或出現椅子；但字跡幾秒後就會消失，房間恢復原狀時，位置通常會比原本偏掉幾公分<sup class="fn">[7]</sup>。</details>
-<details id="fd-07"><summary><span class="sum-code">FD-07</span>洗衣房</summary><p class="lgd">類型：空間與物件錯置</p>自助洗衣店，一排不鏽鋼滾筒正在空轉，聽不到馬達聲。部分機器打開後沒有內壁，直接通往另一條白色走廊；其餘滾筒會把放進去的物品清乾淨，同時讓操作者忘記這件物品的名稱、用途與來歷<sup class="fn">[8]</sup>。</details>
+<details id="fd-07"><summary><span class="sum-code">FD-07</span>洗衣房</summary><p class="lgd">類型：空間用途錯置／物件功能錯置</p>自助洗衣店，一排不鏽鋼滾筒正在空轉，聽不到馬達聲。部分機器打開後沒有內壁，直接通往另一條白色走廊；其餘滾筒會把放進去的物品清乾淨，同時讓操作者忘記這件物品的名稱、用途與來歷<sup class="fn">[8]</sup>。</details>
 
 <div class="fnb"><b>註釋</b><ol>
 <li>EX-08 小隊離開後核對時間，計時器顯示的 72 小時與外界實際經過的時間略有出入。</li>
@@ -2470,8 +2468,7 @@ rules:{n:'房間規則',l:1,h:()=>`<h2>房間規則</h2>
 <details><summary>早期規則與現行規則</summary><ul><li><b>倒數結束</b>：早期可能直接改變房間結構並造成傷亡；現行通常停止裝置或開啟出口。</li><li><b>出口條件</b>：早期曾有出口僅允許一人通過，或需犧牲人員；現行多數出現其他通過方式。</li><li><b>完成條件</b>：早期部分實驗沒有可辨識的完成條件，或未完整告知；現行多數房間有可理解的任務或可放棄的選項。</li><li><b>提示</b>：早期可能提供互相矛盾的線索；現行仍不保證提示完整可信。</li><li><b>呈現方式</b>：早期規則多以文字、聲音或倒數呈現；現行部分房間改以空間與物件本身的功能配置表現條件，不一定附任何說明。</li></ul><p class="note">部分空間尚未完成更新，現行區域仍留有舊有結構。</p></details>
 
 <h3 id="rules-abort">實驗中止協議</h3>
-<div class="card"><b>實驗中止協議</b>：現行紀錄顯示，部分實驗在探索者的身體或精神狀態瀕臨極限時會停止運作，結構穩定並重新開啟出口。此機制僅會中止部分實驗流程，無法治療傷勢或消除已造成的傷害。現有紀錄未發現 M.E.G.CN 的設置痕跡，亦無法由人員主動啟動；目前僅有部分房間確認具備此機制。請勿將其列入安全保障。切勿為了觸發中止而刻意承受傷害。</div>
-<p><button onclick="go('sim')">進入模擬體驗</button></p>`},
+<div class="card"><b>實驗中止協議</b>：現行紀錄顯示，部分實驗在探索者的身體或精神狀態瀕臨極限時會停止運作，結構穩定並重新開啟出口。此機制僅會中止部分實驗流程，無法治療傷勢或消除已造成的傷害。現有紀錄未發現 M.E.G.CN 的設置痕跡，亦無法由人員主動啟動；目前僅有部分房間確認具備此機制。請勿將其列入安全保障。切勿為了觸發中止而刻意承受傷害。</div>`},
 shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <div class="dh"><span>M.E.G.CN　隱密實體檔案</span><span>檔案編號　L-616-E01</span><span>最後更新　20██/12/19</span></div>
 <table class="rt">
@@ -2563,8 +2560,8 @@ shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <details id="sh-event"><summary><span class="sum-code">附件 E</span>根基與崩解<span class="srcs">事件簡報</span></summary>
 <div class="xh"><span><b>來源</b>　IR-616-01　根基事件簡報（公開版）</span><span><b>類別</b>　事件簡報</span><span><b>擷取</b>　背景與影響</span></div>
 <table class="rt">
-<tr><th>根基</th><td>維持盲區運作的核心結構，直接牽動實體的存在狀態。根基完全毀壞是否會導致實體消失尚無證據，但可以確定它會全力護住根基。</td></tr>
-<tr><th>崩解</th><td>根基重創時，規則瞬間失控，所有房間同步剝落重疊，場內人員將失去常規出口，實體亦會轉為全面敵對狀態。詳細經過列為機密（見${L('inc','根基事件')}），或可透過${L('sim','模擬體驗')}重現現場。</td></tr>
+<tr><th>根基</th><td>維繫盲區運作的核心結構，直接牽動實體的存續狀態；一旦受威脅，實體將優先護住根基（連動限制見附件 C）。</td></tr>
+<tr><th>崩解</th><td>根基重創時，實體將停止常規觀察並轉為全面敵對狀態；空間崩解經過與現場處置列為機密（見${L('inc','根基事件')}）。</td></tr>
 </table>
 <p class="xe">—— 摘錄結束 ——</p></details>
 
@@ -2616,7 +2613,7 @@ shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <thead><tr><th>檔案</th><th>名稱</th><th>相關頁面</th></tr></thead>
 <tr><td class="c">檔案 1</td><td>非公開音訊——人類行為指導紀錄</td><td>${L('rec','I-05 行為矯正錄音','I-05/01')}・${L('rec','通訊紀錄 02','02')}・${L('rec','通訊紀錄 P-02','P-02')}</td></tr>
 <tr><td class="c">檔案 2</td><td>Level -616 實驗環境與異常現象紀錄</td><td>${L('space','空間結構')}・${L('rules','房間規則')}・${L('anom','特殊物品與特殊狀態')}・${L('exp','探索紀錄')}</td></tr>
-<tr><td class="c">檔案 3</td><td>特殊事件紀錄——Level -616 根基崩解與實體介入</td><td>${L('inc','根基事件')}・${L('rec','通訊紀錄 08','08')}・${L('sim','模擬體驗')}・${L('hist','樓層歷史')}</td></tr>
+<tr><td class="c">檔案 3</td><td>特殊事件紀錄——Level -616 根基崩解與實體介入</td><td>${L('inc','根基事件')}・${L('rec','通訊紀錄 08','08')}・${L('hist','樓層歷史')}</td></tr>
 </table></details>
 
 <div class="card">未歸檔旁註：曾有探員在私人筆記裡，用一個五個字母的英文單字稱呼本實體，意近「影子」。組織未採用該稱呼，正式檔案一律記作「白日之影」。</div>`},
@@ -2652,14 +2649,11 @@ base:{n:'基地・出入口',l:1,h:()=>`<h2>基地與出入口</h2>
 <li>根基崩解事件中，部分進入者曾被轉移至 Level 995「因果之地遊樂園」，屬該次事件的特殊處置，非盲區常規出口；事件經過與後續詳見${L('inc','根基事件')}。</li>
 </ol></div>
 `},
-sim:{n:'模擬體驗',l:1,h:()=>`<h2>盲區模擬</h2><p>這是一段以新進入者視角呈現的 Level -616 互動模擬，情境與結果僅供體驗。</p>
-<div>身體 <span class="bar" id="hp"><i style="width:100%"></i></span><span id="hv" hidden>10</span>　精神 <span class="bar"><i id="si" style="width:100%"></i></span><span id="sv" hidden>10</span></div>
-<div id="room" class="card"></div><div id="ch"></div>`,i:sim},
-talk:{n:'非正式交流',l:1,hid:1,h:()=>`<h2>對 ${named?'Shade':'白日之影'} 說話</h2><p style="color:var(--mut);font-size:.9rem">它認識${clr>=2?'特工':'某位探員'}。對其他進入者，它只做觀察與紀錄。</p><div id="chat"><p class="sh">${named?'Shade':'白日之影'}：你好。這是${clr>=2?'特工':'某位探員'}教我的問候方式。</p></div><p class="sayrow"><input id="say" placeholder="說點什麼，按 Enter 或送出"><button id="sendb">送出</button></p>`,i:talk},
+talk:{n:'非正式交流',l:1,hid:1,h:()=>`<h2>對 ${named?'Shade':'白日之影'} 說話</h2><p style="color:var(--mut);font-size:.9rem">私人頻道。沒有歸檔編號，也不會交給 M.E.G.CN。</p><div id="chat"><p class="sh">${named?'Shade':'白日之影'}：你把那些片段都看完了。</p><p class="sh">${named?'Shade':'白日之影'}：門先留著。還有什麼想問的，可以直接說。</p></div><p class="sayrow"><input id="say" placeholder="說點什麼，按 Enter 或送出"><button id="sendb">送出</button></p>`,i:talk},
 f1:{n:'早期危險評估',l:2,h:()=>`<h2>早期危險評估</h2>
 <p>早期盲區風險彙整。原始難度：Class 5。閱覽權限：高級研究人員。</p>
 <div class="card warn"><b>現行評級</b>　Class 1。此為近期探索結果的評級，不構成對早期紀錄的撤銷。</div>
-<details open><summary>樓層規則的轉變</summary><p>現行規則放寬只靠單一實體的自我約束，不代表樓層機制已經永久改寫（階段演變見${L('hist','樓層歷史')}，成因詳見${L('fc','契約與人員紀錄')}）。探測紀錄顯示，盲區內至少仍有多組早期致命房間保留原始結構，僅處於未啟動狀態；一旦約束條件失效，樓層隨時可能退回 Class 5。</p></details>
+<details open><summary>樓層規則的轉變</summary><p>現行安全性主要仰賴單一實體的自我約束，並不代表樓層機制已永久改寫（階段演變見${L('hist','樓層歷史')}，成因詳見${L('fc','契約與人員紀錄')}）。探測紀錄顯示，盲區內至少仍有多組早期致命房間保留原始結構，僅處於未啟動狀態；一旦約束條件失效，樓層隨時可能退回 Class 5。</p></details>
 <details open><summary>早期事件紀錄</summary><p><b>完成條件</b>：部分房間未提供可辨識條件；倒數先於說明開始。出口出現時間不固定。</p><p><b>出口容量</b>：六人隊伍；出口容量一人；未發現第二出口或可破壞牆面。倒數結束後房間縮小，紀錄僅確認一人離開。</p><p><b>環境變化</b>：72 小時倒數；歸零後氧氣下降；全隊未離開。現行同類房間見 EX-08，結果不同。</p><p><b>破壞測試</b>：炸藥、槍械均未解除異常。受損結構恢復，或轉換為另一種結構。</p><p><b>身心反應</b>：有肉體完整、但靈魂連結異常的報告；一般醫療檢查未能判定。</p><p><b>累積效應</b>：部分失敗案例的後續房間難度增加。</p><p><b>失聯</b>：有小隊未返回；僅於其他樓層尋獲遺物。</p></details>
 <div class="card warn"><b>研究部判斷</b>　早期紀錄顯示，白日之影未能辨識部分人類傷害的後果。其研究動機涉及情緒、選擇與社會關係；執行方式不符合人類實驗倫理。現階段仍以舊機制可能重啟為前提制定措施。</div>`},
 f2:{n:'研究訪談',l:2,h:()=>`<h2>訪談紀錄</h2><div class="meta"><div><i>文件編號</i>TG-INT-01</div><div><i>地點</i>M.E.G.CN 臨時研究站（補問於臨時醫療站）</div><div><i>目的</i>確認歷史狀態與實體關係</div><div><i>訪談日期</i>20██/09/21、20██/09/28（補問；今年度・序 14、15）　共兩次</div><div><i>訪談人員</i>研究部 ██████（兩名）</div><div><i>文件狀態</i>逐字轉寫・部分刪減</div></div>
@@ -2667,7 +2661,7 @@ f2:{n:'研究訪談',l:2,h:()=>`<h2>訪談紀錄</h2><div class="meta"><div><i>�
 <details open><summary>第一次進入 <span class="stamp in s2">轉寫完成</span></summary>${dlg('研究員','你第一次進來的時候，這裡就長這樣嗎？')}${dlg('特工','沒有。一開始那間房是差不多，讓人覺得像還沒裝潢完；可門一打開，就完全不是那回事了。')}${dlg('特工','限時、二選一、合作、逃生什麼都有。像走十分鐘回頭還站在原地，那還算客氣的了。')}</details>
 <details><summary>致命實驗</summary>${iv(`研:你是否曾在樓層裡遭遇致命性的實驗？\n特:有，不只一次。有些房間會讓人搞不清楚該做什麼，倒數就先開始了。\n研:如果選錯了？\n特:看房間。有的只是受傷，有的就沒那麼幸運了。\n研:你能接受其他人遭受這種結果嗎？\n特:接受？很難吧。誰看得下去。`)}${`<span class="ann">〔話題轉到傷亡時笑意明顯收斂，此題回答直接，不帶玩笑。〕</span>`}${iv(`研:即使會影響你自己的生存機率？\n特:要是每次都先算這些，我大概早就不在這裡了。`)}</details>
 <details><summary>關於 Shade</summary>${iv(`研:你與它是什麼關係？\n特:關係？應該算朋友吧。`)}${`<span class="ann">〔先反問並輕笑，未給出任何定義。〕</span>`}${iv(`研:你認為它具有敵意嗎？\n特:很難說，它不太懂人類。知道我們會害怕、會受傷，但不見得明白那代表什麼。\n研:它為什麼進行那些實驗？\n特:大概是它想更了解人類吧。\n研:包括你？\n特:或許尤其是我。\n研:為什麼是你？\n特:……這個，下一題吧。`)}<span class="ann">〔停頓約五秒，未回答，要求換題。〕</span>${dlg('特工','它像是從來沒人教過它怎麼跟人相處。')}${dlg('研究員','所以你把它當成還在學習怎麼與人相處的對象？')}${dlg('特工','它是挺危險的，不過危險跟不懂事本來就是兩碼事嘛。')}</details>
-<details><summary>研究部側寫：實體的對話特徵 <span class="stamp in s2">側寫</span></summary><p>初次接觸的錄音見通訊紀錄 01。實體的對話特徵見${L('shade','實體觀測檔案')}「回應的共同特徵」。後續片段中它向特工詢問大量問題：人類為什麼會在恐懼時發笑、為什麼會幫助陌生人、為什麼會對沒有實際用途的事物感興趣、為什麼在明知可能失敗時繼續嘗試、為什麼需要名字。它對恐懼、同情與好奇有自己的理解方式，但與人類的情緒並不相同。</p></details>
+<details><summary>研究部側寫：實體的對話特徵 <span class="stamp in s2">側寫</span></summary><p>初次接觸的錄音見通訊紀錄 01。實體的對話特徵見${L('shade','實體觀測檔案')}「共同特徵」。後續片段中它向特工詢問大量問題：人類為什麼會在恐懼時發笑、為什麼會幫助陌生人、為什麼會對沒有實際用途的事物感興趣、為什麼在明知可能失敗時繼續嘗試、為什麼需要名字。它對恐懼、同情與好奇有自己的理解方式，但與人類的情緒並不相同。</p></details>
 <details><summary>實驗與解剖</summary>${iv(`研:它是否曾提出要解剖你？\n特:提過。我當然沒答應。它說：「可是我會讓你活著。」\n研:你如何阻止它？\n特:跟它說不行。以前得講好幾遍，現在它聽得進去了。`)}</details>
 <details><summary>能力與物理攻擊</summary>${dlg('特工','空間那些你們報告裡都寫過了。比較麻煩的是碰靈魂那種，不是刀劃到的痛，比較像有人把手伸進你跟自己之間，硬把接縫往旁邊扯開半公分。')}${dlg('特工','物理攻擊的話，我剛進來那陣子試過一次。刀刃直接劃過去，它連閃都沒閃，還停下來問我手裡那截金屬是做什麼用的。從那之後我就沒再揮過了。')}${dlg('研究員','你認為它能被殺死嗎？')}${dlg('特工','不知道。我也沒打算試。')}${dlg('研究員','你的鐮刀呢？')}${dlg('特工','我還想繼續跟它做朋友。')}</details>
 <details><summary>樓層為什麼改變</summary>${dlg('研究員','你認為樓層為什麼變得安全了？')}${dlg('特工','我跟它談過。至於談了什麼嘛，暫時保密。我只能說，它還是會觀察，只是現在大部分人都能平安離開，不用再有人受傷或死掉才算結束。')}<span class="ann">〔受訪者笑了一下，視線移向別處，沒有說明談話內容。〕</span>${dlg('研究員','它有持續遵守這個改變嗎？')}${dlg('特工','我相信它記得。它現在比較會先問了，只是時機常常不太對。至少現在，它會讓其他人離開。')}${dlg('研究員','記得和遵守不是同一件事。')}${dlg('特工','嗯，我知道。它有時候還是會做很奇怪的事，像是把我弄得半死不活，然後問我還能不能繼續。')}${dlg('特工','它會不會放我走？大部分時候吧。這裡又不是觀光景點。')}</details>
@@ -2895,7 +2889,7 @@ inc:{n:'根基事件',l:3,h:()=>`<h2>機密檔案：樓層根基完整度異常�
 </table>
 <p class="xe">—— 摘錄結束 ——</p></details>`},
 unf:{n:'未歸檔資料',l:1,h:()=>`<h2>未歸檔資料</h2><div class="meta"><div><i>資料來源</i>未知／自動寫入／待確認</div><div><i>狀態</i>未完成歸檔（部分條目無法重現）</div></div>
-<p>下列項目無法歸入任何正式分類。M.E.G.CN 已複製原始檔案，異常版本獨立封存；內容未經證實。部分條目重新開啟時，位置或字句與上次不同，無法確認哪一版是原始版本。技術組備註：部分文本詞彙與異常能力條目在游標點擊或觸碰時會出現輕微異常反應，原因待查。</p>
+<p>下列項目無法歸入任何正式分類。M.E.G.CN 已複製原始檔案，異常版本獨立封存；內容未經證實。部分條目重新開啟時，位置或字句與上次不同，無法確認哪一版是原始版本。技術組備註：部分文本詞彙與異常能力條目在游標點擊或觸碰時會出現輕微異常反應，原因待查。另：認證終端對部分非識別碼詞彙亦會回傳零碎殘檔，來源不明。</p>
 <details id="u-001" open><summary><span class="sum-code">U-001</span>房間規則</summary><p class="lgd">原始檔案：${L('rules','房間規則')}／異常狀況：頁面末端多出一行字（再次開啟時已不在原位）</p><p><span class="it">「你們把規則寫得很整齊。」</span></p></details>
 <details id="u-002"><summary><span class="sum-code">U-002</span>探索紀錄</summary><p class="lgd">原始檔案：${L('exp','探索紀錄')}／異常狀況：頁面末端多出一行字。未能確認「他們」所指的對象</p><p><span class="it">「他們有離開嗎？」</span></p></details>
 <details id="u-003"><summary><span class="sum-code">U-003</span>特殊物品</summary><p class="lgd">原始檔案：${L('anom','I-02 空白紀錄器')}／異常狀況：備註欄出現額外文字，數小時後欄位恢復空白</p><p><span class="it">「我也想錄下來。」</span></p></details>
@@ -2907,10 +2901,10 @@ rec:{n:'通訊與錄音',l:3,h:()=>recHtml()},
 };
 
 /* ---------- 導覽與權限稱呼置換 ---------- */
-const GR=[['01 · 正式資料',['home','rules','space','base','anom','exp','sim']],['02 · 研究資料',['shade','hist','f1','f2','appx']],['03 · 機密檔案',['fc','inc']],['04 · 通訊與音訊',['rec']],['05 · 非正式資料',['unf','talk']],['06 · 私人',['coll']]];
+const GR=[['01 · 正式資料',['home','rules','space','base','anom','exp']],['02 · 研究資料',['shade','hist','f1','f2','appx']],['03 · 機密檔案',['fc','inc']],['04 · 通訊與音訊',['rec']],['05 · 非正式資料',['unf']],['06 · 私人',['coll','talk']]];
 const GZ={'03':'conf','04':'tape','06':'priv'},GZS={'01':'一般','03':'限閱','05':'非正式','06':'私人'};
 const ZONE={shade:'doc',hist:'doc',f1:'doc',f2:'doc',appx:'doc',fc:'conf',inc:'conf',rec:'tape',coll:'priv'};
-const AN=k=>(P[k].l==1&&!['talk','sim'].includes(k))||['f1','appx','inc'].includes(k);
+const AN=k=>(P[k].l==1&&k!='talk')||['f1','appx','inc'].includes(k);
 const need=()=>P[cur]&&cur!='coll'&&(P[cur].l==1||!named||AN(cur));
 const cv=(t,k)=>{if(AN(k)&&clr<2)t=t.replace(/我們的特工/g,'我們的探員').replace(/特工/g,'某探員');if(P[k].l==1&&clr<3)t=t.replace(/(?:M\.E\.G\.(?:CN)?\s*)?康幕委員會(?:（最高管理層）)?/g,'M.E.G.CN');return t};
 const entW=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>{const p=n.parentElement;if(!p||p.closest('#lg0,[data-k],.nm,.keep'))return;const v=cv(n.nodeValue,cur),sh=(P[cur].l==1||!named)&&v.includes('Shade');if(!sh){if(v!==n.nodeValue)n.nodeValue=v;return}const f=document.createDocumentFragment();const pc=v.split('Shade'),CJ='[\u3000-\u9fff，。、：；！？（）「」『』]';for(let q=0;q<pc.length-1;q++){pc[q]=pc[q].replace(new RegExp('('+CJ+') $'),'$1');pc[q+1]=pc[q+1].replace(new RegExp('^ ('+CJ+')'),'$1')}pc.forEach((t,i)=>{if(i){const e=document.createElement('span');e.className='ent';e.title='M.E.G.CN 對它的正式稱呼';e.textContent='白日之影';f.append(e)}f.append(t)});n.replaceWith(f)})};
@@ -2936,6 +2930,7 @@ function renderDenyHtml(p){
 
 function go(id){
   if(id==='coll'&&!EGG.coll)id='home';
+  if(id==='talk'&&!found)id='home';
   const prevId=cur,p=P[id];
   if(!p)return;
   runHooks(hooks.beforeGo,{from:prevId,to:id});
@@ -2966,7 +2961,7 @@ function go(id){
 function nav(){
   const N=$('#nav');N.innerHTML='';
   GR.forEach(([g,ids])=>{
-    const bs=ids.filter(k=>P[k]&&(k!='coll'||EGG.coll)&&!(P[k].hid&&!found&&clr<3));
+    const bs=ids.filter(k=>P[k]&&(k!='coll'||EGG.coll)&&!(P[k].hid&&!found));
     if(!bs.length)return;
     const d=document.createElement('div'),gk=g.slice(0,2);
     d.className='grp '+(GZ[gk]||'');
@@ -3005,7 +3000,7 @@ $('#sq').oninput=e=>{
   if(q.length>=2){
     const sn=(t,i)=>t.slice(Math.max(0,i-14),i+30);
     for(const k in P){
-      if(['sim','talk','rec','coll'].includes(k)||P[k].l>clr)continue;
+      if(['talk','rec','coll'].includes(k)||P[k].l>clr)continue;
       const t=tx(k),i=t.indexOf(q);
       if(i>=0)o.push([k,P[k].n,sn(t,i)]);
     }
@@ -3192,139 +3187,9 @@ $('#thm').onclick=()=>{
   if(!d){toast('Shade：「有人不喜歡太亮的燈。我記得。」');whisper()}else toast('燈亮了。');
   if(tc>=4){tc=0;toast('Shade：「你在玩電燈？」');document.body.animate([{opacity:1},{opacity:.1},{opacity:1},{opacity:.2},{opacity:1}],{duration:900})}
 };
-const D=v=>v>=8?'良好':v>=5?'有些疲憊':v>=3?'相當虛弱':'幾乎到達極限';
 function unlockTalk(){if(!found){found=true;saveState();nav();toast('Shade 向你開放了「非正式交流」頁。')}}
 
-/* ---------- 互動模擬體驗與非正式交流 ---------- */
-function sim(){let hp=10,sp=10,n=0,bad=0,ah=10;
-const rs=[
-['限時房間','四面無縫的白牆，唯獨正前方的紅字正跳著 00:10。下方印著一行沒署名的問題：「現在這個房間裡，有幾個人？」屋裡沒有鏡子，只有你的影子落在腳邊。',[
-  ['回答「一個」',0,0,'倒數停在 00:04。門開了，紅字卻沒熄滅，越過零點後安靜地往負數跳去。'],
-  ['抄起隨身工具敲向倒數面板',-5,-1,'面板連刮痕都沒留下。反震麻得整條手臂發酸，紅字照舊往下跳，像剛才那一下白費力氣。',1],
-  ['回答「兩個」',0,-1,'房間靜了三秒。腳邊的影子沒動，門鎖在你身後「喀」地彈開。'],
-  ['盯著計時器不開口',-3,0,'紅字歸零。兩側白牆往內挪近半公尺，空氣沉得讓人胸口發悶；僵持了好一陣子，門才慢慢打開。']
-]],
-['選擇房間','兩扇一模一樣的灰門並排立在牆上，門框中間寫著：「只有一扇能帶一個人離開。」牆角還縮著一名剛進來的陌生流浪者，他盯著門把，手一直在抖。',[
-  ['讓他先走',-2,0,'他推門出去，沒有回頭。門合上後，燈暗了一格；你一個人坐了很久，另一側白牆才開出第二扇門。'],
-  ['拉住他，一起沿牆找別的出路',0,0,'你們順著牆腳摸了一圈，在兩扇門中間摸到一道極細的縫。門打開時，頭頂傳來一聲輕微的「喀」，像哪裡把開關撥回了原位。'],
-  ['撿起牆角鐵條，硬把門框撐開',-5,-2,'鐵條剛卡進縫裡，腳下整片地板猛地往後一傾。你狠狠撞上門框，牆角那人縮得更深，直勾勾盯著你不敢出聲。',1],
-  ['自己推門離開',0,-3,'你跨出門檻，身後的門卻沒關上。走出十幾步回頭，裡頭空蕩蕩的，只剩那行字還亮著。']
-]],
-['合作房間','兩座紅色按鈕嵌在走廊兩端，相距至少二十公尺。腰間對講機忽然滋啦一響，傳出你熟悉的同伴聲音：「我到對面了，數到三一起按。」可你剛進門時，身邊明明只有你自己。',[
-  ['撬開面板，直接把按鈕線路扯斷想短路開門',-5,-1,'裸露的底座猛地炸出一團電弧，焦味撲上鼻尖，電流從指尖麻進胸口，直接把你震翻在地。',1],
-  ['相信那個聲音，同時按下',0,0,'按下的瞬間，走廊盡頭響起輕微的機械聲。門開了，對講機最後補了一句：「走吧。」尾音還帶著一點喘，跟平時分毫不差。'],
-  ['先要對方報出進來前的約定暗號',0,-1,'對講機靜了十秒，接著牆後傳來幾下悶悶的敲擊聲。真正的同伴就在隔壁。多繞了兩條走廊，好在推開門看見的是活人。'],
-  ['不理對講機，試著兩頭來回硬跑',-4,0,'跑到一半，重力猛地把你往側牆拽偏，肩膀重重磕上白牆。你還沒喘勻氣，原本鎖死的出口自己彈開了。']
-]],
-['異常房間','腳下地板每五秒就轉九十度，牆壁、天花板和地面輪流往下傾。唯一那扇門就在對面，但每次快摸到門把時，它又滑到別面牆上。',[
-  ['扣住牆角的金屬管，先默數翻轉節奏',-2,0,'你重重摔了一次，掌心擦出血絲，總算抓到翻轉的空檔，趁短暫平穩滑進了門裡。'],
-  ['趁還沒翻轉，直接朝出口猛衝',-4,-1,'才邁出三步，地面已經換到頭頂。你摔進對面牆角，抬頭時，那扇門正好滑過你剛才站的位置。'],
-  ['乾脆坐在地上，不再追著門跑',0,-1,'重力停了。那扇門沿牆滑過半圈，停在你伸手碰得到的地方，不再動了。'],
-  ['拿隨身鐵件把牆角嗡嗡作響的配電盒砸爛',-5,0,'外殼裂開的瞬間，失控的重力把你扯向天花板又突然鬆手。摔落地板的悶響裡，頭頂所有燈管一起閃了一下。',1]
-]],
-['觀察房間','純白、安靜，連張椅子也沒有。你等了十幾分鐘，牆裡忽然傳來一道沒有起伏的聲音，就在耳邊：「你為什麼不走？」',[
-  ['回答：「我在等同伴。」',0,0,'房間靜了十秒。沒再追問，只是原本那扇門旁邊又多出了一扇。'],
-  ['抿緊嘴，什麼都不說',0,-3,'一分鐘後，那個聲音又問了一遍，停頓和語調分毫不差。第三次響起時，聲音已經貼到耳根邊上了。'],
-  ['反問：「你是誰？」',0,-1,'牆內安靜了一會兒，沒有回答。反倒是你身後響起輕輕一聲門鎖彈開的「喀」。'],
-  ['對著空牆大喊：「有本事就出來！」',-2,-4,'整間房像罩進了回音箱，四面牆用你自己的聲音重複同一句話，一聲疊一聲，震得太陽穴發脹。']
-]],
-['空白房間','沒有倒數，也沒有裝置。你剛推門進來，頭頂刺眼的白光自己暗了一格。正前方白牆浮出一行淺色的字：「你可以停下來。」',[
-  ['照著字的意思，靠牆坐下',0,-1,'坐到兩條腿都發麻，扶著牆起身時，才發現門不知什麼時候開著了。'],
-  ['不理那行字，轉身往走廊深處走',-3,0,'前方的白牆一直往後退，腳步聲越走越空。不知走了多久，抬頭一看那行字還在正前方，自己根本沒離開原地。'],
-  ['伸手去刮牆上的字跡',-4,-2,'指甲在平整牆面刮出一聲刺耳尖響。字沒掉，反倒一筆一畫浮上了你的手背，涼得發疼。'],
-  ['輕聲問一句：「我可以休息嗎？」',0,0,'「可以。」聲音很輕。腳下硬邦邦的地板微微往下陷了一點，變得柔軟許多。']
-]],
-['鏡像房間','房間中央沒有玻璃，卻站著另一個「你」。它穿著一模一樣的衣服，連你抬手抹汗的動作都照做，只是慢半拍。',[
-  ['走過去，試著碰它',-2,-2,'它也朝你走來。掌心貼上的瞬間手臂一陣發冷，腳邊兩道影子也疊在了一起。'],
-  ['搶在它動作前，揮拳朝那個「自己」砸過去',-5,-3,'拳頭揮空，你的下巴卻紮實挨了一記重擊。嘴角立刻破了，滿口血腥味。',1],
-  ['慢慢往後退，把視線移開',0,-1,'你退一步，它沒跟上。直到你推門回頭，它還站在原地安靜看著你。'],
-  ['對它開口說一句話',0,0,'它張嘴複述了你剛才那句話，連尾音那點發抖都一模一樣。說完後往旁邊讓開，身後露出一扇門。']
-]],
-['候診室','一整排冷白色的塑膠長椅。牆上叫號機亮著紅燈，螢幕只顯示：「下一位：——」。你低頭看手心，不知什麼時候多了一張空白號碼牌。',[
-  ['找張空椅坐下，安靜等著',0,-1,'時間過得很慢。等叫號機終於念出你的號碼，你已經記不清坐了幾小時，只知道門開了。'],
-  ['把空白號碼牌遞給旁邊低著頭的人',0,0,'對方接過去時，叫號機頓了一下，換成柔和的語氣念出一聲：「謝謝。」兩扇門同時打開。'],
-  ['不等叫號，直接朝出口走',-3,0,'每跨一步，雙腿都像陷進濃稠的冷水裡。叫號機不緊不慢地重複：「還沒輪到你。」「還沒輪到你。」直到你喘著氣撞開門。'],
-  ['伸手把牆上的叫號機硬扯下來想切斷規則',-5,-2,'外殼摔碎在地，紅燈卻還亮著，只是不再叫號。長椅上原本低著頭的人，全部一起轉頭看向你。',1]
-]],
-['物品記憶清洗室','像自助洗衣店的狹長空間，一排滾筒無聲空轉。投幣孔旁貼著白紙：「請放入與物品有關、想被洗掉的記憶。」底下另有一行小字：無法保證洗去哪一段，不建議輕易使用。',[
-  ['把口袋裡一件隨身小物放進滾筒',0,-1,'滾筒轉了很久才停。東西原封不動躺在裡面，你拿起來看了半天，卻怎麼也想不起是誰給的、自己又幹嘛一直帶著。門開了。'],
-  ['蹲下來往滾筒內壁看一眼',-1,0,'不鏽鋼內壁印著密密麻麻的掌印，都朝門外抓過，其中一個很小，像孩子的手。你趕緊起身，身後的門這時已經開了。'],
-  ['撬開洗衣機背後的檢修板，想直接穿牆出去',-5,-1,'背板彈開，後頭沒有管線，直接連著一條筆直的白走廊。一股強風把你拽進去又狠狠甩回原地，抬頭一看自己還趴在洗衣房地板上。',1],
-  ['什麼也不放，站著等機器自己停',0,-2,'所有滾筒同時熄火。你摸了摸口袋，東西都在，心裡卻空了一小塊，總覺得忘了某件原本很重要的東西。門開了。']
-]],
-['播音室','桌上只有一支老式麥克風，對面牆嵌著一排灰色喇叭，紅燈靜靜亮著：「收音中」。安靜得過頭，連自己吞口水都聽得清清楚楚。',[
-  ['湊近麥克風，輕聲說一句：「你好。」',0,0,'喇叭很快傳出你的聲音，方向卻像隔著一層牆。兩秒後，隔壁真的有人回了一句。門開了。'],
-  ['把麥克風插頭硬拔下來，連著底座一起扯斷',-3,-3,'斷線那秒，整排喇叭同時爆出你進房以來每一句自言自語，音量震得耳膜發疼，逼得你捂著耳朵跪倒在地。',1],
-  ['雙手插袋，全程保持安靜',0,-1,'幾秒後，整排喇叭一起播出你的呼吸聲，比你自己聽見的更近更重，像有人貼在肩邊喘氣。直到門開才停。'],
-  ['對著麥克風喊出同伴的名字',0,-2,'喇叭沉默很久，最後清楚唸出一個你完全陌生的名字。那一秒你竟然頓住了，想不起同伴原本到底叫什麼。']
-]],
-['閱覽室','整排沒印書脊文字的書架圍著一張長桌。桌上攤開一本空白筆記本，扉頁寫著：「請記下你的選擇。」旁邊擺著一枝沒蓋筆蓋的鋼筆。',[
-  ['提筆寫下上一間房做的決定',0,0,'墨水剛乾，字跡就透進紙背。書頁自己往後翻，下一頁浮出一行你沒寫過的字，那是你還沒遇見的選擇。門開了。'],
-  ['放下筆，什麼都不寫',0,-1,'書頁自己往後翻，一頁頁全是空白，直到末頁才浮出四個字：「可以不寫。」門接著就開了。'],
-  ['直接把書翻到最後一頁',-1,0,'末頁畫著下一間房的平面圖，線條歪斜得讓人看久了發暈。你盯了兩秒，紙上原本空著的角落，慢慢多出一個站著的小人。'],
-  ['把整頁扉頁硬撕下來揉成一團',-4,-2,'碎紙還沒落地就化白消散，桌上的本子反而厚了一頁。你低頭看手，掌心不知何時劃開一道細長的血口。',1]
-]]
-];
-for(let i=rs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[rs[i],rs[j]]=[rs[j],rs[i]];}
-rs.length=7;
-const upd=()=>{$('#hp i').style.width=hp*10+'%';$('#si').style.width=sp*10+'%';$('#hv').textContent=hp;$('#sv').textContent=sp};
-const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.style.cssText='display:block;margin:6px 0;width:100%;text-align:left';b.onclick=f;$('#ch').append(b)};
-function room(){if(n>=rs.length){return bad>=2?collapse():end();}const r=rs[n];$('#room').innerHTML=`<b>抽選房間 ${n+1}／${rs.length}　${r[0]}</b><br>${r[1]}`;$('#ch').innerHTML='';r[2].forEach(c=>btn(c[0],()=>pick(c)))}
-function pick(c){if(c[4])bad++;hp=Math.max(1,hp+c[1]);sp=Math.max(1,sp+c[2]);upd();n++;$('#room').innerHTML+=`<hr style="border:0;border-top:1px solid var(--line)">${c[3]}`;$('#ch').innerHTML='';
-if(hp==1||sp==1)return halt();if(hp<=4||sp<=4){const W=['你的呼吸太快了。再往前走，測試會停下來。','狀態接近極限。不需要硬撐。','再繼續下去，房間會自己關掉。','你的手在抖。可以停在這裡。'];$('#room').innerHTML+=`<br><span class="sh">Shade：「${W[Math.random()*W.length|0]}」</span>`}btn('進入下一個房間',room)}
-function halt(){$('#ch').innerHTML='<p class="sh">所有運轉聲同時停下，整個房間突然安靜下來。封死的白牆裂開一道出口。<br>Shade：「結束了。」</p>';unlockTalk();
-btn('推門離開',end);btn('對它說話',()=>go('talk'));btn('問一句：「還能繼續嗎？」',()=>{$('#ch').innerHTML='<p class="sh">Shade：「不。你已經到極限了。」<br>房間沒有再亮起任何提示，也沒有把你留下。</p>';$('#ch').append(Object.assign(document.createElement('p'),{textContent:'門一直開著，你可以走了。'}));btn('推門離開',end)})}
-function end(){$('#room').innerHTML=`<b>出口</b><br>門外是一條燈光略暗、卻終於聞得到灰塵味的普通走廊。門合上前，身後傳來短短三個字：「完成了。」<br>身體狀態：${D(hp)}；精神狀態：${D(sp)}。`;$('#ch').innerHTML='';unlockTalk();btn('對 Shade 說話',()=>go('talk'));btn('再走一輪',()=>go('sim'))}
-const L=a=>a.map(([k,t])=>k=='a'?`<p class="ln a"><b>特工：</b>${t}</p>`:k=='s'?`<p class="ln s"><b>Shade：</b>${t}</p>`:`<p class="ln n">（${t}）</p>`).join('');
-const sc=(h,bs)=>{$('#room').innerHTML=h;$('#ch').innerHTML='';bs.forEach(b=>btn(b[0],b[1]))};
-const R=n=>1+Math.random()*n|0;
-function collapse(){unlockTalk();sc(L([
-  ['n','【系統提示】偵測到多次結構破壞，模擬已切換至根基崩解情境。（註：真實樓層的判定機制並非單純依破壞次數計算。）'],
-  ['n','頭頂的燈管發出刺耳的電流聲。腳下地板錯開一道縫，牆縫裡冒出暗影，原本穩定的房間開始一片片剝落。'],
-  ['n','原本該出現出口的位置沒有門，只裂開一道空間裂縫。裂縫另一頭傳來半句壓低聲音的無線電通話：'],
-  ['a','抱歉啊，看來我得離開一下了。'],
-  ['n','通話切斷。一個背著舊背包的紅髮男子跨了出來，肩上扛著一柄長柄鐮刀，在純白的房間裡顯得特別突兀。他先瞄了一眼剝落的牆角，才轉頭看你；臉上倒沒什麼火氣，只是皺著眉估量四周，像在算這間房還能撐幾分鐘。'],
-  ['a','我知道你們只是想出去。'],
-  ['a','可這裡不是只有你們。再砸下去，等裡頭那位親自接手，就真的誰都走不了了。'],
-  ['a','先停手，跟我走。我不在這裡對人動真格，趁出口還開得出來，別硬撐了。']
-]),[['放下手邊的東西，跟他離開',()=>exile('stop')],['趁亂轉身往裂縫外逃',()=>exile('run')],['不聽勸，把這間房徹底砸爛',()=>{hp=Math.max(hp,8);ah=10;upd();fight('')}]])}
-function fight(log){sc(`<b>對峙</b>　該探員：${D(ah)}　你：${D(hp)}<br>${log}`,[
-  ['朝他揮擊過去',()=>rd(R(3)+1,R(2),'他橫起鐮柄架住那一擊，靴底在碎灰上往後滑了半步，沒有反手：「就說我不喜歡打架了，再硬敲下去，這把可要崩口了。」')],
-  ['繞開他，繼續破壞牆體結構',()=>rd(R(3)+2,R(2)+1,'頭頂一整塊天花板砸了下來。他低聲罵了一句，還是搶先一步橫身替你架開落石，飛濺的碎塊劃破了他的肩膀。')],
-  ['停下來，收手',()=>exile('stop')]
-])}
-function rd(a,p,t){ah-=a;hp=Math.max(1,hp-p);upd();if(ah<=1)return fall();if(hp<=1)return exile('beaten');fight(t)}
-function fall(){hp=7;upd();sc(L([
-  ['n','最後一輪衝撞後，他靠著裂開的白牆滑坐下去，喘得很重，手裡的鐮刀掉在旁邊的瓦礫裡。'],
-  ['n','幾乎就在同時，四周的崩塌聲與機械噪音全停了，整個空間一下子靜了下來。'],
-  ['n','頭頂的白光暗了下來。角落、石縫和天花板夾角的陰影一起匯集過來，在他身後聚成一團看不出五官的黑影。它低伏下去，只盯著他看。'],
-  ['s','還能繼續嗎？你受傷了。我可以修好。'],
-  ['a','先……不用。'],
-  ['s','他們傷害了你。我可以讓他們消失。'],
-  ['a','不要。……他們已經不想繼續了。'],
-  ['n','黑影沒有再說話。四周空間開始折疊，所有出口接連消失。接著，那道視線轉向了你。']
-]),[['面對白日之影',()=>boss('')]])}
-function boss(log){sc(`<b>Shade</b>　你：${D(hp)}<br>${log}<p class="note">研究部註：此階段不存在可確認的「擊敗實體」條件。物理攻擊無效，盲目奔逃亦不會生成出口；停止攻擊是目前唯一能讓轉移處置繼續的選擇。</p>`,[
-  ['朝黑影全力攻擊',()=>bh(3,'攻擊像穿過一團冰冷的霧，完全碰不到實體。下一秒，胸口突然傳來一陣不像外傷的劇痛，整個人像被往裡硬拉偏了位置。')],
-  ['轉身衝向剛才看見的出口位置',()=>bh(2,'那裡只剩一面平整的白牆。陰影順著腳踝爬上來，冷得發麻。')],
-  ['鬆開武器，往後退開兩步',()=>exile('stop2')],
-  ['承認自己造成的破壞，請求離開',()=>exile('ack')]
-])}
-function bh(d,t){hp=Math.max(1,hp-d);upd();if(hp<=1)return bad_end();boss(t)}
-function bad_end(){sc(L([
-  ['n','沒有轉移，也沒有遠處的音樂聲。四面牆壁重新合攏，變成一間沒有門縫的純白立方體。'],
-  ['s','你傷害了他。你不願意停下。'],
-  ['n','燈沒有關，卻再也沒有出口為你亮起。從此以後，檔案裡不會再出現你的名字。']
-]),[['重新開始模擬',()=>go('sim')]])}
-function exile(k){const T={
-  stop:[['a','行，我放你走。'],['a','不過弄壞的東西沒辦法當作沒發生，出去之後的事你自己得扛。']],
-  stop2:[['s','他停手了。'],['a','……呼。行，放你走。弄壞的東西不會自己長回來，外頭的事還是得面對。']],
-  ack:[['s','你承認自己造成了傷害。'],['a','肯認就還好辦。先出去吧，剩下的到了那邊再算。']],
-  run:[['a','跑不掉的啦，這地方的門靠腿快可撞不開。']],
-  beaten:[['a','夠了，別再折騰了。我送你去該去的地方。']]
-}[k];
-sc(L(T.concat([['n','周遭的白牆猛地收縮旋轉。失重感退去前，遠處飄來一陣輕快的旋轉木馬音樂；你被送去了 Level 995「因果之地遊樂園」，身後的門也關死了。']])),[['再走一輪',()=>go('sim')],['對 Shade 說話',()=>go('talk')]])}
-upd();room()}
+/* ---------- 非正式交流 ---------- */
 function talk(){
 const K=[
 [/候診|叫號|號碼牌/,['叫號機只叫還沒走的人。','我改過它的聲音。以前太像在發命令。']],
@@ -3417,6 +3282,11 @@ if(!v)return;
 input.value='';
 const you=document.createElement('p');you.textContent='你：'+v;c.append(you);
 const AK=[
+  [/收藏|片段|復現|再看一眼/,['那幾段沒什麼規則，只是我不想讓它們散掉。','你想再看的話，筆記本還留在目錄裡。']],
+  [/喝醉|喝酒|酒量|結帳/,['兩杯就臉紅，還堅持自己非常清醒。','他搶著結帳的時候動作比平常快很多。']],
+  [/發燒|生病|體溫|三十九|禁足/,['三十八點九跟三十九沒有差別。人類很喜歡在奇怪的地方討價還價。','那次他走出門的時候，腳步比平常慢了半拍。']],
+  [/小時候|幼年|探險家|長大/,['那麼小的時候就在想著帶別人回家了。','這一點，他過了這麼多年都沒變。']],
+  [/倒下|瓦礫|血跡|根基那天/,['那天燈滅了。他沒動。','我記得他叫我停手。所以我只把門關上了。']],
   [/裂縫|樓梯|洞|探頭/,['看到牆縫就走不動路。「就看一眼」這句，我至少聽過十次。','他每次往黑洞裡探頭，我都在後面盯著他的影子，怕他又差點栽進去。']],
   [/模仿|叫聲|怪聲/,['他學怪聲嚇哭過隔壁的新人，水桶翻了一地。','我也會學。但他板起臉說，我的版本太像了，不准亂用。']],
   [/灰色|球體|蠕動/,['他從別層撿回來的那顆灰球。別餵水，它學心跳的聲音已經夠吵了。']],
@@ -4532,7 +4402,7 @@ function tidy(id){
 function glowTag(){
   syncDarkClass();
   $$('#main .gl').forEach(e=>{if(e.classList.contains('lw')){e.replaceWith(document.createTextNode(e.textContent))}else e.classList.remove('gl')});
-  const m=$('#main');if(!m||!P[cur]||P[cur].l>clr||['rec','talk','sim','coll'].includes(cur))return;
+  const m=$('#main');if(!m||!P[cur]||P[cur].l>clr||['rec','talk','coll'].includes(cur))return;
   if(cur=='shade'){
     $$('.meta div,.rt tr',m).forEach(c=>{const i=c.querySelector('i,th');if(i&&i.textContent=='暱稱')c.classList.add('gl')});
     $$('tr[data-fx] b',m).forEach(b=>b.classList.add('gl'));
@@ -4617,6 +4487,11 @@ function glowTag(){
   const active=()=>['ask','offer','key'].includes(EGG.stage);
 
   function onEnded(id){
+    if(COLL_IDS.includes(id)){
+      if(!EGG.collSeen.includes(id)){EGG.collSeen.push(id);eggSave()}
+      if(!found&&COLL_IDS.every(x=>EGG.collSeen.includes(x)))unlockTalk();
+      return;
+    }
     if(!EGG_ORD.includes(id))return;
     if(!EGG.heard.includes(id)){EGG.heard.push(id);eggSave()}
     if(!EGG.trig&&EGG_ORD.every(x=>EGG.heard.includes(x))){EGG.trig=true;EGG.stage='ask';eggSave();setTimeout(start,5500)}
@@ -4696,7 +4571,7 @@ function glowTag(){
   }
   async function confess(){
     EGG.stage='offer';eggSave();
-    await say(['啊。','……你注意到了。','那一段，是我放進去的。','其他的錄音，都要人審過或歸檔。那一段蠻有趣的，所以我自己放進去了。','因為覺得好玩。也可能是……可愛吧。他蹲下去的時候，連說話的聲音都變小了。','我很喜歡那個，所以特地留著。','其實不只那一段。我還留了別的。','不是什麼重要的東西，就是我自己喜歡的。','你想看看嗎？']);
+    await say(['啊。','……你注意到了。','那一段，是我放進去的。','其他的錄音，不是他們收去歸檔，就是他自己留著的。那一段本來不在裡面，我覺得蠻有趣，就自己放進去了。','因為覺得好玩。也可能是……可愛吧。他蹲下去的時候，連說話的聲音都變小了。','我很喜歡那個，所以特地留著。','其實不只那一段。我還留了別的。','不是什麼重要的東西，就是我自己喜歡的。','你想看看嗎？']);
   }
   async function giveKey(){
     EGG.stage='key';EGG.gotKey=true;eggSave();
