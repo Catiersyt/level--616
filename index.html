@@ -600,6 +600,7 @@ main h4.sub {
 .meta i { display: block; font-style: normal; color: var(--mut); font-size: .78rem; }
 
 .card { background: var(--card); border-left: 3px solid var(--acc); padding: 10px 16px; margin: 14px 0; }
+.card.sh-add { font-family: var(--font-hand); font-size: 1.06rem; letter-spacing: .04em; }
 .warn { border-color: var(--warn); }
 .note { border: 1px dashed var(--line); padding: 8px 14px; margin: 10px 0; color: var(--mut); font-size: .93rem; }
 
@@ -2412,7 +2413,8 @@ const dlg=(a,b)=>`<p class="q"><b>${a}</b>：${b}</p>`;
 const P={
 home:{n:'樓層概述',l:1,h:()=>`<h2>盲區（The Blind Spot）</h2>
 <div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/21</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
-<div class="card"><b>致進入者</b><br>恭喜。如果你正身處本樓層，請不要慌張。據現行探索紀錄，本樓層的生存率已逼近100%！</div>
+<p class="note">本檔案以最後更新年度作為時間基準。文中所稱「今年度」及「前年度」，皆依該年度紀錄計算。</p>
+<div class="card sh-add"><b>致進入者</b><br>恭喜。如果你正身處本樓層，請不要慌張。據現行探索紀錄，本樓層的生存率已逼近100%！</div>
 <p>Level -616，暫稱「盲區」，是由大量房間、走廊構成的非線性層級。因空間異常，樓層缺乏固定平面圖<sup class="fn">[1]</sup>（見${LJ('space','空間結構','space-topology')}）。</p>
 <h3>樓層簡述</h3>
 <p>進入者多自初始房間出發，依序通過數個規則各異的空間後才有機會遇見出口。房間外觀、建築構件與物件的用途可能彼此錯置（見${LJ('space','空間功能錯置','space-displacement')}）；進入者在房間內遇到的限時、選擇、合作或觀察條件，則另見${LJ('rules','房間規則','rules-interaction')}。空間數、出口規律與基地、通訊及物資限制，另見${L('base','基地・出入口')}。</p>
