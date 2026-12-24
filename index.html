@@ -761,6 +761,18 @@ details[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: .
   vertical-align: middle;
 }
 .priv-note { color: var(--mut); font-size: .88rem; margin: .4rem 0 1rem; }
+.rec-seen {
+  display: inline-block;
+  margin-left: .55rem;
+  color: var(--mut);
+  font-family: var(--font-mono);
+  font-size: .72rem;
+  font-weight: 400;
+  letter-spacing: .06em;
+  opacity: .72;
+  vertical-align: middle;
+}
+#shell[data-zone=tape] .rec-seen { color: var(--tp); opacity: .78; }
 
 /* 連結、膠囊、主線導覽、交叉索引、腳註 */
 .lk { color: var(--acc); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
@@ -1865,7 +1877,7 @@ body:has(#shell[data-zone=priv]) .grp.priv {
   all: unset;
   box-sizing: border-box;
   display: grid;
-  grid-template-columns: 2.3em minmax(0, 1fr);
+  grid-template-columns: 2.3em minmax(0, 1fr) auto;
   align-items: center;
   gap: .7em;
   width: 100%;
@@ -1885,6 +1897,14 @@ body:has(#shell[data-zone=priv]) .grp.priv {
   background: color-mix(in srgb, var(--pk) 12%, transparent);
   color: var(--pk);
   box-shadow: inset 3px 0 var(--pk);
+}
+#shell[data-zone=priv] .bk-idx button.seen::after {
+  content: "✓";
+  font-family: var(--font-hand);
+  font-size: .95rem;
+  color: var(--pk);
+  opacity: .48;
+  padding-right: .2em;
 }
 #shell[data-zone=priv] .bk .cn {
   display: inline-flex;
@@ -2392,7 +2412,7 @@ const dlg=(a,b)=>`<p class="q"><b>${a}</b>：${b}</p>`;
 const P={
 home:{n:'樓層概述',l:1,h:()=>`<h2>盲區（The Blind Spot）</h2>
 <div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/21</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
-<div class="card"><b>致進入者</b><br>恭喜。如果你正身處本樓層，請不要慌張。據統計，本樓層的生存率逼近100%！</div>
+<div class="card"><b>致進入者</b><br>恭喜。如果你正身處本樓層，請不要慌張。據現行探索紀錄，本樓層的生存率已逼近100%！</div>
 <p>Level -616，暫稱「盲區」，是由大量房間、走廊構成的非線性層級。因空間異常，樓層缺乏固定平面圖<sup class="fn">[1]</sup>（見${LJ('space','空間結構','space-topology')}）。</p>
 <h3>樓層簡述</h3>
 <p>進入者多自初始房間出發，依序通過數個規則各異的空間後才有機會遇見出口。房間外觀、建築構件與物件的用途可能彼此錯置（見${LJ('space','空間功能錯置','space-displacement')}）；進入者在房間內遇到的限時、選擇、合作或觀察條件，則另見${LJ('rules','房間規則','rules-interaction')}。空間數、出口規律與基地、通訊及物資限制，另見${L('base','基地・出入口')}。</p>
@@ -2528,7 +2548,7 @@ shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <table class="rt">
 <tr class="sec"><th colspan="2">已知限制</th></tr>
 <tr><th>範圍</th><td>絕大多數干涉僅限於 Level -616 內部；離開盲區後，只有零星的陰影顯現與訊號異常紀錄。</td></tr>
-<tr><th>對人類</th><td>無法讀心，也不能複製任何人的記憶、思考慣性與人格。</td></tr>
+<tr><th>對人類</th><td>常規接觸下無法讀心，也不能複製一般進入者的記憶、思考慣性與人格。</td></tr>
 <tr><th>對結果</th><td>可以中止實驗、重開出口，但無法消除已經造成的傷勢與死亡。</td></tr>
 <tr><th>依賴媒介</th><td>通訊與外界資訊均須仰賴既有設備或網路；斷絕媒介後便無法跨區聯繫。</td></tr>
 <tr><th>多區域控制</th><td>同時維持多間高複雜度房間時，部分區域會出現延遲、失準或規則殘缺。</td></tr>
@@ -2664,7 +2684,7 @@ f2:{n:'研究訪談',l:2,h:()=>`<h2>訪談紀錄</h2><div class="meta"><div><i>�
 <details><summary>研究部側寫：實體的對話特徵 <span class="stamp in s2">側寫</span></summary><p>初次接觸的錄音見通訊紀錄 01。實體的對話特徵見${L('shade','實體觀測檔案')}「共同特徵」。後續片段中它向特工詢問大量問題：人類為什麼會在恐懼時發笑、為什麼會幫助陌生人、為什麼會對沒有實際用途的事物感興趣、為什麼在明知可能失敗時繼續嘗試、為什麼需要名字。它對恐懼、同情與好奇有自己的理解方式，但與人類的情緒並不相同。</p></details>
 <details><summary>實驗與解剖</summary>${iv(`研:它是否曾提出要解剖你？\n特:提過。我當然沒答應。它說：「可是我會讓你活著。」\n研:你如何阻止它？\n特:跟它說不行。以前得講好幾遍，現在它聽得進去了。`)}</details>
 <details><summary>能力與物理攻擊</summary>${dlg('特工','空間那些你們報告裡都寫過了。比較麻煩的是碰靈魂那種，不是刀劃到的痛，比較像有人把手伸進你跟自己之間，硬把接縫往旁邊扯開半公分。')}${dlg('特工','物理攻擊的話，我剛進來那陣子試過一次。刀刃直接劃過去，它連閃都沒閃，還停下來問我手裡那截金屬是做什麼用的。從那之後我就沒再揮過了。')}${dlg('研究員','你認為它能被殺死嗎？')}${dlg('特工','不知道。我也沒打算試。')}${dlg('研究員','你的鐮刀呢？')}${dlg('特工','我還想繼續跟它做朋友。')}</details>
-<details><summary>樓層為什麼改變</summary>${dlg('研究員','你認為樓層為什麼變得安全了？')}${dlg('特工','我跟它談過。至於談了什麼嘛，暫時保密。我只能說，它還是會觀察，只是現在大部分人都能平安離開，不用再有人受傷或死掉才算結束。')}<span class="ann">〔受訪者笑了一下，視線移向別處，沒有說明談話內容。〕</span>${dlg('研究員','它有持續遵守這個改變嗎？')}${dlg('特工','我相信它記得。它現在比較會先問了，只是時機常常不太對。至少現在，它會讓其他人離開。')}${dlg('研究員','記得和遵守不是同一件事。')}${dlg('特工','嗯，我知道。它有時候還是會做很奇怪的事，像是把我弄得半死不活，然後問我還能不能繼續。')}${dlg('特工','它會不會放我走？大部分時候吧。這裡又不是觀光景點。')}</details>
+<details><summary>樓層為什麼改變</summary>${dlg('研究員','你認為樓層為什麼變得安全了？')}${dlg('特工','我跟它談過。談了什麼嘛……暫時保密。總之它還是會看，只是現在大多數人都能平安出去，不用非得見血才算數。')}<span class="ann">〔受訪者笑了一下，視線移向別處，沒有說明談話內容。〕</span>${dlg('研究員','它有持續遵守這個改變嗎？')}${dlg('特工','我相信它記得。它現在比較會先問了，只是時機常常不太對。至少現在，它會讓其他人離開。')}${dlg('研究員','記得和遵守不是同一件事。')}${dlg('特工','嗯，我知道。它有時候還是會做很奇怪的事，像是把我弄得半死不活，然後問我還能不能繼續。')}${dlg('特工','它會不會放我走？大部分時候吧。這裡又不是觀光景點。')}</details>
 <details><summary>契約與個人資料 <span class="stamp in">已刪減</span><span class="stamp in s3">機密</span></summary><p>此部分問答涉及契約與個人資料，列為高度機密，不在本檔案收錄，節錄見${L('fc','契約與人員紀錄')}。</p></details>
 <details><summary>如果它再開始實驗</summary>${dlg('研究員','你會怎麼做？')}${dlg('特工','我會回去。總得有人跟它說不行嘛。')}${dlg('研究員','你不認為 M.E.G.CN 可以處理？')}${dlg('特工','可以啊。不過你們得先找到一個能跟它好好講話的人，這個可能比較難？')}</details>
 <div class="card">研究部建議：不得強制檢查、不得要求以武力測試 Shade、不得將該探員視為唯一接觸手段；大規模異常時先通知該探員，而非派武裝小隊。</div><div class="srow"><span class="stamp s2">已核閱</span><span class="stamp s3">結束訪談</span></div>`},
@@ -2746,7 +2766,7 @@ fc:{n:'契約與人員紀錄',l:3,h:()=>`<h2>機密檔案：契約與相關人�
 <tr><th>溝通風格</th><td>平常愛用玩笑和反問把話題帶過去；但一講到別人的安危就不開玩笑了，回答很直接。</td></tr>
 <tr><th>迴避模式</th><td>只要問題觸及契約細項、原名與背部傷痕，便會迅速岔開或直接喊停；其餘業務相關詢問均樂於配合。</td></tr>
 <tr><th>對實體的態度</th><td>未見明顯恐懼或敵意；口述上傾向將對方視為「不懂規矩的危險存在」，並依此設定互動界線。</td></tr>
-<tr><th>風險認知</th><td>習慣性將自身安危排在所有同行者之後，風險權衡明顯失衡。嚴禁以其輕鬆口吻誤判現場安全。</td></tr>
+<tr><th>風險認知</th><td>關鍵時刻傾向優先確保同行者撤離，對自身風險的容忍度較高；其判斷通常仍具備理性基礎，但偶有超出一般人員風險承受範圍之情形。嚴禁以其輕鬆口吻誤判現場安全。</td></tr>
 <tr><th>可信度</th><td>歷次口述前後吻合，與回收錄音無重大矛盾；未見其隱匿任何危及隊友的即刻風險。</td></tr>
 <tr class="sec"><th colspan="2">契約關係評估與通訊測試</th></tr>
 <tr><th>核心爭議</th><td>實體能憑契約鎖定該探員的位置與狀態，部分異常能力亦源自於此。契約能否單方解除、解除後原名與身體異化能否復原，仍是懸而未決的最大風險。</td></tr>
@@ -2845,7 +2865,7 @@ inc:{n:'根基事件',l:3,h:()=>`<h2>機密檔案：樓層根基完整度異常�
 <tr><th>全面崩解</th><td>約二十分鐘後，崩解失控：牆體剝落、相鄰房間重疊、重力翻轉、既有出口全數失效，試煉裝置失控空轉，走廊各處撕開空間裂縫。</td></tr>
 <tr><th>求援通訊</th><td>REC-08 開頭的開放頻道求援，是該探員抵達現場後向總部發出的第二次通報，但因單向訊號限制未能接通。當時場內還有多支隊伍受困。</td></tr>
 <tr class="sec"><th colspan="2">三、後續</th></tr>
-<tr><th>現場</th><td>該探員倒地失去行動能力後，所有崩塌立刻停止，部分出口重新出現。</td></tr>
+<tr><th>現場</th><td>該探員倒地失去行動能力後，所有崩塌立刻停止；常規出口未恢復，場內轉而出現數道特殊轉移通道。</td></tr>
 <tr><th>實體</th><td>白日之影接著接管整座空間，將受損房間切離重排，並把場內人員分開轉移。</td></tr>
 <tr><th>處置</th><td>接受勸離、逃逸或遭制伏者均轉移至 Level 995（見附件 B）；少數仍滯留場內者由白日之影直接接手，去向與處置方式尚未解密。</td></tr>
 <tr><th>目擊</th><td>有倖存者稱在被轉移前，看見純白房間一片片從視野裡退去，亦有人瞥見一名持長柄鐮刀的 M.E.G.CN 人員倒在瓦礫邊；該人員其後已重返人事與任務名冊。</td></tr>
@@ -2859,7 +2879,7 @@ inc:{n:'根基事件',l:3,h:()=>`<h2>機密檔案：樓層根基完整度異常�
 <div class="xh"><span><b>來源</b>　RD-616-07　研究部・根基機制說明</span><span><b>類別</b>　機制說明</span><span><b>擷取</b>　第一至二節</span></div>
 <table class="rt">
 <tr><th>根基</th><td>維繫盲區空間與規則的核心結構「樓層根基」，位置與形態均無從探測。</td></tr>
-<tr><th>異常分歧</th><td>蓄意毀損牆體與設備會觸發連鎖崩壞；反觀為救出受困隊友而破開機關的紀錄，至今未引發任何根基損傷。研究部據此拆出兩組並行機制：</td></tr>
+<tr><th>異常分歧</th><td>蓄意毀損牆體與設備會觸發連鎖崩壞；反觀為救出受困隊友而破開機關的紀錄，至今未引發任何根基損傷。研究部據此提出兩項可能並行的判定維度，目前仍屬假說：</td></tr>
 <tr><th>業力傾向</th><td>側重行為對其他生命的實際後果，包括伸手救援、蓄意傷人、為自保犧牲他人，以及犯錯後是否承擔補救；這不是單次善惡評分。</td></tr>
 <tr><th>根基完整度</th><td>側重樓層核心的物理與規則狀態；凡強行破壞節點、撕裂空間連接或無故拆毀穩定結構者，都會直接耗損完整度。</td></tr>
 <tr><th>兩者關係</th><td>前者對應人員之間的行為後果，後者對應樓層核心的物理狀態；兩者雖會彼此影響，卻無法互相抵銷。</td></tr>
@@ -4093,7 +4113,8 @@ u|你的心率沒有升高。一般進入者聽見無訊號頻道出聲，都會
 a|都走進來了，跑回去多虧啊。再說了，你剛才不也把膠帶還我了？既然能溝通，不如先告訴我這台機器按哪一格會掉出口——
 n|00:47　一陣尖銳的高頻刺音，像訊號被直接扯斷。錄音在此中斷，後續約四分鐘無法還原。`]
 ];
-let tok=0;
+let tok=0,recSpd=1;
+const REC_SPDS=[1,1.5,2];
 const RS={};let curP=-1;
 function recHtml(){
   for(const k in RS)delete RS[k];curP=-1;
@@ -4101,14 +4122,15 @@ function recHtml(){
   let stampIndex=0;
   const makeStamp=(label,cls='')=>{const angle=((((stampIndex++)*17)%41)-20)*0.2;return `<span class="stamp ${cls}" style="transform:rotate(${angle}deg)">${label}</span>`};
   const stp=r=>{if(privateIds.includes(r[0]))return '';const t=[makeStamp('正式存檔','s2'),makeStamp('已核閱','s3')];if(/降噪/.test(r[2]))t.push(makeStamp('已降噪','s2'));if(/部分損毀|殘缺/.test(r[2]))t.push(makeStamp('訊號殘缺'));return '<div class="stamps">'+t.join('')+'</div>'};
-  const one=(r,i)=>`<details ${r[0]=='01'?'open':''}><summary>紀錄 ${r[0]}：${r[1]} ${privateIds.includes(r[0])?'<span class="priv-flag">私人留存</span>':''}</summary><div class="lgd" style="color:var(--mut)">${r[2]}</div>${stp(r)}<button data-p="${i}">▶ 播放</button> <button data-f="${i}">展示紀錄</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`;
-  return '<h2>通訊與私人留存紀錄</h2><p class="lgd"><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></p><p class="priv-note">標示「私人留存」者，為該探員個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-10，檔案代號 PRV-██-nn）。</p>'+[['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09']],['私人留存（P 系列・探員個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10']],['時間不明（I-05 行為矯正錄音）',['I-05/01','I-05/02','I-05/03','I-05/04','I-05/05','I-05/06','I-05/07','I-05/08']]].map(([g,ids],gi)=>`<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`).join('');
+  const one=(r,i)=>`<details data-rid="${r[0]}" ${r[0]=='01'?'open':''}><summary>紀錄 ${r[0]}：${r[1]} ${privateIds.includes(r[0])?'<span class="priv-flag">私人留存</span>':''}${EGG.heard.includes(r[0])?'<span class="rec-seen">· 已讀取</span>':''}</summary><div class="lgd" style="color:var(--mut)">${r[2]}</div>${stp(r)}<button data-p="${i}">▶ 播放</button> <button data-f="${i}">展示紀錄</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`;
+  return '<h2>通訊與私人留存紀錄</h2><p class="lgd" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><span><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></span><button type="button" data-spd style="margin-left:auto">速度：'+recSpd+'x</button></p><p class="priv-note">標示「私人留存」者，為該探員個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-10，檔案代號 PRV-██-nn）。</p>'+[['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09']],['私人留存（P 系列・探員個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10']],['時間不明（I-05 行為矯正錄音）',['I-05/01','I-05/02','I-05/03','I-05/04','I-05/05','I-05/06','I-05/07','I-05/08']]].map(([g,ids],gi)=>`<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`).join('');
 }
 function line(el,s){const[k,...t]=s.split('|'),d=document.createElement('div');d.className='ln '+(k=='u'?'s':k=='i'?'i it':k=='b'?'a':k);if(k=='a'||k=='s'||k=='u'||k=='b')d.innerHTML='<b>'+(k=='a'?'特工':k=='b'?'男孩':k=='u'?'白日之影':'Shade')+'：</b><span></span>';else d.innerHTML='<span></span>';el.append(d);return d.lastChild}
 function lab(){$$('#main [data-p]').forEach(b=>{const i=+b.dataset.p;b.textContent=curP===i?'❚❚ 暫停':RS[i]?'▶ 繼續':b.closest('.coll')?'▶ 開始':'▶ 播放'})}
 async function play(i,full,resume){
   const m=++tok,el=$('#lg'+i);if(!el)return;
   const soft=!!el.closest('.coll');
+  const sw=ms=>wait(Math.max(10,Math.round(ms/recSpd)));
   el.classList.toggle('inst',!!full);
   let st=RS[i];
   if(!resume||!st||full){el.innerHTML='';st=RS[i]={l:0,c:0,sp:null}}
@@ -4119,20 +4141,43 @@ async function play(i,full,resume){
   const A=REC[i][3].split('\n');
   for(;st.l<A.length;st.l++,st.c=0,st.sp=null){
     if(m!=tok)return;
-    const s=A[st.l];
+    const s=A[st.l],k=s[0],raw=s.slice(2);
     if(!st.sp){
       if(REC[i][0]==='P-01'&&!full&&s.includes('那就 Shade 吧')&&!play._nt){play._nt=1;toast('它第一次有了名字。')}
       st.sp=line(el,s);
     }
-    const sp=st.sp,x=s[0]=='n'?'（'+s.slice(2)+'）':s[0]=='i'?'↳ '+s.slice(2):s.slice(2);
+    const sp=st.sp,x=k=='n'?'（'+raw+'）':k=='i'?'↳ '+raw:raw;
     if(full){sp.textContent=x;continue}
+    const glitch=k=='n'&&/【(?:訊號|音軌|聲道)異常/.test(raw);
+    const hush=k=='n'&&/靜默|空白|沉默|停頓|無人應答|無回應|真空/.test(raw);
     if(soft&&st.c==0)sp.parentNode.style.display='none';
-    if(st.c==0){fl();await wait(s[0]=='n'?950:650);if(m!=tok)return}
+    if(st.c==0){
+      fl();
+      const pre=glitch?380:k=='i'?1100:k=='n'?900:(k=='s'||k=='u')?780:560;
+      await sw(pre);if(m!=tok)return;
+    }
     if(soft){
-      if(st.c<x.length){sp.parentNode.style.display='';sp.textContent=x;st.c=x.length;fl();await wait(Math.min(2400,400+x.length*50));if(m!=tok)return}
+      if(st.c<x.length){
+        sp.parentNode.style.display='';sp.textContent=x;st.c=x.length;fl();
+        const hold=Math.min(2600,450+x.length*48)+(k=='i'?450:hush?500:0);
+        await sw(hold);if(m!=tok)return;
+      }
       continue;
     }
-    while(st.c<x.length){if(m!=tok)return;st.c++;sp.textContent=x.slice(0,st.c);fl();await wait(50)}
+    const base=glitch?18:k=='i'?65:(k=='s'||k=='u')?58:k=='b'?46:k=='a'?(raw.startsWith('……')||raw.startsWith('——')?52:38):30;
+    while(st.c<x.length){
+      if(m!=tok)return;
+      st.c++;sp.textContent=x.slice(0,st.c);fl();
+      const ch=x[st.c-1],nx=x[st.c];
+      let d=base;
+      if(!glitch){
+        if(ch==='…'||ch==='—')d+=nx===ch?25:250;
+        else if('。？！?!'.includes(ch))d+=190;
+        else if('，、；,;'.includes(ch))d+=90;
+      }
+      await sw(d);
+    }
+    if(hush){await sw(680);if(m!=tok)return}
   }
   if(m!=tok&&!full)return;
   RS[i]=null;if(curP===i)curP=-1;lab();
@@ -4142,6 +4187,7 @@ async function play(i,full,resume){
 $('#main').addEventListener('click',e=>{
   if(cur!=='rec'&&cur!=='coll')return;
   const t=e.target.closest('button');if(!t)return;
+  if(t.dataset.spd!=null){recSpd=REC_SPDS[(REC_SPDS.indexOf(recSpd)+1)%REC_SPDS.length];t.textContent='速度：'+recSpd+'x';return}
   if(t.dataset.p!=null){const i=+t.dataset.p;if(curP===i){tok++;curP=-1;lab()}else play(i,0,!!RS[i])}
   else if(t.dataset.f!=null)play(+t.dataset.f,1);
   else if(t.dataset.x!=null){tok++;curP=-1;const box=t.closest('details,.bk-pg'),p=box&&box.querySelector('[data-p]');if(p)RS[+p.dataset.p]=null;lab()}
@@ -4348,7 +4394,7 @@ function collHtml(){
   return `<div class="coll"><h2>Shade 的收藏</h2>
 <p class="hush"><span class="it">這裡是我放東西的地方。沒有編號規則。</span></p>
 <p class="hush">我用自己的方式，把這些片段留了下來。</p>
-<div class="bk" data-ids="${ids.join(',')}"><nav class="bk-l" aria-label="收藏目次"><div class="bk-eye">目　次</div><ol class="bk-idx">`+ids.map((id,n)=>`<li><button type="button" data-k="${id}"><span class="cn">${nn(n)}</span><span class="ct">${REC[REC.findIndex(r=>r[0]==id)][1]}</span></button></li>`).join('')+`</ol></nav><div class="bk-r">`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<article class="bk-pg" data-k="${id}"${n?' hidden':''}><header class="bk-hd"><span class="cn">${nn(n)}</span><h3>${r[1]}</h3></header>${SC[id]?`<p class="bk-note"><span>${SC[id]}</span></p>`:''}<div class="lgd">${r[2]}</div><div class="bk-ctl"><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button></div><div class="lg" id="lg${i}"></div><footer class="bk-ft"><button type="button" data-bk="-1"${n==0?' disabled':''}>‹ 上一篇</button><span>${nn(n)} / ${nn(ids.length-1)}</span><button type="button" data-bk="1"${n==ids.length-1?' disabled':''}>下一篇 ›</button></footer></article>`}).join('')+`</div></div></div>`;
+<div class="bk" data-ids="${ids.join(',')}"><nav class="bk-l" aria-label="收藏目次"><div class="bk-eye">目　次</div><ol class="bk-idx">`+ids.map((id,n)=>`<li><button type="button" data-k="${id}" class="${EGG.collSeen.includes(id)?'seen':''}"><span class="cn">${nn(n)}</span><span class="ct">${REC[REC.findIndex(r=>r[0]==id)][1]}</span></button></li>`).join('')+`</ol></nav><div class="bk-r">`+ids.map((id,n)=>{const i=REC.findIndex(r=>r[0]==id),r=REC[i];return `<article class="bk-pg" data-k="${id}"${n?' hidden':''}><header class="bk-hd"><span class="cn">${nn(n)}</span><h3>${r[1]}</h3></header>${SC[id]?`<p class="bk-note"><span>${SC[id]}</span></p>`:''}<div class="lgd">${r[2]}</div><div class="bk-ctl"><button data-p="${i}">▶ 開始</button> <button data-f="${i}">展示片段</button> <button data-x>■ 停止</button></div><div class="lg" id="lg${i}"></div><footer class="bk-ft"><button type="button" data-bk="-1"${n==0?' disabled':''}>‹ 上一篇</button><span>${nn(n)} / ${nn(ids.length-1)}</span><button type="button" data-bk="1"${n==ids.length-1?' disabled':''}>下一篇 ›</button></footer></article>`}).join('')+`</div></div></div>`;
 }
 function collInit(){
   const b=$('#main .bk');if(!b)return;
@@ -4486,14 +4532,26 @@ function glowTag(){
   const who=()=>named?'Shade':'白日之影';
   const active=()=>['ask','offer','key'].includes(EGG.stage);
 
+  function markRecSeen(id){
+    const d=$$('#main details[data-rid]').find(x=>x.dataset.rid===id);
+    const sm=d&&d.querySelector(':scope > summary');
+    if(sm&&!sm.querySelector('.rec-seen'))sm.insertAdjacentHTML('beforeend','<span class="rec-seen">· 已讀取</span>');
+  }
+  function markCollSeen(id){
+    const b=$$('#main .bk-idx button[data-k]').find(x=>x.dataset.k===id);
+    if(b)b.classList.add('seen');
+  }
   function onEnded(id){
     if(COLL_IDS.includes(id)){
       if(!EGG.collSeen.includes(id)){EGG.collSeen.push(id);eggSave()}
+      markCollSeen(id);
       if(!found&&COLL_IDS.every(x=>EGG.collSeen.includes(x)))unlockTalk();
       return;
     }
-    if(!EGG_ORD.includes(id))return;
+    if(!id)return;
     if(!EGG.heard.includes(id)){EGG.heard.push(id);eggSave()}
+    markRecSeen(id);
+    if(!EGG_ORD.includes(id))return;
     if(!EGG.trig&&EGG_ORD.every(x=>EGG.heard.includes(x))){EGG.trig=true;EGG.stage='ask';eggSave();setTimeout(start,5500)}
   }
   document.addEventListener('rec:ended',e=>onEnded(e.detail&&e.detail.id));
@@ -4553,7 +4611,7 @@ function glowTag(){
       if(NEAR.test(t)&&nearN<2){nearN++;return say(['你說的是哪一段？'])}
       misses++;
       if(misses>=9){await say(['我去看一下別的。','你想到什麼，再來說。']);return show(false)}
-      if(misses===5)return say(['……我本來以為，會有人問起什麼的。','算了，也不一定。']);
+      if(misses===5)return say(['……你沒覺得，裡面混進了一段跟這裡沒什麼關係的嗎？','算了，也不一定。']);
       const s=SOFT.find(x=>x[0].test(t));
       return say([s?s[1]:POOL[misses%POOL.length]]);
     }
@@ -4611,7 +4669,7 @@ function glowTag(){
   const toc=document.createElement('aside');toc.id='toc';toc.setAttribute('aria-label','本頁索引');shell.append(toc);
   const kb=document.createElement('p');kb.id='kb';kb.textContent='/ 搜尋　← → 上一頁／下一頁';side.append(kb);
   let items=[],raf=0;
-  const label=el=>{const s=el.tagName==='DETAILS'?el.querySelector(':scope > summary'):el;if(!s)return '';const c=s.cloneNode(true);c.querySelectorAll('.sum-code').forEach(x=>x.append(' '));c.querySelectorAll('.stamp,.priv-flag,.tag,.tg').forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g,' ').trim();return t.length>24?t.slice(0,23)+'…':t};
+  const label=el=>{const s=el.tagName==='DETAILS'?el.querySelector(':scope > summary'):el;if(!s)return '';const c=s.cloneNode(true);c.querySelectorAll('.sum-code').forEach(x=>x.append(' '));c.querySelectorAll('.stamp,.priv-flag,.rec-seen,.tag,.tg').forEach(x=>x.remove());const t=c.textContent.replace(/\s+/g,' ').trim();return t.length>24?t.slice(0,23)+'…':t};
   function spy(){
     raf=0;if(!items.length)return;
     let k=-1;items.forEach((it,i)=>{if(it.el.getBoundingClientRect().top<=140)k=i});
