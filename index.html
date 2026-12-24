@@ -774,7 +774,7 @@ details[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: .
 }
 #shell[data-zone=tape] .rec-seen { color: var(--tp); opacity: .78; }
 
-/* 連結、膠囊、主線導覽、交叉索引、腳註 */
+/* 連結、膠囊、主線導覽、交叉索引、註釋 */
 .lk { color: var(--acc); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
 .lk:hover { text-decoration-style: solid; }
 .lk.lc { color: var(--mut); }
@@ -4410,7 +4410,7 @@ function collInit(){
 }
 P.coll={n:'Shade 的收藏',l:1,h:collHtml,i:collInit};
 
-/* ---------- 互動層：停留觀察、能力互動、設定彩蛋、暗色微光、手寫整理、腳註 ---------- */
+/* ---------- 互動層：停留觀察、能力互動、設定彩蛋、暗色微光、手寫整理、註釋 ---------- */
 const LORE=[
 ['白日之影','房間沒有光源，也沒有影子。唯一的影子，就是它。據說這是最早一批探索者替它取名的理由。（未證實）',1],
 ['盲區','最早的口述裡，這裡叫「考場」。有人說在牆上看過代表自己的號碼。',1],
@@ -4510,7 +4510,7 @@ function glowTag(){
   onBeforeGo(({from,to})=>{if(from==='shade'&&to!=='shade'&&!seenSh){seenSh=true;try{localStorage.setItem('lv616_seenSh','1')}catch(_){}}});
   try{console.log('%c整理中……\n你翻到了牆的後面。那裡沒有東西。','font-family:serif;font-size:14px;color:#a899e0')}catch(_){}
 
-  /* 腳註彈出卡 */
+  /* 註釋彈出卡 */
   let card=null,src=null;const hide=()=>{if(card){card.remove();card=null;src=null}};
   document.addEventListener('click',e=>{
     const f=e.target.closest('sup.fn');
@@ -4519,7 +4519,7 @@ function glowTag(){
     const n=parseInt(f.textContent.replace(/\D/g,''),10),bs=$$('#main .fnb');
     const box=bs.find(b=>f.compareDocumentPosition(b)&Node.DOCUMENT_POSITION_FOLLOWING)||bs[bs.length-1];if(!box)return;
     const li=box.querySelectorAll('ol>li')[n-1];if(!li)return;
-    card=document.createElement('div');card.id='fncard';card.innerHTML='<b>腳註 '+n+'</b>'+li.innerHTML;src=f;document.body.append(card);
+    card=document.createElement('div');card.id='fncard';card.innerHTML='<b>註釋 '+n+'</b>'+li.innerHTML;src=f;document.body.append(card);
     const r=f.getBoundingClientRect(),w=card.offsetWidth,x=Math.max(8,Math.min(innerWidth-w-8,r.left+scrollX-w/2+r.width/2));
     card.style.left=x+'px';card.style.top=(r.bottom+scrollY+8)+'px';
   });
