@@ -2435,12 +2435,29 @@ const obsMark=(k,v=true)=>{if(OBS[k]===v)return;OBS[k]=v;try{localStorage.setIte
 
 /* 極簡程序化微音效（零外部音檔，點擊後延遲啟用 AudioContext） */
 const SFX=(()=>{
-  let ctx=null,amb=null,noiseBuf=null;
+  let ctx=null,bus=null,amb=null,noiseBuf=null;
   const AC=window.AudioContext||window.webkitAudioContext;
   function getCtx(){
     if(!sfxOn||!AC)return null;
     try{
-      if(!ctx)ctx=new AC();
+      if(!ctx){
+        ctx=new AC();
+        const master=ctx.createGain();
+        master.gain.value=2.45;
+        if(ctx.createDynamicsCompressor){
+          const comp=ctx.createDynamicsCompressor();
+          comp.threshold.value=-10;
+          comp.knee.value=18;
+          comp.ratio.value=6;
+          comp.attack.value=.005;
+          comp.release.value=.15;
+          master.connect(comp);
+          comp.connect(ctx.destination);
+        }else{
+          master.connect(ctx.destination);
+        }
+        bus=master;
+      }
       if(ctx.state==='suspended')ctx.resume().catch(()=>{});
       return ctx;
     }catch(_){return null}
@@ -2456,66 +2473,204 @@ const SFX=(()=>{
     }
     noiseBuf=buf;return buf;
   }
+  /* 錄音機機械按鈕聲（rec 專用與一般控制） */
   function click(){
     const c=getCtx();if(!c)return;
     const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
-    o.type='triangle';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(68,t+.028);
-    g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.0008,t+.032);
-    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.035);
+    o.type='triangle';o.frequency.setValueAtTime(195,t);o.frequency.exponentialRampToValueAtTime(68,t+.028);
+    g.gain.setValueAtTime(.11,t);g.gain.exponentialRampToValueAtTime(.0008,t+.032);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.035);
     const n=c.createBufferSource(),f=c.createBiquadFilter(),ng=c.createGain();
     n.buffer=getNoise(c);f.type='highpass';f.frequency.value=1800;
-    ng.gain.setValueAtTime(.055,t);ng.gain.exponentialRampToValueAtTime(.0008,t+.022);
-    n.connect(f);f.connect(ng);ng.connect(c.destination);n.start(t,Math.random()*.5,.025);
+    ng.gain.setValueAtTime(.068,t);ng.gain.exponentialRampToValueAtTime(.0008,t+.022);
+    n.connect(f);f.connect(ng);ng.connect(bus);n.start(t,Math.random()*.5,.025);
+  }
+  /* 收藏頁筆記本輕觸聲（開始／繼續／暫停） */
+  function noteTap(pausing=false){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';
+    o.frequency.setValueAtTime(pausing?320:270,t);
+    o.frequency.exponentialRampToValueAtTime(pausing?225:355,t+.065);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.062,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+.09);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.1);
+    const n=c.createBufferSource(),f=c.createBiquadFilter(),ng=c.createGain();
+    n.buffer=getNoise(c);f.type='bandpass';f.frequency.value=pausing?1400:1850;f.Q.value=1.5;
+    ng.gain.setValueAtTime(.001,t);ng.gain.linearRampToValueAtTime(.045,t+.01);ng.gain.exponentialRampToValueAtTime(.0008,t+.065);
+    n.connect(f);f.connect(ng);ng.connect(bus);n.start(t,Math.random()*.5,.075);
+  }
+  /* 收藏頁與筆記本合頁／停止聲 */
+  function noteClose(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(145,t);o.frequency.exponentialRampToValueAtTime(56,t+.12);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.085,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+.13);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.14);
+    const n=c.createBufferSource(),f=c.createBiquadFilter(),ng=c.createGain();
+    n.buffer=getNoise(c);f.type='lowpass';f.frequency.value=950;
+    ng.gain.setValueAtTime(.001,t);ng.gain.linearRampToValueAtTime(.068,t+.015);ng.gain.exponentialRampToValueAtTime(.0008,t+.12);
+    n.connect(f);f.connect(ng);ng.connect(bus);n.start(t,Math.random()*.5,.13);
   }
   function page(){
     const c=getCtx();if(!c)return;
     const t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
-    n.buffer=getNoise(c);f.type='bandpass';f.frequency.setValueAtTime(1100,t);f.frequency.linearRampToValueAtTime(1750,t+.09);f.Q.value=.9;
-    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.055,t+.022);g.gain.exponentialRampToValueAtTime(.0008,t+.11);
-    n.connect(f);f.connect(g);g.connect(c.destination);n.start(t,Math.random(),.12);
+    n.buffer=getNoise(c);f.type='bandpass';f.frequency.setValueAtTime(1100,t);f.frequency.linearRampToValueAtTime(1750,t+.095);f.Q.value=.9;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.085,t+.022);g.gain.exponentialRampToValueAtTime(.0008,t+.12);
+    n.connect(f);f.connect(g);g.connect(bus);n.start(t,Math.random(),.13);
+  }
+  function pageFlipBurst(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    for(let k=0;k<5;k++){
+      const st=t+k*.075,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+      n.buffer=getNoise(c);f.type='bandpass';f.frequency.setValueAtTime(1000+k*110,st);f.frequency.linearRampToValueAtTime(1850,st+.065);f.Q.value=1.0;
+      g.gain.setValueAtTime(.001,st);g.gain.linearRampToValueAtTime(.068,st+.015);g.gain.exponentialRampToValueAtTime(.0008,st+.072);
+      n.connect(f);f.connect(g);g.connect(bus);n.start(st,Math.random(),.08);
+    }
+  }
+  function pen(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+    n.buffer=getNoise(c);f.type='bandpass';f.frequency.setValueAtTime(2400,t);f.frequency.linearRampToValueAtTime(3200,t+.065);f.Q.value=2.4;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.06,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+.075);
+    n.connect(f);f.connect(g);g.connect(bus);n.start(t,Math.random(),.08);
   }
   function door(){
     const c=getCtx();if(!c)return;
     const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
     o.type='sine';o.frequency.setValueAtTime(125,t);o.frequency.exponentialRampToValueAtTime(52,t+.36);
-    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.09,t+.04);g.gain.exponentialRampToValueAtTime(.0008,t+.38);
-    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.4);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.11,t+.04);g.gain.exponentialRampToValueAtTime(.0008,t+.38);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.4);
+  }
+  function latch(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [0,.048].forEach((d,idx)=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type='triangle';o.frequency.setValueAtTime(idx?780:520,t+d);o.frequency.exponentialRampToValueAtTime(idx?290:180,t+d+.03);
+      g.gain.setValueAtTime(.075,t+d);g.gain.exponentialRampToValueAtTime(.0008,t+d+.036);
+      o.connect(g);g.connect(bus);o.start(t+d);o.stop(t+d+.04);
+    });
+  }
+  function lightSwitch(toDark){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='square';o.frequency.setValueAtTime(toDark?260:420,t);o.frequency.exponentialRampToValueAtTime(toDark?95:160,t+.018);
+    const f=c.createBiquadFilter();f.type='bandpass';f.frequency.value=toDark?900:1500;f.Q.value=1.2;
+    g.gain.setValueAtTime(.085,t);g.gain.exponentialRampToValueAtTime(.0008,t+.026);
+    o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+.03);
+    if(!toDark){
+      const hum=c.createOscillator(),hg=c.createGain();
+      hum.type='sine';hum.frequency.setValueAtTime(120,t+.03);
+      hg.gain.setValueAtTime(.0008,t+.03);hg.gain.linearRampToValueAtTime(.026,t+.09);hg.gain.exponentialRampToValueAtTime(.0008,t+.28);
+      hum.connect(hg);hg.connect(bus);hum.start(t+.03);hum.stop(t+.3);
+    }
+  }
+  function flicker(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [0,.18,.34,.58].forEach(d=>{
+      const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+      n.buffer=getNoise(c);f.type='bandpass';f.frequency.value=2600;f.Q.value=2.2;
+      g.gain.setValueAtTime(.001,t+d);g.gain.linearRampToValueAtTime(.06,t+d+.015);g.gain.exponentialRampToValueAtTime(.0008,t+d+.07);
+      n.connect(f);f.connect(g);g.connect(bus);n.start(t+d,Math.random()*.5,.08);
+    });
   }
   function key(){
     const c=getCtx();if(!c)return;
     const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
     o.type='sine';o.frequency.setValueAtTime(420,t);
-    g.gain.setValueAtTime(.022,t);g.gain.exponentialRampToValueAtTime(.0008,t+.025);
-    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.028);
+    g.gain.setValueAtTime(.045,t);g.gain.exponentialRampToValueAtTime(.0008,t+.025);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.028);
   }
-  function oneKnock(c,t,vol=.13){
+  function keyBurst(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [0,.085,.16,.27,.35,.49].forEach(d=>{
+      const n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+      n.buffer=getNoise(c);f.type='bandpass';f.frequency.value=1900+Math.random()*500;f.Q.value=2.0;
+      g.gain.setValueAtTime(.055,t+d);g.gain.exponentialRampToValueAtTime(.0008,t+d+.024);
+      n.connect(f);f.connect(g);g.connect(bus);n.start(t+d,Math.random()*.5,.03);
+    });
+  }
+  function authOk(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [440,659.25].forEach((hz,idx)=>{
+      const o=c.createOscillator(),g=c.createGain(),st=t+idx*.09;
+      o.type='sine';o.frequency.setValueAtTime(hz,st);
+      g.gain.setValueAtTime(.001,st);g.gain.linearRampToValueAtTime(.065,st+.015);g.gain.exponentialRampToValueAtTime(.0008,st+.22);
+      o.connect(g);g.connect(bus);o.start(st);o.stop(st+.24);
+    });
+  }
+  function authDeny(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='triangle';o.frequency.setValueAtTime(175,t);o.frequency.linearRampToValueAtTime(132,t+.16);
+    g.gain.setValueAtTime(.072,t);g.gain.exponentialRampToValueAtTime(.0008,t+.18);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.2);
+  }
+  function layerReveal(){
+    const c=getCtx();if(!c)return;
+    page();
+    const t=c.currentTime+.06,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(118,t);o.frequency.exponentialRampToValueAtTime(54,t+.16);
+    g.gain.setValueAtTime(.115,t);g.gain.exponentialRampToValueAtTime(.0008,t+.18);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.2);
+  }
+  function oneKnock(c,t,vol=.14){
     const o=c.createOscillator(),g=c.createGain();
     o.type='sine';o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(64,t+.065);
     g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+.075);
-    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.08);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.08);
     const n=c.createBufferSource(),f=c.createBiquadFilter(),ng=c.createGain();
     n.buffer=getNoise(c);f.type='bandpass';f.frequency.value=520;f.Q.value=2.4;
     ng.gain.setValueAtTime(vol*.55,t);ng.gain.exponentialRampToValueAtTime(.0008,t+.045);
-    n.connect(f);f.connect(ng);ng.connect(c.destination);n.start(t,Math.random()*.4,.05);
+    n.connect(f);f.connect(ng);ng.connect(bus);n.start(t,Math.random()*.4,.05);
   }
   function knock(mode='even'){
     const c=getCtx();if(!c)return;
-    const t=c.currentTime,offs=mode==='rhythm'?[0,.22,.62]:[0,.36,.72];
-    offs.forEach((d,idx)=>oneKnock(c,t+d,mode==='rhythm'&&idx===2?.15:.115));
+    const t=c.currentTime;
+    const offs=mode==='rhythm'?[0,.22,.62]:mode==='single'?[0]:mode==='tap'?[0,.16]:mode==='uneven'?[0,.18,.58]:[0,.36,.72];
+    const base=mode==='tap'?.08:.135;
+    offs.forEach((d,idx)=>oneKnock(c,t+d,mode==='rhythm'&&idx===2?.165:base));
   }
-  function staticBurst(dur=1.2,vol=.045){
+  function staticBurst(dur=1.2,vol=.055){
     const c=getCtx();if(!c)return;
     const t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
     n.buffer=getNoise(c);n.loop=true;f.type='bandpass';f.frequency.value=2100;f.Q.value=1.8;
-    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,t+Math.max(.1,dur-.12));g.gain.exponentialRampToValueAtTime(.0008,t+dur);
-    n.connect(f);f.connect(g);g.connect(c.destination);n.start(t);n.stop(t+dur+.02);
+    const v=vol*1.3;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(v,t+.06);g.gain.setValueAtTime(v,t+Math.max(.1,dur-.12));g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    n.connect(f);f.connect(g);g.connect(bus);n.start(t);n.stop(t+dur+.02);
+  }
+  function signalCut(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(1680,t);o.frequency.exponentialRampToValueAtTime(920,t+.28);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.042,t+.02);g.gain.exponentialRampToValueAtTime(.0008,t+.3);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.32);
+    staticBurst(.36,.045);
+  }
+  function feedback(dur=.7){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(1420,t);o.frequency.linearRampToValueAtTime(1620,t+dur*.6);o.frequency.exponentialRampToValueAtTime(1180,t+dur);
+    g.gain.setValueAtTime(.0008,t);g.gain.linearRampToValueAtTime(.024,t+.12);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.03);
+  }
+  function tapeRewind(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+    n.buffer=getNoise(c);n.loop=true;f.type='bandpass';f.frequency.setValueAtTime(900,t);f.frequency.exponentialRampToValueAtTime(2900,t+.32);f.frequency.exponentialRampToValueAtTime(1100,t+.58);f.Q.value=3.0;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.075,t+.08);g.gain.exponentialRampToValueAtTime(.0008,t+.62);
+    n.connect(f);f.connect(g);g.connect(bus);n.start(t);n.stop(t+.65);
   }
   function coughPop(){
     const c=getCtx();if(!c)return;
     const t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
     n.buffer=getNoise(c);f.type='bandpass';f.frequency.setValueAtTime(980,t);f.frequency.exponentialRampToValueAtTime(420,t+.11);f.Q.value=3.2;
-    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.085,t+.018);g.gain.exponentialRampToValueAtTime(.0008,t+.13);
-    n.connect(f);f.connect(g);g.connect(c.destination);n.start(t,Math.random()*.5,.14);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.115,t+.018);g.gain.exponentialRampToValueAtTime(.0008,t+.13);
+    n.connect(f);f.connect(g);g.connect(bus);n.start(t,Math.random()*.5,.14);
   }
   function carousel(){
     const c=getCtx();if(!c)return;
@@ -2524,30 +2679,237 @@ const SFX=(()=>{
       const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain(),st=t+idx*.34;
       o.type='sine';o.frequency.setValueAtTime(hz*(idx===2?.994:1),st);
       f.type='lowpass';f.frequency.value=1300;
-      g.gain.setValueAtTime(.001,st);g.gain.linearRampToValueAtTime(.034,st+.03);g.gain.exponentialRampToValueAtTime(.0008,st+.42);
-      o.connect(f);f.connect(g);g.connect(c.destination);o.start(st);o.stop(st+.45);
+      g.gain.setValueAtTime(.001,st);g.gain.linearRampToValueAtTime(.058,st+.03);g.gain.exponentialRampToValueAtTime(.0008,st+.42);
+      o.connect(f);f.connect(g);g.connect(bus);o.start(st);o.stop(st+.45);
+    });
+  }
+  function metalClang(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [[540,.072,1.15],[816,.048,.85],[1318,.026,.55]].forEach(([hz,vol,dur])=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type='sine';o.frequency.setValueAtTime(hz,t);o.frequency.exponentialRampToValueAtTime(hz*.988,t+dur);
+      g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+      o.connect(g);g.connect(bus);o.start(t);o.stop(t+dur+.03);
+    });
+  }
+  function heavyThud(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(92,t);o.frequency.exponentialRampToValueAtTime(36,t+.24);
+    g.gain.setValueAtTime(.135,t);g.gain.exponentialRampToValueAtTime(.0008,t+.28);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.3);
+    const n=c.createBufferSource(),f=c.createBiquadFilter(),ng=c.createGain();
+    n.buffer=getNoise(c);f.type='lowpass';f.frequency.value=380;
+    ng.gain.setValueAtTime(.08,t);ng.gain.exponentialRampToValueAtTime(.0008,t+.16);
+    n.connect(f);f.connect(ng);ng.connect(bus);n.start(t,Math.random()*.4,.18);
+  }
+  function mechHum(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sawtooth';o.frequency.setValueAtTime(62,t);o.frequency.linearRampToValueAtTime(84,t+.45);
+    const f=c.createBiquadFilter();f.type='lowpass';f.frequency.value=240;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.072,t+.12);g.gain.exponentialRampToValueAtTime(.0008,t+.58);
+    o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+.62);
+  }
+  function powerDown(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='triangle';o.frequency.setValueAtTime(220,t);o.frequency.exponentialRampToValueAtTime(42,t+.68);
+    g.gain.setValueAtTime(.085,t);g.gain.exponentialRampToValueAtTime(.0008,t+.74);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.78);
+  }
+  function coinDrop(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [[0,2180,.052],[.11,2640,.04],[.19,2420,.03]].forEach(([d,hz,vol])=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type='sine';o.frequency.setValueAtTime(hz,t+d);
+      g.gain.setValueAtTime(vol,t+d);g.gain.exponentialRampToValueAtTime(.0008,t+d+.16);
+      o.connect(g);g.connect(bus);o.start(t+d);o.stop(t+d+.18);
+    });
+  }
+  function beep(hz=1180){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(hz,t);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.058,t+.008);g.gain.exponentialRampToValueAtTime(.0008,t+.095);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.11);
+  }
+  function doorBell(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [987.77,783.99].forEach((hz,idx)=>{
+      const o=c.createOscillator(),g=c.createGain(),st=t+idx*.16;
+      o.type='sine';o.frequency.setValueAtTime(hz,st);
+      g.gain.setValueAtTime(.001,st);g.gain.linearRampToValueAtTime(.06,st+.012);g.gain.exponentialRampToValueAtTime(.0008,st+.42);
+      o.connect(g);g.connect(bus);o.start(st);o.stop(st+.45);
+    });
+  }
+  function glassClink(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [1480,2210].forEach((hz,idx)=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type='sine';o.frequency.setValueAtTime(hz,t);
+      g.gain.setValueAtTime(idx?.032:.052,t);g.gain.exponentialRampToValueAtTime(.0008,t+(idx?.11:.18));
+      o.connect(g);g.connect(bus);o.start(t);o.stop(t+.2);
+    });
+  }
+  function dropBounce(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [[0,.12,180],[.19,.085,210],[.33,.055,230]].forEach(([d,vol,hz])=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type='triangle';o.frequency.setValueAtTime(hz,t+d);o.frequency.exponentialRampToValueAtTime(72,t+d+.055);
+      g.gain.setValueAtTime(vol,t+d);g.gain.exponentialRampToValueAtTime(.0008,t+d+.065);
+      o.connect(g);g.connect(bus);o.start(t+d);o.stop(t+d+.075);
+    });
+  }
+  function sizzle(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+    n.buffer=getNoise(c);n.loop=true;f.type='highpass';f.frequency.value=3200;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.068,t+.06);g.gain.exponentialRampToValueAtTime(.0008,t+.85);
+    n.connect(f);f.connect(g);g.connect(bus);n.start(t);n.stop(t+.9);
+  }
+  function meow(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain();
+    o.type='triangle';
+    o.frequency.setValueAtTime(560,t);o.frequency.exponentialRampToValueAtTime(780,t+.12);o.frequency.exponentialRampToValueAtTime(490,t+.34);
+    f.type='bandpass';f.frequency.setValueAtTime(1150,t);f.Q.value=2.2;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.062,t+.07);g.gain.exponentialRampToValueAtTime(.0008,t+.38);
+    o.connect(f);f.connect(g);g.connect(bus);o.start(t);o.stop(t+.4);
+  }
+  function tick(low=false){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='triangle';o.frequency.setValueAtTime(low?760:980,t);o.frequency.exponentialRampToValueAtTime(low?280:360,t+.016);
+    g.gain.setValueAtTime(.058,t);g.gain.exponentialRampToValueAtTime(.0008,t+.022);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.026);
+  }
+  function drip(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    const base=580+Math.random()*220;
+    o.type='sine';o.frequency.setValueAtTime(base,t);o.frequency.exponentialRampToValueAtTime(base*1.85,t+.065);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.048,t+.012);g.gain.exponentialRampToValueAtTime(.0008,t+.095);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.11);
+  }
+  function shadeChime(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(330,t);o.frequency.exponentialRampToValueAtTime(293.66,t+.24);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.048,t+.03);g.gain.exponentialRampToValueAtTime(.0008,t+.28);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.3);
+  }
+  function corridorShift(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(132,t);o.frequency.exponentialRampToValueAtTime(74,t+.48);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.078,t+.08);g.gain.exponentialRampToValueAtTime(.0008,t+.52);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.56);
+  }
+  function shadowWhoosh(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+    n.buffer=getNoise(c);n.loop=true;f.type='bandpass';f.frequency.setValueAtTime(220,t);f.frequency.exponentialRampToValueAtTime(520,t+.26);f.frequency.exponentialRampToValueAtTime(160,t+.68);f.Q.value=1.4;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.088,t+.2);g.gain.exponentialRampToValueAtTime(.0008,t+.74);
+    n.connect(f);f.connect(g);g.connect(bus);n.start(t);n.stop(t+.78);
+  }
+  function gazePing(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(1120,t);o.frequency.exponentialRampToValueAtTime(880,t+.45);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.042,t+.08);g.gain.exponentialRampToValueAtTime(.0008,t+.48);
+    o.connect(g);g.connect(bus);o.start(t);o.stop(t+.52);
+  }
+  function dataScan(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [0,.09,.17,.28,.36].forEach((d,idx)=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type='sine';o.frequency.setValueAtTime(640+idx*110,t+d);
+      g.gain.setValueAtTime(.042,t+d);g.gain.exponentialRampToValueAtTime(.0008,t+d+.055);
+      o.connect(g);g.connect(bus);o.start(t+d);o.stop(t+d+.065);
+    });
+  }
+  function echoWhisp(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [-0.7,0.7,0].forEach((pan,idx)=>{
+      const st=t+idx*.12,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+      n.buffer=getNoise(c);f.type='bandpass';f.frequency.value=1350+idx*180;f.Q.value=3.2;
+      g.gain.setValueAtTime(.001,st);g.gain.linearRampToValueAtTime(.06,st+.06);g.gain.exponentialRampToValueAtTime(.0008,st+.34);
+      n.connect(f);f.connect(g);
+      if(c.createStereoPanner){const p=c.createStereoPanner();p.pan.value=pan;g.connect(p);p.connect(bus)}
+      else g.connect(bus);
+      n.start(st,Math.random()*.5,.36);
+    });
+  }
+  function soulPull(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [164,171].forEach(hz=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type='sine';o.frequency.setValueAtTime(hz,t);o.frequency.linearRampToValueAtTime(hz*.93,t+.85);
+      g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.058,t+.16);g.gain.exponentialRampToValueAtTime(.0008,t+.92);
+      o.connect(g);g.connect(bus);o.start(t);o.stop(t+.96);
+    });
+  }
+  function heartbeat(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime;
+    [[0,.12,68],[.24,.09,58]].forEach(([d,vol,hz])=>{
+      const o=c.createOscillator(),g=c.createGain();
+      o.type='sine';o.frequency.setValueAtTime(hz,t+d);o.frequency.exponentialRampToValueAtTime(34,t+d+.16);
+      g.gain.setValueAtTime(.001,t+d);g.gain.linearRampToValueAtTime(vol,t+d+.02);g.gain.exponentialRampToValueAtTime(.0008,t+d+.18);
+      o.connect(g);g.connect(bus);o.start(t+d);o.stop(t+d+.2);
     });
   }
   function stopAmb(instant=false){
     if(!amb)return;
     const a=amb;amb=null;
-    try{
-      const t=a.c.currentTime;
-      a.g.gain.cancelScheduledValues(t);
-      if(instant){a.g.gain.setValueAtTime(.0001,t);a.src.stop(t+.02)}
-      else{a.g.gain.setValueAtTime(Math.max(.0001,a.g.gain.value),t);a.g.gain.exponentialRampToValueAtTime(.0001,t+.55);a.src.stop(t+.6)}
-    }catch(_){}
+    try{a.stop(instant)}catch(_){}
   }
   function startRain(){
     stopAmb();
     const c=getCtx();if(!c)return;
     const t=c.currentTime,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
     src.buffer=getNoise(c);src.loop=true;f.type='lowpass';f.frequency.value=920;
-    g.gain.setValueAtTime(.0008,t);g.gain.linearRampToValueAtTime(.042,t+1.1);
-    src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);
-    amb={c,src,g};
+    g.gain.setValueAtTime(.0008,t);g.gain.linearRampToValueAtTime(.062,t+1.1);
+    src.connect(f);f.connect(g);g.connect(bus);src.start(t);
+    amb={stop(instant){
+      const now=c.currentTime;
+      g.gain.cancelScheduledValues(now);
+      if(instant){g.gain.setValueAtTime(.0001,now);src.stop(now+.02)}
+      else{g.gain.setValueAtTime(Math.max(.0001,g.gain.value),now);g.gain.exponentialRampToValueAtTime(.0001,now+.55);src.stop(now+.6)}
+    }};
   }
-  return {click,page,door,key,knock,staticBurst,coughPop,carousel,startRain,stopAmb};
+  function startDrip(){
+    stopAmb();
+    if(!getCtx())return;
+    let dead=false,tm=0;
+    const loop=()=>{if(dead||!sfxOn)return;drip();tm=setTimeout(loop,1500+Math.random()*1400)};
+    tm=setTimeout(loop,600);
+    amb={stop(){dead=true;clearTimeout(tm)}};
+  }
+  function startClock(){
+    stopAmb();
+    if(!getCtx())return;
+    let alt=false;
+    const iv=setInterval(()=>{if(!sfxOn)return;tick(alt=!alt)},1000);
+    amb={stop(){clearInterval(iv)}};
+  }
+  return {
+    click,noteTap,noteClose,page,pageFlipBurst,pen,door,latch,lightSwitch,flicker,key,keyBurst,
+    authOk,authDeny,layerReveal,knock,staticBurst,signalCut,feedback,tapeRewind,
+    coughPop,carousel,metalClang,heavyThud,mechHum,powerDown,coinDrop,beep,
+    doorBell,glassClink,dropBounce,sizzle,meow,tick,drip,shadeChime,corridorShift,
+    shadowWhoosh,gazePing,dataScan,echoWhisp,soulPull,heartbeat,
+    startRain,startDrip,startClock,stopAmb
+  };
 })();
 const isDk=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&darkMedia.matches);
 const syncDarkClass=()=>document.documentElement.classList.toggle('dk',isDk());
@@ -2716,7 +3078,7 @@ space:{n:'空間結構',l:1,h:()=>`<h2>空間結構</h2>
 <li>除非有明確必要，否則不建議使用洗衣機。</li>
 </ol></div>
 <p class="dk-note">門一直都在右手邊。</p>
-<div class="card">走廊的改變。<div class="cor" id="cor" style="width:67%"><span id="cl2">長 40 公尺</span></div><button id="back">回頭看</button> <span id="cd"></span></div>`,i(){let n=0;$('#back').onclick=()=>{n++;const w=20+Math.random()*75;$('#cor').style.width=w+'%';$('#cl2').textContent='長 '+Math.round(w*.6)+' 公尺';$('#cd').textContent=['','入口還在。','入口換成了另一扇門。','你確定你是從這裡來的？','走廊沒變，可能是你記錯了。'][Math.min(n,4)]}}},
+<div class="card">走廊的改變。<div class="cor" id="cor" style="width:67%"><span id="cl2">長 40 公尺</span></div><button id="back">回頭看</button> <span id="cd"></span></div>`,i(){let n=0;$('#back').onclick=()=>{SFX.corridorShift();n++;const w=20+Math.random()*75;$('#cor').style.width=w+'%';$('#cl2').textContent='長 '+Math.round(w*.6)+' 公尺';$('#cd').textContent=['','入口還在。','入口換成了另一扇門。','你確定你是從這裡來的？','走廊沒變，可能是你記錯了。'][Math.min(n,4)]}}},
 rules:{n:'房間規則',l:1,h:()=>`<h2>房間規則</h2>
 <p>本節依探索者在房間內需要如何應對，整理互動方式、行動條件與離開條件。空間連接及功能錯置的性質，請見${L('space','空間結構')}。</p>
 
@@ -3064,7 +3426,7 @@ hist:{n:'樓層歷史',l:1,h:()=>`<h2>樓層歷史</h2>
 <details><summary><span class="sum-code">階段五</span><span class="sum-t">現行狀態</span><span class="sum-d">（今年度 9 月起）</span></summary><p>現行評估為 Class 1。極限中止現象在前年度以前僅見零星異常停機，今年度起成為可重現的常態，亦是本層級調降評級的主要依據（操作規範見${L('rules','房間規則')}）；部分房間亦轉為新的功能配置（見${L('space','空間結構')}），但早期結構仍保留於局部區域。今年度 9 月發生過一次樓層根基受損的事件，詳細經過列為機密（見${L('inc','根基事件')}）。</p></details>
 </div>
 `},
-exp:{n:'探索紀錄',l:1,i(){$('#rd').onclick=e=>{e.target.textContent='不要把一個人當成整個樓層的保證。';e.target.classList.add('on')}},h:()=>`<h2>探索紀錄</h2><p class="lgd">探索者回報與回收影像整理。早期（階段一至三）的探索資料過少，且大部分已遺失；以下登錄紀錄自前年度起。</p><div class="card"><b>資料判讀原則</b><ul><li><b>直接觀察</b>：回報、影像或錄音中可辨識的動作、文字與時間。</li><li><b>研究部判讀</b>：由多筆觀察推導的可能機制，除非另有驗證，不視為已確認規則。</li><li><b>未確認</b>：資料缺失、時間碼無法對照，或存在其他合理解釋的部分。</li></ul>本頁保留原始回報的敘述方式；「房間在評估什麼」等解釋均屬暫定判讀，不代表已證實的樓層意圖。</div>
+exp:{n:'探索紀錄',l:1,i(){$('#rd').onclick=e=>{SFX.layerReveal();e.target.textContent='不要把一個人當成整個樓層的保證。';e.target.classList.add('on')}},h:()=>`<h2>探索紀錄</h2><p class="lgd">探索者回報與回收影像整理。早期（階段一至三）的探索資料過少，且大部分已遺失；以下登錄紀錄自前年度起。</p><div class="card"><b>資料判讀原則</b><ul><li><b>直接觀察</b>：回報、影像或錄音中可辨識的動作、文字與時間。</li><li><b>研究部判讀</b>：由多筆觀察推導的可能機制，除非另有驗證，不視為已確認規則。</li><li><b>未確認</b>：資料缺失、時間碼無法對照，或存在其他合理解釋的部分。</li></ul>本頁保留原始回報的敘述方式；「房間在評估什麼」等解釋均屬暫定判讀，不代表已證實的樓層意圖。</div>
 <details id="ex-01" open><summary>EX-01 多餘的房間</summary><p class="lgd"><span class="sq">前年度・序 1</span>房間：重複房間　日期：20██/10/08　來源：探索者回報<br>人數 3　結果 全員離開　耗時 約 8 小時　傷亡 無</p>隊伍連開六扇門，門後都是完全相同的純白房間，地上沒有腳印，連他們幾秒前踩出的灰痕也不見了。三人停止開門、靠牆坐了約二十分鐘後，正前方的白牆裂開一道縫，出現一扇灰門。研究部推測，停止重複開門可能是該次出口出現的條件。</details>
 <details id="ex-02"><summary>EX-02 提前結束</summary><p class="lgd"><span class="sq">前年度・序 2</span>房間：合作房間　日期：20██/10/21　來源：探索者回報<br>人數 5　結果 全員離開　耗時 約 9 小時　傷亡 無</p>五座操作台圍成一圈，螢幕要求全員達成共識後同時按下。爭執了兩小時沒有結果，其中一人不再說話，自己按下身前的按鈕；另外四座台面同時亮起綠燈，出口也跟著打開。離開走廊時，沒人再回頭看他。研究部推測，這間房記錄的是共識被單方打破後的隊伍反應。</details>
 <details id="ex-03"><summary>EX-03 提前停止的試煉</summary><p class="lgd"><span class="sq">前年度・序 3</span>房間：選擇房間　日期：20██/10/22　來源：探索者回報<br>人數 2　結果 全員離開　耗時 約 4 小時　傷亡 一人精神受影響</p>兩人遲遲無法達成一致，其中一人呼吸急促、反覆抓撓白牆。同行者低聲說了一句「我不想繼續了。」約三秒後，一道無法定位來源的聲音平靜答道：「可以。」運轉中的設備當場熄燈，原本平滑的牆面打開了出口。這是較早留有完整音訊的提前終止案例。</details>
@@ -3336,7 +3698,7 @@ const C={
 'entp':['> 人事側寫備註：ENTP。','> 話多，點子怪，後勤名單上的常客。','> 自己不舒服的時候特別會岔開話題。'],
 '看一眼':['> 「就看一眼，真的。」','> 撤離前務必點名。少掉的那個多半蹲在某道牆縫前面。'],
 '模仿':['> 隊友口音、走廊怪聲，學什麼像什麼。','> 休整區潛規則：半夜聽到怪聲先看他人在不在場，在的話不用報異常。'],
-'995':['> Level 995：因果之地遊樂園。','> 根基出事那回，轉移前無線電裡混進一段旋轉木馬的音樂。','> 門沒鎖死，只是帶進去的東西都得在裡頭結清。'],
+'995':['> Level 995：因果之地遊樂園。','> 未列入常規出口清單。','> 無線電轉移前錄到旋轉木馬背景音，後續無人員返還紀錄。'],
 '七':['> 盲區沒公告過房間數。','> 「七間」是歷次紀錄湊出來的平均值，也有人第六間就拿到紙條出去了。'],
 '72':['> 72:00:00。','> 早期倒數歸零會抽乾氧氣；EX-08 剩三小時的時候，床底下自己開了扇檢修門。','> 舊機關拆乾淨沒，研究部沒敢寫死。'],
 '迷失':['> 頻道殘留語音（未署名）：','> 「活著出去，聽見沒有？」'],
@@ -3355,24 +3717,24 @@ const C={
 '影子':['> 動用能力那幾秒，他腳邊的影子會慢半拍，偶爾還會自己往牆角歪。','> 他沒解釋過，大概也懶得提。'],
 '筆記本':['> 第一頁寫滿同一個稱呼，劃掉兩次，最後半個字沒寫完。','> 墨跡還沒全乾。二級認證認的就是那兩個字。'],
 'tg-p-07':['> 20██/04/18，立約後第四十八小時。','> 「還能繼續嗎？」「今天先不要了。」','> 研究部批註：實體對「同意」的邊界仍存在嚴重落差。'],
-'tg-p-12':['> 樓層崩壞預警。20██/09/12。','> 他站在裂開的牆前，勸完裡面的人，再攔下差點清場的影子。','> 備註：嚴禁據此推論該探員能控制實體。'],
+'tg-p-12':['> 樓層崩壞預警。20██/09/12。','> 事故摘要：先勸離破壞者，倒地後反過來攔住實體清場。兩邊都沒完全聽勸，但沒人死在裡頭。','> 備註：嚴禁據此推論該探員能控制實體。'],
 '樓層崩壞預警':['> 對應檔案：TG-P-12／通訊紀錄 08。','> 「不要。再繼續下去，就沒有任何人能離開了。」','> 說這句的時候人已經倒在瓦礫邊了。'],
 '盲區':['> 六面平整白牆，找不到光源，也沒有多餘的影子。','> 大概等六分鐘，右手邊會開出第一扇門。'],
 '中止':['> 狀態快撐不住時，運轉聲會自己停掉，出口重開。','> 已經流出的血不會回去。這道機制不是 M.E.G.CN 裝的。'],
 '完成了':['> 常規出口開啟前最常出現的三個字。','> 另外兩句是「這邊。」「結束了。」沒別的廢話。'],
 '敏捷':['> 力量1　敏捷5　體質2　感知5　智力？　魅力？（自填表遭後勤退回）','> 不硬拚，能繞就繞，打不過就帶人跑。'],
 '靈魂':['> 能察覺靈肉剝離跟外來附著，必要時能把人硬拽回來。','> 代價是事後整片後背發燙。'],
-'不喜歡打架':['> 「我不喜歡打架啦，我只處理你們看不見的麻煩。」','> 說歸說，每次有東西撲過來，他都是第一個把鐮刀橫上去的。'],
-'宣言':['> 「拯救在後室水深火熱的人們，是我們永遠的使命。」','> 印在手冊扉頁。多數人當口號唸過去，他倒真拿來當出勤理由。'],
-'燈':['> 有人討厭突然亮起來、白得刺眼的燈。','> 它記住了。'],
-'回收站':['> 部隊代號：回收站。','> 專責流浪者與友善實體之搜救與護送。','> 出勤表上他永遠排在最前面；撤離名單裡，他總把自己寫在最後一行。'],
+'不喜歡打架':['> 「我不喜歡打架啦，我只處理你們看不見的麻煩。」','> 備註：本人堅稱不擅長正面交戰。但隊友回報裡，出事時他通常站得比誰都前面。'],
+'宣言':['> 「拯救在後室水深火熱的人們，是我們永遠的使命。」','> 印在手冊第一頁，新版已經移到附錄。他偶爾還會在出勤申請表的「事由欄」直接抄這句交上去。'],
+'燈':['> 近半年部分房間照明明顯轉暗。','> 設施組查無更換紀錄。'],
+'回收站':['> 部隊代號：回收站。','> 專責流浪者與友善實體之搜救與護送。','> 核對名單的時候，隊長通常會多留一個空位給他。他習慣殿後。'],
 '軍犬':['> 快速反應部隊「軍犬」。','> 人事登錄表上的所屬欄位。','> 若反覆比對簽核層級，你會發現這行字底下其實還壓著另一層。'],
-'引薦者':['> 權限標籤：僅限「引薦者」閱覽。','> 非對外公開之最高層級名冊。','> 有人選擇不坐在會議室裡簽字，而是自己把門推開。'],
-'0047':['> 20██/01/23　00:47。','> 同一分鐘裡，六名探索者在第六間白房收到了「你們已經完成了」的紙條，','> 另一扇門內則傳來一陣比平常慢了一點的腳步聲。','> 時鐘校準紀錄：無異常。'],
+'引薦者':['> 權限標籤：僅限「引薦者」閱覽。','> 非對外公開之最高層級名冊。','> 名冊裡有個位置常年缺席會議。派勤表上倒是一直找得到人。'],
+'0047':['> 20██/01/23　00:47。','> 時間戳重疊項目：EX-06（提前放行）／PRV-03（未歸檔錄音）。','> 校準紀錄：無異常，不予合併。'],
 '收音機':['> 檔案管理單位：收音機（M.E.G.CN-L-616）。','> 頻道長期靜默，偶爾在無人值班時自動收錄雜訊與未歸檔條目。','> 有人拿走了這裡的東西，還沒還。'],
 '咳嗽':['> 沒有胸腔共鳴，像老收音機調頻卡住了一樣。','> 後來不再需要這麼做，卻偶爾還會在第八段錄音之後留下四秒鐘。','> ……咳。'],
 '貓':['> 檢索結果：本層級未登記任何貓科生物。','> 僅於臨時休整區殘留一段未分類音檔，內容與盲區異常無關。','> ……不用急著刪掉。'],
-'溫水':['> 門開之前就已經倒好的那一杯。','> 後來出現在病房長椅旁，也出現在桌燈照不到的陰影邊。','> 它記住了人類停下來喘口氣時，手邊該有一點溫度。']};
+'溫水':['> 門開之前就倒好的。','> 後來病房長椅旁邊也出現過一次，溫度剛好能直接喝。']};
 const AL={'康幕':'megcn','康幕委員會':'megcn','almondwater':'杏仁水','鐮刀':'立鐮','長柄立鐮':'立鐮','名字':'□□□','ooo':'□□□','契約':'約定','紋樣':'背部','標記':'背部','球體':'灰色球體','罐頭':'燒烤店','mbti':'entp','裂縫':'看一眼','模仿大師':'模仿','level995':'995','因果之地':'995','因果之地遊樂園':'995','七個挑戰':'七','72小時':'72','迷失訊息':'迷失','陣亡訊息':'陣亡',
 '錫箔':'鋁箔','錫箔紙':'鋁箔','鋁箔紙':'鋁箔','熱的':'冷罐頭','熱食':'冷罐頭','打火機':'冷罐頭','平底鍋':'冷罐頭',
 '拿我當爐子':'爐子','拍照':'攝影','照相':'攝影','攝影服務':'攝影','商業機密':'攝影',
@@ -3402,14 +3764,15 @@ $('#ok').onclick=async()=>{
     EGG.coll=true;eggSave();
     await type(['> 比對中……','> 該密鑰未收錄於 M.E.G.CN 的現行資料庫。','> 現行權限表未列出此入口。','> 第三層・私人。','> （有人讓開了一步。）'],myTok);
     if(myTok!==authTok)return;
+    SFX.authOk();
     document.dispatchEvent(new CustomEvent('egg:unlocked'));
     setTimeout(()=>{if(myTok!==authTok)return;$('#auth').close();go('coll')},900);
     return;
   }
   const lv=v=='特工'?2:u=='shade'?3:0;
-  if(!lv)return type(['> 代碼無效。','> 有人注視著這次嘗試。'],myTok);
+  if(!lv){SFX.authDeny();return type(['> 代碼無效。','> 有人注視著這次嘗試。'],myTok)}
   if(lv<=clr)return type(['> 已具有同等或更高權限。'],myTok);
-  clr=lv;if(lv==3)named=true;saveState();
+  clr=lv;if(lv==3)named=true;saveState();SFX.authOk();
   await type(['> 認證成功。','> 權限變更：L'+lv+'.','> 目錄已更新。'],myTok);
   if(myTok!==authTok)return;
   setTimeout(()=>{if(myTok!==authTok)return;$('#auth').close();go(cur)},700);
@@ -3439,14 +3802,15 @@ document.addEventListener('click',e=>{
 
 /* ---------- 基礎頁面彩蛋與主題切換 ---------- */
 function egg(id,msg){toast(msg)}
-function shadowBlob(){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:60;width:54px;height:54px;border-radius:50%;filter:blur(7px);cursor:pointer;transition:opacity 1.2s;opacity:0;left:'+(8+Math.random()*80)+'%;top:'+(12+Math.random()*70)+'%;background:'+(isDk()?'rgba(255,255,255,.28)':'rgba(20,20,20,.6)');document.body.append(d);requestAnimationFrame(()=>d.style.opacity=1);d.onclick=()=>{d.remove();egg('shadow2','你找到我了。')};setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1300)},4500)}
+function shadowBlob(){const d=document.createElement('div');d.style.cssText='position:fixed;z-index:60;width:54px;height:54px;border-radius:50%;filter:blur(7px);cursor:pointer;transition:opacity 1.2s;opacity:0;left:'+(8+Math.random()*80)+'%;top:'+(12+Math.random()*70)+'%;background:'+(isDk()?'rgba(255,255,255,.28)':'rgba(20,20,20,.6)');document.body.append(d);requestAnimationFrame(()=>d.style.opacity=1);d.onclick=()=>{SFX.shadeChime();d.remove();egg('shadow2','你找到我了。')};setTimeout(()=>{d.style.opacity=0;setTimeout(()=>d.remove(),1300)},4500)}
 function clockEgg(d){
   if(d.dataset.c)return;d.dataset.c=1;
   const sp=document.createElement('div');sp.className='note';sp.style.fontVariantNumeric='tabular-nums';d.append(sp);
   let n=0;
   const iv=setInterval(()=>{
     if(!d.isConnected){clearInterval(iv);return}
-    sp.textContent='計時器：-'+(++n)+(n==7?'　（它在數你停留了多久。）':'');
+    n++;SFX.tick(n>=7);
+    sp.textContent='計時器：-'+n+(n==7?'　（它在數你停留了多久。）':'');
     if(n>=7){clearInterval(iv);egg('clock','計時器停在 -7。')}
   },700);
 }
@@ -3472,10 +3836,11 @@ function whisper(){if(!isDk()||Math.random()>.25)return;$('#main').insertAdjacen
 $('#thm').onclick=()=>{
   const r=document.documentElement,d=isDk();
   themePref=d?'light':'dark';r.dataset.theme=themePref;saveState();syncDarkClass();syncEyes();
+  SFX.lightSwitch(!d);
   if(!d)obsMark('darkUsed',true);
   const n=Date.now();tc=n-tt<3000?tc+1:1;tt=n;
   if(!d){toast('Shade：「有人不喜歡太亮的燈。我記得。」');whisper()}else toast('燈亮了。');
-  if(tc>=4){tc=0;obsMark('lampPlayed',true);toast('Shade：「你在玩電燈？」');document.body.animate([{opacity:1},{opacity:.1},{opacity:1},{opacity:.2},{opacity:1}],{duration:900})}
+  if(tc>=4){tc=0;obsMark('lampPlayed',true);SFX.flicker();toast('Shade：「你在玩電燈？」');document.body.animate([{opacity:1},{opacity:.1},{opacity:1},{opacity:.2},{opacity:1}],{duration:900})}
 };
 function unlockTalk(){if(!found){found=true;saveState();nav();toast('Shade 向你開放了「非正式交流」頁。')}}
 
@@ -3489,13 +3854,13 @@ const K=[
 [/m\.?e\.?g\.?cn|megcn|康幕|委員會/,['他們在檔案裡寫了很多「尚無法確認」。我在看那種寫法。','進來過很多人，我沒記名字。只有一個例外。']],
 [/鐮刀|立鐮|武器|長柄/,['我挑的，弧度看著順眼。','碰到真的鐵器會崩口。所以我不明白他為什麼還老拿來擋。']],
 [/鋁箔|錫箔|爐子|燒烤|加熱|發燙/,['我看過他把罐頭壓在背上弄熱。那溫度很容易燙傷。','他說那叫本日限定。我不懂限定是什麼意思。']],
-[/拍照|照片|攝影|商業機密/,['他不讓人拍他的背。拒絕的時候語速會變快。','沒拍進底片裡，牆也記得。']],
+[/拍照|照片|攝影|商業機密/,['他不讓人拍他的背。拒絕的時候語速會變快。','他不給拍，那陣子我就把走廊的反光都調暗了。']],
 [/灰色|球體|蠕動|心跳/,['它會學最近的心跳。靠太近很吵。','字條寫了別餵水。']],
 [/餅乾|點心|零食/,['新人問他本名的時候，他會塞餅乾過去。對方通常就不問了。','這不在你們的流程裡，但很有效。']],
 [/看一眼|裂縫|半掩|樓梯|洞口/,['經過牆縫的時候他走得很慢。','「就看一眼。」他每次都講這句，每次都不只一眼。','那道縫我沒補。']],
 [/眼睛|虹膜|瞳孔|隱形眼鏡/,['光線一變，眼睛裡就有環紋。他每次編的理由都不一樣。','人類的眼睛一直在動。不動的時候通常出事了。']],
 [/笑話|爛梗|冷場|搞怪/,['屋裡太安靜的時候他就會講冷笑話。','很吵。不過講完大家的心跳會慢下來。']],
-[/迷路|走丟|失聯|失蹤/,['迷路就站著別動。門比較好找不動的人。','他負責找人，我負責把門留著。']],
+[/迷路|走丟|失聯|失蹤/,['迷路就站著別動。門比較好找不動的人。','他進去找人的時候，我只管把原本那扇門留在原地。']],
 [/後室|層級|流浪者/,['外面的事我沒興趣。我只管這幾面牆裡面。','流浪者走過，留下的通常只有鞋印。']],
 [/海報|出口標示|誘餌|陌生人/,['牆上突然多出來的海報別碰。','有些笑著說話的東西裡面是空的。']],
 [/約定|契約|答應/,['我答應過：在我看得到的地方，不會再有人死在我的實驗裡。','要求可以拒絕。約定是我自己答應的。']],
@@ -3514,9 +3879,9 @@ const K=[
 [/特工|探員|他呢/,['今天沒來。門沒鎖。','你替他帶話？','每次都說順路，椅子還是會坐十分鐘。']],
 [/痛|傷|受傷|疼/,['門後有椅子跟乾淨的布。','流血的話房間會停下來。不用硬走。']],
 [/離開|出口|走|回去/,['這邊。門開著。','想走就走。走廊不會再自己拉長。']],
-[/死|死亡|去世|消失了/,['以前對我來說，死亡只是樣本不動了。','現在知道，就是門不會再被同一個人推開。']],
+[/死|死亡|去世|消失了/,['以前對我來說，死亡只是樣本不動了。','現在知道了。壞掉之後沒辦法修，也不會再來敲門。']],
 [/殺|攻擊|消失|殺掉/,['動手砸牆沒用。出口在右邊。','現在我會先問，不再直接動手。']],
-[/朋友|同伴|同學/,['在等同伴？……我再開一扇門。','他記得每個隊友的毛病，我只記得他。']],
+[/朋友|同伴|同學/,['在等同伴？……我再開一扇門。','他記得很多人的名字跟毛病。我記不住那麼多，只記一個。']],
 [/房間|實驗|關卡/,['這批改過很多次。以前的太粗暴了。','有些房間本來就沒題目。坐一下門也會開。']],
 [/你好|嗨|哈囉|早安|晚安/,['你好。','進來要找出口，還是先站一下？']],
 [/恐怖|鬼|可怕|詭異/,['怕的話我退兩步。','我不是鬼。只是常忘記先敲門。']],
@@ -3536,20 +3901,20 @@ const K=[
 [/再見|拜拜|下次見/,['再見。右邊那扇門開著。','出去後別回頭數走廊。']],
 [/天氣|下雨|晴天|季節/,['這裡沒有天氣。','他說喜歡聽雨，討厭鞋子濕。兩件事好像不衝突。']],
 [/音樂|歌曲|唱歌|聲音/,['他以為沒人的時候會小聲哼歌。房間都聽得見。','旋轉木馬那種旋律，通常代表出事了。']],
-[/書|文字|閱讀|故事/,['你們喜歡把不想忘的事寫成格式整齊的報告。','字留在紙上不會走動，這點滿方便的。']],
+[/書|文字|閱讀|故事/,['M.E.G.CN 的報告每頁都長一樣。我看很久才分出哪份寫的是他。','字留在紙上不會走動，這點滿方便的。']],
 [/貓|狗|動物|寵物/,['沒見過真的貓，只聽過一段叫聲。','他對著那團灰白色的東西講話時，聲音小了一半。']],
 [/睡|夢|作夢|休息/,['我不睡覺。你們閉眼時呼吸會慢下來，像停機。','門後有椅子。特工坐下去三分鐘就沒聲音了。']],
 [/時間|幾點|昨天|明天/,['別看牆上的鐘，它有時往負數跳。','他說「再一下」，通常至少半小時。']],
 [/生氣|憤怒|討厭/,['砸牆只會弄痛自己的手。','門開著，討厭這裡可以直接出去。']],
 [/哭|眼淚/,['桌角有衛生紙。他叫我放在看得到的地方。','不用急著回答，房間不會扣分。']],
-[/規則|限制|自由/,['以前的規則是看你們怎麼反應。現在只要求別死在裡面。','想走的時候門打得開，他好像管這叫自由。']],
+[/規則|限制|自由/,['以前的規則是看你們怎麼反應。現在只要求別死在裡面。','他說想走的時候門推得開才算數。以前我不懂這有什麼差別。']],
 [/窗戶|天空|外面|世界/,['這裡的窗後面還是房間。','沒看過外面的天。沒有天花板不會覺得空嗎？']],
 [/記得|忘記/,['這次對話不會交出去，但我們不算認識。','有些紀錄被刪過，牆角還留著一點回音。']],
 [/抱歉|對不起|道歉/,['不用對我說。門不會因此開比較快。','聽見了。']],
 [/幫忙|幫我/,['這幾面牆裡辦得到的再說。','路可以空出來，決定你自己做。']],
 [/網站|網頁|資料夾|這裡是|哪來的|偷拿|整理|目錄|拼出來|為什麼有這些/,['這些東西不是 M.E.G.CN 排的。我從他們的伺服器跟他的對講機裡各拿了一點，自己放一起的。……還沒還。','排得不太整齊，我知道。有些紙頁本來就不屬於同一個檔案櫃。']],
 [/秘密|機密|檔案/,['有些東西我另外收著，沒給 M.E.G.CN。','你看的檔案有一半是他們猜的。','這些檔案本來散在不同地方，是我自己收過來放一起的。他們還沒發現少了幾頁。']],
-[/冷|溫度|暖和/,['風停了。這裡本來沒風，只是以前有人嫌太悶。','我感覺不到冷，但聽得出你在發抖。']],
+[/冷|溫度|暖和/,['風停了。這裡本來沒風，只是以前有人嫌太悶。','我感覺不到冷，但你剛才抖了一下。風關掉了。']],
 [/門|敲門|進來/,['門沒鎖。進來前敲兩下比較合規矩。','推不開的門就別硬撬。']],
 [/你在嗎|有人嗎/,['在。','沒叫我就不出聲。']],
 [/工作|上班|加班|任務|學校|考試|作業|老師/,['以前這裡被叫作考場。現在不出考卷了。','M.E.G.CN 的人也老是不睡覺，我不太懂。']],
@@ -3577,13 +3942,13 @@ const AK=[
   [/收藏|片段|復現|再看一眼/,['那幾段沒什麼規則，只是我不想讓它們散掉。','你想再看的話，筆記本還留在目錄裡。']],
   [/喝醉|喝酒|酒量|結帳/,['兩杯就臉紅，還堅持自己非常清醒。','他搶著結帳的時候動作比平常快很多。']],
   [/發燒|生病|體溫|三十九|禁足/,['三十八點九跟三十九沒有差別。人類很喜歡在奇怪的地方討價還價。','那次他走出門的時候，腳步比平常慢了半拍。']],
-  [/小時候|幼年|探險家|長大/,['那麼小的時候就在想著帶別人回家了。','這一點，他過了這麼多年都沒變。']],
+  [/小時候|幼年|探險家|長大/,['那麼小就開始背路線了。','個子長高很多，跟人討價還價的口氣倒沒變。']],
   [/倒下|瓦礫|血跡|根基那天/,['那天燈滅了。他沒動。','我記得他叫我停手。所以我只把門關上了。']],
-  [/裂縫|樓梯|洞|探頭/,['看到牆縫就走不動路。「就看一眼」這句，我至少聽過十次。','他每次往黑洞裡探頭，我都在後面盯著他的影子，怕他又差點栽進去。']],
+  [/裂縫|樓梯|洞|探頭/,['看到牆縫就走不動路。「就看一眼」這句，我至少聽過十次。','每次都把半個身子探進去。有兩次我只好先把牆縫底下補平。']],
   [/模仿|叫聲|怪聲/,['他學怪聲嚇哭過隔壁的新人，水桶翻了一地。','我也會學。但他板起臉說，我的版本太像了，不准亂用。']],
   [/灰色|球體|蠕動/,['他從別層撿回來的那顆灰球。別餵水，它學心跳的聲音已經夠吵了。']],
   [/迷路|迷失|陣亡/,['「活著出去」，他講這句的時候一點玩笑味都沒有。','他撤退前總會偷偷多數一遍人頭。以為沒人發現。']],
-  [/打架|鐮刀|武器/,['鐮刀砍得動影子，擋不住鐵器。所以他老說自己不喜歡打架。','嘴上老說打不過就跑，真塌下來的時候卻站最前面。']],
+  [/打架|鐮刀|武器/,['鐮刀砍得動影子，擋不住鐵器。所以他老說自己不喜歡打架。','老是說打不過就跑。結果牆開始裂的時候，他往前面跨了一步。']],
   [/^(?=.*(筆記本|第一頁|寫字)).*/,(OBS.openedNbk?['你翻過第一頁了。字還是沒寫齊。','筆畫老是對不齊。但他叫起來會回頭。']:['我放的。第一頁只寫了同一個詞。','筆畫總是不太齊。只寫熟了那兩個字。'])],
   [/康幕|委員會|引薦者|軍犬/,(OBS.sawCalm?['你把人事卡底下那層也按出來了。那個詞他很少提。','他不太提會議室裡的事，但每次都自己推門走進來。']:['他們在檔案裡寫了很多「尚無法確認」。我在看那種寫法。','進來過很多人，我沒記名字。只有一個例外。'])],
   [/咳嗽|四秒|u-?006|未命名/,(OBS.heardU006?['第八段後面那四秒你也點開了。現在不太需要那樣提醒，但習慣還沒掉。','像老收音機調頻卡住，對吧？以前他笑很久。']:['我沒有喉嚨。那是為了提醒他才學的動靜。'])]
@@ -3612,7 +3977,7 @@ let replies=m?m[1]:[
 if(clr<3){const P2=/特工|[^其]他|鐮刀|罐頭|背/;const f=replies.filter(x=>!P2.test(x));replies=f.length?f:['沒聽懂。換個說法？','……為什麼突然問這個？','等一下。我想一下這句的意思。','嗯。在聽。'];}
 let answer;do{answer=replies[Math.floor(Math.random()*replies.length)]}while(replies.length>1&&answer===talk.last);talk.last=answer;
 setTimeout(()=>{
-const shade=document.createElement('p');shade.className='sh';const cleanAns=clr<2?answer.replace(/特工/g,'某位探員'):answer;shade.textContent=(named?'Shade':'白日之影')+'：'+cleanAns;c.append(shade);c.scrollTop=c.scrollHeight;
+SFX.shadeChime();const shade=document.createElement('p');shade.className='sh';const cleanAns=clr<2?answer.replace(/特工/g,'某位探員'):answer;shade.textContent=(named?'Shade':'白日之影')+'：'+cleanAns;c.append(shade);c.scrollTop=c.scrollHeight;
 },450);
 c.scrollTop=c.scrollHeight;
 };
@@ -4419,7 +4784,56 @@ async function play(i,full,resume){
   el.classList.toggle('inst',!!full);
   clearVac();
   SFX.stopAmb();
-  if(!full&&(rid==='P-09'||rid==='C-05'))SFX.startRain();
+  if(!full){
+    if(rid==='P-09'||rid==='C-05')SFX.startRain();
+    else if(rid==='03'||rid==='C-04')SFX.startDrip();
+    else if(rid==='P-03')SFX.startClock();
+  }
+  const cueSfx=(raw)=>{
+    if(rid==='01'){if(raw.startsWith('00:00'))SFX.coinDrop();else if(raw.startsWith('00:47'))SFX.signalCut()}
+    else if(rid==='02'){if(raw.startsWith('00:00'))SFX.heavyThud();else if(raw.startsWith('00:34'))SFX.mechHum()}
+    else if(rid==='03'){if(raw.startsWith('00:58'))SFX.lightSwitch(false)}
+    else if(rid==='04'){if(raw.startsWith('00:09'))SFX.door();else if(raw.startsWith('01:25'))SFX.latch()}
+    else if(rid==='05'){
+      if(raw.startsWith('00:40'))SFX.staticBurst(1.8,.04);
+      else if(raw.startsWith('00:55'))SFX.metalClang();
+      else if(raw.startsWith('01:16'))SFX.heavyThud();
+      else if(raw.startsWith('01:30')){SFX.stopAmb(true);el.classList.add('fx-vacuum')}
+    }
+    else if(rid==='06'){if(raw.startsWith('00:38'))SFX.latch();else if(raw.startsWith('01:25'))SFX.knock('single')}
+    else if(rid==='07'){if(raw.startsWith('00:00'))SFX.beep();else if(raw.startsWith('01:48'))SFX.latch()}
+    else if(rid==='08'){
+      if(raw.startsWith('00:19'))SFX.staticBurst(1.1,.035);
+      else if(raw.startsWith('03:51'))SFX.carousel();
+      else if(raw.startsWith('05:19'))SFX.powerDown();
+      else if(raw.startsWith('06:48'))SFX.door();
+    }
+    else if(rid==='09'){if(raw.startsWith('00:00'))SFX.doorBell();else if(raw.startsWith('01:36'))SFX.latch()}
+    else if(rid==='P-01'){if(raw.startsWith('00:00'))SFX.knock('tap');else if(raw.startsWith('04:51'))SFX.staticBurst(.5,.025)}
+    else if(rid==='P-02'){if(raw.startsWith('01:39'))SFX.latch()}
+    else if(rid==='P-03'){if(raw.startsWith('00:50'))SFX.latch()}
+    else if(rid==='P-04'){
+      if(raw.startsWith('00:11')||raw.startsWith('00:20'))SFX.knock('even');
+      else if(raw.startsWith('00:44')||raw.startsWith('00:51'))SFX.knock('rhythm');
+    }
+    else if(rid==='P-05'){if(raw.startsWith('01:28'))SFX.staticBurst(.45,.03)}
+    else if(rid==='P-06'){if(raw.startsWith('00:38'))SFX.feedback(.7);else if(raw.startsWith('01:12'))SFX.feedback(.95)}
+    else if(rid==='P-07'){if(raw.startsWith('00:18'))SFX.dropBounce()}
+    else if(rid==='P-08'){if(raw.startsWith('00:00'))SFX.beep(880);else if(raw.startsWith('00:17')||raw.startsWith('01:02'))SFX.meow()}
+    else if(rid==='P-10'){if(raw.startsWith('00:48')||raw.startsWith('01:35'))SFX.page();else if(raw.startsWith('02:36'))SFX.pageFlipBurst()}
+    else if(rid==='I-05/01'){if(raw.startsWith('01:12'))SFX.knock('uneven');else if(raw==='……咳。'||raw.startsWith('02:16'))SFX.coughPop()}
+    else if(rid==='I-05/03'){if(raw.startsWith('00:09'))SFX.echoWhisp();else if(raw.startsWith('00:56'))SFX.coinDrop()}
+    else if(rid==='I-05/04'){if(raw.startsWith('00:07'))SFX.click();else if(raw.startsWith('01:58'))SFX.tapeRewind()}
+    else if(rid==='I-05/06'){if(raw.startsWith('00:54'))SFX.tapeRewind()}
+    else if(rid==='I-05/07'){if(raw==='……咳。')SFX.coughPop()}
+    else if(rid==='I-05/08'){if(raw.startsWith('03:15'))SFX.click();else if(raw.startsWith('03:20'))SFX.staticBurst(.6,.035);else if(raw.startsWith('04:02'))SFX.latch()}
+    else if(rid==='__U006__'){if(raw.startsWith('00:01'))SFX.coughPop()}
+    else if(rid==='C-02'){if(raw.startsWith('玻璃杯底磕上桌面')||raw.startsWith('玻璃杯被他兩根手指'))SFX.glassClink()}
+    else if(rid==='C-03'){if(raw.startsWith('一聲硬悶在袖口裡的咳嗽'))SFX.keyBurst();else if(raw.startsWith('滑鼠點擊了兩下')||raw.startsWith('滑鼠按下一聲清脆的存檔鍵'))SFX.click()}
+    else if(rid==='C-04'){if(raw.startsWith('罐頭滑動聲'))SFX.sizzle()}
+    else if(rid==='C-05'){if(raw.startsWith('紙頁嘩啦翻過一頁')||raw.startsWith('幾聲沒憋住的輕笑'))SFX.page()}
+    else if(rid==='C-06'){if(raw.startsWith('牆面持續傳來碎裂聲'))SFX.heavyThud();else if(raw.startsWith('頭頂傳來電流雜音'))SFX.powerDown();else if(raw.startsWith('牆面上的陰影開始變形'))SFX.shadowWhoosh()}
+  };
   if(rid==='__U006__')obsMark('heardU006',true);
   let st=RS[i];
   if(!resume||!st||full){el.innerHTML='';st=RS[i]={l:0,c:0,sp:null}}
@@ -4445,18 +4859,13 @@ async function play(i,full,resume){
     if(soft&&st.c==0)sp.parentNode.style.display='none';
     if(st.c==0){
       fl();
-      if(rid==='05'&&raw.startsWith('00:40'))SFX.staticBurst(1.8,.04);
-      if(rid==='05'&&raw.startsWith('01:30')){SFX.stopAmb(true);el.classList.add('fx-vacuum')}
-      if(rid==='P-04'&&(raw.startsWith('00:11')||raw.startsWith('00:20')))SFX.knock('even');
-      if(rid==='P-04'&&(raw.startsWith('00:44')||raw.startsWith('00:51')))SFX.knock('rhythm');
-      if(rid==='08'&&raw.startsWith('03:51'))SFX.carousel();
-      if((rid==='I-05/01'||rid==='I-05/07')&&raw==='……咳。')SFX.coughPop();
-      if(rid==='__U006__'&&raw.startsWith('00:01'))SFX.coughPop();
+      if(!soft)cueSfx(raw);
       const pre=glitch?380:k=='i'?1100:k=='n'?900:(k=='s'||k=='u')?780:560;
       await sw(pre);if(m!=tok)return;
     }
     if(soft){
       if(st.c<x.length){
+        cueSfx(raw);
         sp.parentNode.style.display='';sp.textContent=x;st.c=x.length;fl();
         const hold=Math.min(2600,450+x.length*48)+(k=='i'?450:hush?500:0);
         await sw(hold);if(m!=tok)return;
@@ -4526,10 +4935,15 @@ document.addEventListener('rec:ended',e=>{
 $('#main').addEventListener('click',e=>{
   if(cur!=='rec'&&cur!=='coll')return;
   const t=e.target.closest('button');if(!t)return;
+  const isColl=cur==='coll';
   if(t.dataset.spd!=null){SFX.click();recSpd=REC_SPDS[(REC_SPDS.indexOf(recSpd)+1)%REC_SPDS.length];t.textContent='速度：'+recSpd+'x';return}
-  if(t.dataset.p!=null){SFX.click();const i=+t.dataset.p;if(curP===i){tok++;curP=-1;SFX.stopAmb();clearVac();lab()}else play(i,0,!!RS[i])}
-  else if(t.dataset.f!=null){SFX.click();play(+t.dataset.f,1)}
-  else if(t.dataset.x!=null){SFX.click();tok++;curP=-1;SFX.stopAmb();clearVac();const box=t.closest('details,.bk-pg'),p=box&&box.querySelector('[data-p]');if(p)RS[+p.dataset.p]=null;lab()}
+  if(t.dataset.p!=null){
+    const i=+t.dataset.p,pausing=curP===i;
+    isColl?SFX.noteTap(pausing):SFX.click();
+    if(pausing){tok++;curP=-1;SFX.stopAmb();clearVac();lab()}else play(i,0,!!RS[i]);
+  }
+  else if(t.dataset.f!=null){isColl?SFX.page():SFX.click();play(+t.dataset.f,1)}
+  else if(t.dataset.x!=null){isColl?SFX.noteClose():SFX.click();tok++;curP=-1;SFX.stopAmb();clearVac();const box=t.closest('details,.bk-pg'),p=box&&box.querySelector('[data-p]');if(p){const idx=+p.dataset.p;RS[idx]=null;const lg=$('#lg'+idx);if(lg)lg.innerHTML=''}lab()}
 });
 
 /* ===== Shade 的私人收藏：復現片段（非 M.E.G.CN 錄音）===== */
@@ -4743,14 +5157,20 @@ function collInit(){
   const b=$('#main .bk');if(!b)return;
   const ids=b.dataset.ids.split(',');let activeId=ids[0];
   const sel=(k,byUser)=>{
-    if(curP>=0){tok++;curP=-1;SFX.stopAmb();lab()}
+    if(byUser&&k===activeId)return;
+    if(curP>=0){tok++;curP=-1;SFX.stopAmb();clearVac();lab()}
     if(byUser&&k!==activeId)SFX.page();
     activeId=k;
     b.querySelectorAll('.bk-pg').forEach(p=>p.hidden=p.dataset.k!=k);
     b.querySelectorAll('.bk-idx button').forEach(x=>{const on=x.dataset.k==k;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
-    if(matchMedia('(max-width:860px)').matches){const p=b.querySelector('.bk-pg:not([hidden])');p&&p.scrollIntoView({block:'start',behavior:'smooth'})}
+    if(byUser&&matchMedia('(max-width:860px)').matches){const p=b.querySelector('.bk-pg:not([hidden])');p&&p.scrollIntoView({block:'start',behavior:'smooth'})}
   };
-  b.addEventListener('click',e=>{const x=e.target.closest('[data-k],[data-bk]');if(!x||x.disabled)return;if(x.dataset.bk){const n=ids.indexOf(activeId)+ +x.dataset.bk;if(ids[n])sel(ids[n],true)}else sel(x.dataset.k,true)});
+  b.addEventListener('click',e=>{
+    const x=e.target.closest('.bk-idx button[data-k], .bk-ft button[data-bk]');
+    if(!x||x.disabled)return;
+    if(x.dataset.bk){const n=ids.indexOf(activeId)+ +x.dataset.bk;if(ids[n])sel(ids[n],true)}
+    else sel(x.dataset.k,true);
+  });
   sel(activeId,false);
 }
 P.coll={n:'Shade 的收藏',l:1,h:collHtml,i:collInit};
@@ -4818,16 +5238,16 @@ function glowTag(){
 
   const echoFx=()=>{['……緊張？','……你在嗎？','……這邊。'].forEach((t,i)=>{const e=document.createElement('div');e.textContent=t;e.style.cssText='position:fixed;z-index:60;pointer-events:none;font-size:.9rem;color:var(--mut);opacity:0;transition:opacity .6s;left:'+(6+Math.random()*78)+'%;top:'+(10+Math.random()*75)+'%';document.body.append(e);setTimeout(()=>e.style.opacity=.7,i*260);setTimeout(()=>{e.style.opacity=0;setTimeout(()=>e.remove(),700)},1500+i*260)})};
   const SHFX={
-    '陰影顯現':()=>{shadowBlob();toast('某處的陰影動了一下。')},
-    '通訊干涉':li=>{li.animate([{opacity:1},{opacity:.15},{opacity:1},{opacity:.4},{opacity:1}],{duration:750});toast('（對講機雜音）……這邊。')},
-    '資訊接觸':li=>{li.classList.add('scan');setTimeout(()=>li.classList.remove('scan'),1500);toast('正在讀取：後室論壇。已讀取 ███ 則。')},
-    '聲音模仿':li=>{echoFx();toast('「你是不是有點緊張？」它學得很像你的語氣。')},
-    '空間干涉':li=>{li.classList.add('stretch');setTimeout(()=>li.classList.remove('stretch'),1600);toast('走廊變長了。你還在原地。')},
-    '環境調整':()=>{document.body.classList.add('dim');setTimeout(()=>document.body.classList.remove('dim'),1800);toast('亮度被調低了一些。')},
-    '遠距察覺':li=>{li.classList.add('gz');setTimeout(()=>li.classList.remove('gz'),2600);toast('它看見了你此刻停留的這一行。')},
-    '共生維持':()=>{const m=$('#main');m.classList.add('pulse');setTimeout(()=>m.classList.remove('pulse'),1800);toast('樓層與它，是同一個節奏。')},
-    '靈魂干涉':li=>{li.classList.add('ghost');setTimeout(()=>li.classList.remove('ghost'),1500);toast('身體跟自己，好像不太連得起來。')},
-    '形態變化':async()=>{for(const s of['無固定輪廓的黑色陰影……','聚合成近似人形……','輪廓不穩定，看不清五官……','散開了。']){toast(s);await wait(950)}}
+    '陰影顯現':()=>{SFX.shadowWhoosh();shadowBlob();toast('某處的陰影動了一下。')},
+    '通訊干涉':li=>{SFX.staticBurst(.75,.045);li.animate([{opacity:1},{opacity:.15},{opacity:1},{opacity:.4},{opacity:1}],{duration:750});toast('（對講機雜音）……這邊。')},
+    '資訊接觸':li=>{SFX.dataScan();li.classList.add('scan');setTimeout(()=>li.classList.remove('scan'),1500);toast('正在讀取：後室論壇。已讀取 ███ 則。')},
+    '聲音模仿':li=>{SFX.echoWhisp();echoFx();toast('「你是不是有點緊張？」它學得很像你的語氣。')},
+    '空間干涉':li=>{SFX.corridorShift();li.classList.add('stretch');setTimeout(()=>li.classList.remove('stretch'),1600);toast('走廊變長了。你還在原地。')},
+    '環境調整':()=>{SFX.lightSwitch(true);document.body.classList.add('dim');setTimeout(()=>document.body.classList.remove('dim'),1800);toast('亮度被調低了一些。')},
+    '遠距察覺':li=>{SFX.gazePing();li.classList.add('gz');setTimeout(()=>li.classList.remove('gz'),2600);toast('它看見了你此刻停留的這一行。')},
+    '共生維持':()=>{SFX.heartbeat();const m=$('#main');m.classList.add('pulse');setTimeout(()=>m.classList.remove('pulse'),1800);toast('樓層與它，是同一個節奏。')},
+    '靈魂干涉':li=>{SFX.soulPull();li.classList.add('ghost');setTimeout(()=>li.classList.remove('ghost'),1500);toast('身體跟自己，好像不太連得起來。')},
+    '形態變化':async()=>{SFX.shadowWhoosh();for(const s of['無固定輪廓的黑色陰影……','聚合成近似人形……','輪廓不穩定，看不清五官……','散開了。']){toast(s);await wait(950)}}
   };
   document.addEventListener('click',e=>{if(cur!='shade'||!$('#main').contains(e.target))return;const li=e.target.closest('li,tr[data-fx]');if(!li)return;const b=li.querySelector('b'),f=b&&SHFX[b.textContent.trim()];if(f)f(li)});
   onAfterGo(({to,allowed})=>{
@@ -4836,6 +5256,7 @@ function glowTag(){
   document.addEventListener('keydown',e=>{if(cur!=='shade'||(e.key!=='Enter'&&e.key!==' '))return;const li=e.target.closest('#main li[role="button"],#main tr[role="button"]');if(!li)return;e.preventDefault();const b=li.querySelector('b'),f=b&&SHFX[b.textContent.trim()];if(f)f(li)});
 
   function loreShow(t){
+    SFX.shadeChime();
     let e=$('#lore');if(!e){e=document.createElement('div');e.id='lore';e.onclick=()=>e.classList.remove('on');document.body.append(e)}
     if(hideShade(cur))t=t.replace(/Shade/g,'白日之影');
     if(P[cur]&&P[cur].l==1&&!['talk','coll'].includes(cur))t=t.replace(/特工/g,'某探員');
@@ -4933,7 +5354,7 @@ function glowTag(){
   function show(v){syncNames();isOpen=v;panel.hidden=!v;chip.hidden=v||!active();if(v)logEl.scrollTop=logEl.scrollHeight}
   async function say(lines){
     busy=true;inp.disabled=true;
-    for(const t of lines){const d=draw('t','……');await wait(650+Math.min(t.length,28)*45);d.remove();push('s',t)}
+    for(const t of lines){const d=draw('t','……');await wait(650+Math.min(t.length,28)*45);d.remove();SFX.shadeChime();push('s',t)}
     busy=false;inp.disabled=false;if(isOpen)inp.focus();
   }
   function obsRemark(){
@@ -5083,7 +5504,7 @@ function glowTag(){
   const row=([k,v])=>'<dt>'+k+'</dt><dd>'+(v==='LAY'?'<span class="lay" role="button" tabindex="0" aria-pressed="false"><span class="l0">「軍犬」｜快速反應部隊</span><span class="l1">康幕委員會<small>成員身分不對外公開</small></span></span>':v)+'</dd>';
   let dlg,ck=0,tm;
   function hit(){const l=dlg.querySelector('.lay');if(l.classList.contains('on')){tg();return}clearTimeout(tm);if(++ck>=3){ck=0;tg()}else tm=setTimeout(()=>ck=0,1200)}
-  function tg(off){const l=dlg.querySelector('.lay'),on=off?false:!l.classList.contains('on');if(on)obsMark('sawCalm',true);l.classList.toggle('on',on);l.classList.toggle('wipe',!off);l.setAttribute('aria-pressed',on);dlg.classList.toggle('deep',on);dlg.querySelector('#pfL').textContent='閱覽範圍　'+(on?'「引薦者」限定':'M.E.G.CN 內部')}
+  function tg(off){const l=dlg.querySelector('.lay'),on=off?false:!l.classList.contains('on');if(on){obsMark('sawCalm',true);SFX.layerReveal()}else if(!off)SFX.page();l.classList.toggle('on',on);l.classList.toggle('wipe',!off);l.setAttribute('aria-pressed',on);dlg.classList.toggle('deep',on);dlg.querySelector('#pfL').textContent='閱覽範圍　'+(on?'「引薦者」限定':'M.E.G.CN 內部')}
   function mk(){
     dlg=document.createElement('dialog');dlg.id='prof';dlg.setAttribute('aria-label','探員個人資料表');dlg.tabIndex=-1;
     dlg.innerHTML='<div class="pf-h"><span>M.E.G.CN　人事登錄表</span><span id="pfL">閱覽範圍　M.E.G.CN 內部</span></div><div class="pf-b"><div class="pf-top"><div class="pf-ph">照片<br>已隱去</div><dl class="pf">'+F1.map(row).join('')+'</dl></div><dl class="pf">'+F2.map(row).join('')+'</dl></div><div class="pf-st">The Calm Committee</div><div class="pf-f"><span>部分欄位依規定已遮蔽</span><button id="pfX">關閉</button></div>';
@@ -5206,8 +5627,8 @@ function openNotebook(){
   h+='<div class="nr"><button type="button" class="nw part" aria-label="查看未寫完字跡的心聲" data-thought="partial" style="--r:-3deg;--s:1;--dx:2px;--dy:0px;--o:.38;--d:'+(n*.07+.1).toFixed(2)+'s">特<i></i></button></div>';
   d.innerHTML='<div class="nb-pg"><button type="button" class="nb-x" aria-label="合上">合上</button><div class="nb-rows">'+h+'</div><p class="nb-thought" aria-live="polite"></p><span class="nb-no">1</span></div>';
   const thoughtBox=d.querySelector('.nb-thought'),steps={};d._reset=()=>{thoughtBox.textContent='';Object.keys(steps).forEach(k=>delete steps[k])};
-  d.querySelectorAll('.nw').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.thought==='partial'){thoughtBox.textContent='特……\n（墨跡停在這裡。門外傳來了腳步聲。）';return;}const idx=Number(b.dataset.thought),pair=thoughts[idx];steps[idx]=(steps[idx]||0)%pair.length;thoughtBox.textContent=pair[steps[idx]++];}));
-  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.nb-x'))d.close()});
+  d.querySelectorAll('.nw').forEach(b=>b.addEventListener('click',()=>{SFX.pen();if(b.dataset.thought==='partial'){thoughtBox.textContent='特……\n（墨跡停在這裡。門外傳來了腳步聲。）';return;}const idx=Number(b.dataset.thought),pair=thoughts[idx];steps[idx]=(steps[idx]||0)%pair.length;thoughtBox.textContent=pair[steps[idx]++];}));
+  d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.nb-x')){SFX.noteClose();d.close()}});
   document.body.append(d)}
  obsMark('openedNbk',true);SFX.page();if(d._reset)d._reset();d.showModal();d.querySelector('.nb-pg').scrollTop=0;
 }
