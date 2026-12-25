@@ -260,7 +260,7 @@ header {
   flex-wrap: wrap;
 }
 h1 { margin: 0; font-size: 1.7rem; cursor: default; }
-h1 b { font-weight: 700; animation: gl 6s infinite; display: inline-block; cursor: pointer; }
+h1 b { font-weight: 700; animation: gl 6s infinite; display: inline-block; cursor: pointer; user-select: none; -webkit-user-select: none; }
 @keyframes gl {
   0%, 92%, 100% { text-shadow: none; }
   93% { text-shadow: 2px 0 var(--warn), -2px 0 var(--acc); }
@@ -1982,6 +1982,43 @@ body:has(#shell[data-zone=priv]) .grp.priv {
 #shell[data-zone=priv] .bk-ft button { min-height: 0; font-size: .85rem; padding: .15em .8em; }
 #shell[data-zone=priv] .bk-ft button:disabled { opacity: .3; cursor: default; pointer-events: none; }
 
+/* 私人頻道（talk）：延續筆記本紙面與手繪輸入欄 */
+#shell[data-zone=priv] #main:has(#chat) { font-family: var(--font-kai); }
+#shell[data-zone=priv] #main:has(#chat) h2 {
+  display: inline-block;
+  font-family: var(--font-kai);
+  font-weight: 400;
+  font-size: 1.6rem;
+  border: 0;
+  margin: 0 0 6px;
+  padding: 0 .25em;
+  letter-spacing: .14em;
+  box-shadow: inset 0 -.38em 0 rgba(214, 190, 120, .5);
+}
+#shell[data-zone=priv] #chat {
+  background: var(--priv-bk-bg);
+  border: 1px dashed color-mix(in srgb, var(--pk) 45%, transparent);
+  border-radius: 4px;
+  padding: 12px 14px;
+}
+#shell[data-zone=priv] .sayrow input {
+  background: var(--priv-bk-bg);
+  border: 1px dashed color-mix(in srgb, var(--pk) 50%, transparent);
+  font-family: var(--font-kai);
+}
+#shell[data-zone=priv] .sayrow button {
+  font-family: var(--font-kai);
+  background: transparent;
+  color: var(--pk);
+  border: 1.5px solid var(--pk);
+  border-radius: 255px 18px 225px 18px / 18px 225px 18px 255px;
+  padding: .25em 1.1em;
+}
+#shell[data-zone=priv] .sayrow button:hover {
+  background: var(--pk);
+  color: var(--sheet);
+}
+
 /* =========================================================
    10. 響應式設計（桌面漸進加寬 / 滑鼠懸停 / 觸控 / 手機）
    ========================================================= */
@@ -2088,7 +2125,7 @@ body:has(#shell[data-zone=priv]) .grp.priv {
 /* 觸控裝置點擊面積（置於 max-width:860px 之前，確保手機端緊湊尺寸優先） */
 @media (pointer: coarse) {
   main button, .tools button { min-height: 40px; }
-  #mt, #authbtn, #thm { min-height: 42px; }
+  #mt, #authbtn, #thm, #sfxbtn { min-height: 42px; }
   .chip { display: inline-flex; align-items: center; min-height: 36px; padding-top: 0; padding-bottom: 0; }
   .fn { padding: .5em .55em; margin: -.5em -.35em; }
   summary { padding: .55em 0; }
@@ -2107,7 +2144,7 @@ body:has(#shell[data-zone=priv]) .grp.priv {
   header > div { display: flex; align-items: center; gap: 6px; }
   h1 { font-size: 1.3rem; }
   header #badge { font-size: .7rem; }
-  header #authbtn, header #thm {
+  header #authbtn, header #thm, header #sfxbtn {
     min-height: var(--ui-h);
     padding: .2em .7em;
     font-size: var(--ui-fs);
@@ -2257,6 +2294,85 @@ body:has(#shell[data-zone=priv]) .grp.priv {
 }
 
 /* =========================================================
+   10B. 盲點異常、暗色雙重視角與關鍵逐字稿演出
+   ========================================================= */
+h1 b:focus-visible { outline: 2px solid var(--acc); outline-offset: 2px; border-radius: 3px; }
+header #sfxbtn.off { opacity: .62; border-style: dashed; }
+
+/* 暗色模式：手寫整理與陰影層旁註 */
+.it.td { opacity: .76; transition: opacity .35s, text-shadow .35s; }
+.dk .it.td { opacity: 1; text-shadow: 0 0 8px rgba(168, 153, 224, .32); }
+.dk-note {
+  display: none;
+  margin: 14px 0 4px;
+  text-align: right;
+  font-family: var(--font-hand);
+  font-style: italic;
+  font-size: .92rem;
+  letter-spacing: .04em;
+  color: var(--acc);
+  opacity: .68;
+}
+.dk .dk-note { display: block; animation: htlIn .6s ease-out; }
+.dk #prof .rd {
+  background: linear-gradient(90deg, var(--ink) 0 42%, color-mix(in srgb, var(--acc) 35%, var(--ink)) 50%, var(--ink) 58% 100%);
+  background-size: 220% 100%;
+  animation: rdTrace 5.5s linear infinite;
+}
+@keyframes rdTrace { from { background-position: 120% 0; } to { background-position: -120% 0; } }
+
+/* U-001 漂移字句 */
+.u001-drift {
+  margin: 18px 0 10px;
+  text-align: right;
+  opacity: .76;
+  background: none;
+  font-size: .96rem;
+}
+
+/* 關鍵錄音即時演出：I-05/08 模仿崩解、I-05/03 環繞立體聲、REC-05 原名真空 */
+.ln.fx-slip {
+  color: var(--acc) !important;
+  transition: color .95s ease;
+}
+.ln.fx-slip b {
+  display: inline-block;
+  max-width: 4.5em;
+  overflow: hidden;
+  vertical-align: bottom;
+  white-space: nowrap;
+  animation: slipMask 1.1s ease forwards;
+}
+@keyframes slipMask {
+  0% { opacity: 1; max-width: 4.5em; margin-right: .3em; color: var(--ag); }
+  55% { opacity: .25; max-width: 4.5em; color: var(--acc); }
+  100% { opacity: 0; max-width: 0; margin-right: 0; }
+}
+.ln.fx-slip-done { color: color-mix(in srgb, var(--ag) 45%, var(--acc)); }
+.ln.fx-surround {
+  animation: surroundEcho 2.2s ease-out;
+  text-shadow: -10px -2px 0 color-mix(in srgb, var(--acc) 32%, transparent),
+               10px 2px 0 color-mix(in srgb, var(--acc) 28%, transparent),
+               0 -8px 2px color-mix(in srgb, var(--acc) 22%, transparent);
+}
+@keyframes surroundEcho {
+  0% { letter-spacing: .16em; text-shadow: -22px -6px 3px color-mix(in srgb, var(--acc) 55%, transparent), 22px 6px 3px color-mix(in srgb, var(--acc) 55%, transparent), 0 -14px 4px color-mix(in srgb, var(--acc) 45%, transparent); }
+  100% { letter-spacing: 0; text-shadow: -10px -2px 0 color-mix(in srgb, var(--acc) 32%, transparent), 10px 2px 0 color-mix(in srgb, var(--acc) 28%, transparent), 0 -8px 2px color-mix(in srgb, var(--acc) 22%, transparent); }
+}
+.ln.fx-pinpoint { animation: pinpointFocus .7s ease-out; }
+@keyframes pinpointFocus {
+  0% { letter-spacing: .12em; opacity: .55; }
+  100% { letter-spacing: 0; opacity: 1; }
+}
+#shell[data-zone=tape] .lg.fx-vacuum {
+  background: #040707 !important;
+  border-color: #000 !important;
+  box-shadow: inset 0 0 24px rgba(0, 0, 0, .95) !important;
+  transition: background .25s, filter .25s;
+}
+#shell[data-zone=tape] .lg.fx-vacuum > div:not(:last-child) { opacity: .28; transition: opacity .35s; }
+
+/* =========================================================
    11. 動態減弱（Prefers Reduced Motion）
    ========================================================= */
 @media (prefers-reduced-motion: reduce) {
@@ -2274,12 +2390,13 @@ body:has(#shell[data-zone=priv]) .grp.priv {
   #nbk .nb-pg,
   #nbk .nw { animation: none; }
   .dk #redh, .dk .gl { animation: none; text-shadow: 0 0 6px rgba(168, 153, 224, .5); }
+  .dk #prof .rd, .ln.fx-surround, .ln.fx-pinpoint { animation: none; text-shadow: none; }
   .dk summary.gl, .dk .meta div.gl, .dk tr.gl > * { box-shadow: inset 0 0 10px rgba(168, 153, 224, .15); }
 }
 </style></head><body>
 <div id="intro"><div class="t">LEVEL -616<small>正在核對紀錄。</small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">直接進入</button></div>
 <div id="app">
-<header><h1>Level <b id="redh">-616</b> 盲區</h1><div><span id="badge"></span> <button id="authbtn">權限認證</button> <button id="thm">明暗</button></div></header>
+<header><h1>Level <b id="redh" tabindex="0" role="button" aria-label="-616">-616</b> 盲區</h1><div><span id="badge"></span> <button id="authbtn">權限認證</button> <button id="thm">明暗</button> <button id="sfxbtn" type="button" aria-pressed="true" title="切換微音效">音效</button></div></header>
 <div id="pg"></div><div id="shell"><aside id="side"><button id="mt">☰ 目錄</button><input id="sq" type="search" inputmode="search" autocomplete="off" placeholder="搜尋檔案內容…" aria-label="搜尋檔案內容"><div id="sr"></div><nav id="nav"></nav></aside><main id="main" tabindex="-1" aria-live="polite"></main></div></div>
 <dialog id="auth"><div class="au-h"><span>AUTHENTICATION</span><span aria-hidden="true">//</span><span>識別碼輸入</span></div><div class="au-b"><h3>M.E.G.CN ACCESS CONTROL</h3>
 <p class="au-p">請輸入識別碼，以確認存取權限。<br>系統將依據認證結果，開放對應資料閱覽權限。</p><input id="code" autocomplete="off" placeholder="識別碼"><div id="alog"></div>
@@ -2306,12 +2423,136 @@ const STORE_KEY='level616-ui-state-v2';
 const readState=()=>{try{const v=JSON.parse(localStorage.getItem(STORE_KEY)||'{}');return v&&typeof v==='object'?v:{}}catch(_){return {}}};
 const savedState=readState();
 let themePref=['dark','light'].includes(savedState.theme)?savedState.theme:'light';
+let sfxOn=savedState.sfx!==false;
 if(themePref==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=themePref;
-const saveState=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify({clr,found,named,theme:themePref}))}catch(_){}};
+const saveState=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify({clr,found,named,theme:themePref,sfx:sfxOn}))}catch(_){}};
 let clr=[1,2,3].includes(Number(savedState.clr))?Number(savedState.clr):1,found=!!savedState.found,cur='home',named=!!savedState.named||Number(savedState.clr)===3;
+
+/* 跨頁行為記憶（Shade 的 C-03 遠距察覺） */
+const OBS_KEY='lv616_obs_v1';
+let OBS=(()=>{const d={waitedDoor:null,darkUsed:false,lampPlayed:false,openedNbk:false,sawCalm:false,heardU006:false};try{const v=JSON.parse(localStorage.getItem(OBS_KEY)||'{}');if(v&&typeof v==='object')for(const k in d)if(k in v)d[k]=v[k]}catch(_){}return d})();
+const obsMark=(k,v=true)=>{if(OBS[k]===v)return;OBS[k]=v;try{localStorage.setItem(OBS_KEY,JSON.stringify(OBS))}catch(_){}};
+
+/* 極簡程序化微音效（零外部音檔，點擊後延遲啟用 AudioContext） */
+const SFX=(()=>{
+  let ctx=null,amb=null,noiseBuf=null;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  function getCtx(){
+    if(!sfxOn||!AC)return null;
+    try{
+      if(!ctx)ctx=new AC();
+      if(ctx.state==='suspended')ctx.resume().catch(()=>{});
+      return ctx;
+    }catch(_){return null}
+  }
+  function getNoise(c){
+    if(noiseBuf&&noiseBuf.sampleRate===c.sampleRate)return noiseBuf;
+    const len=c.sampleRate*2,buf=c.createBuffer(1,len,c.sampleRate),data=buf.getChannelData(0);
+    let b0=0,b1=0,b2=0;
+    for(let i=0;i<len;i++){
+      const w=Math.random()*2-1;
+      b0=.99765*b0+w*.099046;b1=.963*b1+w*.2965164;b2=.57*b2+w*1.0526913;
+      data[i]=(b0+b1+b2+w*.1848)*.16;
+    }
+    noiseBuf=buf;return buf;
+  }
+  function click(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='triangle';o.frequency.setValueAtTime(190,t);o.frequency.exponentialRampToValueAtTime(68,t+.028);
+    g.gain.setValueAtTime(.09,t);g.gain.exponentialRampToValueAtTime(.0008,t+.032);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.035);
+    const n=c.createBufferSource(),f=c.createBiquadFilter(),ng=c.createGain();
+    n.buffer=getNoise(c);f.type='highpass';f.frequency.value=1800;
+    ng.gain.setValueAtTime(.055,t);ng.gain.exponentialRampToValueAtTime(.0008,t+.022);
+    n.connect(f);f.connect(ng);ng.connect(c.destination);n.start(t,Math.random()*.5,.025);
+  }
+  function page(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+    n.buffer=getNoise(c);f.type='bandpass';f.frequency.setValueAtTime(1100,t);f.frequency.linearRampToValueAtTime(1750,t+.09);f.Q.value=.9;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.055,t+.022);g.gain.exponentialRampToValueAtTime(.0008,t+.11);
+    n.connect(f);f.connect(g);g.connect(c.destination);n.start(t,Math.random(),.12);
+  }
+  function door(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(125,t);o.frequency.exponentialRampToValueAtTime(52,t+.36);
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.09,t+.04);g.gain.exponentialRampToValueAtTime(.0008,t+.38);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.4);
+  }
+  function key(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(420,t);
+    g.gain.setValueAtTime(.022,t);g.gain.exponentialRampToValueAtTime(.0008,t+.025);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.028);
+  }
+  function oneKnock(c,t,vol=.13){
+    const o=c.createOscillator(),g=c.createGain();
+    o.type='sine';o.frequency.setValueAtTime(165,t);o.frequency.exponentialRampToValueAtTime(64,t+.065);
+    g.gain.setValueAtTime(vol,t);g.gain.exponentialRampToValueAtTime(.0008,t+.075);
+    o.connect(g);g.connect(c.destination);o.start(t);o.stop(t+.08);
+    const n=c.createBufferSource(),f=c.createBiquadFilter(),ng=c.createGain();
+    n.buffer=getNoise(c);f.type='bandpass';f.frequency.value=520;f.Q.value=2.4;
+    ng.gain.setValueAtTime(vol*.55,t);ng.gain.exponentialRampToValueAtTime(.0008,t+.045);
+    n.connect(f);f.connect(ng);ng.connect(c.destination);n.start(t,Math.random()*.4,.05);
+  }
+  function knock(mode='even'){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,offs=mode==='rhythm'?[0,.22,.62]:[0,.36,.72];
+    offs.forEach((d,idx)=>oneKnock(c,t+d,mode==='rhythm'&&idx===2?.15:.115));
+  }
+  function staticBurst(dur=1.2,vol=.045){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+    n.buffer=getNoise(c);n.loop=true;f.type='bandpass';f.frequency.value=2100;f.Q.value=1.8;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(vol,t+.06);g.gain.setValueAtTime(vol,t+Math.max(.1,dur-.12));g.gain.exponentialRampToValueAtTime(.0008,t+dur);
+    n.connect(f);f.connect(g);g.connect(c.destination);n.start(t);n.stop(t+dur+.02);
+  }
+  function coughPop(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,n=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+    n.buffer=getNoise(c);f.type='bandpass';f.frequency.setValueAtTime(980,t);f.frequency.exponentialRampToValueAtTime(420,t+.11);f.Q.value=3.2;
+    g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.085,t+.018);g.gain.exponentialRampToValueAtTime(.0008,t+.13);
+    n.connect(f);f.connect(g);g.connect(c.destination);n.start(t,Math.random()*.5,.14);
+  }
+  function carousel(){
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,notes=[659.25,587.33,493.88,523.25];
+    notes.forEach((hz,idx)=>{
+      const o=c.createOscillator(),f=c.createBiquadFilter(),g=c.createGain(),st=t+idx*.34;
+      o.type='sine';o.frequency.setValueAtTime(hz*(idx===2?.994:1),st);
+      f.type='lowpass';f.frequency.value=1300;
+      g.gain.setValueAtTime(.001,st);g.gain.linearRampToValueAtTime(.034,st+.03);g.gain.exponentialRampToValueAtTime(.0008,st+.42);
+      o.connect(f);f.connect(g);g.connect(c.destination);o.start(st);o.stop(st+.45);
+    });
+  }
+  function stopAmb(instant=false){
+    if(!amb)return;
+    const a=amb;amb=null;
+    try{
+      const t=a.c.currentTime;
+      a.g.gain.cancelScheduledValues(t);
+      if(instant){a.g.gain.setValueAtTime(.0001,t);a.src.stop(t+.02)}
+      else{a.g.gain.setValueAtTime(Math.max(.0001,a.g.gain.value),t);a.g.gain.exponentialRampToValueAtTime(.0001,t+.55);a.src.stop(t+.6)}
+    }catch(_){}
+  }
+  function startRain(){
+    stopAmb();
+    const c=getCtx();if(!c)return;
+    const t=c.currentTime,src=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();
+    src.buffer=getNoise(c);src.loop=true;f.type='lowpass';f.frequency.value=920;
+    g.gain.setValueAtTime(.0008,t);g.gain.linearRampToValueAtTime(.042,t+1.1);
+    src.connect(f);f.connect(g);g.connect(c.destination);src.start(t);
+    amb={c,src,g};
+  }
+  return {click,page,door,key,knock,staticBurst,coughPop,carousel,startRain,stopAmb};
+})();
 const isDk=()=>document.documentElement.dataset.theme==='dark'||(!document.documentElement.dataset.theme&&darkMedia.matches);
 const syncDarkClass=()=>document.documentElement.classList.toggle('dk',isDk());
-const toast=t=>{if(typeof P!=='undefined'&&P[cur]&&(P[cur].l==1||!named))t=t.replace(/Shade/g,'白日之影');if(typeof P!=='undefined'&&P[cur]&&P[cur].l==1&&cur!=='talk'&&!t.startsWith('筆記本'))t=t.replace(/特工/g,'某探員');const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._timer);toast._timer=setTimeout(()=>e.classList.remove('on'),2800)};
+const hideShade=k=>typeof P!=='undefined'&&!!P[k]&&((P[k].l==1&&!['talk','coll'].includes(k))||!named);
+const toast=t=>{if(hideShade(cur))t=t.replace(/Shade/g,'白日之影');if(typeof P!=='undefined'&&P[cur]&&P[cur].l==1&&!['talk','coll'].includes(cur)&&!t.startsWith('筆記本'))t=t.replace(/特工/g,'某探員');const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(toast._timer);toast._timer=setTimeout(()=>e.classList.remove('on'),2800)};
 
 /* ---------- 頁面切換鉤子 ---------- */
 const hooks={beforeGo:[],afterGo:[],onEnterApp:[]};
@@ -2383,8 +2624,10 @@ onEnterApp(syncEyes);
 /* ---------- 開場門扉 ---------- */
 let clk=0,introDone=false;const door=$('#door'),intro=$('#intro');
 const revealDoor=()=>{door.classList.add('on');door.disabled=false};
-const enterApp=()=>{
+const enterApp=(fromDoor=false)=>{
   if(introDone)return;introDone=true;
+  if(OBS.waitedDoor===null)obsMark('waitedDoor',!!fromDoor);
+  if(fromDoor)SFX.door();
   door.classList.add('on','open');door.disabled=true;$('#introSkip').disabled=true;
   setTimeout(()=>{
     intro.style.opacity=0;$('#app').style.display='block';
@@ -2393,7 +2636,11 @@ const enterApp=()=>{
 };
 setTimeout(revealDoor,reduceMotion.matches?700:4200);
 intro.addEventListener('click',e=>{if(e.target!==door&&e.target.id!=='introSkip'&&++clk>=3)revealDoor()});
-door.onclick=enterApp;$('#introSkip').onclick=enterApp;
+door.onclick=()=>enterApp(true);$('#introSkip').onclick=()=>enterApp(false);
+onBeforeGo(()=>SFX.stopAmb());
+const syncSfxBtn=()=>{const b=$('#sfxbtn');if(!b)return;b.textContent=sfxOn?'音效':'靜音';b.classList.toggle('off',!sfxOn);b.setAttribute('aria-pressed',String(sfxOn))};
+syncSfxBtn();
+$('#sfxbtn').onclick=()=>{sfxOn=!sfxOn;saveState();syncSfxBtn();if(sfxOn)SFX.click();else SFX.stopAmb(true);toast(sfxOn?'微音效已開啟。':'微音效已靜音。')};
 
 /* ---------- 內容輔助與自動連結 ---------- */
 const iv=t=>t.split('\n').filter(Boolean).map(l=>dlg(l[0]=='研'?'研究員':'特工',l.slice(2))).join('');
@@ -2405,8 +2652,8 @@ const ROUTE=[['home','生存'],['rules','生存'],['space','生存'],['base','�
 function nxt(k){const i=ROUTE.findIndex(r=>r[0]==k);if(i<0)return '';const a=ROUTE[i-1],b=ROUTE[i+1],ch=(r,t)=>{const c=P[r[0]].l>clr;return `<a href="#" class="chip${c?' lc':''}" data-go="${r[0]}">${t} ${c?LOCK_ICON:''}${P[r[0]].n}</a>`};return `<div class="nxt"><span>主線 ${i+1}/${ROUTE.length}・${ROUTE[i][1]}</span>${a?ch(a,'‹'):''}${b?ch(b,'›'):''}</div>`}
 function rel(k){const a=(REL[k]||[]).filter(x=>P[x]&&!(P[x].hid&&!found));return a.length?'<div class="rel"><span>交叉索引</span>'+a.map(x=>{const c=P[x].l>clr;return `<a href="#" class="chip${c?' lc':''}" data-go="${x}">${c?LOCK_ICON:''}${P[x].n}</a>`}).join('')+'</div>':''}
 const KW=[['白日之影','shade'],['Level 995','base'],['TG-P-12','rec','08'],['TG-P-07','rec','06'],['實驗中止','rules'],['中止機制','rules'],['中止協議','rules'],['房間規則','rules'],['空間結構','space'],['樓層歷史','hist'],['探索紀錄','exp'],['契約與人員紀錄','fc'],['訪談紀錄','f2'],['根基事件','inc'],['樓層根基','inc'],['通訊紀錄','rec'],['特殊物品','anom'],['特殊狀態','anom'],['早期危險評估','f1'],['契約','fc']];
-function linkify(){if(!P[cur]||['talk','rec','shade','coll'].includes(cur))return;const root=$('#main'),seen=new Set();root.querySelectorAll('a[data-go]:not(.chip)').forEach(a=>seen.add(a.dataset.go+(a.dataset.rec||'')));const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);for(let i=0;i<ns.length;i++){const n=ns[i],p=n.parentElement;if(!p||p.closest('a,summary,h1,h2,h3,h4,button,.q,[data-k],.stamp,.chip,.tools,.rel,.nm,.keep,.red'))continue;let b=null;for(const [t,k,r] of KW){if(k==cur)continue;const key=k+(r||'');if(seen.has(key))continue;const ix=n.nodeValue.indexOf(t);if(ix>=0&&(!b||ix<b.ix))b={ix,t,k,r,key}}if(!b)continue;seen.add(b.key);const mid=n.splitText(b.ix),after=mid.splitText(b.t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[b.k].l>clr?' lc':'');a.dataset.go=b.k;if(b.r)a.dataset.rec=b.r;if(P[b.k].l>clr)a.title='需要更高權限';a.textContent=b.t;mid.replaceWith(a);ns.splice(i+1,0,after)}}
-function linkIds(){if(!P[cur]||['talk','rec','coll'].includes(cur))return;const root=$('#main');if(!root)return;const SK='a,summary,h1,h2,h3,h4,button,.q,.meta,.chip,.tools,.rel,.nm,.keep,.red,.it,[data-k],.stamp';const RE=/(I-05\/\d\d|REC-(?:██-)?\d\d|PRV-(?:██-)?\d\d|TG-AUD-003|SEC-A0[13]|INT-L-616-04|附錄 [ABDE]|EX-\d\d|I-0\d(?!\d)|S-0\d(?!\d)|FD-0\d|U-00\d|通訊紀錄 (?:P-)?\d\d)/;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!n.isConnected)return;const p=n.parentElement;if(!p||p.closest(SK))return;let node=n,m;while(node&&(m=RE.exec(node.nodeValue))){const t=m[1];let k,r,j;if(/^REC-/.test(t)){k='rec';r=t.slice(-2)}else if(/^PRV-/.test(t)){k='rec';r='P-'+t.slice(-2)}else if(t==='TG-AUD-003'||t==='SEC-A03'){k='rec';r='P-01'}else if(t==='SEC-A01'){k='rec';r='01'}else if(/^I-05\//.test(t)){k='rec';r=t}else if(t==='附錄 D'||t==='INT-L-616-04'){k='fc';j='fc-appd'}else if(t==='附錄 E'){k='fc';j='fc-appe'}else if(t==='附錄 A'){k='appx';j='apx-a'}else if(t==='附錄 B'){k='appx';j='apx-b'}else if(t.startsWith('EX'))k='exp',j=t.toLowerCase();else if(t.startsWith('I-')||t.startsWith('S-'))k='anom',j=t.toLowerCase();else if(t.startsWith('FD'))k='space',j=t.toLowerCase();else if(t.startsWith('U-'))k='unf',j=t.toLowerCase();else{k='rec';r=t.replace(/^通訊紀錄\s*/,'')}const mid=node.splitText(m.index),after=mid.splitText(t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[k].l>clr?' lc':'');a.dataset.go=k;if(r)a.dataset.rec=r;if(j)a.dataset.j=j;if(P[k].l>clr)a.title='需要更高權限';a.textContent=t;mid.replaceWith(a);node=after}})}
+function linkify(){if(!P[cur]||['talk','rec','shade','coll'].includes(cur))return;const root=$('#main'),seen=new Set();root.querySelectorAll('a[data-go]:not(.chip)').forEach(a=>seen.add(a.dataset.go+(a.dataset.rec||'')));const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);for(let i=0;i<ns.length;i++){const n=ns[i],p=n.parentElement;if(!p||p.closest('a,summary,h1,h2,h3,h4,button,.q,[data-k],.stamp,.chip,.tools,.rel,.nm,.keep,.red'))continue;let b=null;for(const [t,k,r] of KW){if(k==cur)continue;const key=k+(r||'');if(seen.has(key))continue;const ix=n.nodeValue.indexOf(t);if(ix>=0&&(!b||ix<b.ix))b={ix,t,k,r,key}}if(!b)continue;seen.add(b.key);const mid=n.splitText(b.ix),after=mid.splitText(b.t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[b.k].l>clr?' lc':'');a.dataset.go=b.k;if(b.r)a.dataset.rec=b.r;if(P[b.k].l>clr){a.title='需要更高權限';a.innerHTML=LOCK_ICON;a.append(document.createTextNode(b.t))}else a.textContent=b.t;mid.replaceWith(a);ns.splice(i+1,0,after)}}
+function linkIds(){if(!P[cur]||['talk','rec','coll'].includes(cur))return;const root=$('#main');if(!root)return;const SK='a,summary,h1,h2,h3,h4,button,.q,.meta,.chip,.tools,.rel,.nm,.keep,.red,.it,[data-k],.stamp';const RE=/(I-05\/\d\d|REC-(?:██-)?\d\d|PRV-(?:██-)?\d\d|TG-AUD-003|SEC-A0[13]|INT-L-616-04|附錄 [ABDE]|EX-\d\d|I-0\d(?!\d)|S-0\d(?!\d)|FD-0\d|U-00\d|通訊紀錄 (?:P-)?\d\d)/;const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);ns.forEach(n=>{if(!n.isConnected)return;const p=n.parentElement;if(!p||p.closest(SK))return;let node=n,m;while(node&&(m=RE.exec(node.nodeValue))){const t=m[1];let k,r,j;if(/^REC-/.test(t)){k='rec';r=t.slice(-2)}else if(/^PRV-/.test(t)){k='rec';r='P-'+t.slice(-2)}else if(t==='TG-AUD-003'||t==='SEC-A03'){k='rec';r='P-01'}else if(t==='SEC-A01'){k='rec';r='01'}else if(/^I-05\//.test(t)){k='rec';r=t}else if(t==='附錄 D'||t==='INT-L-616-04'){k='fc';j='fc-appd'}else if(t==='附錄 E'){k='fc';j='fc-appe'}else if(t==='附錄 A'){k='appx';j='apx-a'}else if(t==='附錄 B'){k='appx';j='apx-b'}else if(t.startsWith('EX'))k='exp',j=t.toLowerCase();else if(t.startsWith('I-')||t.startsWith('S-'))k='anom',j=t.toLowerCase();else if(t.startsWith('FD'))k='space',j=t.toLowerCase();else if(t.startsWith('U-'))k='unf',j=t.toLowerCase();else{k='rec';r=t.replace(/^通訊紀錄\s*/,'')}const mid=node.splitText(m.index),after=mid.splitText(t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[k].l>clr?' lc':'');a.dataset.go=k;if(r)a.dataset.rec=r;if(j)a.dataset.j=j;if(P[k].l>clr){a.title='需要更高權限';a.innerHTML=LOCK_ICON;a.append(document.createTextNode(t))}else a.textContent=t;mid.replaceWith(a);node=after}})}
 const dlg=(a,b)=>`<p class="q"><b>${a}</b>：${b}</p>`;
 
 /* ---------- 頁面資料 ---------- */
@@ -2424,6 +2671,7 @@ home:{n:'樓層概述',l:1,h:()=>`<h2>盲區（The Blind Spot）</h2>
 <p>進入初期的數分鐘內，多數人員會產生被注視感，但現場未檢出任何監測裝置。有時牆後會傳出零星低語。約六分鐘後，其中一面牆上會出現一扇原本不存在的門，通常位於進入者的右側。</p>
 
 <h3>現場備忘</h3><ul><li>門後空間未必與前次紀錄相同。</li><li>房間用途請以實際狀況為準，外觀僅供參考。</li><li>既有標記與方位紀錄不保證可供返程使用。</li><li>同行人員應定時清點；若名單與現場人數不符，請先停止移動。</li><li>若環境出現持續變化，或聲源無法定位，建議中止當次探索並回報。</li><li>嚴禁破壞樓層結構，亦不得對 Shade 發動攻擊。所有涉及 Shade 的接觸紀錄，請另行歸檔。</li></ul>
+<p class="dk-note">燈太白的時候，這邊看不見。</p>
 <div class="fnb"><b>註釋</b><ol><li>地圖繪製部門曾多次以測距儀、標記帶與紙本地圖嘗試繪製樓層地圖，所有測量結果都無法維持一致。</li><li>EX-13 的探索小隊曾逐面敲擊牆壁、地板與天花板。現有工具也無法在牆面留下任何痕跡。</li></ol></div>
 `},
 space:{n:'空間結構',l:1,h:()=>`<h2>空間結構</h2>
@@ -2467,6 +2715,7 @@ space:{n:'空間結構',l:1,h:()=>`<h2>空間結構</h2>
 <li>書寫內容會在數秒內消失。曾有探索者形容此處的體驗近似「成為造物主」，並回報此處因此受到歡迎；此為個人評語，非正式評估。</li>
 <li>除非有明確必要，否則不建議使用洗衣機。</li>
 </ol></div>
+<p class="dk-note">門一直都在右手邊。</p>
 <div class="card">走廊的改變。<div class="cor" id="cor" style="width:67%"><span id="cl2">長 40 公尺</span></div><button id="back">回頭看</button> <span id="cd"></span></div>`,i(){let n=0;$('#back').onclick=()=>{n++;const w=20+Math.random()*75;$('#cor').style.width=w+'%';$('#cl2').textContent='長 '+Math.round(w*.6)+' 公尺';$('#cd').textContent=['','入口還在。','入口換成了另一扇門。','你確定你是從這裡來的？','走廊沒變，可能是你記錯了。'][Math.min(n,4)]}}},
 rules:{n:'房間規則',l:1,h:()=>`<h2>房間規則</h2>
 <p>本節依探索者在房間內需要如何應對，整理互動方式、行動條件與離開條件。空間連接及功能錯置的性質，請見${L('space','空間結構')}。</p>
@@ -2637,6 +2886,7 @@ shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <tr><td class="c">檔案 3</td><td>特殊事件紀錄——Level -616 根基崩解與實體介入</td><td>${L('inc','根基事件')}・${L('rec','通訊紀錄 08','08')}・${L('hist','樓層歷史')}</td></tr>
 </table></details>
 
+<p class="dk-note">我把這些收在一起，比較好找。</p>
 <div class="card">未歸檔旁註：曾有探員在私人筆記裡，用一個五個字母的英文單字稱呼本實體，意近「影子」。組織未採用該稱呼，正式檔案一律記作「白日之影」。</div>`},
 base:{n:'基地・出入口',l:1,h:()=>`<h2>基地與出入口</h2>
 <h3>基地</h3>
@@ -2688,7 +2938,7 @@ f2:{n:'研究訪談',l:2,h:()=>`<h2>訪談紀錄</h2><div class="meta"><div><i>�
 <details><summary>樓層為什麼改變</summary>${dlg('研究員','你認為樓層為什麼變得安全了？')}${dlg('特工','我跟它談過。談了什麼嘛……暫時保密。總之它還是會看，只是現在大多數人都能平安出去，不用非得見血才算數。')}<span class="ann">〔受訪者笑了一下，視線移向別處，沒有說明談話內容。〕</span>${dlg('研究員','它有持續遵守這個改變嗎？')}${dlg('特工','我相信它記得。它現在比較會先問了，只是時機常常不太對。至少現在，它會讓其他人離開。')}${dlg('研究員','記得和遵守不是同一件事。')}${dlg('特工','嗯，我知道。它有時候還是會做很奇怪的事，像是把我弄得半死不活，然後問我還能不能繼續。')}${dlg('特工','它會不會放我走？大部分時候吧。這裡又不是觀光景點。')}</details>
 <details><summary>契約與個人資料 <span class="stamp in">已刪減</span><span class="stamp in s3">機密</span></summary><p>此部分問答涉及契約與個人資料，列為高度機密，不在本檔案收錄，節錄見${L('fc','契約與人員紀錄')}。</p></details>
 <details><summary>如果它再開始實驗</summary>${dlg('研究員','你會怎麼做？')}${dlg('特工','我會回去。總得有人跟它說不行嘛。')}${dlg('研究員','你不認為 M.E.G.CN 可以處理？')}${dlg('特工','可以啊。不過你們得先找到一個能跟它好好講話的人，這個可能比較難？')}</details>
-<div class="card">研究部建議：不得強制檢查、不得要求以武力測試 Shade、不得將該探員視為唯一接觸手段；大規模異常時先通知該探員，而非派武裝小隊。</div><div class="srow"><span class="stamp s2">已核閱</span><span class="stamp s3">結束訪談</span></div>`},
+<div class="card">研究部建議：不得強制檢查、不得要求以武力測試 Shade、不得將該探員視為唯一接觸手段；大規模異常時先通知該探員，而非派武裝小隊。<br><span class="xn">〔核閱附註：上列建議准予照辦；原併送之複檢與暫停外勤簽呈已逕予退回，未載覆核單位。〕</span></div><div class="srow"><span class="stamp s2">已核閱</span><span class="stamp s3">結束訪談</span></div>`},
 fc:{n:'契約與人員紀錄',l:3,h:()=>`<h2>機密檔案：契約與相關人員紀錄</h2>
 <div class="dh"><span>M.E.G.CN　機密檔案</span><span>檔案編號　L-616-C01</span><span>文件等級　高度機密</span></div>
 <table class="rt">
@@ -2769,9 +3019,11 @@ fc:{n:'契約與人員紀錄',l:3,h:()=>`<h2>機密檔案：契約與相關人�
 <tr><th>對實體的態度</th><td>未見明顯恐懼或敵意；口述上傾向將對方視為「不懂規矩的危險存在」，並依此設定互動界線。</td></tr>
 <tr><th>風險認知</th><td>關鍵時刻傾向優先確保同行者撤離，對自身風險的容忍度較高；其判斷通常仍具備理性基礎，但偶有超出一般人員風險承受範圍之情形。嚴禁以其輕鬆口吻誤判現場安全。</td></tr>
 <tr><th>可信度</th><td>歷次口述前後吻合，與回收錄音無重大矛盾；未見其隱匿任何危及隊友的即刻風險。</td></tr>
+<tr><th>同組回饋</th><td>「只要名單上有他在，新人進異常區比較不會慌。撤退前他總會慢半拍再數一遍人頭，順手把走在最後面的人帶過去；現場太緊繃時也老愛丟幾個冷笑話。大家都覺得他心態穩得很，好像什麼都壓不垮他。」（節錄自回收站隊員例行訪談）</td></tr>
 <tr class="sec"><th colspan="2">契約關係評估與通訊測試</th></tr>
 <tr><th>核心爭議</th><td>實體能憑契約鎖定該探員的位置與狀態，部分異常能力亦源自於此。契約能否單方解除、解除後原名與身體異化能否復原，仍是懸而未決的最大風險。</td></tr>
 <tr><th>封存測試</th><td>一次未列入排程的測試中，該探員對靜默的通訊器問了一句：「${named?'Shade':'█████'}，你還記得我嗎？」四秒後，無訊號頻道傳出白日之影的聲音：「我會。」本紀錄已立即封存。</td></tr>
+<tr><th>人事核對</th><td>調閱該探員之早期履歷與調派紀錄時，系統僅回傳近三年「回收站」出勤摘要；表列所屬單位與實際簽核層級略有出入，人事端未予補註，暫列待查。</td></tr>
 </table>
 <p class="xe">—— 摘錄結束 ——</p></details>
 
@@ -2782,7 +3034,7 @@ ${dlg('研究員','你與它之間存在契約。契約內容是什麼？')}${dl
 <p class="xn"><b>訪談節錄 TG-INT-01：暱稱與姓名</b> <span class="stamp in s3">已遮蔽（原名）</span></p>
 ${iv(`研:為什麼選擇 Shade 這個暱稱？\n特:一開始想叫 Shadow，太長就縮短了。它說名字只是人類稱呼自己的聲音，它不需要。我覺得它只是還不懂名字的意義。\n研:你的原始姓名是否與契約有關？\n特:有。可以說是它拿走的。\n研:你沒有要求歸還？\n特:沒有。現在也還過得去嘛。\n研:你真的不在意？`)}<span class="ann">〔談到原名時語氣轉淡，不再開玩笑，並主動結束提問。〕</span>${dlg('特工','……今天先到這裡吧？')}
 <p class="xn"><b>補問</b>（臨時醫療站）<span class="stamp in s2">補問紀錄</span></p>
-<p>離開前他回頭問：「${named?'你們覺得 Shade 這個暱稱怎麼樣？':'你們覺得 █████ 這個暱稱怎麼樣？'}」</p>
+<p>換藥後離開前，他順手把袖口微翹的紗布邊緣按平，回頭問了一句：「${named?'你們覺得 Shade 這個暱稱怎麼樣？':'你們覺得 █████ 這個暱稱怎麼樣？'}」</p>
 <table class="rt"><tr><th>訪談後備註</th><td>該探員多次以玩笑轉移話題，但在涉及契約與個人資料時明顯較為謹慎，並主動要求結束訪談。研究部認為雙方存在長期且複雜的關係，不建議進一步要求公開契約細節。</td></tr></table>
 <p class="xe">—— 摘錄結束 ——</p></details>
 
@@ -2792,10 +3044,11 @@ ${iv(`研:為什麼選擇 Shade 這個暱稱？\n特:一開始想叫 Shadow，�
 <p class="xe">—— 摘錄結束 ——</p></details>
 
 <details id="fc-appe"><summary><span class="sum-code">附錄 E</span>無人操作的通訊紀錄 REC-L-616-UNKNOWN</summary>
-<div class="xh"><span><b>來源</b>　REC-L-616-UNKNOWN　通訊設備自動錄音</span><span><b>類別</b>　設備錄音</span><span><b>狀態</b>　無人操作</span></div>
+<div class="xh"><span><b>來源</b>　REC-L-616-UNKNOWN　通訊設備自動錄音</span><span><b>類別</b>　設備錄音</span><span><b>時間</b>　20██/11/19　03:17</span><span><b>狀態</b>　無人操作</span></div>
 <table class="rt"><tr><th>紀錄</th><td>M.E.G.CN 通訊設備在無人操作時自行啟動，錄到一個未知聲音：「他今天沒有回來。」短暫停頓。「以前會。」約十秒後：「你們知道他去哪裡了嗎？」說完後設備自行關閉，聲紋與白日之影一致。</td></tr></table>
 <p class="xe">—— 摘錄結束 ——</p></details>
 
+<p class="dk-note">我沒有弄丟。</p>
 <div class="card warn">研究部警示：上述紀錄不代表雙方處於對等互信。雙方對生命、身體自主、疼痛與姓名的理解仍有根本落差。嚴禁任何人員假借該探員名義與 Shade 交涉或提出要求。</div>`},
 hist:{n:'樓層歷史',l:1,h:()=>`<h2>樓層歷史</h2>
 <p>依時間順序整理。危險機制、傷亡案例與研究部判斷見${L('f1','早期危險評估')}。歷史最高評估為 Class 5；資料由 M.E.G.CN 康幕委員會（最高管理層）管理。</p>
@@ -2824,7 +3077,7 @@ exp:{n:'探索紀錄',l:1,i(){$('#rd').onclick=e=>{e.target.textContent='不要�
 <details id="ex-10"><summary>EX-10 第三個人</summary><p class="lgd"><span class="sq">今年度・序 10</span>房間：合作房間　日期：20██/05/27　來源：回收影像<br>人數 3　結果 2 人離開，1 人失蹤　耗時 約 6 小時　傷亡 1 人失蹤</p>三個人坐滿了三張椅子，螢幕卻一直顯示「尚有一位參與者未就座」。回收影像中，一名隊員突然轉頭看著空牆角，點了點頭，低聲問：「你不是已經坐下了嗎？」約四十秒後畫面跳掉一幀，恢復時第三張椅子已經空了，螢幕也跟著轉綠。</details>
 <details id="ex-11"><summary>EX-11 不需要回答</summary><p class="lgd"><span class="sq">今年度・序 11</span>房間：觀察房間　日期：20██/07/15　來源：探索者回報<br>人數 1　結果 成功離開　耗時 約 2 小時　傷亡 無</p>桌上放著一枝筆與一張白紙，紙面浮著字：「你為什麼來到這裡？」探索者始終沒有動筆。字跡自行退去，幾分鐘後換成另一行：「你不想回答嗎？」他看著空白的桌面，只對空氣說了一句：「不知道也可以吧。」短暫安靜後，紙上浮現兩個字：「可以。」研究部暫將沉默列為可接受的回應之一。</details>
 <details id="ex-12"><summary>EX-12 不能說謊的房間</summary><p class="lgd"><span class="sq">今年度・序 12</span>房間：問答房間　日期：20██/08/17　來源：探索者回報<br>人數 3　結果 全員離開　耗時 約 7 小時　傷亡 無</p>牆面依序出現三個問題：是否拋棄過需要幫助的人、是否曾為自保隱瞞資訊、是否認為自己所有選擇都正確。三人交換眼神後，給了聽起來很體面的標準答案。說完後牆面清空，只留下一行字：「你們不需要說實話。」沒有後續處罰，出口自行打開了。</details>
-<details id="ex-13"><summary>EX-13 初始房間</summary><p class="lgd"><span class="sq">今年度・序 16</span>房間：初始房間　日期：20██/10/05　來源：探索者回報<br>人數 小隊　結果 全員通過　耗時 約 6 分鐘　傷亡 無</p>小隊全員出現在白色立方體內；有人逐面敲過牆壁，確認沒有空腔回音，工具也沒有留下刮痕（不建議效法）。等待期間，兩名隊員表示聽見牆後有很輕的低語。約六分鐘後右側出現門，門後是一間燈光偏暗的普通辦公室，桌上還放著半杯微溫的咖啡。本次紀錄未發現危險。</details>
+<details id="ex-13"><summary>EX-13 初始房間</summary><p class="lgd"><span class="sq">今年度・序 16</span>房間：初始房間　日期：20██/10/05　來源：探索者回報<br>人數 小隊　結果 全員通過　耗時 約 6 分鐘　傷亡 無</p>小隊全員出現在白色立方體內；有人逐面敲過牆壁，確認沒有空腔回音，工具也沒有留下刮痕（不建議效法）。等待期間，兩名隊員表示聽見牆後有很輕的低語。約六分鐘後右側出現門，門後是一間燈光偏暗的普通辦公室，桌上還放著半杯微溫的咖啡（現場未檢出其他人員，杯壁餘溫推估殘留十分鐘內）。本次紀錄未發現危險。</details>
 <details id="ex-14"><summary>EX-14 異常出口</summary><p class="lgd"><span class="sq">今年度・序 17</span>房間：異常房間　日期：20██/10/12　來源：探員回報<br>人數 1 名探員　結果 第二次通過後抵達另一樓層　耗時 未載　傷亡 無</p>單名探員推開出口，跨出去卻回到剛才那條走廊，連腳邊翹起的地磚都在原位。他回頭檢查門框，沒發現異狀；再走過同一扇門一次時，身後的低頻雜音突然斷了，眼前已經換成另一個樓層。</details>
 <details id="ex-15"><summary>EX-15 實體接觸</summary><p class="lgd"><span class="sq">今年度・序 18</span>房間：觀察房間　日期：20██/10/26　來源：探索者回報<br>人數 1 人　結果 第二扇門出現　耗時 未載　傷亡 無</p>獨自留在觀察房間的流浪者並未走向已開啟的出口。片刻後，空蕩的室內響起一道沒有起伏的發問：${dlg('聲音','你為什麼不走？')}${dlg('流浪者','我在等同伴。')}沉默約十秒後，原本那扇門旁邊又多出了一扇門。</details>
 <details id="ex-16"><summary>EX-16 實驗中止</summary><p class="lgd"><span class="sq">今年度・序 19</span>房間：未載　日期：20██/11/02　來源：探索者回報<br>人數 1 人　結果 實驗中止，出口開啟　耗時 未載　傷亡 精神狀態到達極限</p>該名流浪者陷入過度換氣與嚴重解離，幾乎站不起來。就在快要失去意識時，室內所有運轉聲同時停下，封閉的出口跟著打開。跨出門前，身後只傳來一句平淡的「結束了。」</details>
@@ -2908,10 +3161,11 @@ inc:{n:'根基事件',l:3,h:()=>`<h2>機密檔案：樓層根基完整度異常�
 <tr><th>約 03:51</th><td>畫面劇烈抖動半秒，數名探索者腳步尚未落地，身影便直接從畫面中消失，同期錄音浮現遠處的旋轉木馬音樂。對照轉移紀錄，該批人員應於該瞬間遭移出盲區，尚無證據顯示遭到處決。</td></tr>
 <tr><th>04:05–05:19</th><td>剩餘人員再次進攻，拉鋸約一分鐘；05:05 最後一次撞擊後，該探員靠牆滑倒，長柄鐮刀掉進瓦礫堆。05:19 鏡頭內所有警示燈同時熄滅。接著畫面四角出現大面積暗部雜訊，往中央倒地的身影擴散；鏡頭拍不到清晰的實體輪廓，只有 REC-08 錄下了接下來的對話。</td></tr>
 </table>
-<p class="xe">—— 摘錄結束 ——</p></details>`},
+<p class="xe">—— 摘錄結束 ——</p></details>
+<p class="dk-note">沒有讓它掉下去。</p>`},
 unf:{n:'未歸檔資料',l:1,h:()=>`<h2>未歸檔資料</h2><div class="meta"><div><i>資料來源</i>未知／自動寫入／待確認</div><div><i>狀態</i>未完成歸檔（部分條目無法重現）</div></div>
-<p>下列項目無法歸入任何正式分類。M.E.G.CN 已複製原始檔案，異常版本獨立封存；內容未經證實。部分條目重新開啟時，位置或字句與上次不同，無法確認哪一版是原始版本。技術組備註：部分文本詞彙與異常能力條目在游標點擊或觸碰時會出現輕微異常反應，原因待查。另：認證終端對部分非識別碼詞彙亦會回傳零碎殘檔，來源不明。</p>
-<details id="u-001" open><summary><span class="sum-code">U-001</span>房間規則</summary><p class="lgd">原始檔案：${L('rules','房間規則')}／異常狀況：頁面末端多出一行字（再次開啟時已不在原位）</p><p><span class="it">「你們把規則寫得很整齊。」</span></p></details>
+<p>下列項目無法歸入任何正式分類。M.E.G.CN 已複製原始檔案，異常版本獨立封存；內容未經證實。部分條目重新開啟時，位置或字句與上次不同，無法確認哪一版是原始版本。技術組備註：部分文本詞彙與異常能力條目在游標點擊或觸碰時會出現輕微異常反應，且部分檔案於低照度顯示環境下會浮現未登錄旁註與微光標記，原因待查。另：認證終端對部分非識別碼詞彙亦會回傳零碎殘檔，來源不明。</p>
+<details id="u-001" open><summary><span class="sum-code">U-001</span>房間規則</summary><p class="lgd">原始檔案：${L('rules','房間規則')}／異常狀況：頁面末端多出一行字（再次開啟時已不在原位）</p><p><span class="it">「他們把規則寫得很整齊。」</span></p></details>
 <details id="u-002"><summary><span class="sum-code">U-002</span>探索紀錄</summary><p class="lgd">原始檔案：${L('exp','探索紀錄')}／異常狀況：頁面末端多出一行字。未能確認「他們」所指的對象</p><p><span class="it">「他們有離開嗎？」</span></p></details>
 <details id="u-003"><summary><span class="sum-code">U-003</span>特殊物品</summary><p class="lgd">原始檔案：${L('anom','I-02 空白紀錄器')}／異常狀況：備註欄出現額外文字，數小時後欄位恢復空白</p><p><span class="it">「我也想錄下來。」</span></p></details>
 <details id="u-004"><summary><span class="sum-code">U-004</span>探索紀錄</summary><p class="lgd">原始檔案：${L('home','Level -616')}／${L('exp','探索紀錄')}／異常狀況：文件末尾出現額外文字；已發現兩個版本，最後一句不同</p><p><span class="it">「你們把這些東西放在一起。」<br>「我可以看。」<br>「……為什麼要記錄。」</span></p></details>
@@ -2924,11 +3178,11 @@ rec:{n:'通訊與錄音',l:3,h:()=>recHtml()},
 /* ---------- 導覽與權限稱呼置換 ---------- */
 const GR=[['01 · 正式資料',['home','rules','space','base','anom','exp']],['02 · 研究資料',['shade','hist','f1','f2','appx']],['03 · 機密檔案',['fc','inc']],['04 · 通訊與音訊',['rec']],['05 · 非正式資料',['unf']],['06 · 私人',['coll','talk']]];
 const GZ={'03':'conf','04':'tape','06':'priv'},GZS={'01':'一般','03':'限閱','05':'非正式','06':'私人'};
-const ZONE={shade:'doc',hist:'doc',f1:'doc',f2:'doc',appx:'doc',fc:'conf',inc:'conf',rec:'tape',coll:'priv'};
+const ZONE={shade:'doc',hist:'doc',f1:'doc',f2:'doc',appx:'doc',fc:'conf',inc:'conf',rec:'tape',coll:'priv',talk:'priv'};
 const AN=k=>(P[k].l==1&&k!='talk')||['f1','appx','inc'].includes(k);
-const need=()=>P[cur]&&cur!='coll'&&(P[cur].l==1||!named||AN(cur));
+const need=()=>P[cur]&&cur!='coll'&&(hideShade(cur)||AN(cur));
 const cv=(t,k)=>{if(AN(k)&&clr<2)t=t.replace(/我們的特工/g,'我們的探員').replace(/特工/g,'某探員');if(P[k].l==1&&clr<3)t=t.replace(/(?:M\.E\.G\.(?:CN)?\s*)?康幕委員會(?:（最高管理層）)?/g,'M.E.G.CN');return t};
-const entW=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>{const p=n.parentElement;if(!p||p.closest('#lg0,[data-k],.nm,.keep'))return;const v=cv(n.nodeValue,cur),sh=(P[cur].l==1||!named)&&v.includes('Shade');if(!sh){if(v!==n.nodeValue)n.nodeValue=v;return}const f=document.createDocumentFragment();const pc=v.split('Shade'),CJ='[\u3000-\u9fff，。、：；！？（）「」『』]';for(let q=0;q<pc.length-1;q++){pc[q]=pc[q].replace(new RegExp('('+CJ+') $'),'$1');pc[q+1]=pc[q+1].replace(new RegExp('^ ('+CJ+')'),'$1')}pc.forEach((t,i)=>{if(i){const e=document.createElement('span');e.className='ent';e.title='M.E.G.CN 對它的正式稱呼';e.textContent='白日之影';f.append(e)}f.append(t)});n.replaceWith(f)})};
+const entW=r=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT),L=[];while(w.nextNode())L.push(w.currentNode);L.forEach(n=>{const p=n.parentElement;if(!p||p.closest('#lg0,[data-k],.nm,.keep'))return;const v=cv(n.nodeValue,cur),sh=hideShade(cur)&&v.includes('Shade');if(!sh){if(v!==n.nodeValue)n.nodeValue=v;return}const f=document.createDocumentFragment();const pc=v.split('Shade'),CJ='[\u3000-\u9fff，。、：；！？（）「」『』]';for(let q=0;q<pc.length-1;q++){pc[q]=pc[q].replace(new RegExp('('+CJ+') $'),'$1');pc[q+1]=pc[q+1].replace(new RegExp('^ ('+CJ+')'),'$1')}pc.forEach((t,i)=>{if(i){const e=document.createElement('span');e.className='ent';e.title='M.E.G.CN 對它的正式稱呼';e.textContent='白日之影';f.append(e)}f.append(t)});n.replaceWith(f)})};
 
 let moBusy=false,moLinkQueued=false;
 new MutationObserver(rs=>{
@@ -3003,7 +3257,7 @@ function nav(){
 }
 
 const IDX={};
-const tx=k=>IDX[k+clr+named]||(IDX[k+clr+named]=(()=>{const d=document.createElement('div');d.innerHTML=P[k].h();return d.textContent.replace(/\s+/g,' ').replace(/Shade/g,(P[k].l==1||!named)?'白日之影':'Shade').replace(/我們的特工/g,AN(k)&&clr<2?'我們的探員':'我們的特工').replace(/特工/g,AN(k)&&clr<2?'某探員':'特工').replace(/(?:M\.E\.G\.(?:CN)?\s*)?康幕委員會(?:（最高管理層）)?/g,m=>P[k].l==1&&clr<3?'M.E.G.CN':m)})());
+const tx=k=>IDX[k+clr+named]||(IDX[k+clr+named]=(()=>{const d=document.createElement('div');d.innerHTML=P[k].h();return d.textContent.replace(/\s+/g,' ').replace(/Shade/g,hideShade(k)?'白日之影':'Shade').replace(/我們的特工/g,AN(k)&&clr<2?'我們的探員':'我們的特工').replace(/特工/g,AN(k)&&clr<2?'某探員':'特工').replace(/(?:M\.E\.G\.(?:CN)?\s*)?康幕委員會(?:（最高管理層）)?/g,m=>P[k].l==1&&clr<3?'M.E.G.CN':m)})());
 
 function post(){
   $$('#main .nm').forEach(e=>e.textContent=clr>=2?'特工':'██');
@@ -3026,6 +3280,7 @@ $('#sq').oninput=e=>{
       if(i>=0)o.push([k,P[k].n,sn(t,i)]);
     }
     if(clr>=3)REC.forEach((r,j)=>{
+      if(r[0].startsWith('__'))return;
       const isColl=r[0].startsWith('C-');
       if(isColl&&!EGG.coll)return;
       const t=(r[1]+' '+r[3]).replace(/Shade/g,named?'Shade':'白日之影').replace(/\n[a-z]\|/g,' ').replace(/^[a-z]\|/,''),i=t.indexOf(q);
@@ -3109,7 +3364,15 @@ const C={
 '靈魂':['> 能察覺靈肉剝離跟外來附著，必要時能把人硬拽回來。','> 代價是事後整片後背發燙。'],
 '不喜歡打架':['> 「我不喜歡打架啦，我只處理你們看不見的麻煩。」','> 說歸說，每次有東西撲過來，他都是第一個把鐮刀橫上去的。'],
 '宣言':['> 「拯救在後室水深火熱的人們，是我們永遠的使命。」','> 印在手冊扉頁。多數人當口號唸過去，他倒真拿來當出勤理由。'],
-'燈':['> 有人討厭突然亮起來、白得刺眼的燈。','> 它記住了。']};
+'燈':['> 有人討厭突然亮起來、白得刺眼的燈。','> 它記住了。'],
+'回收站':['> 部隊代號：回收站。','> 專責流浪者與友善實體之搜救與護送。','> 出勤表上他永遠排在最前面；撤離名單裡，他總把自己寫在最後一行。'],
+'軍犬':['> 快速反應部隊「軍犬」。','> 人事登錄表上的所屬欄位。','> 若反覆比對簽核層級，你會發現這行字底下其實還壓著另一層。'],
+'引薦者':['> 權限標籤：僅限「引薦者」閱覽。','> 非對外公開之最高層級名冊。','> 有人選擇不坐在會議室裡簽字，而是自己把門推開。'],
+'0047':['> 20██/01/23　00:47。','> 同一分鐘裡，六名探索者在第六間白房收到了「你們已經完成了」的紙條，','> 另一扇門內則傳來一陣比平常慢了一點的腳步聲。','> 時鐘校準紀錄：無異常。'],
+'收音機':['> 檔案管理單位：收音機（M.E.G.CN-L-616）。','> 頻道長期靜默，偶爾在無人值班時自動收錄雜訊與未歸檔條目。','> 有人拿走了這裡的東西，還沒還。'],
+'咳嗽':['> 沒有胸腔共鳴，像老收音機調頻卡住了一樣。','> 後來不再需要這麼做，卻偶爾還會在第八段錄音之後留下四秒鐘。','> ……咳。'],
+'貓':['> 檢索結果：本層級未登記任何貓科生物。','> 僅於臨時休整區殘留一段未分類音檔，內容與盲區異常無關。','> ……不用急著刪掉。'],
+'溫水':['> 門開之前就已經倒好的那一杯。','> 後來出現在病房長椅旁，也出現在桌燈照不到的陰影邊。','> 它記住了人類停下來喘口氣時，手邊該有一點溫度。']};
 const AL={'康幕':'megcn','康幕委員會':'megcn','almondwater':'杏仁水','鐮刀':'立鐮','長柄立鐮':'立鐮','名字':'□□□','ooo':'□□□','契約':'約定','紋樣':'背部','標記':'背部','球體':'灰色球體','罐頭':'燒烤店','mbti':'entp','裂縫':'看一眼','模仿大師':'模仿','level995':'995','因果之地':'995','因果之地遊樂園':'995','七個挑戰':'七','72小時':'72','迷失訊息':'迷失','陣亡訊息':'陣亡',
 '錫箔':'鋁箔','錫箔紙':'鋁箔','鋁箔紙':'鋁箔','熱的':'冷罐頭','熱食':'冷罐頭','打火機':'冷罐頭','平底鍋':'冷罐頭',
 '拿我當爐子':'爐子','拍照':'攝影','照相':'攝影','攝影服務':'攝影','商業機密':'攝影',
@@ -3119,12 +3382,15 @@ const AL={'康幕':'megcn','康幕委員會':'megcn','almondwater':'杏仁水','
 '影子不協調':'影子','tgp12':'tg-p-12','tgp07':'tg-p-07',
 '崩壞預警':'樓層崩壞預警','樓層崩壞':'樓層崩壞預警','紀錄08':'樓層崩壞預警','白房間':'盲區','空房間':'盲區','testingground':'盲區','blindspot':'盲區','theblindspot':'盲區','實驗場':'盲區',
 '實驗中止':'中止','中止機制':'中止','結束了':'完成了','這邊':'完成了','感知':'敏捷','屬性':'敏捷','數值':'敏捷',
-'魂':'靈魂','靈魂干涉':'靈魂','打架':'不喜歡打架','使命':'宣言','組織宣言':'宣言','太亮':'燈','燈光':'燈'};
+'魂':'靈魂','靈魂干涉':'靈魂','打架':'不喜歡打架','使命':'宣言','組織宣言':'宣言','太亮':'燈','燈光':'燈',
+'快速反應部隊':'軍犬','thecalmcommittee':'引薦者','calmcommittee':'引薦者',
+'00:47':'0047','00：47':'0047','m.e.g.cn-l-616':'收音機','megcn-l-616':'收音機','megcnl616':'收音機',
+'咳':'咳嗽','u-006':'咳嗽','u006':'咳嗽','小貓':'貓','灰白':'貓','紙箱':'貓','咖啡':'溫水','熱水':'溫水'};
 const al=$('#alog');let authTok=0;
 $('#authbtn').onclick=()=>{authTok++;al.textContent='';$('#auth').showModal()};
 $('#cl').onclick=()=>{authTok++;$('#auth').close()};
 $('#auth').addEventListener('close',()=>{authTok++});
-async function type(lines,myTok){for(const l of lines){if(myTok!==authTok)return;al.textContent+=l+'\n';await wait(450)}}
+async function type(lines,myTok){for(const l of lines){if(myTok!==authTok)return;SFX.key();al.textContent+=l+'\n';await wait(450)}}
 $('#ok').onclick=async()=>{
   const myTok=++authTok,v=$('#code').value.trim();$('#code').value='';al.textContent='';const u=v.toLowerCase();
   await type(['> 驗證中…'],myTok);if(myTok!==authTok)return;
@@ -3197,16 +3463,19 @@ addEventListener('scroll',()=>{
   const h=document.documentElement;
   if(h.scrollTop+innerHeight>=h.scrollHeight-60){sbDone[cur]=1;const p=document.createElement('p');p.className='it end';p.textContent='他們有離開嗎？';$('#main').append(p)}
 },{passive:true});
-let hc=0;$('#redh').onclick=()=>{if(++hc==5){hc=0;openNotebook()}};
+let hc=0;const hitRedh=()=>{if(++hc==5){hc=0;openNotebook()}};
+$('#redh').onclick=hitRedh;
+$('#redh').addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();hitRedh()}});
 let tc=0,tt=0;
 const WH=['這邊。','你為什麼來？','有人不喜歡太亮的燈。我記得。','還能繼續嗎？','你回頭了。','我會等。','你又來了。','你還記得出口在哪嗎？'];
 function whisper(){if(!isDk()||Math.random()>.25)return;$('#main').insertAdjacentHTML('beforeend','<p class="sh" style="opacity:.55;margin-top:40px;text-align:right">'+WH[Math.random()*WH.length|0]+'</p>')}
 $('#thm').onclick=()=>{
   const r=document.documentElement,d=isDk();
   themePref=d?'light':'dark';r.dataset.theme=themePref;saveState();syncDarkClass();syncEyes();
+  if(!d)obsMark('darkUsed',true);
   const n=Date.now();tc=n-tt<3000?tc+1:1;tt=n;
   if(!d){toast('Shade：「有人不喜歡太亮的燈。我記得。」');whisper()}else toast('燈亮了。');
-  if(tc>=4){tc=0;toast('Shade：「你在玩電燈？」');document.body.animate([{opacity:1},{opacity:.1},{opacity:1},{opacity:.2},{opacity:1}],{duration:900})}
+  if(tc>=4){tc=0;obsMark('lampPlayed',true);toast('Shade：「你在玩電燈？」');document.body.animate([{opacity:1},{opacity:.1},{opacity:1},{opacity:.2},{opacity:1}],{duration:900})}
 };
 function unlockTalk(){if(!found){found=true;saveState();nav();toast('Shade 向你開放了「非正式交流」頁。')}}
 
@@ -3230,6 +3499,7 @@ const K=[
 [/後室|層級|流浪者/,['外面的事我沒興趣。我只管這幾面牆裡面。','流浪者走過，留下的通常只有鞋印。']],
 [/海報|出口標示|誘餌|陌生人/,['牆上突然多出來的海報別碰。','有些笑著說話的東西裡面是空的。']],
 [/約定|契約|答應/,['我答應過：在我看得到的地方，不會再有人死在我的實驗裡。','要求可以拒絕。約定是我自己答應的。']],
+[/名字.*shade|shade.*名字|^shade$/,['他取的。說我老待在暗處，像影子。','這幾個音很短。留著不錯。']],
 [/取名|命名|shade|影子|黑影/,['Shade。他嫌原本那個太長，自己縮短的。','檔案寫白日之影，他叫我 Shade。兩個我都聽得懂。']],
 [/筆記本|第一頁|寫字/,['我放的。第一頁只寫了同一個詞。','筆畫總是不太齊。只寫熟了那兩個字。']],
 [/同意|可以嗎|能不能碰/,['碰之前要先問。這條我記很久了。','「不說話」不算「可以」。他特地糾正過。']],
@@ -3244,20 +3514,23 @@ const K=[
 [/特工|探員|他呢/,['今天沒來。門沒鎖。','你替他帶話？','每次都說順路，椅子還是會坐十分鐘。']],
 [/痛|傷|受傷|疼/,['門後有椅子跟乾淨的布。','流血的話房間會停下來。不用硬走。']],
 [/離開|出口|走|回去/,['這邊。門開著。','想走就走。走廊不會再自己拉長。']],
+[/死|死亡|去世|消失了/,['以前對我來說，死亡只是樣本不動了。','現在知道，就是門不會再被同一個人推開。']],
 [/殺|攻擊|消失|殺掉/,['動手砸牆沒用。出口在右邊。','現在我會先問，不再直接動手。']],
 [/朋友|同伴|同學/,['在等同伴？……我再開一扇門。','他記得每個隊友的毛病，我只記得他。']],
 [/房間|實驗|關卡/,['這批改過很多次。以前的太粗暴了。','有些房間本來就沒題目。坐一下門也會開。']],
 [/你好|嗨|哈囉|早安|晚安/,['你好。','進來要找出口，還是先站一下？']],
+[/恐怖|鬼|可怕|詭異/,['怕的話我退兩步。','我不是鬼。只是常忘記先敲門。']],
 [/累|難過|怕|害怕|緊張/,['燈太亮了嗎？我可以調暗一點。','呼吸變淺了。這裡現在不會鎖門。']],
 [/普通|正常/,['牆不動、沒人流血，算普通嗎？','你們每個人標準都不一樣，我算不準什麼叫正常。']],
 [/謝謝|感謝/,['不客氣。……這種時候回這三個字，對吧？','不用。我只是沒關門。']],
+[/愛|愛情|戀愛|喜歡你/,['不准把門藏起來，這是他教的。','他不在的時候，房間太安靜。別的我不知道。']],
 [/喜歡|在意|重要/,['別人走了房間就歸零。只有他出去時，我會看他拉哪一扇門。','全部留著太亂。所以我只留了幾段。']],
 [/等|等待|多久/,['這裡沒有鐘。等多久對我都一樣。','牆不會催你。']],
 [/燈|光|太亮|黑暗/,['調暗了。','太白的光容易讓人想逃。這點我記得。']],
+[/信任|相信|背叛/,['不用信我。進來的人本來就不該隨便信牆裡的聲音。','他也不是因為完全信我才來的。']],
 [/背|碰|摸/,['我留在你前面，不從後面靠近。','特工不讓人碰背，開玩笑也不行。']],
 [/吃|食物|罐頭|熱|餓/,['牆角箱子裡有補給，要拿自己拿。','不餓也會照時間吃東西，這點我還沒懂。']],
 [/笑|好笑|玩笑|惡作劇/,['他上次把空罐頭擺回架上。我明明看見了，還是檢查了三分鐘。','有些玩笑能開，有些不行。清單還在記。']],
-[/名字.*shade|shade.*名字|^shade$/,['他取的。說我老待在暗處，像影子。','這幾個音很短。留著不錯。']],
 [/你是誰|你是什麼|實體/,['白日之影。這座盲區跟我連在一起。','往牆角看就行，別盯太久。']],
 [/想念|想你|見面/,['我不記陌生人。只有他離開後，我會算過了多久。','見面要先敲門。這次沒從裡面敲。']],
 [/再見|拜拜|下次見/,['再見。右邊那扇門開著。','出去後別回頭數走廊。']],
@@ -3269,13 +3542,13 @@ const K=[
 [/時間|幾點|昨天|明天/,['別看牆上的鐘，它有時往負數跳。','他說「再一下」，通常至少半小時。']],
 [/生氣|憤怒|討厭/,['砸牆只會弄痛自己的手。','門開著，討厭這裡可以直接出去。']],
 [/哭|眼淚/,['桌角有衛生紙。他叫我放在看得到的地方。','不用急著回答，房間不會扣分。']],
-[/信任|相信|背叛/,['不用信我。進來的人本來就不該隨便信牆裡的聲音。','他也不是因為完全信我才來的。']],
 [/規則|限制|自由/,['以前的規則是看你們怎麼反應。現在只要求別死在裡面。','想走的時候門打得開，他好像管這叫自由。']],
 [/窗戶|天空|外面|世界/,['這裡的窗後面還是房間。','沒看過外面的天。沒有天花板不會覺得空嗎？']],
 [/記得|忘記/,['這次對話不會交出去，但我們不算認識。','有些紀錄被刪過，牆角還留著一點回音。']],
 [/抱歉|對不起|道歉/,['不用對我說。門不會因此開比較快。','聽見了。']],
 [/幫忙|幫我/,['這幾面牆裡辦得到的再說。','路可以空出來，決定你自己做。']],
-[/秘密|機密|檔案/,['有些東西我另外收著，沒給 M.E.G.CN。','你看的檔案有一半是他們猜的。']],
+[/網站|網頁|資料夾|這裡是|哪來的|偷拿|整理|目錄|拼出來|為什麼有這些/,['這些東西不是 M.E.G.CN 排的。我從他們的伺服器跟他的對講機裡各拿了一點，自己放一起的。……還沒還。','排得不太整齊，我知道。有些紙頁本來就不屬於同一個檔案櫃。']],
+[/秘密|機密|檔案/,['有些東西我另外收著，沒給 M.E.G.CN。','你看的檔案有一半是他們猜的。','這些檔案本來散在不同地方，是我自己收過來放一起的。他們還沒發現少了幾頁。']],
 [/冷|溫度|暖和/,['風停了。這裡本來沒風，只是以前有人嫌太悶。','我感覺不到冷，但聽得出你在發抖。']],
 [/門|敲門|進來/,['門沒鎖。進來前敲兩下比較合規矩。','推不開的門就別硬撬。']],
 [/你在嗎|有人嗎/,['在。','沒叫我就不出聲。']],
@@ -3284,12 +3557,10 @@ const K=[
 [/茶|咖啡|喝|飲料/,['特工喝偏甜的茶，我一直抓不準幾匙算剛好。','太燙要先吹，這條記過了。']],
 [/遊戲|玩|好玩|無聊/,['無聊是時間變慢的感覺嗎？那這裡一直都很無聊。','今天沒有安排機關。']],
 [/回家|家|家人|媽媽|爸爸/,['出口在右手邊。','房間拆了可以重蓋。你們說的家，好像不是指牆壁。']],
-[/恐怖|鬼|可怕|詭異/,['怕的話我退兩步。','我不是鬼。只是常忘記先敲門。']],
-[/愛|愛情|戀愛|喜歡你/,['不准把門藏起來，這是他教的。','他不在的時候，房間太安靜。別的我不知道。']],
-[/死|死亡|去世|消失了/,['以前對我來說，死亡只是樣本不動了。','現在知道，就是門不會再被同一個人推開。']],
 [/能力|魔法|變|空間/,['拉長走廊很簡單。現在花更多力氣記的是哪些不能動。','改動房間前我會先問。']],
 [/顏色|白色|紫色|藍色|紅色/,['純白最省事，就是刺眼。','紅色會讓人心跳變快，現在少用了。']],
 [/手機|電腦|網路|訊息/,['發光的小盒子。偶爾能順著線聽見一點。','訊號有雜音未必是我干擾，有時就只是牆厚。']],
+[/運動|跑步|健身|體力/,['跑起來的時候，影子會拖長一點。','他進房前偶爾會拉拉筋，說怕地板突然歪掉閃到腰。','別在這裡跑太快，轉角有時候還沒長齊。']],
 [/星星|月亮|夜晚|晚上/,['這裡沒有晚上。想暗一點我可以壓低燈光。','比走廊盡頭那盞燈還遠的光嗎？']],
 [/生日|禮物|驚喜/,['不用換條件就給出去的東西，叫禮物？','驚喜跟嚇一跳差太近了，我常弄錯。']],
 [/你會|你能|做得到|辦得到/,['能做的很多。現在會先看他同不同意。','看是什麼事。']],
@@ -3312,8 +3583,18 @@ const AK=[
   [/模仿|叫聲|怪聲/,['他學怪聲嚇哭過隔壁的新人，水桶翻了一地。','我也會學。但他板起臉說，我的版本太像了，不准亂用。']],
   [/灰色|球體|蠕動/,['他從別層撿回來的那顆灰球。別餵水，它學心跳的聲音已經夠吵了。']],
   [/迷路|迷失|陣亡/,['「活著出去」，他講這句的時候一點玩笑味都沒有。','他撤退前總會偷偷多數一遍人頭。以為沒人發現。']],
-  [/打架|鐮刀|武器/,['鐮刀砍得動影子，擋不住鐵器。所以他老說自己不喜歡打架。','嘴上老說打不過就跑，真塌下來的時候卻站最前面。']]
+  [/打架|鐮刀|武器/,['鐮刀砍得動影子，擋不住鐵器。所以他老說自己不喜歡打架。','嘴上老說打不過就跑，真塌下來的時候卻站最前面。']],
+  [/^(?=.*(筆記本|第一頁|寫字)).*/,(OBS.openedNbk?['你翻過第一頁了。字還是沒寫齊。','筆畫老是對不齊。但他叫起來會回頭。']:['我放的。第一頁只寫了同一個詞。','筆畫總是不太齊。只寫熟了那兩個字。'])],
+  [/康幕|委員會|引薦者|軍犬/,(OBS.sawCalm?['你把人事卡底下那層也按出來了。那個詞他很少提。','他不太提會議室裡的事，但每次都自己推門走進來。']:['他們在檔案裡寫了很多「尚無法確認」。我在看那種寫法。','進來過很多人，我沒記名字。只有一個例外。'])],
+  [/咳嗽|四秒|u-?006|未命名/,(OBS.heardU006?['第八段後面那四秒你也點開了。現在不太需要那樣提醒，但習慣還沒掉。','像老收音機調頻卡住，對吧？以前他笑很久。']:['我沒有喉嚨。那是為了提醒他才學的動靜。'])]
 ];
+const obsPool=[];
+if(OBS.heardU006)obsPool.push('第八段後面那四秒你也點開了。沒什麼特別的，只是以前留下的習慣。');
+if(OBS.openedNbk)obsPool.push('你翻過筆記本第一頁了。最後半個字是因為門外有腳步聲，才沒寫完。');
+if(OBS.sawCalm)obsPool.push('人事表底下那層你也翻出來了。他很少提那個位子。');
+if(OBS.lampPlayed)obsPool.push('你剛才把燈按暗又按亮好幾次。這裡的燈管沒那麼容易壞。');
+else if(OBS.darkUsed)obsPool.push('剛才你把燈關暗了。這樣比較不刺眼，對吧。');
+if(OBS.waitedDoor===true)obsPool.push('進來之前，你是等那扇門自己浮出來的。多數人會直接略過。');
 const m=(clr>=3?AK.concat(K):K).find(k=>k[0].test(v.toLowerCase()));
 let replies=m?m[1]:[
 '沒聽懂。換個說法？',
@@ -3325,7 +3606,8 @@ let replies=m?m[1]:[
 '跟我想的不太一樣。你繼續。',
 '嗯。在聽。',
 '這句裡有我沒聽過的用法。',
-'不知道怎麼接的時候可以先說「嗯」。……嗯。'
+'不知道怎麼接的時候可以先說「嗯」。……嗯。',
+...obsPool
 ];
 if(clr<3){const P2=/特工|[^其]他|鐮刀|罐頭|背/;const f=replies.filter(x=>!P2.test(x));replies=f.length?f:['沒聽懂。換個說法？','……為什麼突然問這個？','等一下。我想一下這句的意思。','嗯。在聽。'];}
 let answer;do{answer=replies[Math.floor(Math.random()*replies.length)]}while(replies.length>1&&answer===talk.last);talk.last=answer;
@@ -4117,6 +4399,7 @@ n|00:47　一陣尖銳的高頻刺音，像訊號被直接扯斷。錄音在此�
 let tok=0,recSpd=1;
 const REC_SPDS=[1,1.5,2];
 const RS={};let curP=-1;
+let i05Order=['I-05/01','I-05/02','I-05/03','I-05/04','I-05/05','I-05/06','I-05/07','I-05/08'];
 function recHtml(){
   for(const k in RS)delete RS[k];curP=-1;
   const privateIds=['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'];
@@ -4124,15 +4407,20 @@ function recHtml(){
   const makeStamp=(label,cls='')=>{const angle=((((stampIndex++)*17)%41)-20)*0.2;return `<span class="stamp ${cls}" style="transform:rotate(${angle}deg)">${label}</span>`};
   const stp=r=>{if(privateIds.includes(r[0]))return '';const t=[makeStamp('正式存檔','s2'),makeStamp('已核閱','s3')];if(/降噪/.test(r[2]))t.push(makeStamp('已降噪','s2'));if(/部分損毀|殘缺/.test(r[2]))t.push(makeStamp('訊號殘缺'));return '<div class="stamps">'+t.join('')+'</div>'};
   const one=(r,i)=>`<details data-rid="${r[0]}" ${r[0]=='01'?'open':''}><summary>紀錄 ${r[0]}：${r[1]} ${privateIds.includes(r[0])?'<span class="priv-flag">私人留存</span>':''}${EGG.heard.includes(r[0])?'<span class="rec-seen">· 已讀取</span>':''}</summary><div class="lgd" style="color:var(--mut)">${r[2]}</div>${stp(r)}<button data-p="${i}">▶ 播放</button> <button data-f="${i}">展示紀錄</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`;
-  return '<h2>通訊與私人留存紀錄</h2><p class="lgd" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><span><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></span><button type="button" data-spd style="margin-left:auto">速度：'+recSpd+'x</button></p><p class="priv-note">標示「私人留存」者，為該探員個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-10，檔案代號 PRV-██-nn）。</p>'+[['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09']],['私人留存（P 系列・探員個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10']],['時間不明（I-05 行為矯正錄音）',['I-05/01','I-05/02','I-05/03','I-05/04','I-05/05','I-05/06','I-05/07','I-05/08']]].map(([g,ids],gi)=>`<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`).join('');
+  return '<h2>通訊與私人留存紀錄</h2><p class="lgd" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><span><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></span><button type="button" data-spd style="margin-left:auto">速度：'+recSpd+'x</button></p><p class="priv-note">標示「私人留存」者，為該探員個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-10，檔案代號 PRV-██-nn）。</p>'+[['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09']],['私人留存（P 系列・探員個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10']],['時間不明（I-05 行為矯正錄音）',i05Order]].map(([g,ids],gi)=>`<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`).join('');
 }
 function line(el,s){const[k,...t]=s.split('|'),d=document.createElement('div');d.className='ln '+(k=='u'?'s':k=='i'?'i it':k=='b'?'a':k);if(k=='a'||k=='s'||k=='u'||k=='b')d.innerHTML='<b>'+(k=='a'?'特工':k=='b'?'男孩':k=='u'?'白日之影':'Shade')+'：</b><span></span>';else d.innerHTML='<span></span>';el.append(d);return d.lastChild}
 function lab(){$$('#main [data-p]').forEach(b=>{const i=+b.dataset.p;b.textContent=curP===i?'❚❚ 暫停':RS[i]?'▶ 繼續':b.closest('.coll')?'▶ 開始':'▶ 播放'})}
+const clearVac=()=>$$('#main .lg.fx-vacuum').forEach(e=>e.classList.remove('fx-vacuum'));
 async function play(i,full,resume){
   const m=++tok,el=$('#lg'+i);if(!el)return;
-  const soft=!!el.closest('.coll');
+  const rid=REC[i][0],soft=!!el.closest('.coll');
   const sw=ms=>wait(Math.max(10,Math.round(ms/recSpd)));
   el.classList.toggle('inst',!!full);
+  clearVac();
+  SFX.stopAmb();
+  if(!full&&(rid==='P-09'||rid==='C-05'))SFX.startRain();
+  if(rid==='__U006__')obsMark('heardU006',true);
   let st=RS[i];
   if(!resume||!st||full){el.innerHTML='';st=RS[i]={l:0,c:0,sp:null}}
   curP=full?-1:i;lab();
@@ -4144,8 +4432,11 @@ async function play(i,full,resume){
     if(m!=tok)return;
     const s=A[st.l],k=s[0],raw=s.slice(2);
     if(!st.sp){
-      if(REC[i][0]==='P-01'&&!full&&s.includes('那就 Shade 吧')&&!play._nt){play._nt=1;toast('它第一次有了名字。')}
+      if(rid==='P-01'&&!full&&s.includes('那就 Shade 吧')&&!play._nt){play._nt=1;toast('它第一次有了名字。')}
       st.sp=line(el,s);
+      if(rid==='I-05/03'&&raw.startsWith('覆蓋整個空間'))st.sp.parentNode.classList.add('fx-surround');
+      if(rid==='I-05/03'&&raw==='這裡？')st.sp.parentNode.classList.add('fx-pinpoint');
+      if(full&&rid==='I-05/08'&&raw.includes('能有你這樣的搭檔，真是我的——'))st.sp.parentNode.classList.add('fx-slip-done');
     }
     const sp=st.sp,x=k=='n'?'（'+raw+'）':k=='i'?'↳ '+raw:raw;
     if(full){sp.textContent=x;continue}
@@ -4154,6 +4445,13 @@ async function play(i,full,resume){
     if(soft&&st.c==0)sp.parentNode.style.display='none';
     if(st.c==0){
       fl();
+      if(rid==='05'&&raw.startsWith('00:40'))SFX.staticBurst(1.8,.04);
+      if(rid==='05'&&raw.startsWith('01:30')){SFX.stopAmb(true);el.classList.add('fx-vacuum')}
+      if(rid==='P-04'&&(raw.startsWith('00:11')||raw.startsWith('00:20')))SFX.knock('even');
+      if(rid==='P-04'&&(raw.startsWith('00:44')||raw.startsWith('00:51')))SFX.knock('rhythm');
+      if(rid==='08'&&raw.startsWith('03:51'))SFX.carousel();
+      if((rid==='I-05/01'||rid==='I-05/07')&&raw==='……咳。')SFX.coughPop();
+      if(rid==='__U006__'&&raw.startsWith('00:01'))SFX.coughPop();
       const pre=glitch?380:k=='i'?1100:k=='n'?900:(k=='s'||k=='u')?780:560;
       await sw(pre);if(m!=tok)return;
     }
@@ -4178,20 +4476,60 @@ async function play(i,full,resume){
       }
       await sw(d);
     }
-    if(hush){await sw(680);if(m!=tok)return}
+    /* I-05/08 模仿崩解：特工聲線滑落成 Shade */
+    if(rid==='I-05/08'&&raw.includes('能有你這樣的搭檔，真是我的——')){
+      sp.parentNode.classList.add('fx-slip');
+      await sw(1150);if(m!=tok)return;
+    }
+    /* REC-05 原名三秒真空靜止 */
+    if(rid==='05'&&raw.startsWith('01:30')){
+      await wait(reduceMotion.matches?300:2200);
+      if(m!=tok)return;
+      el.classList.remove('fx-vacuum');
+    }
+    if(hush){await sw(680);if(m!=tok)return;}
   }
   if(m!=tok&&!full)return;
+  SFX.stopAmb();
+  el.classList.remove('fx-vacuum');
   RS[i]=null;if(curP===i)curP=-1;lab();
   if(full)el.scrollTop=0;else fl();
-  document.dispatchEvent(new CustomEvent('rec:ended',{detail:{id:REC[i][0],index:i}}));
+  document.dispatchEvent(new CustomEvent('rec:ended',{detail:{id:rid,index:i}}));
 }
+/* U-006 隱藏閉環 + I-05 播放結束後靜默重排（不影響當前開啟項與 I-05/08） */
+document.addEventListener('rec:ended',e=>{
+  if(!e.detail||cur!=='rec')return;
+  const rid=e.detail.id;
+  const gs=$$('#main details.rg'),g=gs[gs.length-1];
+  if(!g)return;
+  if(rid==='I-05/08'){
+    if(g.querySelector('[data-u006]'))return;
+    const idx=REC.findIndex(r=>r[0]==='__U006__');if(idx<0)return;
+    const r=REC[idx],d=document.createElement('details');
+    d.dataset.u006='1';d.style.animation='htlIn .5s ease-out';
+    d.innerHTML=`<summary>紀錄 ——：未命名 <span class="priv-flag">未編號・00:04</span></summary><div class="lgd" style="color:var(--mut)">${r[2]}</div><button data-p="${idx}">▶ 播放</button> <button data-f="${idx}">展示紀錄</button> <button data-x>■ 停止</button><div class="lg" id="lg${idx}"></div>`;
+    g.append(d);
+    return;
+  }
+  if(/^I-05\/0[1-7]$/.test(rid)){
+    const cands=[...g.querySelectorAll(':scope > details[data-rid]')].filter(d=>d.dataset.rid!==rid&&d.dataset.rid!=='I-05/08'&&!d.open);
+    if(cands.length>=2){
+      const a=cands[Math.random()*cands.length|0];
+      const rest=cands.filter(x=>x!==a);
+      const b=rest[Math.random()*rest.length|0];
+      const ph=document.createElement('span');
+      a.before(ph);b.before(a);ph.replaceWith(b);
+      i05Order=[...g.querySelectorAll(':scope > details[data-rid]')].map(d=>d.dataset.rid);
+    }
+  }
+});
 $('#main').addEventListener('click',e=>{
   if(cur!=='rec'&&cur!=='coll')return;
   const t=e.target.closest('button');if(!t)return;
-  if(t.dataset.spd!=null){recSpd=REC_SPDS[(REC_SPDS.indexOf(recSpd)+1)%REC_SPDS.length];t.textContent='速度：'+recSpd+'x';return}
-  if(t.dataset.p!=null){const i=+t.dataset.p;if(curP===i){tok++;curP=-1;lab()}else play(i,0,!!RS[i])}
-  else if(t.dataset.f!=null)play(+t.dataset.f,1);
-  else if(t.dataset.x!=null){tok++;curP=-1;const box=t.closest('details,.bk-pg'),p=box&&box.querySelector('[data-p]');if(p)RS[+p.dataset.p]=null;lab()}
+  if(t.dataset.spd!=null){SFX.click();recSpd=REC_SPDS[(REC_SPDS.indexOf(recSpd)+1)%REC_SPDS.length];t.textContent='速度：'+recSpd+'x';return}
+  if(t.dataset.p!=null){SFX.click();const i=+t.dataset.p;if(curP===i){tok++;curP=-1;SFX.stopAmb();clearVac();lab()}else play(i,0,!!RS[i])}
+  else if(t.dataset.f!=null){SFX.click();play(+t.dataset.f,1)}
+  else if(t.dataset.x!=null){SFX.click();tok++;curP=-1;SFX.stopAmb();clearVac();const box=t.closest('details,.bk-pg'),p=box&&box.querySelector('[data-p]');if(p)RS[+p.dataset.p]=null;lab()}
 });
 
 /* ===== Shade 的私人收藏：復現片段（非 M.E.G.CN 錄音）===== */
@@ -4329,7 +4667,7 @@ a|這個嘛，料理開放圍觀，攝影服務不提供。商業機密！
 o|隊員B：小氣。
 a|沒辦法呀，開店不容易。
 n|眾人又鬧成一團，裡頭夾著幾下不著痕跡拉平衣擺的布響。`],
-['C-05','小時候','復現片段　無檔案代號<br>片段年代：不明（特工幼年）',`n|窗外是悶悶的雨聲，打在玻璃上不急不緩。屋裡只開了一盞偏黃的小燈，紙頁被翻動的細響在安靜裡格外清楚。門輕輕推開一道縫。
+['C-05','小時候','復現片段　無檔案代號<br>片段年代：不明（特工幼年）',`n|窗外是悶悶的雨聲，打在玻璃上不急不緩。屋裡只開了一盞偏黃的小燈，紙頁被翻動的細響在安靜裡格外清楚。門輕輕推開一道縫，門口的人先喚了一聲，可那三個音節恰巧被一陣忽然打重的雨聲蓋過去，只剩後半句落進屋裡。
 o|大人：怎麼還沒睡？
 b|睡不著。
 o|大人：小孩子要早點睡……被子裡又在看什麼？
@@ -4386,7 +4724,11 @@ a|唔……
 n|他壓低聲音悶哼了一聲，像想說什麼，最後只吐出幾口破碎的喘氣。
 n|手腳開始發冷，意識快滑下去時，背後壓過來一陣熟悉的沉。
 n|那團龐大的黑影低伏下來，貼近他額前的髮絲，停頓約半秒。他臉側的血跡，像被某物輕輕抹過，留下一道消逝又延伸的暗痕。
-n|黑影從他身後一根根刺出來，沒出聲，全對準前面還站著的人。`]
+n|黑影從他身後一根根刺出來，沒出聲，全對準前面還站著的人。`],
+['__U006__','未命名','未編號音訊紀錄　自動附加<br>檔案：無編號　時長：00:04<br>來源：不明（僅於第八段結束後出現）　訊號：良好',`n|00:00　無開機提示音，僅有貼近收音孔的微弱底噪。
+n|00:01　一聲短促、偏乾的咳嗽，缺乏胸腔共鳴。
+n|00:02　隨後是很輕的一聲吸氣，像正要開口，又停住了。
+n|00:04　錄音中斷。無法辨識發聲者。`]
 );
 
 function collHtml(){
@@ -4400,14 +4742,16 @@ function collHtml(){
 function collInit(){
   const b=$('#main .bk');if(!b)return;
   const ids=b.dataset.ids.split(',');let activeId=ids[0];
-  const sel=k=>{
+  const sel=(k,byUser)=>{
+    if(curP>=0){tok++;curP=-1;SFX.stopAmb();lab()}
+    if(byUser&&k!==activeId)SFX.page();
     activeId=k;
     b.querySelectorAll('.bk-pg').forEach(p=>p.hidden=p.dataset.k!=k);
     b.querySelectorAll('.bk-idx button').forEach(x=>{const on=x.dataset.k==k;x.classList.toggle('on',on);on?x.setAttribute('aria-current','page'):x.removeAttribute('aria-current')});
     if(matchMedia('(max-width:860px)').matches){const p=b.querySelector('.bk-pg:not([hidden])');p&&p.scrollIntoView({block:'start',behavior:'smooth'})}
   };
-  b.addEventListener('click',e=>{const x=e.target.closest('[data-k],[data-bk]');if(!x||x.disabled)return;if(x.dataset.bk){const n=ids.indexOf(activeId)+ +x.dataset.bk;if(ids[n])sel(ids[n])}else sel(x.dataset.k)});
-  sel(activeId);
+  b.addEventListener('click',e=>{const x=e.target.closest('[data-k],[data-bk]');if(!x||x.disabled)return;if(x.dataset.bk){const n=ids.indexOf(activeId)+ +x.dataset.bk;if(ids[n])sel(ids[n],true)}else sel(x.dataset.k,true)});
+  sel(activeId,false);
 }
 P.coll={n:'Shade 的收藏',l:1,h:collHtml,i:collInit};
 
@@ -4493,8 +4837,8 @@ function glowTag(){
 
   function loreShow(t){
     let e=$('#lore');if(!e){e=document.createElement('div');e.id='lore';e.onclick=()=>e.classList.remove('on');document.body.append(e)}
-    if(P[cur]&&(P[cur].l==1||!named))t=t.replace(/Shade/g,'白日之影');
-    if(P[cur]&&P[cur].l==1)t=t.replace(/特工/g,'某探員');
+    if(hideShade(cur))t=t.replace(/Shade/g,'白日之影');
+    if(P[cur]&&P[cur].l==1&&!['talk','coll'].includes(cur))t=t.replace(/特工/g,'某探員');
     e.textContent=t;const sg=document.createElement('span');sg.className='it';sg.textContent='——整理';e.append(sg);
     e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),6500);
   }
@@ -4549,7 +4893,7 @@ function glowTag(){
       if(!found&&COLL_IDS.every(x=>EGG.collSeen.includes(x)))unlockTalk();
       return;
     }
-    if(!id)return;
+    if(!id||id.startsWith('__'))return;
     if(!EGG.heard.includes(id)){EGG.heard.push(id);eggSave()}
     markRecSeen(id);
     if(!EGG_ORD.includes(id))return;
@@ -4592,9 +4936,23 @@ function glowTag(){
     for(const t of lines){const d=draw('t','……');await wait(650+Math.min(t.length,28)*45);d.remove();push('s',t)}
     busy=false;inp.disabled=false;if(isOpen)inp.focus();
   }
+  function obsRemark(){
+    if(OBS.heardU006)return '連第八段後面那四秒你也點開了。……那只是以前留下的習慣。';
+    if(OBS.sawCalm)return '人事表底下那層你也翻出來了。他平常不太讓人看那個。';
+    if(OBS.openedNbk)return '你翻過筆記本第一頁了。字還是沒寫齊。';
+    if(OBS.lampPlayed)return '對了，剛才你一直在按電燈。我以為這裡的開關壞了。';
+    if(OBS.waitedDoor===true)return '進來之前，你是等那扇門自己開的。多數人會直接略過。';
+    if(OBS.waitedDoor===false)return '剛才進來時你沒等門開就直接跳過了。跟某個人有點像。';
+    return '';
+  }
   async function start(){
     if(!active())return;build();show(true);
-    if(!EGG.log.length)await say(['你把它們都聽完了。','從頭到尾，一段不漏。很少有人這樣。','……聽完，有什麼想說的嗎？隨便說什麼都行。']);
+    if(!EGG.log.length){
+      const lines=['你把它們都聽完了。','從頭到尾，一段不漏。很少有人這樣。'];
+      const rm=obsRemark();if(rm)lines.push(rm);
+      lines.push('……聽完，有什麼想說的嗎？隨便說什麼都行。');
+      await say(lines);
+    }
   }
 
   const CAT=/貓|猫|喵|咪|\bcats?\b|kitt|meow|P-?0?8\b/i;
@@ -4611,7 +4969,7 @@ function glowTag(){
       if(cat)return confess();
       if(NEAR.test(t)&&nearN<2){nearN++;return say(['你說的是哪一段？'])}
       misses++;
-      if(misses>=9){await say(['我去看一下別的。','你想到什麼，再來說。']);return show(false)}
+      if(misses>=9){misses=6;await say(['我去看一下別的。','你想到什麼，再來說。']);return show(false)}
       if(misses===5)return say(['……你沒覺得，裡面混進了一段跟這裡沒什麼關係的嗎？','算了，也不一定。']);
       const s=SOFT.find(x=>x[0].test(t));
       return say([s?s[1]:POOL[misses%POOL.length]]);
@@ -4725,7 +5083,7 @@ function glowTag(){
   const row=([k,v])=>'<dt>'+k+'</dt><dd>'+(v==='LAY'?'<span class="lay" role="button" tabindex="0" aria-pressed="false"><span class="l0">「軍犬」｜快速反應部隊</span><span class="l1">康幕委員會<small>成員身分不對外公開</small></span></span>':v)+'</dd>';
   let dlg,ck=0,tm;
   function hit(){const l=dlg.querySelector('.lay');if(l.classList.contains('on')){tg();return}clearTimeout(tm);if(++ck>=3){ck=0;tg()}else tm=setTimeout(()=>ck=0,1200)}
-  function tg(off){const l=dlg.querySelector('.lay'),on=off?false:!l.classList.contains('on');l.classList.toggle('on',on);l.classList.toggle('wipe',!off);l.setAttribute('aria-pressed',on);dlg.classList.toggle('deep',on);dlg.querySelector('#pfL').textContent='閱覽範圍　'+(on?'「引薦者」限定':'M.E.G.CN 內部')}
+  function tg(off){const l=dlg.querySelector('.lay'),on=off?false:!l.classList.contains('on');if(on)obsMark('sawCalm',true);l.classList.toggle('on',on);l.classList.toggle('wipe',!off);l.setAttribute('aria-pressed',on);dlg.classList.toggle('deep',on);dlg.querySelector('#pfL').textContent='閱覽範圍　'+(on?'「引薦者」限定':'M.E.G.CN 內部')}
   function mk(){
     dlg=document.createElement('dialog');dlg.id='prof';dlg.setAttribute('aria-label','探員個人資料表');dlg.tabIndex=-1;
     dlg.innerHTML='<div class="pf-h"><span>M.E.G.CN　人事登錄表</span><span id="pfL">閱覽範圍　M.E.G.CN 內部</span></div><div class="pf-b"><div class="pf-top"><div class="pf-ph">照片<br>已隱去</div><dl class="pf">'+F1.map(row).join('')+'</dl></div><dl class="pf">'+F2.map(row).join('')+'</dl></div><div class="pf-st">The Calm Committee</div><div class="pf-f"><span>部分欄位依規定已遮蔽</span><button id="pfX">關閉</button></div>';
@@ -4851,8 +5209,115 @@ function openNotebook(){
   d.querySelectorAll('.nw').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.thought==='partial'){thoughtBox.textContent='特……\n（墨跡停在這裡。門外傳來了腳步聲。）';return;}const idx=Number(b.dataset.thought),pair=thoughts[idx];steps[idx]=(steps[idx]||0)%pair.length;thoughtBox.textContent=pair[steps[idx]++];}));
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.nb-x'))d.close()});
   document.body.append(d)}
- if(d._reset)d._reset();d.showModal();d.querySelector('.nb-pg').scrollTop=0;
+ obsMark('openedNbk',true);SFX.page();if(d._reset)d._reset();d.showModal();d.querySelector('.nb-pg').scrollTop=0;
 }
+
+/* ---------- 盲點微變（視線離開／再次開啟後的介面異常） ---------- */
+(function(){
+  let rulesVisit=0,ex08Opens=0,i02Seen=false,io=null;
+  const clearIO=()=>{if(io){io.disconnect();io=null}};
+  onBeforeGo(clearIO);
+  onAfterGo(({to,allowed})=>{
+    clearIO();
+    if(!allowed)return;
+    const m=$('#main');if(!m)return;
+
+    /* U-001：房間規則頁末端多出一行字，再次開啟時已不在原位 */
+    if(to==='rules'){
+      rulesVisit++;
+      const p=document.createElement('p');
+      p.className='it u001-drift';
+      p.textContent='他們把規則寫得很整齊。';
+      const nxtEl=m.querySelector('.nxt,.rel');
+      const dts=$$('#main details');
+      const abortH=$('#rules-abort');
+      if(rulesVisit===1){
+        nxtEl?nxtEl.before(p):m.append(p);
+      }else if(rulesVisit%3===2&&dts[3]){
+        dts[3].after(p);
+      }else if(rulesVisit%3===0&&abortH){
+        abortH.before(p);
+      }
+      if(p.isConnected&&'IntersectionObserver' in window){
+        let seen=false,shifted=false;
+        io=new IntersectionObserver(es=>{
+          for(const e of es){
+            if(e.isIntersecting)seen=true;
+            else if(seen&&!shifted){
+              shifted=true;
+              const target=dts[1]||abortH;
+              if(target&&target.isConnected)target.after(p);
+              clearIO();
+            }
+          }
+        },{threshold:.2});
+        io.observe(p);
+      }
+    }
+
+    /* EX-08：視線離開再回看，或收合後重開時，時間與截圖細節微微錯位 */
+    if(to==='exp'){
+      const ex=$('#ex-08');
+      if(ex){
+        let shifted=false,inView=false,seenOpen=false,leftAfterSeen=false;
+        const applyShift=()=>{
+          if(shifted)return;
+          shifted=true;
+          const w=document.createTreeWalker(ex,NodeFilter.SHOW_TEXT);
+          let nd;
+          while(nd=w.nextNode()){
+            if(nd.nodeValue.includes('72:00:00')){nd.nodeValue=nd.nodeValue.replace('72:00:00','71:59:59');break}
+          }
+          if(!ex.querySelector('.u08-echo')){
+            const s=document.createElement('p');
+            s.className='note u08-echo';
+            s.innerHTML='〔檢視紀錄比對異常：此檔案先前快取顯示之倒數讀數與現行版本相差一秒。<span class="it">（第一小時就在了。）</span>〕';
+            ex.append(s);
+          }
+        };
+        ex.addEventListener('toggle',()=>{
+          if(!ex.open)return;
+          const r=ex.getBoundingClientRect();
+          if(inView||(r.bottom>0&&r.top<innerHeight))seenOpen=true;
+          if(++ex08Opens>=2)applyShift();
+        });
+        if('IntersectionObserver' in window){
+          io=new IntersectionObserver(es=>{
+            for(const e of es){
+              inView=e.isIntersecting;
+              if(e.isIntersecting){
+                if(leftAfterSeen&&ex.open){applyShift();clearIO()}
+                else if(ex.open)seenOpen=true;
+              }else if(seenOpen){
+                leftAfterSeen=true;
+              }
+            }
+          },{threshold:.15});
+          io.observe(ex);
+        }
+      }
+    }
+
+    /* U-003：I-02 空白紀錄器初次展開時殘留一句話，收合重開即恢復空白 */
+    if(to==='anom'){
+      const i02=$('#i-02');
+      if(i02&&!i02Seen){
+        let added=null;
+        i02.addEventListener('toggle',()=>{
+          if(i02.open&&!i02Seen&&!added){
+            added=document.createElement('span');
+            added.className='it';
+            added.style.cssText='display:block;margin-top:.45em;opacity:.76';
+            added.textContent='「我也想錄下來。」';
+            i02.append(added);
+          }else if(!i02.open&&added){
+            added.remove();added=null;i02Seen=true;
+          }
+        });
+      }
+    }
+  });
+})();
 
 /* ---------- 全部模組註冊完畢後再進行初始渲染 ---------- */
 syncDarkClass();
