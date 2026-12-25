@@ -5015,7 +5015,7 @@ function runSearch(rawQ){
     const title=isColl?'收藏：'+r[1]:'紀錄 '+r[0]+'：'+r[1];
     const body=(r[1]+' '+r[3]).replace(/Shade/g,named?'Shade':'白日之影').replace(/\n[a-z]\|/g,' ').replace(/^[a-z]\|/,'').replace(/\s+/g,' ').trim();
     const low=(r[0]+' '+title+' '+body).toLowerCase();
-    if(!terms.every(tm=>low.includes(tm)))continue;
+    if(!terms.every(tm=>low.includes(tm)))return;
     const tMatch=terms.some(tm=>(r[0]+' '+title).toLowerCase().includes(tm));
     const {hits,snips}=collectSnippets(body,terms,22,44,8);
     const shortSn=collectSnippets(body,terms,10,28,1).snips[0]||(body.slice(0,40)+'…');
