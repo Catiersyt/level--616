@@ -775,7 +775,7 @@ details[open] > summary { border-bottom: 1px solid var(--line); margin-bottom: .
 }
 #shell[data-zone=tape] .rec-seen { color: var(--tp); opacity: .78; }
 
-/* 連結、膠囊、主線導覽、交叉索引、註釋 */
+/* 連結、膠囊、卷次導覽、交叉索引、註釋 */
 .lk { color: var(--acc); text-decoration: underline dotted; text-underline-offset: 3px; cursor: pointer; }
 .lk:hover { text-decoration-style: solid; }
 .lk.lc { color: var(--mut); }
@@ -4195,7 +4195,7 @@ const L=(k,t,r)=>{const c=P[k].l>clr;return `<a href="#" class="lk${c?' lc':''}"
 const LJ=(k,t,j)=>{const c=P[k].l>clr;return `<a href="#" class="lk${c?' lc':''}" data-go="${k}" data-j="${j}"${c?' title="需要更高權限"':''}>${c?LOCK_ICON:''}${t}</a>`};
 const REL={home:['space','rules','base','hist','shade','exp'],space:['home','rules','anom','base'],rules:['home','space','anom','appx','shade'],shade:['home','hist','rules','inc','fc','f2','rec'],base:['home','rules','inc','rec'],talk:['shade','f2'],f1:['hist','shade','fc','f2','appx'],appx:['shade','rules','fc','inc','rec'],f2:['shade','fc','f1','rec'],fc:['f2','inc','shade','rec','appx'],hist:['home','f1','shade','exp'],anom:['rules','space','rec','exp'],exp:['home','rules','anom','hist','f1'],inc:['shade','fc','rec','base'],rec:['shade','fc','f2','inc','anom']};
 const ROUTE=[['home','生存'],['rules','生存'],['space','生存'],['base','生存'],['exp','案例'],['anom','案例'],['shade','背景'],['hist','背景'],['f1','背景'],['f2','背景'],['appx','背景'],['fc','機密'],['inc','機密'],['rec','機密']];
-function nxt(k){const i=ROUTE.findIndex(r=>r[0]==k);if(i<0)return '';const a=ROUTE[i-1],b=ROUTE[i+1],ch=(r,t)=>{const c=P[r[0]].l>clr;return `<a href="#" class="chip${c?' lc':''}" data-go="${r[0]}">${t} ${c?LOCK_ICON:''}${P[r[0]].n}</a>`};return `<div class="nxt"><span>主線 ${i+1}/${ROUTE.length}・${ROUTE[i][1]}</span>${a?ch(a,'‹'):''}${b?ch(b,'›'):''}</div>`}
+function nxt(k){const i=ROUTE.findIndex(r=>r[0]==k);if(i<0)return '';const a=ROUTE[i-1],b=ROUTE[i+1],ch=(r,t)=>{const c=P[r[0]].l>clr;return `<a href="#" class="chip${c?' lc':''}" data-go="${r[0]}">${t} ${c?LOCK_ICON:''}${P[r[0]].n}</a>`};return `<div class="nxt"><span>卷次 ${i+1}/${ROUTE.length}・${ROUTE[i][1]}</span>${a?ch(a,'‹'):''}${b?ch(b,'›'):''}</div>`}
 function rel(k){const a=(REL[k]||[]).filter(x=>P[x]&&!(P[x].hid&&!found));return a.length?'<div class="rel"><span>交叉索引</span>'+a.map(x=>{const c=P[x].l>clr;return `<a href="#" class="chip${c?' lc':''}" data-go="${x}">${c?LOCK_ICON:''}${P[x].n}</a>`}).join('')+'</div>':''}
 const KW=[['白日之影','shade'],['Level 995','base'],['TG-P-12','rec','08'],['TG-P-07','rec','06'],['實驗中止','rules'],['中止機制','rules'],['中止協議','rules'],['房間規則','rules'],['空間結構','space'],['樓層歷史','hist'],['探索紀錄','exp'],['契約與人員紀錄','fc'],['訪談紀錄','f2'],['根基事件','inc'],['樓層根基','inc'],['通訊紀錄','rec'],['特殊物品','anom'],['特殊狀態','anom'],['早期危險評估','f1'],['契約','fc']];
 function linkify(){if(!P[cur]||['talk','rec','shade','coll','search'].includes(cur))return;const root=$('#main'),seen=new Set();root.querySelectorAll('a[data-go]:not(.chip)').forEach(a=>seen.add(a.dataset.go+(a.dataset.rec||'')));const w=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),ns=[];while(w.nextNode())ns.push(w.currentNode);for(let i=0;i<ns.length;i++){const n=ns[i],p=n.parentElement;if(!p||p.closest('a,summary,h1,h2,h3,h4,button,.q,[data-k],.stamp,.chip,.tools,.rel,.nm,.keep,.red'))continue;let b=null;for(const [t,k,r] of KW){if(k==cur)continue;const key=k+(r||'');if(seen.has(key))continue;const ix=n.nodeValue.indexOf(t);if(ix>=0&&(!b||ix<b.ix))b={ix,t,k,r,key}}if(!b)continue;seen.add(b.key);const mid=n.splitText(b.ix),after=mid.splitText(b.t.length),a=document.createElement('a');a.href='#';a.className='lk'+(P[b.k].l>clr?' lc':'');a.dataset.go=b.k;if(b.r)a.dataset.rec=b.r;if(P[b.k].l>clr){a.title='需要更高權限';a.innerHTML=LOCK_ICON;a.append(document.createTextNode(b.t))}else a.textContent=b.t;mid.replaceWith(a);ns.splice(i+1,0,after)}}
@@ -4207,14 +4207,14 @@ const P={
 home:{n:'樓層概述',l:1,h:()=>`<h2>盲區（The Blind Spot）</h2>
 <div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/21</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
 <div class="card sh-add"><b>致進入者</b><br>恭喜。如果你正身處本樓層，請不要慌張。據現行探索紀錄，本樓層的生存率已逼近100%！</div>
-<details class="guide-box"${clr===1?' open':''}><summary>檔案調閱順序</summary>
+<details class="guide-box"><summary>分卷核閱備忘（M.E.G.CN-L-616）</summary>
 <ol class="guide-steps">
-<li><b>生存須知</b><div class="chips"><a href="#" class="chip" data-go="rules">房間規則</a><a href="#" class="chip" data-go="space">空間結構</a><a href="#" class="chip" data-go="base">基地・出入口</a></div></li>
-<li><b>現場紀錄</b><div class="chips"><a href="#" class="chip" data-go="exp">探索紀錄</a><a href="#" class="chip" data-go="anom">特殊物品與特殊狀態</a></div><span class="guide-sub">案例偏多，可先切「重要事件」檢視。</span></li>
-<li><b>實體與沿革</b><div class="chips"><a href="#" class="chip" data-go="shade">實體觀測檔案</a><a href="#" class="chip" data-go="hist">樓層歷史</a><a href="#" class="chip" data-go="unf">未歸檔資料</a></div></li>
-<li><b>限閱項目</b><span class="guide-sub">二、三級檔案須由右上角「權限認證」查驗識別碼；鎖定頁附有調閱線索。</span></li>
+<li><b>入層須知</b><div class="chips"><a href="#" class="chip" data-go="rules">房間規則</a><a href="#" class="chip" data-go="space">空間結構</a><a href="#" class="chip" data-go="base">基地・出入口</a></div><span class="guide-sub">行前請先核對環境異常、離開條件與通訊限制。</span></li>
+<li><b>實地紀錄</b><div class="chips"><a href="#" class="chip" data-go="exp">探索紀錄</a><a href="#" class="chip" data-go="anom">特殊物品與特殊狀態</a></div><span class="guide-sub">近年回報件數繁多，急件可先篩檢標記項目。</span></li>
+<li><b>背景與沿革</b><div class="chips"><a href="#" class="chip" data-go="shade">實體觀測檔案</a><a href="#" class="chip" data-go="hist">樓層歷史</a></div><span class="guide-sub">另附來源待查之${L('unf','未歸檔資料')}，僅列備查，不作處置依據。</span></li>
+<li><b>限閱卷宗</b><span class="guide-sub">二、三級檔案受存取管制，須經身分驗證方可調閱；未開放頁面載有權限管理附註。</span></li>
 </ol>
-<p class="guide-tip">頁底「主線」可依序翻閱。若畫面過亮，可切換「明暗」。</p>
+<p class="guide-tip">卷末皆附卷次導引與跨頁索引。如於高亮度白底頁面產生視覺不適，請自行調低介面照度。</p>
 </details>
 <p>Level -616，暫稱「盲區」，是由大量房間、走廊構成的非線性層級。因空間異常，樓層缺乏固定平面圖<sup class="fn">[1]</sup>（見${LJ('space','空間結構','space-topology')}）。</p>
 <h3>樓層簡述</h3>
@@ -4839,9 +4839,9 @@ function getLayeredHints(scope='next'){
     };
   }
   return {
-    title:'全站探索線索（主線已全數解鎖）',
+    title:'全站探索線索（所有檔案已解鎖）',
     layers:[
-      '方向：所有權限與隱藏頁面皆已開啟；站內仍留有幾處不影響主線的細微異常可供探索。',
+      '方向：所有權限與隱藏頁面皆已開啟；站內仍留有幾處不影響核心閱覽的細微異常可供探索。',
       '位置：可試著切換「明暗」查看暗色模式下的微光詞與頁尾旁註、打開「契約與人員紀錄」的探員個人資料表、並完整聽完 I-05 第八段。',
       '收斂：人事卡中的「所屬部門」可連點三下；認證輸入欄亦會對檔案裡的特殊名詞（如杏仁水、立鐮、罐頭、貓等）回傳零碎殘檔。'
     ]
@@ -7231,7 +7231,7 @@ function glowTag(){
   restore();
 })();
 
-/* ---------- 電腦端快捷鍵（/ 搜尋，←/→ 切換主線，Esc 清除搜尋） ---------- */
+/* ---------- 電腦端快捷鍵（/ 搜尋，←/→ 切換卷次，Esc 清除搜尋） ---------- */
 (function(){
   const desk=matchMedia('(hover:hover) and (pointer:fine) and (min-width:861px)');
   const sq=$('#sq');
