@@ -2769,6 +2769,12 @@ details.ex-key {
 #shell[data-zone=tape] .rec-prog { color: var(--tp); opacity: .82; }
 @media (max-width: 560px) {
   .exp-bar .exp-act { margin-left: 0; width: 100%; }
+  .guide-box { margin: 10px 0 12px; padding: 2px 11px; }
+  .guide-steps { gap: 4px; margin: 4px 0 2px; }
+  .guide-steps li { padding: 4px 0; font-size: .84rem; line-height: 1.5; }
+  .guide-steps .chips { gap: 4px; margin: .2em 0 0; }
+  .guide-steps .chip { min-height: 30px; padding: 0 .6em; font-size: .76rem; }
+  .guide-tip { margin: 4px 0 2px; font-size: .78rem; }
 }
 
 /* =========================================================
@@ -2845,7 +2851,7 @@ const readState=()=>{try{const v=JSON.parse(localStorage.getItem(STORE_KEY)||'{}
 const savedState=readState();
 let themePref=['dark','light'].includes(savedState.theme)?savedState.theme:'light';
 const SFX_VOLS=[0,1.5,3.0,4.8],SFX_LBLS=['靜音','音效：小','音效：中','音效：大'];
-let sfxVol=(savedState.sfxVol!=null&&savedState.sfxVol!==''&&[0,1,2,3].includes(Number(savedState.sfxVol)))?Number(savedState.sfxVol):(savedState.sfx===false?0:3);
+let sfxVol=(savedState.sfxVol!=null&&savedState.sfxVol!==''&&[0,1,2,3].includes(Number(savedState.sfxVol)))?Number(savedState.sfxVol):(savedState.sfx===false?0:2);
 let sfxOn=sfxVol>0;
 if(themePref==='system')delete document.documentElement.dataset.theme;else document.documentElement.dataset.theme=themePref;
 const saveState=()=>{try{localStorage.setItem(STORE_KEY,JSON.stringify({clr,found,named,theme:themePref,sfx:sfxOn,sfxVol}))}catch(_){}};
@@ -2881,7 +2887,7 @@ const SFX=(()=>{
       if(!ctx){
         ctx=new AC();
         const master=ctx.createGain();
-        master.gain.value=SFX_VOLS[sfxVol]||4.8;
+        master.gain.value=SFX_VOLS[sfxVol]||3.0;
         const warmth=ctx.createBiquadFilter();
         warmth.type='highshelf';warmth.frequency.value=6500;warmth.gain.value=-1.6;
         master.connect(warmth);
@@ -2904,7 +2910,7 @@ const SFX=(()=>{
   }
   function setVolume(lv){
     if(lv<=0){stopAmb(true);if(bus&&ctx)bus.gain.setTargetAtTime(0,ctx.currentTime,.02);return}
-    if(bus&&ctx)bus.gain.setTargetAtTime(SFX_VOLS[lv]||4.8,ctx.currentTime,.02);
+    if(bus&&ctx)bus.gain.setTargetAtTime(SFX_VOLS[lv]||3.0,ctx.currentTime,.02);
   }
   /* 全動態歸一化粉紅雜訊（峰值 ~0.92） */
   function getNoise(c){
@@ -7087,7 +7093,7 @@ function glowTag(){
   document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
 })();
 
-/* ---------- 隱藏彩蛋：19 段普通音檔 → Shade 搭話 → 私人收藏 ---------- */
+/* ---------- 隱藏彩蛋：20 段普通音檔 → Shade 搭話 → 私人收藏 ---------- */
 (function(){
   let panel,logEl,inp,chip,busy=false,isOpen=false,misses=0,nearN=0;
   const who=()=>named?'Shade':'白日之影';
@@ -7165,7 +7171,9 @@ function glowTag(){
     return '';
   }
   async function start(){
-    if(!active())return;build();show(true);SFX.unlockSecret();
+    if(!active()||isOpen)return;
+    if($('dialog[open]')||document.hidden){setTimeout(start,2000);return}
+    build();show(true);SFX.unlockSecret();
     if(!EGG.log.length){
       const lines=['你把它們都聽完了。','從頭到尾，一段不漏。很少有人這樣。'];
       const rm=obsRemark();if(rm)lines.push(rm);
