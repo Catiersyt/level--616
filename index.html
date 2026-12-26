@@ -2666,8 +2666,9 @@ body:has(#shell[data-zone=priv]) #sr mark { background: rgba(214, 190, 120, .55)
   border-bottom: 1px dotted var(--line);
 }
 .guide-steps li:last-child { border-bottom: 0; padding-bottom: 2px; }
-.guide-steps b { color: var(--acc); margin-right: .35em; }
-.guide-steps .chips { margin: .35em 0 .1em; }
+.guide-steps b { color: var(--acc); margin-right: .45em; font-weight: 600; }
+.guide-steps .chips { margin: .3em 0 .1em; }
+.guide-sub { display: inline-block; font-size: .84rem; color: var(--mut); margin-top: .15em; }
 .guide-tip { margin: 6px 0 2px; font-size: .82rem; color: var(--mut); }
 
 /* 分層提示元件（#auth 與 權限不足頁） */
@@ -2832,7 +2833,7 @@ const darkMedia=matchMedia('(prefers-color-scheme:dark)');
 
 /* ---------- 狀態儲存 ---------- */
 const EGG_KEY='lv616_egg_v1';
-const EGG_ORD=['01','02','03','04','05','06','07','08','09','P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'];/* 「普通音檔」：官方 01–09 與私人 P-01–P-10；I-05 異常音訊不計 */
+const EGG_ORD=['01','02','03','04','05','06','07','08','09','P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10','P-11'];/* 「普通音檔」：官方 01–09 與私人 P-01–P-11；I-05 異常音訊不計 */
 const EGG_SECRET='再看一眼';
 const COLL_IDS=['C-05','C-04','C-03','C-02','C-06'];
 let EGG=(()=>{const d={heard:[],trig:false,stage:'',gotKey:false,coll:false,collSeen:[],log:[]};try{const v=JSON.parse(localStorage.getItem(EGG_KEY)||'{}');if(v&&typeof v==='object'){for(const k in d)if(k in v&&typeof v[k]===typeof d[k])d[k]=v[k]}}catch(_){}return d})();
@@ -4200,14 +4201,14 @@ const P={
 home:{n:'樓層概述',l:1,h:()=>`<h2>盲區（The Blind Spot）</h2>
 <div class="meta"><div><i>生存難度</i>Class 1</div><div><i>最後更新</i>20██/12/21</div><div><i>檔案管理單位</i>收音機（M.E.G.CN-L-616）</div><div><i>環境</i>安全、不穩定</div><div><i>實體</i>1（目前列檔：Shade）</div><div><i>基地與前哨站</i>無</div></div>
 <div class="card sh-add"><b>致進入者</b><br>恭喜。如果你正身處本樓層，請不要慌張。據現行探索紀錄，本樓層的生存率已逼近100%！</div>
-<details class="guide-box"${clr===1?' open':''}><summary>新進人員閱覽建議</summary>
+<details class="guide-box"${clr===1?' open':''}><summary>檔案調閱順序</summary>
 <ol class="guide-steps">
-<li><b>一、認識盲區與生存須知</b>：先掌握基本環境、互動條件與出入口規則。<div class="chips"><a href="#" class="chip" data-go="rules">房間規則</a><a href="#" class="chip" data-go="space">空間結構</a><a href="#" class="chip" data-go="base">基地・出入口</a></div></li>
-<li><b>二、對照現場案例與異常</b>：探索紀錄可先篩選「重要事件」，再補看特殊物品與狀態。<div class="chips"><a href="#" class="chip" data-go="exp">探索紀錄</a><a href="#" class="chip" data-go="anom">特殊物品與特殊狀態</a></div></li>
-<li><b>三、拼湊背景與未歸檔線索</b>：了解實體觀測、樓層演變，並留意檔案中的異常紀錄。<div class="chips"><a href="#" class="chip" data-go="shade">實體觀測檔案</a><a href="#" class="chip" data-go="hist">樓層歷史</a><a href="#" class="chip" data-go="unf">未歸檔資料</a></div></li>
-<li><b>四、進一步調閱受限檔案</b>：若在檔案裡注意到可疑代號或附註，可點右上角「權限認證」逐步解鎖受限目錄；認證視窗與鎖定頁均附有分層線索提示。</li>
+<li><b>生存須知</b><div class="chips"><a href="#" class="chip" data-go="rules">房間規則</a><a href="#" class="chip" data-go="space">空間結構</a><a href="#" class="chip" data-go="base">基地・出入口</a></div></li>
+<li><b>現場紀錄</b><div class="chips"><a href="#" class="chip" data-go="exp">探索紀錄</a><a href="#" class="chip" data-go="anom">特殊物品與特殊狀態</a></div><span class="guide-sub">案例偏多，可先切「重要事件」檢視。</span></li>
+<li><b>實體與沿革</b><div class="chips"><a href="#" class="chip" data-go="shade">實體觀測檔案</a><a href="#" class="chip" data-go="hist">樓層歷史</a><a href="#" class="chip" data-go="unf">未歸檔資料</a></div></li>
+<li><b>限閱項目</b><span class="guide-sub">二、三級檔案須由右上角「權限認證」查驗識別碼；鎖定頁附有調閱線索。</span></li>
 </ol>
-<p class="guide-tip">亦可直接使用每頁底部的「主線」按鈕依序瀏覽，或按「明暗」切換閱讀模式。</p>
+<p class="guide-tip">頁底「主線」可依序翻閱。若畫面過亮，可切換「明暗」。</p>
 </details>
 <p>Level -616，暫稱「盲區」，是由大量房間、走廊構成的非線性層級。因空間異常，樓層缺乏固定平面圖<sup class="fn">[1]</sup>（見${LJ('space','空間結構','space-topology')}）。</p>
 <h3>樓層簡述</h3>
@@ -4405,7 +4406,7 @@ shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <p class="xe">—— 摘錄結束 ——</p></details>
 
 <details id="sh-apx"><summary><span class="sum-code">附件 H</span>觀測紀錄<span class="srcs">觀測日誌</span></summary>
-<div class="xh"><span><b>來源</b>　OB-616-00　現象觀測日誌</span><span><b>類別</b>　觀測日誌</span><span><b>擷取</b>　補充觀測、O-01～O-03、接觸索引</span></div>
+<div class="xh"><span><b>來源</b>　OB-616-00　現象觀測日誌</span><span><b>類別</b>　觀測日誌</span><span><b>擷取</b>　補充觀測、O-01～O-05、接觸索引</span></div>
 <table class="rt">
 <tr class="sec"><th colspan="2">補充觀測</th></tr>
 <tr><th>簡短回應</th><td>有流浪者完成任務後聽見「完成了。」，迷路時看見一扇原本不存在的門並聽見「這邊。」；亦有人聽過「結束了。」。這些都是它對流浪者的簡短回應。</td></tr>
@@ -4415,10 +4416,12 @@ shade:{n:'實體觀測檔案',l:1,h:()=>`<h2>白日之影</h2>
 <tr><td class="c">O-01</td><td class="c">20██/02/25<span class="sc">今年度</span></td><td>一名探索者獨自等待出口，向空房間問：「有人在嗎？」約十秒後，擴音設備回答：「有。」他再問對方是誰，設備不再發聲。</td></tr>
 <tr><td class="c">O-02</td><td class="c">20██/06/08<span class="sc">今年度</span></td><td>試煉結束後，封閉的牆面出現一扇門，門後只有無法辨識的黑暗。隊伍沒有進入，約三分鐘後門自行關閉。</td></tr>
 <tr><td class="c">O-03</td><td class="c">20██/08/12<span class="sc">今年度</span></td><td>某隊完成試煉後，牆面出現新文字：「你們剛才為什麼沒有告訴他？」該隊確實發生過資訊隱瞞，但未曾在房間內公開討論。</td></tr>
+<tr><td class="c">O-04</td><td class="c">20██/09/30<span class="sc">今年度</span></td><td>無人進入期間，測繪組無人機曾誤闖一處無編號空房，拍到牆面僅鋪設半幅、數扇無框門板靠牆排列，房間中央獨置一張木椅；錄影第二十分鐘時，右側門框在無外力下自行校正回水平位置。全程未見任何探索者，亦無試煉裝置運作。</td></tr>
+<tr><td class="c">O-05</td><td class="c">20██/11/10<span class="sc">今年度</span></td><td>一名單人流浪者在觀察房內以粉筆在地上畫出半張樓層草圖後停筆靜坐。二十分鐘後，對面牆角自行浮出一條與草圖不符的細線，似在修正轉角角度；該流浪者搖頭改回原畫法後，牆面細線退去，右側出口隨即開啟。</td></tr>
 </table>
 <table class="rt">
 <tr class="sec"><th colspan="2">接觸紀錄索引</th></tr>
-<tr><th>說明</th><td>除上述 O-01～O-03 外，下列聲音或文字也出自白日之影。</td></tr>
+<tr><th>說明</th><td>除上述 O-01～O-05 外，下列聲音或文字也出自白日之影。</td></tr>
 <tr><th>索引</th><td>I-02 空白紀錄器：離開房間後自動生成的十秒內音訊；EX-04：螢幕追問「為什麼？」；EX-11：紙上寫下「可以。」；EX-12：牆面「你們不需要說實話。」；EX-03：「可以。」；EX-07：「知道了。」；EX-06：紙上「你們已經完成了。」。</td></tr>
 <tr><th>共同特徵</th><td>簡短、直接，沒有寒暄，似乎不熟悉人類的日常社交與隱含意義。常在人出現決策、沉默、放棄或求助的時刻發聲，回應之後多半伴隨出口開啟或規則停止。</td></tr>
 </table>
@@ -4617,44 +4620,36 @@ exp:{n:'探索紀錄',l:1,i(){
     const m=$('#main');if(!m)return;
     $$('.exp-bar [data-exf]',m).forEach(b=>b.classList.toggle('on',b.dataset.exf===mode));
     $$('details[data-ex]',m).forEach(d=>d.hidden=(mode!=='all'&&d.dataset.ex!==mode));
-    const hk=$('#exp-key'),hg=$('#exp-gen'),sk=$('#exp-key-s'),sg=$('#exp-gen-s');
-    if(hk)hk.hidden=(mode==='gen');if(sk)sk.hidden=(mode==='gen');
-    if(hg)hg.hidden=(mode==='key');if(sg)sg.hidden=(mode==='key');
     document.dispatchEvent(new CustomEvent('toc:refresh'));
   };
   $('#main').dataset.exMode='all';
   $$('#main .exp-bar [data-exf]').forEach(b=>{b.onclick=()=>{SFX.uiTick();$('#main').dataset.exMode=b.dataset.exf;setFilter(b.dataset.exf)}});
   $$('#main .exp-bar [data-exall]').forEach(b=>{b.onclick=()=>{const op=b.dataset.exall==='1';SFX.fold(op);$$('#main details[data-ex]:not([hidden])').forEach(d=>d.open=op)}});
-},h:()=>`<h2>探索紀錄</h2><p class="lgd">探索者回報與回收影像整理。早期（階段一至三）的探索資料過少，且大部分已遺失；以下登錄紀錄自前年度起。</p><div class="card"><b>資料判讀原則</b><ul><li><b>直接觀察</b>：回報、影像或錄音中可辨識的動作、文字與時間。</li><li><b>研究部判讀</b>：由多筆觀察推導的可能機制，除非另有驗證，不視為已確認規則。</li><li><b>未確認</b>：資料缺失、時間碼無法對照，或存在其他合理解釋的部分。</li></ul>本頁保留原始回報的敘述方式；「房間在評估什麼」等解釋均屬暫定判讀，不代表已證實的樓層意圖。</div>
-<div class="exp-bar" role="toolbar" aria-label="篩選探索紀錄"><button type="button" class="on" data-exf="all">全部紀錄（22）</button><button type="button" data-exf="key">重要事件（8）</button><button type="button" data-exf="gen">一般紀錄（14）</button><span class="exp-act"><button type="button" data-exall="1">展開顯示項</button><button type="button" data-exall="0">收合顯示項</button></span></div>
-
-<h3 id="exp-key">重要事件（8）</h3>
-<p class="exp-sub" id="exp-key-s">涉及實體明確回應、規則轉折、異常失蹤，或與其他檔案時間戳互證之關鍵個案；首次閱讀建議優先查閱。</p>
-<details id="ex-03" class="ex-key" data-ex="key" open><summary>EX-03 提前停止的試煉<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">前年度・序 3</span>房間：選擇房間　日期：20██/10/22　來源：探索者回報<br>人數 2　結果 全員離開　耗時 約 4 小時　傷亡 一人精神受影響</p>兩人遲遲無法達成一致，其中一人呼吸急促、反覆抓撓白牆。同行者低聲說了一句「我不想繼續了。」約三秒後，一道無法定位來源的聲音平靜答道：「可以。」運轉中的設備當場熄燈，原本平滑的牆面打開了出口。這是較早留有完整音訊的提前終止案例。</details>
+},h:()=>`<h2>探索紀錄</h2><p class="lgd">探索者回報與回收影像整理（早期階段一至三資料多已遺失，以下自前年度起按序登錄；未附驗證之推論均屬研究部暫定判讀）。</p>
+<div class="exp-bar" role="toolbar" aria-label="篩選探索紀錄"><button type="button" class="on" data-exf="all">全部紀錄（23）</button><button type="button" data-exf="key">重要事件（9）</button><button type="button" data-exf="gen">一般紀錄（14）</button><span class="exp-act"><button type="button" data-exall="1">展開顯示項</button><button type="button" data-exall="0">收合顯示項</button></span></div>
+<details id="ex-01" data-ex="gen" open><summary>EX-01 多餘的房間</summary><p class="lgd"><span class="sq">前年度・序 1</span>房間：重複房間　日期：20██/10/08　來源：探索者回報<br>人數 3　結果 全員離開　耗時 約 8 小時　傷亡 無</p>隊伍連開六扇門，門後都是完全相同的純白房間，地上沒有腳印，連他們幾秒前踩出的灰痕也不見了。三人停止開門、靠牆坐了約二十分鐘後，正前方的白牆裂開一道縫，出現一扇灰門。研究部推測，停止重複開門可能是該次出口出現的條件。</details>
+<details id="ex-02" data-ex="gen"><summary>EX-02 提前結束</summary><p class="lgd"><span class="sq">前年度・序 2</span>房間：合作房間　日期：20██/10/21　來源：探索者回報<br>人數 5　結果 全員離開　耗時 約 9 小時　傷亡 無</p>五座操作台圍成一圈，螢幕要求全員達成共識後同時按下。爭執了兩小時沒有結果，其中一人不再說話，自己按下身前的按鈕；另外四座台面同時亮起綠燈，出口也跟著打開。離開走廊時，沒人再回頭看他。研究部推測，這間房記錄的是共識被單方打破後的隊伍反應。</details>
+<details id="ex-03" class="ex-key" data-ex="key"><summary>EX-03 提前停止的試煉<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">前年度・序 3</span>房間：選擇房間　日期：20██/10/22　來源：探索者回報<br>人數 2　結果 全員離開　耗時 約 4 小時　傷亡 一人精神受影響</p>兩人遲遲無法達成一致，其中一人呼吸急促、反覆抓撓白牆。同行者低聲說了一句「我不想繼續了。」約三秒後，一道無法定位來源的聲音平靜答道：「可以。」運轉中的設備當場熄燈，原本平滑的牆面打開了出口。這是較早留有完整音訊的提前終止案例。</details>
+<details id="ex-04" data-ex="gen"><summary>EX-04 沒有正確答案的題目</summary><p class="lgd"><span class="sq">前年度・序 4</span>房間：選擇房間　日期：20██/11/19　來源：探索者回報<br>人數 4　結果 全員離開　耗時 約 11 小時　傷亡 無</p>螢幕亮出兩個選項：A「協助資源不足的陌生人」，B「離開並保留資源」。隊伍反覆權衡四十分鐘後按下 A，房間卻沒有開門；畫面清空，只浮出三個字：「為什麼？」四個人對著螢幕一時無人作答，二十秒後，門鎖還是自行彈開了。</details>
+<details id="ex-05" data-ex="gen"><summary>EX-05 兩份相同的答案</summary><p class="lgd"><span class="sq">今年度・序 5</span>房間：選擇房間　日期：20██/01/13　來源：探索者回報<br>人數 4　結果 全員離開　耗時 約 5 小時　傷亡 無</p>四人分別進入隔間，各自輸入隊裡「最值得信任的人」。中控螢幕亮起時，四份結果都是同一個名字，提交時間也完全相同；但其中兩人說自己選了別人，被寫上去的那位則表示自己送出的是空白。紀錄查無竄改痕跡，結果由房間自行統一。</details>
 <details id="ex-06" class="ex-key" data-ex="key"><summary>EX-06 沒有完成的第七項試煉<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">今年度・序 6</span>房間：白房間　日期：20██/01/23 00:47　來源：探索者回報<br>人數 6　結果 全員離開　耗時 約 18 小時　傷亡 無</p>走完第六個房間後，隊伍踏入一間空無一物的白房，地板中央放著一張紙：「你們已經完成了。」六人高度戒備，誤以為這正是第七項的陷阱，翻找了四十多分鐘卻一無所獲，直到一名疲憊不堪的隊員說：「那就走吧。」說完不久，身後原本平整的牆面便開出了出口。<p class="note">檔案時間戳與 PRV-03 同為 20██/01/23 00:47；由於兩份紀錄的時鐘校準狀態不明，且樓層空間並非線性，無法確認兩件事是否發生於同一實際時刻。</p></details>
 <details id="ex-07" class="ex-key" data-ex="key"><summary>EX-07 空房間裡的聲音<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">今年度・序 7</span>房間：觀察房間　日期：20██/02/09　來源：探索者回報<br>人數 1　結果 成功離開　耗時 約 10 小時　傷亡 無</p>單人被困在純白空房裡。靜坐三十分鐘後，頭頂傳來沒有起伏的追問：「你在等什麼？」「為什麼？」「那為什麼不繼續？」探索者對著牆面回答：「因為我不想死在這裡。」停頓約十餘秒後，牆內才再次出聲：「知道了。」十秒後出口開啟。推測聲源來自白日之影。</details>
 <details id="ex-08" class="ex-key" data-ex="key"><summary>EX-08 第七十二小時<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">今年度・序 8</span>房間：限時房間　日期：20██/03/02–03/05　來源：回收影像<br>人數 2　結果 全員離開　耗時 約 3 日　傷亡 一人輕傷</p>生活設備齊全的密閉房間，牆上紅字從 72:00:00 開始倒數。撐到剩約三小時時，螢幕突然熄滅，床底出現一道方形檢修門。事後調閱回收影像，這扇門其實在第一小時的畫面裡就能看見；但同一份檔案先前存下的截圖中，床下地板明明是平的。</details>
+<details id="ex-09" data-ex="gen"><summary>EX-09 不存在的隊友</summary><p class="lgd"><span class="sq">今年度・序 9</span>房間：記憶與感知房間　日期：20██/04/06　來源：探索者回報<br>人數 5　結果 全員離開　耗時 約 13 小時　傷亡 無</p>五人小隊走進房間，長桌旁擺著六張椅子與六份牛皮紙袋。第六份檔案屬於名冊上不存在的人，裡頭卻有和他們重疊的出勤日期、簽名，以及對得上門邊泥印的鞋碼。眾人爭執時，第六張椅子自己往後滑開一小段，文件憑空消失。走出盲區後，一名隊員突然停下來問：「我們原本是不是有六個人？」</details>
 <details id="ex-10" class="ex-key" data-ex="key"><summary>EX-10 第三個人<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">今年度・序 10</span>房間：合作房間　日期：20██/05/27　來源：回收影像<br>人數 3　結果 2 人離開，1 人失蹤　耗時 約 6 小時　傷亡 1 人失蹤</p>三個人坐滿了三張椅子，螢幕卻一直顯示「尚有一位參與者未就座」。回收影像中，一名隊員突然轉頭看著空牆角，點了點頭，低聲問：「你不是已經坐下了嗎？」約四十秒後畫面跳掉一幀，恢復時第三張椅子已經空了，螢幕也跟著轉綠。</details>
 <details id="ex-11" class="ex-key" data-ex="key"><summary>EX-11 不需要回答<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">今年度・序 11</span>房間：觀察房間　日期：20██/07/15　來源：探索者回報<br>人數 1　結果 成功離開　耗時 約 2 小時　傷亡 無</p>桌上放著一枝筆與一張白紙，紙面浮著字：「你為什麼來到這裡？」探索者始終沒有動筆。字跡自行退去，幾分鐘後換成另一行：「你不想回答嗎？」他看著空白的桌面，只對空氣說了一句：「不知道也可以吧。」短暫安靜後，紙上浮現兩個字：「可以。」研究部暫將沉默列為可接受的回應之一。</details>
-<details id="ex-15" class="ex-key" data-ex="key"><summary>EX-15 實體接觸<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">今年度・序 18</span>房間：觀察房間　日期：20██/10/26　來源：探索者回報<br>人數 1 人　結果 第二扇門出現　耗時 未載　傷亡 無</p>獨自留在觀察房間的流浪者並未走向已開啟的出口。片刻後，空蕩的室內響起一道沒有起伏的發問：${dlg('聲音','你為什麼不走？')}${dlg('流浪者','我在等同伴。')}沉默約十秒後，原本那扇門旁邊又多出了一扇門。</details>
-<details id="ex-16" class="ex-key" data-ex="key"><summary>EX-16 實驗中止<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">今年度・序 19</span>房間：未載　日期：20██/11/02　來源：探索者回報<br>人數 1 人　結果 實驗中止，出口開啟　耗時 未載　傷亡 精神狀態到達極限</p>該名流浪者陷入過度換氣與嚴重解離，幾乎站不起來。就在快要失去意識時，室內所有運轉聲同時停下，封閉的出口跟著打開。跨出門前，身後只傳來一句平淡的「結束了。」</details>
-
-<h3 id="exp-gen">一般紀錄（14）</h3>
-<p class="exp-sub" id="exp-gen-s">常規房間型態、感知錯位、非解謎互動與邊緣異常個案；供補充觀察盲區的多樣樣貌。</p>
-<details id="ex-01" data-ex="gen"><summary>EX-01 多餘的房間</summary><p class="lgd"><span class="sq">前年度・序 1</span>房間：重複房間　日期：20██/10/08　來源：探索者回報<br>人數 3　結果 全員離開　耗時 約 8 小時　傷亡 無</p>隊伍連開六扇門，門後都是完全相同的純白房間，地上沒有腳印，連他們幾秒前踩出的灰痕也不見了。三人停止開門、靠牆坐了約二十分鐘後，正前方的白牆裂開一道縫，出現一扇灰門。研究部推測，停止重複開門可能是該次出口出現的條件。</details>
-<details id="ex-02" data-ex="gen"><summary>EX-02 提前結束</summary><p class="lgd"><span class="sq">前年度・序 2</span>房間：合作房間　日期：20██/10/21　來源：探索者回報<br>人數 5　結果 全員離開　耗時 約 9 小時　傷亡 無</p>五座操作台圍成一圈，螢幕要求全員達成共識後同時按下。爭執了兩小時沒有結果，其中一人不再說話，自己按下身前的按鈕；另外四座台面同時亮起綠燈，出口也跟著打開。離開走廊時，沒人再回頭看他。研究部推測，這間房記錄的是共識被單方打破後的隊伍反應。</details>
-<details id="ex-04" data-ex="gen"><summary>EX-04 沒有正確答案的題目</summary><p class="lgd"><span class="sq">前年度・序 4</span>房間：選擇房間　日期：20██/11/19　來源：探索者回報<br>人數 4　結果 全員離開　耗時 約 11 小時　傷亡 無</p>螢幕亮出兩個選項：A「協助資源不足的陌生人」，B「離開並保留資源」。隊伍反覆權衡四十分鐘後按下 A，房間卻沒有開門；畫面清空，只浮出三個字：「為什麼？」四個人對著螢幕一時無人作答，二十秒後，門鎖還是自行彈開了。</details>
-<details id="ex-05" data-ex="gen"><summary>EX-05 兩份相同的答案</summary><p class="lgd"><span class="sq">今年度・序 5</span>房間：選擇房間　日期：20██/01/13　來源：探索者回報<br>人數 4　結果 全員離開　耗時 約 5 小時　傷亡 無</p>四人分別進入隔間，各自輸入隊裡「最值得信任的人」。中控螢幕亮起時，四份結果都是同一個名字，提交時間也完全相同；但其中兩人說自己選了別人，被寫上去的那位則表示自己送出的是空白。紀錄查無竄改痕跡，結果由房間自行統一。</details>
-<details id="ex-09" data-ex="gen"><summary>EX-09 不存在的隊友</summary><p class="lgd"><span class="sq">今年度・序 9</span>房間：記憶與感知房間　日期：20██/04/06　來源：探索者回報<br>人數 5　結果 全員離開　耗時 約 13 小時　傷亡 無</p>五人小隊走進房間，長桌旁擺著六張椅子與六份牛皮紙袋。第六份檔案屬於名冊上不存在的人，裡頭卻有和他們重疊的出勤日期、簽名，以及對得上門邊泥印的鞋碼。眾人爭執時，第六張椅子自己往後滑開一小段，文件憑空消失。走出盲區後，一名隊員突然停下來問：「我們原本是不是有六個人？」</details>
 <details id="ex-12" data-ex="gen"><summary>EX-12 不能說謊的房間</summary><p class="lgd"><span class="sq">今年度・序 12</span>房間：問答房間　日期：20██/08/17　來源：探索者回報<br>人數 3　結果 全員離開　耗時 約 7 小時　傷亡 無</p>牆面依序出現三個問題：是否拋棄過需要幫助的人、是否曾為自保隱瞞資訊、是否認為自己所有選擇都正確。三人交換眼神後，給了聽起來很體面的標準答案。說完後牆面清空，只留下一行字：「你們不需要說實話。」沒有後續處罰，出口自行打開了。</details>
 <details id="ex-13" data-ex="gen"><summary>EX-13 初始房間</summary><p class="lgd"><span class="sq">今年度・序 16</span>房間：初始房間　日期：20██/10/05　來源：探索者回報<br>人數 小隊　結果 全員通過　耗時 約 6 分鐘　傷亡 無</p>小隊全員出現在白色立方體內；有人逐面敲過牆壁，確認沒有空腔回音，工具也沒有留下刮痕（不建議效法）。等待期間，兩名隊員表示聽見牆後有很輕的低語。約六分鐘後右側出現門，門後是一間燈光偏暗的普通辦公室，桌上還放著半杯微溫的咖啡（現場未檢出其他人員，杯壁餘溫推估殘留十分鐘內）。本次紀錄未發現危險。</details>
 <details id="ex-14" data-ex="gen"><summary>EX-14 異常出口</summary><p class="lgd"><span class="sq">今年度・序 17</span>房間：異常房間　日期：20██/10/12　來源：探員回報<br>人數 1 名探員　結果 第二次通過後抵達另一樓層　耗時 未載　傷亡 無</p>單名探員推開出口，跨出去卻回到剛才那條走廊，連腳邊翹起的地磚都在原位。他回頭檢查門框，沒發現異狀；再走過同一扇門一次時，身後的低頻雜音突然斷了，眼前已經換成另一個樓層。</details>
+<details id="ex-15" class="ex-key" data-ex="key"><summary>EX-15 實體接觸<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">今年度・序 18</span>房間：觀察房間　日期：20██/10/26　來源：探索者回報<br>人數 1 人　結果 第二扇門出現　耗時 未載　傷亡 無</p>獨自留在觀察房間的流浪者並未走向已開啟的出口。片刻後，空蕩的室內響起一道沒有起伏的發問：${dlg('聲音','你為什麼不走？')}${dlg('流浪者','我在等同伴。')}沉默約十秒後，原本那扇門旁邊又多出了一扇門。</details>
+<details id="ex-16" class="ex-key" data-ex="key"><summary>EX-16 實驗中止<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">今年度・序 19</span>房間：未載　日期：20██/11/02　來源：探索者回報<br>人數 1 人　結果 實驗中止，出口開啟　耗時 未載　傷亡 精神狀態到達極限</p>該名流浪者陷入過度換氣與嚴重解離，幾乎站不起來。就在快要失去意識時，室內所有運轉聲同時停下，封閉的出口跟著打開。跨出門前，身後只傳來一句平淡的「結束了。」</details>
 <details id="ex-17" data-ex="gen"><summary>EX-17 沒有任務的長椅</summary><p class="lgd"><span class="sq">今年度・序 20</span>房間：陪伴房間　日期：20██/11/05　來源：探索者回報<br>人數 2　結果 全員離開　耗時 約 4 小時　傷亡 無</p>病房般的房間，床上沒有人，床邊有一張椅子。兩人互相推讓，檢查床單、尋找暗門，一無所獲。其中一人說自己累了，坐下；十分鐘後另一人也坐下，沒有人說話。約四小時後，床頭櫃上出現一杯溫水，牆面出現門。房間全程沒有給任何指示。</details>
 <details id="ex-18" data-ex="gen"><summary>EX-18 一千個箱子</summary><p class="lgd"><span class="sq">今年度・序 21</span>房間：勞務房間　日期：20██/11/09　來源：探索者回報<br>人數 4　結果 全員離開　耗時 約 14 小時　傷亡 一人手部扭傷</p>倉庫裡堆滿相同的紙箱，牆上標示要把它們搬到對面牆邊。隊伍先找暗號、數箱子、拆箱（皆為空箱），三小時後有人決定單純搬運，眾人輪流休息。途中有人說「不搬了」，牆面沒有反應，隊伍討論後決定繼續。最後一箱放下時，對面牆壁打開，牆上寫著：「謝謝。」<p class="note">判讀限制：本次紀錄只能確認「完成搬運後出口開啟」。隊員曾提出停止，但最後沒有實際中止工作，因此不能據此宣稱中途放棄也能離開；房間是否在評估合作、耐心、勞務完成或其他因素，仍未確認。</p></details>
 <details id="ex-19" data-ex="gen"><summary>EX-19 第七號帶子</summary><p class="lgd"><span class="sq">今年度・序 22</span>房間：見證房間　日期：20██/11/14　來源：探索者回報<br>人數 3　結果 全員離開　耗時 約 5 小時　傷亡 無</p>空房間裡有一台播放機，播放一名陌生人的口述，內容與任何隊員無關。每隔數分鐘暫停，等待有人回應。隊伍決定輪流聽完並簡短記下重點。全部結束後，播放機吐出一張紙：「記得就夠了。」</details>
 <details id="ex-20" data-ex="gen"><summary>EX-20 可以睡覺的房間</summary><p class="lgd"><span class="sq">今年度・序 23</span>房間：休息房間　日期：20██/11/18　來源：探索者回報<br>人數 5　結果 全員離開　耗時 約 10 小時　傷亡 無</p>有五張床與熱食的房間。隊員輪流警戒，沒有任何事發生。全員睡過一輪後，床頭燈熄滅，門出現。事後有人表示，那是離開樓層前最後一次真正睡著。</details>
 <details id="ex-21" data-ex="gen"><summary>EX-21 沒有回音的走廊</summary><p class="lgd"><span class="sq">今年度・序 24</span>房間：過渡空間　日期：20██/11/20　來源：回收紀錄儀（未見人員）<br>人數 2（推估）　結果 失聯　耗時 紀錄儀持續運作 19 小時　傷亡 未確認</p>兩名非組織流浪者的隨身錄音設備在 Level 2 管線區被拾獲。音檔顯示兩人在白色長廊中以固定步速前進，每隔十分鐘報一次數，直到第 64 次報數後，其中一人的腳步聲突然中斷，另一人並未察覺，仍獨自繼續報數至電量耗盡。全程未觀測到實體介入跡象。</details>
 <details id="ex-22" data-ex="gen"><summary>EX-22 雙向門牌</summary><p class="lgd"><span class="sq">今年度・序 25</span>房間：空間結構異常　日期：20██/11/21　來源：測繪組無人機紀錄<br>人數 0（無人機）　結果 訊號中斷　耗時 43 分鐘　傷亡 無</p>無人機沿同一條直線走廊飛行，連續通過七扇標有「出口」的門牌，每次穿過後測繪儀顯示座標完全未變，但畫面中的牆面踢腳板高度逐次上升約三公分。第七次穿過後，鏡頭畫面被純白填滿，隨後訊號切斷。</details>
+<details id="ex-23" class="ex-key" data-ex="key"><summary>EX-23 延誤撤離<span class="ex-tag">重要事件</span></summary><p class="lgd"><span class="sq">今年度・序 26</span>房間：限時房間（舊式殘留結構）　日期：20██/11/24　來源：帶隊探員離線報告補交<br>人數 3（含兩名新人）　結果 全員離開　耗時 約 5 小時　傷亡 一名新人左腕骨裂、帶隊探員擦傷</p>三人撤離限時房間時，倒數仍餘十餘秒，一名新人發現定位背包遺落於門內，下意識轉身折返。帶隊探員未能即時攔住，隨即跨回房內拉人，未料該間屬尚未更新的舊結構，門扉在歸零前無預警加速閉合；新人脫困時左腕遭門框夾傷，探員肩背擦傷。該探員於離線報告備註欄註記：「沒把人拉住，忘了這邊還有舊房間。測距儀跟背包沒帶出來，報損填我名下就行。」研究部已將本案併入舊式殘留結構之現場警示。</details>
 <h3>M.E.G.CN 現行評估</h3><p>評估範圍與風險說明見${L('home','樓層概述')}。<span class="red" id="rd">████████</span>（點擊）</p>`},
 anom:{n:'特殊物品與特殊狀態',l:1,h:()=>`<h2>特殊物品與特殊狀態</h2>
 <details id="i-01" open><summary>I-01 未完成的門</summary>缺少完整門扇與門框的入口，無把手，少數個案回報內側附有來源不明的門鎖，無法以工具破壞，門框內是無法辨識的空間，該入口出現時間不固定。一支四人隊伍中，兩人看得見門框，另外兩人看見的牆面沒有任何變化。尚無人員成功經由此處離層。</details>
@@ -4803,8 +4798,8 @@ function getLayeredHints(scope='next'){
         title:'三級之後的隱藏線索',
         layers:[
           '方向：正式權限已達三級，但「通訊與錄音」裡似乎還藏著一段未收進正式目錄的後續互動。',
-          '位置：完整閱讀（播放或展示）官方檔案 01–09 與私人留存 P-01–P-10 共 19 段普通音檔（目前進度：'+heardOrd+'/19；時間不明的 I-05 不計入）。',
-          '收斂：19 段皆標記「· 已讀取」後，請在頁面停留幾秒等待角落出現搭話視窗，並回想裡面哪一段與盲區異常最格格不入。'
+          '位置：完整閱讀（播放或展示）官方檔案 01–09 與私人留存 P-01–P-11 共 20 段普通音檔（目前進度：'+heardOrd+'/20；時間不明的 I-05 不計入）。',
+          '收斂：20 段皆標記「· 已讀取」後，請在頁面停留幾秒等待角落出現搭話視窗，並回想裡面哪一段與盲區異常最格格不入。'
         ]
       };
     }
@@ -4812,7 +4807,7 @@ function getLayeredHints(scope='next'){
       return {
         title:'角落搭話視窗線索',
         layers:[
-          '方向：角落的對話視窗正在等你點出那 19 段錄音裡「不該混在裡頭」的例外段落。',
+          '方向：角落的對話視窗正在等你點出那 20 段錄音裡「不該混在裡頭」的例外段落。',
           '位置：回顧私人留存後半段的 P-08——那段發生在臨時休整區、錄音鍵疑似誤觸的短錄音。',
           '收斂：在角落對話窗裡主動提到紙箱旁出現的那種小動物（或編號），並在它詢問時答應看看它留下的其他東西。'
         ]
@@ -5529,6 +5524,9 @@ const K=[
 [/你會|你能|做得到|辦得到/,['能做的很多。現在會先看他同不同意。','看是什麼事。']],
 [/在幹嘛|在做什麼|忙嗎/,['看門口。聽步速。','在拆幾間老房間多餘的機關。']],
 [/開心|快樂|高興|幸福/,['沒人受傷的時候，感覺還行。','吵一點，不過房間比較不像空的。']],
+[/草稿間|門板|門框|歪了|無人機|改房間/,['還沒拼完的先放裡面。','右邊那扇歪了一點，他坐下去一眼就看出來了。']],
+[/還好嗎|累不累|辛苦|休息一下/,['……你在問我？很少有人問這個。','沒事。偶爾也會待在沒編號的房間裡不動。']],
+[/門把|墊腳|兩公尺|身高/,['我量過他伸手碰門框的高度。原來門把不是裝在那裡。','往下挪了一截之後，他說差不多。']],
 ];
 const c=$('#chat');
 const send=()=>{
@@ -5742,7 +5740,7 @@ a|嗯？怎麼了？
 u|太簡單了。我可以重開下一組。
 a|等等等等！別按！你哪裡看出來簡單的？
 u|紀錄裡，覺得輕鬆的人會笑。
-a|哪個神經病寫的紀錄啊……剛才那一下我鞋帶差點踩掉，不笑難道坐在這裡哭給你看嗎？
+a|這都哪抄來的結論啊……剛才那一下我鞋帶差點踩掉，笑兩聲緩緩不行啊？
 n|00:54　機件聲停在半途，沒有繼續。
 u|害怕也會笑？
 a|會啊，嚇完喘口氣而已。……所以這組算過了吧？門開一下？
@@ -5778,13 +5776,13 @@ n|00:32　電流聲稍微變高。
 u|我會讓你活著。
 a|講得好像在保固一樣。……還是不行。
 u|為什麼？你不會死，也不會不能動。
-a|因為我不想被切開啊，這還需要什麼高深的理由嗎？裡面跟別人長得一樣，剖開也沒東西看。
+a|會痛啊，又不是沒感覺。裡面就跟一般人一樣，沒什麼好看的。
 u|不打開，就沒辦法確認。
 n|01:02　推車輪子又滑動了半步。
-a|我說了，不行。想看我怎麼走、怎麼爬起來，門開了你慢慢看。動刀免談。
+a|那就別確認了。等門開了我正常走給你看，車子先推回去。
 n|01:14　約五秒靜默。高頻電流聲漸弱，推車沒有再動。
 u|……好。
-a|嗯，這才對。
+a|謝囉，這樣聊起來舒服多了。
 n|01:25　門鎖「喀」地彈開。腳步跨過門檻。錄音結束。`],
 ['05','實體自我約束承諾紀錄','特工聯絡對講機　重要交流<br>檔案：REC-██-05　錄製：20██/04/16（前年度）　時間不明　時長：02:16<br>來源：探員聯絡對講機　訊號：良好',`n|00:00　開機提示音。碎玻璃被鞋底撥開的刮擦聲，接著是東西擱在門邊的悶響。
 a|剛剛那個人，連鞋都跑丟了。門鎖卡了十幾秒，要不是我硬撬，他根本出不來。
@@ -5870,7 +5868,7 @@ a|你最近確實改了不少，會傷人的機關停了，門也開得快。…
 s|處罰裝置已經拆掉了。那只是螢幕。
 a|他們又不知道後面拆掉了。關在黑屋子裡盯著紅字倒數半小時，誰不以為自己要折在裡面？
 s|他們活著出去了。這符合約定。
-a|不能這樣算。人出去的時候腿都在抖，跟沒事差遠了。舊房間拆不乾淨就先鎖起來，別往裡頭放人。
+a|不能這樣算嘛。人出去的時候腿都在抖，跟沒事差遠了。舊房間還沒拆乾淨的話先鎖起來，別急著往裡頭放人。
 n|01:18　背景那排空轉聲同時停住，整間屋子安靜下來。
 s|……中間發生的事，也算？
 a|當然算。
@@ -5925,9 +5923,9 @@ a|……哈，才過兩天而已，動作真快。
 u|我沒有違約。你沒有死。
 a|對，沒死，就差點散掉而已。你還滿會抓字眼的嘛。
 u|你同意讓我觀察。我以為那代表可以。
-a|……行，算我沒講清楚。讓你看，不代表什麼都能試。以後只要我沒點頭、只要我說停，就是不行。沒死也算不行，聽懂沒？
+a|算我沒講清楚。以後我說停就是停，沒點頭就不算答應，別看我還活著就一直試。
 u|同意不等於都可以。
-a|對。別又挑字眼。
+a|對，就這個意思。
 n|03:40　兩聲低咳。錄音中斷。
 o|研究部：該探員於立約後 48 小時遭遇實體針對字面條款之極限測試；其於 02:44 前後呼吸與語速出現明顯變化，推測為恢復至可正常對話之時間點。白日之影對「同意」的界線理解與人類仍有嚴重落差。`],
 ['08','TG-P-12 樓層結構崩解事件通訊紀錄','M.E.G.CN 通訊紀錄　完整<br>檔案：REC-██-08（TG-P-12）　錄製：20██/09/12　時間不明　時長：07:54<br>來源：探員隨身無線電（開放頻道，總部同步收錄）　訊號：弱，受空間扭曲影響',`n|00:00　背景低頻持續；波形多次重疊。無線電底噪未能分離。
@@ -5947,11 +5945,11 @@ a|先等等。
 s|他們正在破壞這裡。
 a|我知道，所以我才來了。
 s|你要阻止我？
-a|我想先跟他們談談。
-s|他們不會聽。
-a|那也得試過才知道吧？
+a|先等等，讓我看看是誰。……三個人，沒統一裝備，拿的是撬棍跟消防斧，砸得毫無章法——不是衝著拆樓層來的，是迷路慌到想砸出出口。
+s|結果一樣。他們不會聽。
+a|慌成這樣的人，只要先給他們一條能走的路就肯停手。給我三分鐘。
 n|01:24　急促的腳步聲，漸遠。遠處傳來鐵器重擊牆面的悶響，伴隨玻璃碎裂聲。
-a|欸，各位！手上的東西先放下來！
+a|欸，先停一下！手上的撬棍別往那根立柱敲——再敲兩下，你們腳下那排地磚就要先塌了！
 n|01:29　撞擊聲停了一瞬。兩人以上同時大喊，聲音發顫、彼此重疊。
 o|進入者 A：別過來！……你又是哪個房間跑出來的東西？！
 a|冷靜點，我是 M.E.G.CN 的！看我袖章，你們現在砸的是結構節點，再砸下去整層都要塌了！
@@ -5998,16 +5996,39 @@ s|他傷了你。上次在根基，你讓我停手。現在又有另一個人劃
 a|那傢伙在暗層困了兩個禮拜，腦子糊塗了，以為我是擬態才揮刀的。送回休整站睡一覺就沒事了。
 s|原因不影響結果。你流血了。繼續讓這些人靠近，你遲早會死在外面。
 n|01:12　電流回授再次拔高，附近的鐵箱跟著微震。
-a|Shade，把訊號放開。
-a|會不會受傷我自己有數。要不要去拉一個拿刀的迷路人，也是我自己的事，輪不到你替我清掉。
+a|Shade，先把訊號放開。
+a|會不會受傷我自己有數。要不要去拉一個拿刀的迷路人，我自己決定就好，不用你替我處理。
 s|那天你倒在瓦礫裡的時候，沒有動。
 n|01:39　回授聲突然斷掉。安靜了快十秒。
-a|……我知道你在意那天。謝啦。
-a|但你聽著，我不是收在架子上的東西。我會回來，也會出去；哪天自己踢到鐵板，那也是我選的。別替我動手，行不行？
+a|……知道你在意那天。謝啦。
+a|不過我本來就得往外跑嘛。下次我自己多長點心眼，別替我順著訊號去找人算帳了，行不行？
 n|02:34　燈管恢復平穩嗡鳴。
 s|……知道了。
 a|那就好。燈幫我調亮一點，最後這個結我單手打不緊。
 n|03:05　收拾醫療用品的細響。錄音結束。`],
+['P-11','草稿間','探員聯絡對講機　日常交流・未提交<br>檔案：PRV-██-11　錄製：20██/11/12 19:40　時長：01:44<br>來源：探員聯絡對講機　訊號：良好',`n|00:00　推門聲。腳步停在門邊。
+a|……走錯了？這面牆怎麼只貼一半。
+n|00:09　遠處傳來木板挪動的悶響。
+s|這扇門沒有接出去。
+a|剛才經過看門沒關嚴，我還以為是哪間休息室。……你在這邊改房間？
+s|還沒拼完的，先放這裡。
+n|00:31　幾步腳步聲，鞋底踩過沒鋪地磚的水泥地。
+a|靠牆那排門也是？
+s|還沒想好要接去哪裡。
+a|喔……那中間這張椅子幹嘛用的，正對著牆？
+s|比較看得出門框有沒有歪。
+n|00:56　一聲輕笑，椅腳蹭過地面的短響。
+a|借我坐一下。……欸還真的，右邊那扇歪了一點。
+n|01:10　右邊牆面傳來一聲輕微的摩擦。
+s|現在呢？
+a|嗯，平了。……對了，牆角那扇門把怎麼裝得那麼高？
+s|照你裝的。
+a|……我也沒兩公尺高啊。那高度我拉門都得墊腳。
+n|01:28　木頭輕響一聲，門把往下挪了一截。
+a|差不多，就那裡。行啦，不打擾你施工了，外頭還有人等著匯合呢。
+s|好。
+n|01:44　起身聲。腳步走出門檻，門輕輕合上。錄音結束。
+i|我量過他伸手碰門框的高度。原來門把不是裝在那裡。`],
 ['P-10','Shade','探員私人語音筆記　未提交<br>檔案：PRV-██-10　錄製：20██/11/03 04:10　時長：03:33<br>來源：探員聯絡對講機（語音筆記，自錄）　訊號：良好',`n|00:00　凌晨四點十分。室內很安靜。筆尖在紙上停住，數秒後一聲低笑。
 a|寫紙上反正留不住，那就用語音記吧。
 a|這傢伙拆整層樓跟拆積木一樣輕鬆，卻搞不懂人出門前為什麼要回頭看一眼。碰得到靈魂，卻不知道幹嘛替陌生人難過。
@@ -6050,9 +6071,9 @@ s|你上週在休整區走廊，也學過實體叫聲。隔壁兩名新人的水
 n|01:28　安靜了兩三秒，只剩冰櫃壓縮機的嗡嗡聲。
 a|……你連休整區那件事也聽見了？
 s|你當時對講機沒鎖鍵。你笑得很大聲，說那叫提前熟悉環境。
-a|我那是開玩笑！而且我人就站在轉角，露個臉他們就知道被耍了——你這連聲紋鑑定都分不出來，能一樣嗎！
+a|咳，那不一樣，我人就站在轉角，露個臉他們就知道被耍了。你這個連機器都分不出來，差太多了吧。
 s|差別在他們看得到你的臉。
-a|……算了，當我沒提。總之不准亂用，聽見沒？
+a|……算了，說不過你。總之別拿去喊人，行不行？
 n|01:48　印表機滋滋吐紙，出口閘門彈開。腳步漸遠，錄音結束。
 o|本檔案研究部標記為「聲紋比對無法使用」。Shade 的模仿連呼吸節奏與嗓音細節都能重現，現行設備無法與探員本人區分。此後缺乏影像佐證的單純音檔，都須重新確認發聲者身分。`],
 ['P-03','疲倦','特工聯絡對講機　深夜<br>檔案：PRV-██-03　錄製：20██/01/23 00:47　時長：01:28<br>來源：探員聯絡對講機　訊號：良好',`n|00:00　開機提示音。凌晨零點四十七分。安靜的室內只有掛鐘規律走動。
@@ -6187,7 +6208,7 @@ a|……你拿這個當背景音？
 u|三小時前，四號房間的紀錄。他在第十二分鐘開始哭，後來不找出口了。
 a|你把門藏起來了？
 u|是。我想知道確定沒有出口之後，人類會怎麼反應。
-a|這哪叫觀察，這是硬把人往死角逼。
+a|路都堵死了，這樣看得出什麼？
 u|不給壓力，他們只會重複一樣的行為。
 n|00:46　什麼硬物輕放上桌面。
 a|你看這支錶。想知道裡面齒輪怎麼轉，你會直接拿鐵鎚敲開嗎？
@@ -6195,7 +6216,7 @@ u|敲開零件會散開，比較好看清楚。
 a|然後它就不會走了。你看再仔細，桌上也只剩一堆廢鐵。
 n|01:15　【音軌異常：停轉的錄音機並未啟動，開頭的拍門聲卻在遠處自行重播了兩秒，隨後消失。】
 u|你覺得人類這麼容易壞掉。
-a|把門藏起來往死裡逼，人不是亂撞就是癱在地上，這兩種反應你看了幾十年，不膩嗎？
+a|把門藏起來往死裡逼，人不是亂撞就是癱在地上，這兩種反應看了幾十年，你自己都不無聊嗎？
 u|那什麼不無聊？
 a|留一扇打得開的門啊。看他在能逃的時候，會自己先跑，還是回頭拉人一把。那才算還在走。
 n|01:58　靜默了幾秒，背景傳來磁帶自行倒轉的沙沙聲。
@@ -6350,12 +6371,12 @@ const RS={};let curP=-1;
 let i05Order=['I-05/01','I-05/02','I-05/03','I-05/04','I-05/05','I-05/06','I-05/07','I-05/08'];
 function recHtml(){
   for(const k in RS)delete RS[k];curP=-1;
-  const privateIds=['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'];
+  const privateIds=['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10','P-11'];
   let stampIndex=0;
   const makeStamp=(label,cls='')=>{const angle=((((stampIndex++)*17)%41)-20)*0.2;return `<span class="stamp ${cls}" style="transform:rotate(${angle}deg)">${label}</span>`};
   const stp=r=>{if(privateIds.includes(r[0]))return '';const t=[makeStamp('正式存檔','s2'),makeStamp('已核閱','s3')];if(/降噪/.test(r[2]))t.push(makeStamp('已降噪','s2'));if(/部分損毀|殘缺/.test(r[2]))t.push(makeStamp('訊號殘缺'));return '<div class="stamps">'+t.join('')+'</div>'};
   const one=(r,i)=>`<details data-rid="${r[0]}" ${r[0]=='01'?'open':''}><summary>紀錄 ${r[0]}：${r[1]} ${privateIds.includes(r[0])?'<span class="priv-flag">私人留存</span>':''}${EGG.heard.includes(r[0])?'<span class="rec-seen">· 已讀取</span>':''}</summary><div class="lgd" style="color:var(--mut)">${r[2]}</div>${stp(r)}<button data-p="${i}">▶ 播放</button> <button data-f="${i}">展示紀錄</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`;
-  return '<h2>通訊與私人留存紀錄</h2><p class="lgd" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><span><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></span><button type="button" data-spd style="margin-left:auto">速度：'+recSpd+'x</button></p><p class="priv-note">標示「私人留存」者，為該探員個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-10，檔案代號 PRV-██-nn）。</p>'+[['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09'],'off'],['私人留存（P 系列・探員個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'],'prv'],['時間不明（I-05 行為矯正錄音）',i05Order,'i05']].map(([g,ids,gk],gi)=>{const rd=ids.filter(x=>EGG.heard.includes(x)).length;const pg=gk==='i05'?'':`<span class="rec-prog" data-rpg="${gk}">· 已讀取 ${rd}/${ids.length}</span>`;return `<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）${pg}</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`}).join('');
+  return '<h2>通訊與私人留存紀錄</h2><p class="lgd" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><span><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></span><button type="button" data-spd style="margin-left:auto">速度：'+recSpd+'x</button></p><p class="priv-note">標示「私人留存」者，為該探員個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-11，檔案代號 PRV-██-nn）。</p>'+[['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09'],'off'],['私人留存（P 系列・探員個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10','P-11'],'prv'],['時間不明（I-05 行為矯正錄音）',i05Order,'i05']].map(([g,ids,gk],gi)=>{const rd=ids.filter(x=>EGG.heard.includes(x)).length;const pg=gk==='i05'?'':`<span class="rec-prog" data-rpg="${gk}">· 已讀取 ${rd}/${ids.length}</span>`;return `<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）${pg}</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`}).join('');
 }
 function line(el,s){const[k,...t]=s.split('|'),d=document.createElement('div');d.className='ln '+(k=='u'?'s':k=='i'?'i it':k=='b'?'a':k);if(k=='a'||k=='s'||k=='u'||k=='b')d.innerHTML='<b>'+(k=='a'?'特工':k=='b'?'男孩':k=='u'?'白日之影':'Shade')+'：</b><span></span>';else d.innerHTML='<span></span>';el.append(d);return d.lastChild}
 function lab(){$$('#main [data-p]').forEach(b=>{const i=+b.dataset.p;b.textContent=curP===i?'❚❚ 暫停':RS[i]?'▶ 繼續':b.closest('.coll')?'▶ 開始':'▶ 播放'})}
@@ -6515,6 +6536,14 @@ async function play(i,full,resume){
       else if(raw.startsWith('00:48')||raw.startsWith('01:35'))SFX.page();
       else if(raw.startsWith('02:36'))SFX.pageFlipBurst();
       else if(raw.startsWith('02:51'))SFX.chairScrape();
+    }
+    else if(rid==='P-11'){
+      if(raw.startsWith('00:00'))SFX.door();
+      else if(raw.startsWith('00:09')||raw.startsWith('01:28'))SFX.knock('single');
+      else if(raw.startsWith('00:31'))SFX.footsteps(3);
+      else if(raw.startsWith('00:56'))SFX.chairScrape();
+      else if(raw.startsWith('01:10'))SFX.corridorShift();
+      else if(raw.startsWith('01:44'))SFX.door();
     }
     else if(rid==='I-05/01'){
       if(raw.startsWith('00:00'))SFX.heavyThud();
@@ -7070,7 +7099,7 @@ function glowTag(){
     if(sm&&!sm.querySelector('.rec-seen'))sm.insertAdjacentHTML('beforeend','<span class="rec-seen">· 已讀取</span>');
     const offEl=$('#main [data-rpg="off"]'),prvEl=$('#main [data-rpg="prv"]');
     if(offEl){const n=['01','02','03','04','05','06','07','08','09'].filter(x=>EGG.heard.includes(x)).length;offEl.textContent='· 已讀取 '+n+'/9'}
-    if(prvEl){const n=['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10'].filter(x=>EGG.heard.includes(x)).length;prvEl.textContent='· 已讀取 '+n+'/10'}
+    if(prvEl){const n=['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10','P-11'].filter(x=>EGG.heard.includes(x)).length;prvEl.textContent='· 已讀取 '+n+'/11'}
   }
   function markCollSeen(id){
     const b=$$('#main .bk-idx button[data-k]').find(x=>x.dataset.k===id);
