@@ -2842,6 +2842,7 @@ const EGG_KEY='lv616_egg_v1';
 const EGG_ORD=['01','02','03','04','05','06','07','08','09','P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10','P-11'];/* 「普通音檔」：官方 01–09 與私人 P-01–P-11；I-05 異常音訊不計 */
 const EGG_SECRET='再看一眼';
 const COLL_IDS=['C-05','C-04','C-03','C-02','C-06'];
+const I05_IDS=['I-05/01','I-05/02','I-05/03','I-05/04','I-05/05','I-05/06','I-05/07','I-05/08'];
 let EGG=(()=>{const d={heard:[],trig:false,stage:'',gotKey:false,coll:false,collSeen:[],log:[]};try{const v=JSON.parse(localStorage.getItem(EGG_KEY)||'{}');if(v&&typeof v==='object'){for(const k in d)if(k in v&&typeof v[k]===typeof d[k])d[k]=v[k]}}catch(_){}return d})();
 const eggSave=()=>{try{localStorage.setItem(EGG_KEY,JSON.stringify(EGG))}catch(_){}};
 const eggNorm=t=>String(t).replace(/[\s.．。…·、，,!！?？「」『』"'“”~～_\-—]/g,'');
@@ -4769,6 +4770,7 @@ new MutationObserver(rs=>{
 function getLayeredHints(scope='next'){
   const heardOrd=EGG_ORD.filter(id=>EGG.heard.includes(id)).length;
   const collSeenN=COLL_IDS.filter(id=>EGG.collSeen.includes(id)).length;
+  const i05SeenN=I05_IDS.filter(id=>EGG.heard.includes(id)).length;
   if(scope===2||(scope==='next'&&clr<2)){
     return {
       title:'二級權限線索',
@@ -4833,9 +4835,9 @@ function getLayeredHints(scope='next'){
     return {
       title:'私人區最後頻道線索',
       layers:[
-        '方向：私人筆記本裡還留著最後一扇尚未完全敞開的門。',
-        '位置：在「Shade 的收藏」裡，將目次中的全部五段復現片段完整看過一遍（目前進度：'+collSeenN+'/5）。',
-        '收斂：五篇右側目次皆出現「✓」標記後，側欄的私人區會自動多出最後一個頻道。'
+        '方向：私人筆記本裡還留著最後一扇尚未完全敞開的門，需要把站內所有音檔與復現片段全部看過。',
+        '位置：須完整看過「Shade 的收藏」全部五段復現片段（目前進度：'+collSeenN+'/5），以及「通訊與錄音」中時間不明的 I-05 行為矯正錄音共八段（目前進度：'+i05SeenN+'/8）。',
+        '收斂：收藏目次五篇皆出現「✓」標記，且通訊與錄音的全部音檔（01–09、P-01–P-11、I-05/01–08）皆標記「· 已讀取」後，側欄的私人區會自動多出最後一個頻道。'
       ]
     };
   }
@@ -6388,7 +6390,7 @@ function recHtml(){
   const makeStamp=(label,cls='')=>{const angle=((((stampIndex++)*17)%41)-20)*0.2;return `<span class="stamp ${cls}" style="transform:rotate(${angle}deg)">${label}</span>`};
   const stp=r=>{if(privateIds.includes(r[0]))return '';const t=[makeStamp('正式存檔','s2'),makeStamp('已核閱','s3')];if(/降噪/.test(r[2]))t.push(makeStamp('已降噪','s2'));if(/部分損毀|殘缺/.test(r[2]))t.push(makeStamp('訊號殘缺'));return '<div class="stamps">'+t.join('')+'</div>'};
   const one=(r,i)=>`<details data-rid="${r[0]}" ${r[0]=='01'?'open':''}><summary>紀錄 ${r[0]}：${r[1]} ${privateIds.includes(r[0])?'<span class="priv-flag">私人留存</span>':''}${EGG.heard.includes(r[0])?'<span class="rec-seen">· 已讀取</span>':''}</summary><div class="lgd" style="color:var(--mut)">${r[2]}</div>${stp(r)}<button data-p="${i}">▶ 播放</button> <button data-f="${i}">展示紀錄</button> <button data-x>■ 停止</button><div class="lg" id="lg${i}"></div></details>`;
-  return '<h2>通訊與私人留存紀錄</h2><p class="lgd" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><span><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></span><button type="button" data-spd style="margin-left:auto">速度：'+recSpd+'x</button></p><p class="priv-note">標示「私人留存」者，為該探員個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-11，檔案代號 PRV-██-nn）。</p>'+[['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09'],'off'],['私人留存（P 系列・探員個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10','P-11'],'prv'],['時間不明（I-05 行為矯正錄音）',i05Order,'i05']].map(([g,ids,gk],gi)=>{const rd=ids.filter(x=>EGG.heard.includes(x)).length;const pg=gk==='i05'?'':`<span class="rec-prog" data-rpg="${gk}">· 已讀取 ${rd}/${ids.length}</span>`;return `<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）${pg}</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`}).join('');
+  return '<h2>通訊與私人留存紀錄</h2><p class="lgd" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px"><span><span class="a">■ 特工</span>　<span class="s">■ Shade</span>　<span style="color:var(--mut)">■ 旁白／其他</span></span><button type="button" data-spd style="margin-left:auto">速度：'+recSpd+'x</button></p><p class="priv-note">標示「私人留存」者，為該探員個人保存、未納入 M.E.G.CN 正式檔案的錄音、語音備忘或私人紀錄。兩類編號各自獨立：官方檔案為 REC 系列（01–09，檔案代號 REC-██-nn），私人留存為 P 系列（P-01–P-11，檔案代號 PRV-██-nn）。</p>'+[['官方檔案（REC 系列・M.E.G.CN 正式收錄）',['01','02','03','04','05','06','07','08','09'],'off'],['私人留存（P 系列・探員個人保存，未納入正式檔案）',['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10','P-11'],'prv'],['時間不明（I-05 行為矯正錄音）',i05Order,'i05']].map(([g,ids,gk],gi)=>{const rd=ids.filter(x=>EGG.heard.includes(x)).length;const pg=`<span class="rec-prog" data-rpg="${gk}">· 已讀取 ${rd}/${ids.length}</span>`;return `<details class="rg" ${gi==0?'open':''}><summary><b>${g}</b>（${ids.length}）${pg}</summary>${ids.map(id=>{const i=REC.findIndex(r=>r[0]==id);return one(REC[i],i)}).join('')}</details>`}).join('');
 }
 function line(el,s){const[k,...t]=s.split('|'),d=document.createElement('div');d.className='ln '+(k=='u'?'s':k=='i'?'i it':k=='b'?'a':k);if(k=='a'||k=='s'||k=='u'||k=='b')d.innerHTML='<b>'+(k=='a'?'特工':k=='b'?'男孩':k=='u'?'白日之影':'Shade')+'：</b><span></span>';else d.innerHTML='<span></span>';el.append(d);return d.lastChild}
 function lab(){$$('#main [data-p]').forEach(b=>{const i=+b.dataset.p;b.textContent=curP===i?'❚❚ 暫停':RS[i]?'▶ 繼續':b.closest('.coll')?'▶ 開始':'▶ 播放'})}
@@ -7106,13 +7108,15 @@ function glowTag(){
   const who=()=>named?'Shade':'白日之影';
   const active=()=>['ask','offer','key'].includes(EGG.stage);
 
+  const canUnlockTalk=()=>!found&&EGG.coll&&COLL_IDS.every(x=>EGG.collSeen.includes(x))&&EGG_ORD.every(x=>EGG.heard.includes(x))&&I05_IDS.every(x=>EGG.heard.includes(x));
   function markRecSeen(id){
     const d=$$('#main details[data-rid]').find(x=>x.dataset.rid===id);
     const sm=d&&d.querySelector(':scope > summary');
     if(sm&&!sm.querySelector('.rec-seen'))sm.insertAdjacentHTML('beforeend','<span class="rec-seen">· 已讀取</span>');
-    const offEl=$('#main [data-rpg="off"]'),prvEl=$('#main [data-rpg="prv"]');
+    const offEl=$('#main [data-rpg="off"]'),prvEl=$('#main [data-rpg="prv"]'),i05El=$('#main [data-rpg="i05"]');
     if(offEl){const n=['01','02','03','04','05','06','07','08','09'].filter(x=>EGG.heard.includes(x)).length;offEl.textContent='· 已讀取 '+n+'/9'}
     if(prvEl){const n=['P-01','P-02','P-03','P-04','P-05','P-06','P-07','P-08','P-09','P-10','P-11'].filter(x=>EGG.heard.includes(x)).length;prvEl.textContent='· 已讀取 '+n+'/11'}
+    if(i05El){const n=I05_IDS.filter(x=>EGG.heard.includes(x)).length;i05El.textContent='· 已讀取 '+n+'/8'}
   }
   function markCollSeen(id){
     const b=$$('#main .bk-idx button[data-k]').find(x=>x.dataset.k===id);
@@ -7122,12 +7126,13 @@ function glowTag(){
     if(COLL_IDS.includes(id)){
       if(!EGG.collSeen.includes(id)){EGG.collSeen.push(id);eggSave()}
       markCollSeen(id);
-      if(!found&&COLL_IDS.every(x=>EGG.collSeen.includes(x)))unlockTalk();
+      if(canUnlockTalk())unlockTalk();
       return;
     }
     if(!id||id.startsWith('__'))return;
     if(!EGG.heard.includes(id)){EGG.heard.push(id);eggSave()}
     markRecSeen(id);
+    if(canUnlockTalk())unlockTalk();
     if(!EGG_ORD.includes(id))return;
     if(!EGG.trig&&EGG_ORD.every(x=>EGG.heard.includes(x))){EGG.trig=true;EGG.stage='ask';eggSave();setTimeout(start,5500)}
   }
