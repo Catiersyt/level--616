@@ -1198,6 +1198,13 @@ body.dim #main { filter: brightness(.55); }
   border-left: 2px solid var(--line);
   background: color-mix(in srgb, var(--ink) 4%, transparent);
 }
+#auth #alog.sh-hint {
+  font-family: var(--font-hand);
+  font-size: .98rem;
+  letter-spacing: .04em;
+  color: var(--acc);
+  border-left-color: var(--acc);
+}
 #auth .au-act { display: flex; gap: .6em; justify-content: flex-end; margin-top: 1.1em; }
 #auth .au-act button { min-width: 5.5em; padding: .5em 1.2em; }
 #auth #ok { background: var(--ink); color: var(--bg); border-color: var(--ink); font-weight: 600; }
@@ -2805,7 +2812,6 @@ details.ex-key {
 <div id="pg"></div><div id="shell"><aside id="side"><button id="mt">☰ 目錄</button><input id="sq" type="search" inputmode="search" autocomplete="off" placeholder="搜尋檔案內容…" aria-label="搜尋檔案內容"><div id="sr"></div><nav id="nav"></nav></aside><main id="main" tabindex="-1" aria-live="polite"></main></div></div>
 <dialog id="auth"><div class="au-h"><span>AUTHENTICATION</span><span aria-hidden="true">//</span><span>識別碼輸入</span></div><div class="au-b"><h3>M.E.G.CN ACCESS CONTROL</h3>
 <p class="au-p">請輸入識別碼，以確認存取權限。<br>系統將依據認證結果，開放對應資料閱覽權限。</p><input id="code" autocomplete="off" placeholder="識別碼"><div id="alog"></div>
-<div class="hint-box" id="auHint"></div>
 <div class="au-act"><button id="cl">取消認證</button><button id="ok">驗證</button></div></div></dialog>
 <div id="toast"></div>
 <script>
@@ -4766,121 +4772,21 @@ new MutationObserver(rs=>{
 }).observe($('#main'),{childList:true,subtree:true,characterData:true});
 
 
-/* ---------- 分層提示（不直接公布識別碼，依進度動態提供三層引導） ---------- */
-function getLayeredHints(scope='next'){
+/* ---------- 終端附註（於認證欄輸入 hint 時回傳對應單則附註） ---------- */
+function getHintText(scope='next'){
   const heardOrd=EGG_ORD.filter(id=>EGG.heard.includes(id)).length;
   const collSeenN=COLL_IDS.filter(id=>EGG.collSeen.includes(id)).length;
   const i05SeenN=I05_IDS.filter(id=>EGG.heard.includes(id)).length;
-  if(scope===2||(scope==='next'&&clr<2)){
-    return {
-      title:'二級權限線索',
-      layers:[
-        '方向：識別碼不是系統亂碼，也不是個人姓名、編號或部門名稱，而是組織裡反覆用來稱呼某位人員的簡短代號。',
-        '位置：請先查閱「未歸檔資料」最後一條（U-007），再把視線移回頁面最左上角、偶爾微微閃爍的那串樓層編號。',
-        '收斂：連續點擊頁首的「-616」五次會翻開一本筆記本的第一頁；紙上反覆寫滿整頁、字跡歪斜的那個兩個字稱呼，就是二級識別碼。'
-      ]
-    };
-  }
-  if(scope===3&&clr<2){
-    return {
-      title:'三級權限線索（目前為 1 級）',
-      layers:[
-        '方向：建議先取得二級權限，再順著二級檔案內的線索解鎖三級（流程最順暢）。',
-        '位置：若想直接從一級資料推敲，請翻到「實體觀測檔案」頁面最底端的未歸檔旁註。',
-        '收斂：該旁註提到某位探員替實體取的英文暱稱——五個字母、意近「影子」（大小寫不拘）。'
-      ]
-    };
-  }
-  if(scope===3||(scope==='next'&&clr===2)){
-    return {
-      title:'三級權限線索',
-      layers:[
-        '方向：三級識別碼不是系統配發的代碼，而是某位前線探員替「白日之影」取的英文暱稱。',
-        '位置：請查看「實體觀測檔案」最底端的未歸檔旁註，或直接查閱已解鎖的「研究訪談」中談論該實體的章節。',
-        '收斂：五個字母的英文單字，意近「影子」（大小寫不拘）。'
-      ]
-    };
-  }
+  if(scope===2||(scope==='next'&&clr<2))return '未歸檔資料的 U-007，還有左上角那個編號。筆記本第一頁，我寫滿了同一個詞。';
+  if(scope===3&&clr<2)return '想直接跳過來也可以。實體觀測檔案最底下有寫，五個字母，影子的意思。';
+  if(scope===3||(scope==='next'&&clr===2))return '密碼是我留的。輸入他替我取的那個英文名字。';
   if(!EGG.coll){
-    if(!EGG.trig){
-      return {
-        title:'三級之後的隱藏線索',
-        layers:[
-          '方向：正式權限已達三級，但「通訊與錄音」裡似乎還藏著一段未收進正式目錄的後續互動。',
-          '位置：完整閱讀（播放或展示）官方檔案 01–09 與私人留存 P-01–P-11 共 20 段普通音檔（目前進度：'+heardOrd+'/20；時間不明的 I-05 不計入）。',
-          '收斂：20 段皆標記「· 已讀取」後，請在頁面停留幾秒等待角落出現搭話視窗，並回想裡面哪一段與盲區異常最格格不入。'
-        ]
-      };
-    }
-    if(!EGG.gotKey){
-      return {
-        title:'角落搭話視窗線索',
-        layers:[
-          '方向：角落的對話視窗正在等你點出那 20 段錄音裡「不該混在裡頭」的例外段落。',
-          '位置：回顧私人留存後半段的 P-08——那段發生在臨時休整區、錄音鍵疑似誤觸的短錄音。',
-          '收斂：在角落對話窗裡主動提到紙箱旁出現的那種小動物（或編號），並在它詢問時答應看看它留下的其他東西。'
-        ]
-      };
-    }
-    return {
-      title:'私人入口暗號線索',
-      layers:[
-        '方向：它已經把非正式入口的暗號交給你了，請直接輸入在本認證視窗中。',
-        '位置：若忘記原句，可點開角落對話窗翻看紀錄，或直接向它詢問「暗號是什麼」。',
-        '收斂：四個字，是探員在紙箱旁準備離開、又停下腳步時說的那句話。'
-      ]
-    };
+    if(!EGG.trig)return 'REC 跟 P 系列還沒聽完（'+heardOrd+'/20）。都聽完之後，先別關掉，等幾秒。';
+    if(!EGG.gotKey)return '裡面混了一段休整區的錄音，跟這裡沒關係。在角落跟我提那隻動物。';
+    return '暗號在角落的對話裡。他在紙箱旁邊說的那四個字，打在這裡。';
   }
-  if(!found){
-    return {
-      title:'私人區最後頻道線索',
-      layers:[
-        '方向：私人筆記本裡還留著最後一扇尚未完全敞開的門，需要把站內所有音檔與復現片段全部看過。',
-        '位置：須完整看過「Shade 的收藏」全部五段復現片段（目前進度：'+collSeenN+'/5），以及「通訊與錄音」中時間不明的 I-05 行為矯正錄音共八段（目前進度：'+i05SeenN+'/8）。',
-        '收斂：收藏目次五篇皆出現「✓」標記，且通訊與錄音的全部音檔（01–09、P-01–P-11、I-05/01–08）皆標記「· 已讀取」後，側欄的私人區會自動多出最後一個頻道。'
-      ]
-    };
-  }
-  return {
-    title:'全站探索線索（所有檔案已解鎖）',
-    layers:[
-      '方向：所有權限與隱藏頁面皆已開啟；站內仍留有幾處不影響核心閱覽的細微異常可供探索。',
-      '位置：可試著切換「明暗」查看暗色模式下的微光詞與頁尾旁註、打開「契約與人員紀錄」的探員個人資料表、並完整聽完 I-05 第八段。',
-      '收斂：人事卡中的「所屬部門」可連點三下；認證輸入欄亦會對檔案裡的特殊名詞（如杏仁水、立鐮、罐頭、貓等）回傳零碎殘檔。'
-    ]
-  };
-}
-function mountHintBox(container,scope='next'){
-  if(!container)return;
-  const info=getLayeredHints(scope);
-  let lv=0;
-  const render=()=>{
-    container.innerHTML='';
-    const ctl=document.createElement('div');ctl.className='hint-ctl';
-    if(lv<info.layers.length){
-      const b=document.createElement('button');b.type='button';
-      b.textContent=lv===0?'需要線索？（顯示第 1 / 3 層提示）':'再提示一點（顯示第 '+(lv+1)+' / 3 層）';
-      b.onclick=()=>{SFX.uiTick();lv++;render()};
-      ctl.append(b);
-    }
-    if(lv>0){
-      const r=document.createElement('button');r.type='button';r.className='hint-reset';
-      r.textContent='收合提示';
-      r.onclick=()=>{SFX.uiTick();lv=0;render()};
-      ctl.append(r);
-    }
-    container.append(ctl);
-    if(lv>0){
-      const ul=document.createElement('ul');ul.className='hint-list';
-      for(let i=0;i<lv;i++){
-        const li=document.createElement('li');
-        li.innerHTML='<b>L'+(i+1)+'</b>'+escHtml(info.layers[i]);
-        ul.append(li);
-      }
-      container.append(ul);
-    }
-  };
-  render();
+  if(!found)return '筆記本裡的片段（'+collSeenN+'/5）跟 I-05（'+i05SeenN+'/8）還沒看完。都看完之後，目錄會多出最後一頁。';
+  return '門都開著了。剩下的自己找。關燈、多點幾下人事表的所屬部門、聽完 I-05 第八段，或者在這裡打檔案裡出現過的詞。';
 }
 
 function renderDenyHtml(p){
@@ -4889,7 +4795,7 @@ function renderDenyHtml(p){
     :p.l==3
     ?`<div class="dn-n"><b>【權限管理附註】</b><p>認證紀錄顯示，三級閱覽的認證詞曾在歸檔後被人為改設，不是系統配發。更動者推測為一名前線探員，新設的詞彙是對實體的暱稱（組織內部仍沿用『白日之影』作為正式稱呼）。資安組曾提報違規覆寫，但案件當日即由上層以「維持現行設定、無需追查」結案，核准欄未見部門編號。</p></div>`
     :'';
-  return `<div class="card warn deny${p.l>=3?' hi':''}"><div class="dn-h"><span>ACCESS RESTRICTED</span><span>閱覽範圍外</span></div><h2>尚未開放閱覽</h2><dl class="dn-m"><div><dt>檔案</dt><dd>${p.n}</dd></div><div><dt>所需權限</dt><dd>${p.l} 級</dd></div><div><dt>目前權限</dt><dd>${clr} 級</dd></div></dl><p class="dn-p">目前帳號未包含此項目。若有業務需要，請依既有程序提出申請。</p><button id="ga">確認身分</button>${note}<div class="hint-box" id="dnHint"></div></div>`;
+  return `<div class="card warn deny${p.l>=3?' hi':''}"><div class="dn-h"><span>ACCESS RESTRICTED</span><span>閱覽範圍外</span></div><h2>尚未開放閱覽</h2><dl class="dn-m"><div><dt>檔案</dt><dd>${p.n}</dd></div><div><dt>所需權限</dt><dd>${p.l} 級</dd></div><div><dt>目前權限</dt><dd>${clr} 級</dd></div></dl><p class="dn-p">目前帳號未包含此項目。若有業務需要，請依既有程序提出申請。</p><button id="ga">確認身分</button>${note}</div>`;
 }
 
 function go(id){
@@ -4906,7 +4812,6 @@ function go(id){
       main.innerHTML=renderDenyHtml(p);
       SFX.lockDeny();
       $('#ga').onclick=openAuth;
-      mountHintBox($('#dnHint'),p.l);
     }else{
       main.innerHTML=p.h()+nxt(id)+rel(id);
       p.i&&p.i();
@@ -5350,18 +5255,18 @@ const AL={'康幕':'megcn','阻斷器':'訊號阻斷器','腰側':'訊號阻斷�
 '快速反應部隊':'軍犬','thecalmcommittee':'引薦者','calmcommittee':'引薦者',
 '00:47':'0047','00：47':'0047','megcn-l-616':'收音機','megcnl616':'收音機',
 '咳':'咳嗽','u-006':'咳嗽','u006':'咳嗽','小貓':'貓','灰白':'貓','紙箱':'貓','咖啡':'溫水','熱水':'溫水'};
-const al=$('#alog');let authTok=0,authHintStep=0;
-const openAuth=()=>{authTok++;authHintStep=0;al.textContent='';mountHintBox($('#auHint'),'next');SFX.termOpen();$('#auth').showModal()};
+const al=$('#alog');let authTok=0;
+const openAuth=()=>{authTok++;al.textContent='';al.classList.remove('sh-hint');SFX.termOpen();$('#auth').showModal()};
 $('#authbtn').onclick=openAuth;
 $('#cl').onclick=()=>{authTok++;$('#auth').close()};
 $('#auth').addEventListener('close',()=>{authTok++});
 async function type(lines,myTok){for(const l of lines){if(myTok!==authTok)return;SFX.key();al.textContent+=l+'\n';await wait(450)}}
 $('#ok').onclick=async()=>{
-  const myTok=++authTok,v=$('#code').value.trim();$('#code').value='';al.textContent='';const u=v.toLowerCase();
+  const myTok=++authTok,v=$('#code').value.trim();$('#code').value='';al.textContent='';al.classList.remove('sh-hint');const u=v.toLowerCase();
   await type(['> 驗證中…'],myTok);if(myTok!==authTok)return;
-  if(u=='hint'){const h=getLayeredHints('next');const lv=Math.min(h.layers.length,++authHintStep);return type(['> ['+h.title+'｜第 '+lv+'/'+h.layers.length+' 層]','> '+h.layers[lv-1],lv<h.layers.length?'> （再次輸入 hint 可取得下一層線索）':'> （已達最終提示層級）'],myTok);}
-  if(v=='還能繼續嗎')return type(['> 沒有人回答。','> 今天先不要了。'],myTok);
-  const kk=u.replace(/[\s.．。]/g,'');const cc=C[AL[kk]||kk];if(cc)return type(cc,myTok);
+  if(u=='hint'){al.textContent='';al.classList.add('sh-hint');SFX.shadeChime();const sc=P[cur]&&P[cur].l>clr?P[cur].l:'next';return type([getHintText(sc)],myTok);}
+  if(v=='還能繼續嗎'){al.textContent='';al.classList.add('sh-hint');SFX.shadeChime();return type(['沒有人回答。','今天先不要了。'],myTok);}
+  const kk=u.replace(/[\s.．。]/g,'');const cc=C[AL[kk]||kk];if(cc){al.textContent='';al.classList.add('sh-hint');SFX.shadeChime();return type(cc.map(s=>s.replace(/^>\s*/,'')),myTok);}
   if(eggNorm(v)===EGG_SECRET&&EGG.gotKey){
     if(EGG.coll)return type(['> 門已經開著了。'],myTok);
     EGG.coll=true;eggSave();
