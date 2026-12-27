@@ -164,6 +164,50 @@ class Reader(unittest.TestCase):
                   return document.documentElement.scrollWidth>innerWidth+1;
                 })}"""), [],width)
 
+    def test_footnote_navigation(self):
+        p = self.page
+        p.locator('#main sup.fn').first.click()
+        self.assertTrue(p.is_visible('#fncard'))
+        p.keyboard.press('ArrowRight')
+        self.assertEqual(self.js("cur"), "rules")
+        self.assertEqual(p.locator('#fncard').count(), 0)
+        p.keyboard.press('ArrowLeft')
+        p.locator('#main sup.fn').first.click()
+        self.assertTrue(p.is_visible('#fncard'))
+
+    def test_toc_breakpoint(self):
+        p = self.page
+        p.set_viewport_size({"width":1399,"height":850})
+        self.js("go('exp')")
+        self.assertEqual(p.locator('#toc a').count(), 0)
+        p.set_viewport_size({"width":1400,"height":850})
+        p.wait_for_selector('#toc a')
+        count = p.locator('#toc a').count()
+        p.set_viewport_size({"width":390,"height":850})
+        p.wait_for_selector('#toc a', state='detached')
+        self.js("document.querySelector('[data-exf=key]').click()")
+        p.set_viewport_size({"width":1500,"height":850})
+        p.wait_for_selector('#toc a')
+        self.assertLess(p.locator('#toc a').count(), count)
+        self.assertEqual(p.locator('#toc a').count(),
+                         p.locator('#main > :is(h3,details):not([hidden])').count())
+
+    def test_search_input_once(self):
+        self.js("""()=>{
+            go('search');
+            const search=runSearch;
+            window.queries=0;
+            runSearch=q=>{window.queries++;return search(q)};
+        }""")
+        self.page.fill('#srfIn','房間')
+        self.assertEqual(self.js('queries'),1)
+        count = self.js('SR.items.length')
+        self.assertGreater(count, 0)
+        self.assertEqual(self.page.locator('#srfRoot a[data-sri]').count(), count)
+        self.page.fill('#srfIn','')
+        self.assertEqual(self.js('[queries,SR.items.length]'),[2,0])
+        self.assertEqual(self.page.locator('#srfRoot a[data-sri]').count(), 0)
+
     def test_pages(self):
         for width in (1500, 390):
             self.page.set_viewport_size({"width": width, "height": 850})

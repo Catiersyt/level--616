@@ -443,6 +443,7 @@ function glowTag() {
       src = null;
     }
   };
+  onBeforeGo(hide);
   document.addEventListener('click', (e) => {
     const f = e.target.closest('sup.fn');
     if (!f || !$('#main').contains(f)) {

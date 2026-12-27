@@ -91,9 +91,15 @@
     },
     { passive: true },
   );
+  // Matches the table of contents layout in responsive.css.
+  const wide = matchMedia('(min-width: 1400px)');
   function build() {
     toc.textContent = '';
     items = [];
+    if (!wide.matches) {
+      shell.classList.remove('has-toc');
+      return;
+    }
     const els = $$('#main > h3:not([hidden]), #main > details:not([hidden])');
     if (els.length >= 3) {
       const h = document.createElement('span');
@@ -120,26 +126,24 @@
     if (!raf) raf = requestAnimationFrame(spy);
   }
   onAfterGo(build);
+  wide.addEventListener('change', build);
   document.addEventListener('toc:refresh', build);
 
   const desk = matchMedia('(min-width:861px)');
   let fitRaf = 0;
   function fit() {
     fitRaf = 0;
-    [side, toc].forEach((el) => {
-      if (!el) return;
-      if (!desk.matches) {
-        if (el === side && side.classList.contains('open')) {
-          const vh = window.visualViewport ? visualViewport.height : innerHeight,
-            t = Math.max(0, side.getBoundingClientRect().top);
-          el.style.maxHeight = Math.max(160, vh - t - 8) + 'px';
-        } else el.style.maxHeight = '';
-        return;
-      }
-      const top = Math.max(10, shell.getBoundingClientRect().top),
-        v = Math.max(160, innerHeight - top - 10) + 'px';
-      if (el.style.maxHeight !== v) el.style.maxHeight = v;
-    });
+    let height = '';
+    if (desk.matches) {
+      const top = Math.max(10, shell.getBoundingClientRect().top);
+      height = Math.max(160, innerHeight - top - 10) + 'px';
+    } else if (side.classList.contains('open')) {
+      const vh = window.visualViewport ? visualViewport.height : innerHeight,
+        top = Math.max(0, side.getBoundingClientRect().top);
+      height = Math.max(160, vh - top - 8) + 'px';
+    }
+    if (side.style.maxHeight !== height) side.style.maxHeight = height;
+    if (wide.matches && toc.style.maxHeight !== height) toc.style.maxHeight = height;
   }
   const qFit = () => {
     if (!fitRaf) fitRaf = requestAnimationFrame(fit);

@@ -382,7 +382,7 @@ function updateSearch(val, syncInput) {
   SR.limit = 8;
   if (cur === 'search') {
     $('#sr').innerHTML = '';
-    renderFullSearch();
+    renderFullSearch(res);
   } else renderSidebarSr();
 }
 $('#sq').oninput = (e) => {
@@ -429,10 +429,9 @@ $('#sq').addEventListener('keydown', (e) => {
   }
 });
 
-function renderFullSearch() {
+function renderFullSearch(res = runSearch(SR.q)) {
   const root = $('#srfRoot');
   if (!root) return;
-  const res = runSearch(SR.q);
   SR.terms = res.terms;
   SR.items = res.items;
   const backName = (P[SR.prev] && P[SR.prev].n) || '樓層概述';
