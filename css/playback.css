@@ -25,20 +25,13 @@
   background: var(--acc);
   opacity: 0.6;
 }
-#shell[data-zone='priv'] .coll .lg .ln {
-  animation: none;
-}
 .shc {
-  animation: none;
   max-height: min(var(--chat-height, calc(100dvh - 24px)), 560px);
 }
 .shc .sl {
   flex: 1 1 auto;
   scrollbar-gutter: stable;
   overflow-anchor: none;
-}
-.shc .sl .t {
-  animation: shade-wait 1.4s ease-in-out infinite alternate;
 }
 .shc form {
   flex-shrink: 0;
@@ -51,14 +44,6 @@
   overscroll-behavior: contain;
   scrollbar-gutter: stable;
   overflow-anchor: none;
-}
-@keyframes shade-wait {
-  from {
-    opacity: 0.45;
-  }
-  to {
-    opacity: 0.95;
-  }
 }
 @media (max-width: 860px) {
   #main [data-p],
@@ -84,11 +69,5 @@
   }
   .shc .sl {
     max-height: min(34dvh, calc(var(--chat-height, 100dvh) - 132px));
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .shc .sl .t {
-    animation: none;
-    opacity: 0.75;
   }
 }

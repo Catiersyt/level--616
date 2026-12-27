@@ -52,14 +52,6 @@ function collInit() {
     });
     const page = b.querySelector('.bk-pg:not([hidden])');
     if (byUser && page) {
-      motion.play(
-        page,
-        [
-          { opacity: 0, transform: 'translateX(9px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 280 },
-      );
       if (matchMedia('(max-width:860px)').matches)
         page.scrollIntoView({ block: 'start', behavior: motion.scroll() });
       const old = document.activeElement;

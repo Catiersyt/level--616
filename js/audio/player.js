@@ -373,14 +373,6 @@ async function play(i, full, resume) {
       if (st.c < x.length) {
         cueSfx(raw);
         sp.parentNode.style.display = '';
-        motion.play(
-          sp.parentNode,
-          [
-            { opacity: 0, transform: 'translateY(5px)' },
-            { opacity: 1, transform: 'none' },
-          ],
-          { duration: 240 },
-        );
         sp.textContent = x;
         st.c = x.length;
         fl();

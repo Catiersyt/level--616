@@ -132,14 +132,6 @@ function talk() {
     const you = document.createElement('p');
     you.textContent = '你：' + v;
     c.append(you);
-    motion.play(
-      you,
-      [
-        { opacity: 0, transform: 'translateY(5px)' },
-        { opacity: 1, transform: 'none' },
-      ],
-      { duration: 160 },
-    );
     const AK = [
       [/收藏|片段|復現|再看一眼/, ['不想讓那幾段散掉，就收起來了。', '筆記本還留在目錄裡。']],
       [/喝醉|喝酒|酒量|結帳/, ['兩杯就臉紅，還說自己清醒。', '搶結帳的時候動作比平常快。']],
@@ -226,14 +218,6 @@ function talk() {
       const cleanAns = clr < 2 ? answer.replace(/特工/g, '某位探員') : answer;
       shade.textContent = (named ? 'Shade' : '白日之影') + '：' + cleanAns;
       c.append(shade);
-      motion.play(
-        shade,
-        [
-          { opacity: 0, transform: 'translateY(5px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 220 },
-      );
       c.scrollTop = c.scrollHeight;
     }, 450);
     pending.add(timer);

@@ -100,6 +100,40 @@ class Reader(unittest.TestCase):
         self.assertEqual(self.page.locator(".transient-shadow,.sr-hit-flash").count(), 0)
         self.assertEqual(self.js("[cur,scrollY]"), ["home",0])
 
+    def test_original_effects_only(self):
+        page = self.page
+        page.emulate_media(reduced_motion="no-preference")
+        animated = self.js("""async()=>{
+            go('exp');
+            document.querySelector('[data-exf="key"]').click();
+            const detail=document.querySelector('details[data-ex="key"]');
+            detail.open=true;
+            await new Promise(requestAnimationFrame);
+            const targets=[document.querySelector('#main h2'),document.querySelector('#nav .cur'),
+                document.querySelector('[data-exf="key"]'),detail];
+            // The original file tree already transitions its selected background.
+            return targets.flatMap(el=>el.getAnimations()
+                .filter(a=>!(el.matches('#nav .cur') && a instanceof CSSTransition
+                    && a.transitionProperty==='background-color'))
+                .map(a=>a.animationName||'script'));
+        }""")
+        self.assertEqual(animated, [])
+        page.click('#authbtn')
+        self.assertEqual(self.js("getComputedStyle(document.querySelector('#auth')).animationName"),"none")
+        page.keyboard.press("Escape")
+        self.assertEqual(self.js("""()=>{
+            const el=document.createElement('p');
+            el.className='sr-hit-flash';
+            document.querySelector('#main').append(el);
+            return getComputedStyle(el).animationName;
+        }"""),"srFlash")
+        page.click('#thm')
+        page.wait_for_function("document.querySelector('#dark-eyes').style.display==='block'")
+        page.emulate_media(reduced_motion="reduce")
+        page.wait_for_function("eyeRaf===0 && eyeWake===0")
+        page.click('#thm')
+        self.assertEqual(self.js("eyeCanvas.style.display"),'none')
+
     def test_keyboard_motion_and_navigation(self):
         page = self.page
         page.keyboard.press("/")

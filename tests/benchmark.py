@@ -11,7 +11,7 @@ from playwright.sync_api import sync_playwright
 ROOT = Path(__file__).resolve().parents[1]
 OUTPUT = ROOT / "dist" / "review"
 OUTPUT.mkdir(parents=True, exist_ok=True)
-BASE = "55a5698"
+BASE = os.getenv("READER_BASE", "55a5698")
 archive = zipfile.ZipFile(io.BytesIO(subprocess.check_output(
     ["git", "archive", "--format=zip", BASE], cwd=ROOT)))
 ORIGIN = "http://localhost/level--616/"
@@ -99,7 +99,18 @@ def run(browser, before, capture):
         page.evaluate("go('home')")
         page.wait_for_timeout(650)
         settled = page.evaluate(measure_frame)
-        return [entry,*result[:2],burst,settled,*result[2:]]
+        page.evaluate("document.querySelector('#thm').click()")
+        page.wait_for_function("eyeCanvas.style.display==='block' && eyes.length>0")
+        idle = page.evaluate("""async()=>{
+            const clear=eyeCtx.clearRect.bind(eyeCtx);
+            window.draws=0;
+            eyeCtx.clearRect=(...args)=>{window.draws++;clear(...args)};
+            await new Promise(resolve=>setTimeout(resolve,2000));
+            return window.draws;
+        }""")
+        page.mouse.move(230,420)
+        page.wait_for_function("n=>eyeMouse.x===230 && eyeMouse.y===420 && window.draws>n",arg=idle)
+        return [entry,*result[:2],burst,settled,idle,*result[2:]]
     finally:
         page.close()
 
@@ -114,12 +125,13 @@ if __name__ == "__main__":
             for tag in (["before","after"] if i%2==0 else ["after","before"]):
                 data=run(browser,tag=="before",i==0)
                 if expected is None:
-                    expected=data[5:]
-                assert data[5:]==expected, "workload or output changed"
-                samples[tag].append(data[:5])
+                    expected=data[6:]
+                assert data[6:]==expected, "workload or output changed"
+                samples[tag].append(data[:6])
         print("hits",expected[1],"pages",len(expected[2]))
         for name,rows in samples.items():
-            for kind,values in zip(["skip intro","80 warm queries","7 synchronous page layouts","exploration frame gap after burst","exploration frame gap from idle"],zip(*rows)):
-                print(name,kind,len(values),"median/min/max ms",*(round(x,2) for x in
+            for kind,values in zip(["skip intro","80 warm queries","7 synchronous page layouts","exploration frame gap after burst","exploration frame gap from idle","idle eye redraws in 2s"],zip(*rows)):
+                unit = "count" if kind.startswith("idle eye") else "ms"
+                print(name,kind,len(values),"median/min/max",unit,*(round(x,2) for x in
                       (statistics.median(values),min(values),max(values))))
         browser.close()

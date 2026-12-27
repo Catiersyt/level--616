@@ -43,28 +43,25 @@ document.body.appendChild(eyeCanvas);
 const eyeCtx = eyeCanvas.getContext('2d');
 let eyeW = 0,
   eyeH = 0,
-  eyeTimer = 0,
-  eyeFrameTime = 0,
+  eyeWake = 0,
   eyes = [],
   eyeMouse = { x: innerWidth / 2, y: innerHeight / 2 },
   eyeRaf = 0,
   eyeAccent = '#8c83a8';
-addEventListener(
-  'mousemove',
-  (e) => {
-    eyeMouse.x = e.clientX;
-    eyeMouse.y = e.clientY;
-  },
-  { passive: true },
-);
-const updateEyeTouch = (e) => {
-  if (e.touches && e.touches[0]) {
-    eyeMouse.x = e.touches[0].clientX;
-    eyeMouse.y = e.touches[0].clientY;
-  }
-};
-addEventListener('touchstart', updateEyeTouch, { passive: true });
-addEventListener('touchmove', updateEyeTouch, { passive: true });
+// A still cursor only needs a new frame for a blink.
+function queueEyes() {
+  clearTimeout(eyeWake);
+  eyeWake = 0;
+  if (!eyeRaf && !reduceMotion.matches && !document.hidden && isDk() && !eyesOff())
+    eyeRaf = requestAnimationFrame(drawDarkEyes);
+}
+function trackEyes(e) {
+  eyeMouse.x = e.clientX;
+  eyeMouse.y = e.clientY;
+  queueEyes();
+}
+addEventListener('pointermove', trackEyes, { passive: true });
+addEventListener('pointerdown', trackEyes, { passive: true });
 function resizeEyes() {
   const dpr = Math.min(devicePixelRatio || 1, 2);
   eyeW = innerWidth;
@@ -109,18 +106,15 @@ function drawDarkEyes(now) {
     eyeCtx.clearRect(0, 0, eyeW, eyeH);
     return;
   }
-  // Preserve blink cadence on high refresh displays. Limit full-screen repaints.
-  if (now - eyeFrameTime < 32) {
-    eyeRaf = requestAnimationFrame(drawDarkEyes);
-    return;
-  }
-  eyeTimer += Math.min(4, (now - eyeFrameTime) * 0.06);
-  eyeFrameTime = now;
+  const eyeTimer = now * .06;
+  let wakeIn = 430;
   eyeCanvas.style.display = 'block';
   eyeCtx.clearRect(0, 0, eyeW, eyeH);
 
   eyes.forEach((e, i) => {
     const phase = (eyeTimer + e.blinkAt + i * 47) % 430;
+    // Keep automatic blinks near 30 fps even on high-refresh displays.
+    wakeIn = Math.min(wakeIn, phase < 9 ? 2 : 430 - phase);
     const blink = phase < 9 ? Math.max(0.08, Math.abs(phase - 4) / 4) : 1;
     const w = 25 * e.scale,
       h = 11 * e.scale * blink;
@@ -145,9 +139,12 @@ function drawDarkEyes(now) {
     }
   });
   eyeCtx.globalAlpha = 1;
-  eyeRaf = requestAnimationFrame(drawDarkEyes);
+  if (wakeIn <= 1) queueEyes();
+  else eyeWake = setTimeout(queueEyes, wakeIn / .06);
 }
 function syncEyes() {
+  clearTimeout(eyeWake);
+  eyeWake = 0;
   if (eyeRaf) {
     cancelAnimationFrame(eyeRaf);
     eyeRaf = 0;
@@ -158,7 +155,6 @@ function syncEyes() {
     return;
   }
   if (eyeW !== innerWidth || eyeH !== innerHeight) resizeEyes();
-  eyeFrameTime = performance.now();
   refreshEyeAccent();
   if (reduceMotion.matches) {
     paintStaticEyes();

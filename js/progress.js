@@ -187,15 +187,6 @@
     d.className = k;
     d.textContent = t;
     logEl.append(d);
-    if (isOpen && panel.isConnected && !document.hidden && k !== 't')
-      motion.play(
-        d,
-        [
-          { opacity: 0, transform: 'translateY(4px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 180 },
-      );
     if (near || k == 'v') logEl.scrollTop = logEl.scrollHeight;
     return d;
   }
@@ -212,14 +203,6 @@
     chip.hidden = v || !active();
     if (v) {
       logEl.scrollTop = logEl.scrollHeight;
-      motion.play(
-        panel,
-        [
-          { opacity: 0, transform: 'translateY(8px)' },
-          { opacity: 1, transform: 'none' },
-        ],
-        { duration: 240 },
-      );
     }
   }
   async function say(lines) {
