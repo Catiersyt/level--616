@@ -45,7 +45,7 @@ with sync_playwright() as p:
     baseline = snapshot(None)
     # Compare the original rules unchanged, followed by the approved UX additions
     # in the same order for both entry points. No original rule may be replaced.
-    additions = ("motion", "playback", "guide", "hints", "controls")
+    additions = ("motion", "playback", "controls")
     reference = browser.new_page()
     for name in additions:
         reference.add_style_tag(path=ROOT / "css" / (name + ".css"))

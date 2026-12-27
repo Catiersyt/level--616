@@ -114,13 +114,7 @@ const hitRedh = () => {
   if (++hc == 5) {
     hc = 0;
     openNotebook();
-    delete $('#redh').dataset.knocks;
-  } else {
-    const label = $('#redh');
-    label.dataset.knocks = hc;
-    motion.play(label, [{ opacity: 0.45 }, { opacity: 1 }], { duration: 160 });
-    SFX.redhStep(hc);
-  }
+  } else SFX.redhStep(hc);
 };
 $('#redh').onclick = hitRedh;
 $('#redh').addEventListener('keydown', (e) => {

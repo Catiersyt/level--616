@@ -191,7 +191,6 @@ function nav() {
   if (key !== navKey) {
     rebuildNav($('#nav'));
     navKey = key;
-    document.dispatchEvent(new Event('nav:updated'));
   }
   for (const button of $$('#nav button')) {
     const current = button.dataset.page === cur;

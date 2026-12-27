@@ -11,26 +11,6 @@
   cursor: pointer;
   touch-action: manipulation;
 }
-#redh[data-knocks]::after {
-  content: '';
-  position: absolute;
-  inset: auto 0 -2px;
-  height: 2px;
-  background: repeating-linear-gradient(90deg, currentColor 0 15%, transparent 15% 20%);
-  clip-path: inset(0 var(--remaining) 0 0);
-}
-#redh[data-knocks='1'] {
-  --remaining: 80%;
-}
-#redh[data-knocks='2'] {
-  --remaining: 60%;
-}
-#redh[data-knocks='3'] {
-  --remaining: 40%;
-}
-#redh[data-knocks='4'] {
-  --remaining: 20%;
-}
 #pg {
   width: 100%;
   transform-origin: left;
@@ -64,19 +44,10 @@
     padding-block: 6px;
     border-top: 1px solid var(--line);
   }
-  #auth #hintBtn {
-    flex-basis: auto;
-  }
   #auth .au-act button {
     min-width: 0;
     flex: 1 1 auto;
     padding-inline: 0.45em;
-  }
-  #authHints {
-    padding: 0.65em;
-  }
-  #authHints .hint-heading {
-    display: none;
   }
 }
 #rd {
@@ -88,6 +59,6 @@
 }
 @media (max-width: 860px) {
   #main :is(h3, details, p, .bk-pg) {
-    scroll-margin-top: 116px;
+    scroll-margin-top: 60px;
   }
 }

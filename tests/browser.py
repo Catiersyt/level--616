@@ -34,70 +34,56 @@ class Reader(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [])
 
-    def test_optional_guide_and_resume(self):
+    def test_removed_guide_preserves_existing_save(self):
         page = self.page
-        page.set_viewport_size({"width": 320, "height": 640})
-        page.click("[data-guide-open]")
-        self.assertEqual(page.get_attribute("#mt", "aria-expanded"), "true")
-        page.click("[data-guide-skip]")
-        page.click("[data-guide-replay]")
-        for step in range(1, 4):
-            self.assertEqual(page.inner_text("[data-guide-count]"), f"{step} / 3")
-            page.click("[data-guide-next]")
-        page.click('[data-page="rules"]')
-        self.js("scrollTo(0,260)")
-        page.click("#mt")
-        page.click('[data-page="fc"]')
+        saved = self.js("""()=>{
+            const data={
+                'level616-guide-v1':JSON.stringify({done:true,step:2,opened:['rules'],last:'rules',y:260}),
+                [STORE_KEY]:JSON.stringify({clr:2,found:false,named:false,theme:'light',sfxVol:0}),
+                [EGG_KEY]:JSON.stringify({heard:['01'],trig:false,stage:'',gotKey:false,
+                    coll:false,collSeen:[],log:[]})
+            };
+            for(const [key,value] of Object.entries(data)) localStorage.setItem(key,value);
+            return data;
+        }""")
+        page.add_init_script("""(()=>{
+            const key='level616-guide-v1';
+            const read=Storage.prototype.getItem;
+            window.guideStorageCalls=[];
+            window.readLegacyGuide=()=>read.call(localStorage,key);
+            for(const method of ['getItem','setItem','removeItem']){
+                const original=Storage.prototype[method];
+                Storage.prototype[method]=function(name,...args){
+                    if(name===key) guideStorageCalls.push(method);
+                    return original.call(this,name,...args);
+                };
+            }
+        })()""")
         for _ in range(2):
             page.reload()
-            page.click("#introSkip")
-            page.click("#mt")
-            self.assertFalse(page.is_visible("[data-guide-lesson]"))
-            self.assertIn("房間規則", page.inner_text("[data-guide-resume]"))
-        page.click("[data-guide-resume]")
-        self.assertEqual(self.js("[cur,clr,found]"), ["rules",1,False])
-        self.assertGreater(self.js("scrollY"), 200)
+            page.click('#introSkip')
+            self.assertEqual(page.locator('#guide,[data-guide-resume],.guide-opened').count(),0)
+            self.assertEqual(self.js('[cur,clr,found,EGG.heard]'),['home',2,False,['01']])
+            page.click('[data-page="rules"]')
+            self.assertEqual(self.js('guideStorageCalls'),[])
+            self.assertEqual(self.js('readLegacyGuide()'),saved['level616-guide-v1'])
+            for key in saved.keys()-{'level616-guide-v1'}:
+                self.assertEqual(self.js('key=>localStorage.getItem(key)',key),saved[key])
 
-    def test_terminal_help(self):
+    def test_terminal_keeps_legacy_hint_only(self):
         page = self.page
-        page.set_viewport_size({"width": 320, "height": 640})
-        page.click("#authbtn")
-        for i in range(3):
-            page.fill("#code","invalid")
-            page.press("#code","Enter")
+        page.set_viewport_size({"width":320,"height":640})
+        page.click('#authbtn')
+        before = self.js('[clr,found,EGG]')
+        for _ in range(3):
+            page.fill('#code','invalid')
+            page.press('#code','Enter')
             page.wait_for_function("document.querySelector('#alog').textContent.includes('無效')")
-            self.assertEqual(page.is_visible(".hint-notice"), i==2)
-        self.assertFalse(page.is_visible("#authHints"))
-        for i in range(3):
-            page.click("#hintBtn")
-            self.assertEqual(page.locator("#authHints li").count(),i+1)
-            for answer in ["特工","Shade","再看一眼"]:
-                self.assertNotIn(answer,page.inner_text("#authHints"))
-        self.assertEqual(self.js("[clr,found,EGG.heard.length,EGG.coll]"), [1,False,0,False])
-        page.click("#hintBtn")
-        self.assertFalse(page.is_visible("#authHints"))
-        page.fill("#code","hint")
-        page.press("#code","Enter")
+            self.assertEqual(page.locator('#hintBtn,#authHints,.hint-notice,.hint-available').count(),0)
+        page.fill('#code','hint')
+        page.press('#code','Enter')
         page.wait_for_function("document.querySelector('#alog').textContent.includes('U-007')")
-
-    def test_hints_follow_unlocked_stage(self):
-        cases = [
-            ("go('inc')", "英文暱稱"),
-            ("clr=3;named=true;go('rec')", "0/14"),
-            ("EGG.trig=true;EGG.stage='ask'", "小動物"),
-            ("EGG.gotKey=true;EGG.stage='key'", "密鑰"),
-            ("EGG.coll=true;EGG.stage='done';go('coll')", "0/5"),
-            ("found=true;go('talk')", "自由探索"),
-        ]
-        for setup, expected in cases:
-            self.js(setup)
-            before = self.js("[clr,found,EGG]")
-            self.page.click("#authbtn")
-            for _ in range(3):
-                self.page.click("#hintBtn")
-            self.assertIn(expected, self.page.inner_text("#authHints"))
-            self.assertEqual(self.js("[clr,found,EGG]"), before)
-            self.page.click("#cl")
+        self.assertEqual(self.js('[clr,found,EGG]'),before)
 
     def test_no_storage_and_quick_changes(self):
         self.page.add_init_script("""Object.defineProperty(window,'localStorage',{
@@ -105,7 +91,6 @@ class Reader(unittest.TestCase):
         })""")
         self.page.reload()
         self.page.click("#introSkip")
-        self.page.click("[data-guide-skip]")
         self.js("""()=>{
           go('shade');shadowBlob();
           openSearchResult(runSearch('房間規則').items[0],['房間規則'],false);
@@ -126,7 +111,8 @@ class Reader(unittest.TestCase):
         self.js("sfxOn=false")
         for count in range(1,5):
             page.press("#redh","Enter")
-            self.assertEqual(page.get_attribute("#redh","data-knocks"),str(count))
+            self.assertIsNone(page.get_attribute("#redh","data-knocks"))
+            self.assertFalse(page.is_visible("#nbk"))
         page.press("#redh","Space")
         self.assertTrue(page.is_visible("#nbk"))
         page.keyboard.press("Escape")

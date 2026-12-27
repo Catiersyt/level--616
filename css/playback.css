@@ -47,19 +47,6 @@
   opacity: 0.45;
   cursor: wait;
 }
-.shchip[data-unread]:not([data-unread='0'])::after {
-  content: attr(data-unread);
-  display: inline-grid;
-  place-items: center;
-  margin-left: 0.65em;
-  min-width: 1.55em;
-  height: 1.55em;
-  border-radius: 50%;
-  background: var(--acc);
-  color: var(--bg);
-  font-size: 0.75em;
-  letter-spacing: 0;
-}
 #chat {
   overscroll-behavior: contain;
   scrollbar-gutter: stable;

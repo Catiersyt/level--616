@@ -8,7 +8,6 @@
     isOpen = false,
     misses = 0,
     nearN = 0,
-    unread = 0,
     speech = 0,
     startTimer = 0;
   const who = () => (named ? 'Shade' : '白日之影');
@@ -85,11 +84,7 @@
     }
     if (chip) {
       chip.textContent = who() + ' ▸';
-      chip.dataset.unread = String(unread);
-      chip.setAttribute(
-        'aria-label',
-        who() + (unread ? '，' + unread + ' 則未讀訊息' : '，開啟對話'),
-      );
+      chip.setAttribute('aria-label', who() + '，開啟對話');
     }
   }
   function build() {
@@ -206,10 +201,6 @@
   }
   function push(k, t) {
     draw(k, t);
-    if (k === 's' && (!isOpen || document.hidden)) {
-      unread++;
-      syncNames();
-    }
     EGG.log.push([k, t]);
     if (EGG.log.length > 60) EGG.log.shift();
     eggSave();
@@ -217,10 +208,6 @@
   function show(v) {
     syncNames();
     isOpen = v;
-    if (v) {
-      unread = 0;
-      syncNames();
-    }
     panel.hidden = !v;
     chip.hidden = v || !active();
     if (v) {
@@ -362,7 +349,6 @@
     EGG.stage = 'key';
     EGG.gotKey = true;
     eggSave();
-    document.dispatchEvent(new Event('egg:key'));
     await say([
       '好。',
       '那個地方不在你們的目錄裡。我不太會做門鎖，所以只想到一個辦法。',
@@ -380,19 +366,10 @@
     const launch = () => {
       build();
       if (!EGG.log.length) startTimer = setTimeout(start, 3500);
-      else {
-        unread = 1;
-        show(false);
-      }
+      else show(false);
     };
     if (document.getElementById('intro')) onEnterApp(launch);
     else launch();
   }
-  document.addEventListener('visibilitychange', () => {
-    if (!document.hidden && isOpen) {
-      unread = 0;
-      syncNames();
-    }
-  });
   restore();
 })();
