@@ -1,6 +1,8 @@
 # Level -616 盲區
 
-直接開啟根目錄的 [index.html](index.html)。分享分檔版時需一起提供 css/ 和 js/，保持相對位置。網站沒有後端或安裝步驟。Google Fonts 無法連線時會使用本機備用字型。
+用 Chrome 或 Safari 開啟根目錄的 [index.html](index.html) 遊玩。用文字編輯器打開同一份檔案，按 Ctrl+F 搜尋「文本區：正式資料」或直接搜尋原句，改字後以 UTF-8 儲存並重新整理。錄音請搜尋「文本區：錄音逐字稿」，保留行首角色代碼、時間、編號與反引號。變更含音效觸發詞的句子時，請同步核對 player.js。
+
+網站共 7 個檔案，分享時放在同一層。另可用下方指令產生單檔。
 
 共同開發前請閱讀 [AGENTS.md](AGENTS.md) 和 [版本紀錄](CHANGELOG.md)。未自動讀取規範的 AI 可在任務開頭加上「先讀取根目錄 AGENTS.md，依其中分工、驗收及版本紀錄流程完成任務」。
 
@@ -8,18 +10,16 @@
 
 | 位置 | 用途 |
 | --- | --- |
-| index.html | 文件骨架、字型、樣式及腳本順序 |
-| css/ | 基礎、文件、互動、分區、響應式、特效，依入口順序疊加 |
-| js/boot.js、state.js、shell.js、main.js | 啟動診斷、偏好與進度、開場和主題、最後渲染 |
-| js/content/ | 一般、研究、機密、探索、頁面註冊、終端、錄音、收藏資料 |
-| js/navigation.js、links.js、navigation-tools.js、history.js、reading.js | 權限顯示、導覽、交叉索引、目錄、返回與閱讀進度 |
-| js/search.js、auth.js、talk.js | 本機搜尋、終端驗證、角色回覆 |
-| js/audio/ | synthesis.js 合成聲音，player.js 控制播放、逐字稿及時間點 |
-| js/progress.js、collection.js | 已讀事件、隱藏對話、收藏翻頁與解鎖 |
-| js/interactions.js、annotations.js、profile.js、notebook.js、anomalies.js | 彩蛋、旁註、人事卡、筆記本及異常效果 |
-| tools/、tests/ | 單檔打包及瀏覽器回歸 |
+| index.html | 開場、角色對話、正式資料、研究資料、機密資料、探索紀錄、頁面目錄、終端機、錄音、收藏與旁註 |
+| style.css | 網站樣式與響應式排版 |
+| core.js | 啟動、狀態、音效合成、主題與連結 |
+| reader.js | 導覽、搜尋、閱讀進度 |
+| actions.js | 認證、彩蛋與互動 |
+| player.js | 錄音播放、音效時間、收藏翻頁 |
+| game.js | 進度、頁面工具、個人檔案、歷史、筆記、異常與啟動 |
+| tools/、tests/ | 單檔打包與驗證 |
 
-入口採用依序執行的傳統 defer 腳本。先載入資料再建立索引，所有頁面鉤子註冊完成後才呼叫 go。錄音結束由 rec:ended 通知進度模組。更換瀏覽器、網站來源或本機檔案路徑可能使用不同存檔。
+入口在頁尾依序執行各腳本，內嵌文本與外部程式共用作用域，最後由 game.js 啟動。錄音結束由 rec:ended 通知進度模組。更換瀏覽器、網站來源或本機檔案路徑可能使用不同存檔。
 
 ## 單檔輸出與驗證
 

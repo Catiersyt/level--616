@@ -1,3 +1,152 @@
+/* ===== js/boot.js ===== */
+(function () {
+  var errBox = document.getElementById('bootErr'),
+    skip = document.getElementById('introSkip');
+  window.__lv616Err = '';
+  window.addEventListener('error', function (e) {
+    if (window.__lv616Ready) return;
+    var msg =
+      (e && e.message ? e.message : '腳本載入異常') + (e && e.lineno ? ' (L' + e.lineno + ')' : '');
+    window.__lv616Err = msg;
+    if (errBox) {
+      errBox.style.display = 'block';
+      errBox.textContent = '載入異常：' + msg + '（請回報此訊息或改用標準瀏覽器開啟）';
+    }
+  });
+  if (skip) {
+    skip.addEventListener('click', function () {
+      if (window.__lv616Ready) return;
+      if (errBox) {
+        errBox.style.display = 'block';
+        errBox.textContent = window.__lv616Err
+          ? '載入異常：' + window.__lv616Err
+          : '主程式未啟動：目前預覽器可能封鎖本機腳本或檔案下載不完整，請改用 Chrome / Safari / Edge 開啟。';
+      }
+    });
+  }
+})();
+
+;
+
+/* ===== js/state.js ===== */
+/* 別翻了，裡面沒藏東西。 */
+const $ = (s) => document.querySelector(s);
+const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const reduceMotion = matchMedia('(prefers-reduced-motion:reduce)');
+const darkMedia = matchMedia('(prefers-color-scheme:dark)');
+
+/* ---------- 狀態儲存 ---------- */
+const EGG_KEY = 'lv616_egg_v1';
+const OFFICIAL_IDS = ['01', '02', '03', '04', '05', '06'];
+const PRIVATE_IDS = ['P-01', 'P-02', 'P-03', 'P-04', 'P-05', 'P-06', 'P-07', 'P-08'];
+const EGG_ORD = [...OFFICIAL_IDS, ...PRIVATE_IDS];
+const EGG_SECRET = '再看一眼';
+const COLL_IDS = ['C-05', 'C-04', 'C-03', 'C-02', 'C-06'];
+const I05_IDS = ['I-05/01', 'I-05/02', 'I-05/03', 'I-05/04', 'I-05/05', 'I-05/06'];
+let EGG = (() => {
+  const d = {
+    heard: [],
+    trig: false,
+    stage: '',
+    gotKey: false,
+    coll: false,
+    collSeen: [],
+    log: [],
+  };
+  try {
+    const v = JSON.parse(localStorage.getItem(EGG_KEY) || '{}');
+    if (v && typeof v === 'object') {
+      for (const k in d) if (k in v && typeof v[k] === typeof d[k]) d[k] = v[k];
+    }
+  } catch (_) {}
+  return d;
+})();
+// Keep valid progress when a partial or malformed save is restored.
+for (const field of ['heard', 'collSeen']) {
+  EGG[field] = Array.isArray(EGG[field])
+    ? [...new Set(EGG[field].filter((id) => typeof id === 'string'))]
+    : [];
+}
+EGG.log = Array.isArray(EGG.log)
+  ? EGG.log
+      .filter(
+        (row) => Array.isArray(row) && ['v', 's'].includes(row[0]) && typeof row[1] === 'string',
+      )
+      .slice(-60)
+  : [];
+const eggSave = () => {
+  try {
+    localStorage.setItem(EGG_KEY, JSON.stringify(EGG));
+  } catch (_) {}
+};
+const eggNorm = (t) => String(t).replace(/[\s.．。…·、，,!！?？「」『』"'“”~～_\-—]/g, '');
+
+const STORE_KEY = 'level616-ui-state-v2';
+const readState = () => {
+  try {
+    const v = JSON.parse(localStorage.getItem(STORE_KEY) || '{}');
+    return v && typeof v === 'object' ? v : {};
+  } catch (_) {
+    return {};
+  }
+};
+const savedState = readState();
+let themePref = ['dark', 'light'].includes(savedState.theme) ? savedState.theme : 'light';
+const SFX_VOLS = [0, 1.5, 3.0, 4.8],
+  SFX_LBLS = ['靜音', '音效：小', '音效：中', '音效：大'];
+let sfxVol =
+  savedState.sfxVol != null &&
+  savedState.sfxVol !== '' &&
+  [0, 1, 2, 3].includes(Number(savedState.sfxVol))
+    ? Number(savedState.sfxVol)
+    : savedState.sfx === false
+      ? 0
+      : 2;
+let sfxOn = sfxVol > 0;
+if (themePref === 'system') delete document.documentElement.dataset.theme;
+else document.documentElement.dataset.theme = themePref;
+const saveState = () => {
+  try {
+    localStorage.setItem(
+      STORE_KEY,
+      JSON.stringify({ clr, found, named, theme: themePref, sfx: sfxOn, sfxVol }),
+    );
+  } catch (_) {}
+};
+let clr = [1, 2, 3].includes(Number(savedState.clr)) ? Number(savedState.clr) : 1,
+  found = !!savedState.found,
+  cur = 'home',
+  named = !!savedState.named || Number(savedState.clr) === 3;
+
+/* 跨頁行為記憶（Shade 的 C-03 遠距察覺） */
+const OBS_KEY = 'lv616_obs_v1';
+let OBS = (() => {
+  const d = {
+    waitedDoor: null,
+    darkUsed: false,
+    lampPlayed: false,
+    openedNbk: false,
+    sawCalm: false,
+    heardU006: false,
+  };
+  try {
+    const v = JSON.parse(localStorage.getItem(OBS_KEY) || '{}');
+    if (v && typeof v === 'object') for (const k in d) if (k in v) d[k] = v[k];
+  } catch (_) {}
+  return d;
+})();
+const obsMark = (k, v = true) => {
+  if (OBS[k] === v) return;
+  OBS[k] = v;
+  try {
+    localStorage.setItem(OBS_KEY, JSON.stringify(OBS));
+  } catch (_) {}
+};
+
+;
+
+/* ===== js/audio/synthesis.js ===== */
 /* 極簡程序化微音效（零外部音檔，點擊後延遲啟用 AudioContext） */
 const SFX = (() => {
   let ctx = null,
@@ -2731,3 +2880,503 @@ const SFX = (() => {
     stopAmb,
   };
 })();
+
+;
+
+/* ===== js/shell.js ===== */
+const isDk = () =>
+  document.documentElement.dataset.theme === 'dark' ||
+  (!document.documentElement.dataset.theme && darkMedia.matches);
+const syncDarkClass = () => document.documentElement.classList.toggle('dk', isDk());
+const hideShade = (k) =>
+  typeof P !== 'undefined' && !!P[k] && ((P[k].l == 1 && !['talk', 'coll'].includes(k)) || !named);
+const toast = (t) => {
+  if (hideShade(cur)) t = t.replace(/Shade/g, '白日之影');
+  if (
+    typeof P !== 'undefined' &&
+    P[cur] &&
+    P[cur].l == 1 &&
+    !['talk', 'coll'].includes(cur) &&
+    !t.startsWith('筆記本')
+  )
+    t = t.replace(/特工/g, '某探員');
+  const e = $('#toast');
+  e.textContent = t;
+  e.classList.add('on');
+  clearTimeout(toast._timer);
+  toast._timer = setTimeout(() => e.classList.remove('on'), 2800);
+};
+
+/* ---------- 頁面切換鉤子 ---------- */
+const hooks = { beforeGo: [], afterGo: [], onEnterApp: [] };
+const onBeforeGo = (fn) => hooks.beforeGo.push(fn);
+const onAfterGo = (fn) => hooks.afterGo.push(fn);
+const onEnterApp = (fn) => hooks.onEnterApp.push(fn);
+const runHooks = (list, payload) => {
+  for (const fn of list) {
+    try {
+      fn(payload);
+    } catch (_) {}
+  }
+};
+
+/* ---------- 暗色主題注視效果 ---------- */
+const eyeCanvas = document.createElement('canvas');
+eyeCanvas.id = 'dark-eyes';
+eyeCanvas.style.cssText =
+  'position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40;display:none';
+document.body.appendChild(eyeCanvas);
+const eyeCtx = eyeCanvas.getContext('2d');
+let eyeW = 0,
+  eyeH = 0,
+  eyeWake = 0,
+  eyes = [],
+  eyeMouse = { x: innerWidth / 2, y: innerHeight / 2 },
+  eyeRaf = 0,
+  eyeAccent = '#8c83a8';
+// A still cursor only needs a new frame for a blink.
+function queueEyes() {
+  clearTimeout(eyeWake);
+  eyeWake = 0;
+  if (!eyeRaf && !reduceMotion.matches && !document.hidden && isDk() && !eyesOff())
+    eyeRaf = requestAnimationFrame(drawDarkEyes);
+}
+function trackEyes(e) {
+  eyeMouse.x = e.clientX;
+  eyeMouse.y = e.clientY;
+  queueEyes();
+}
+addEventListener('pointermove', trackEyes, { passive: true });
+addEventListener('pointerdown', trackEyes, { passive: true });
+function resizeEyes() {
+  const dpr = Math.min(devicePixelRatio || 1, 2);
+  eyeW = innerWidth;
+  eyeH = innerHeight;
+  eyeCanvas.width = Math.round(eyeW * dpr);
+  eyeCanvas.height = Math.round(eyeH * dpr);
+  eyeCanvas.style.width = eyeW + 'px';
+  eyeCanvas.style.height = eyeH + 'px';
+  eyeCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  eyes = Array.from(
+    { length: Math.max(7, Math.min(16, Math.round((eyeW * eyeH) / 180000))) },
+    () => ({
+      x: Math.random() * eyeW,
+      y: Math.random() * eyeH,
+      scale: 0.75 + Math.random() * 0.65,
+      blinkAt: Math.random() * 500,
+    }),
+  );
+}
+const eyesOff = () => !!document.getElementById('intro');
+function refreshEyeAccent() {
+  eyeAccent =
+    getComputedStyle(document.documentElement).getPropertyValue('--acc').trim() || '#8c83a8';
+}
+function paintStaticEyes() {
+  eyeCtx.clearRect(0, 0, eyeW, eyeH);
+  eyeCanvas.style.display = 'block';
+  eyeCtx.strokeStyle = eyeAccent;
+  eyeCtx.globalAlpha = 0.3;
+  eyeCtx.lineWidth = 1.2;
+  eyes.forEach((e) => {
+    eyeCtx.beginPath();
+    eyeCtx.ellipse(e.x, e.y, 25 * e.scale, 11 * e.scale, 0, 0, Math.PI * 2);
+    eyeCtx.stroke();
+  });
+  eyeCtx.globalAlpha = 1;
+}
+function drawDarkEyes(now) {
+  eyeRaf = 0;
+  if (!isDk() || document.hidden || eyesOff()) {
+    eyeCanvas.style.display = 'none';
+    eyeCtx.clearRect(0, 0, eyeW, eyeH);
+    return;
+  }
+  const eyeTimer = now * .06;
+  let wakeIn = 430;
+  eyeCanvas.style.display = 'block';
+  eyeCtx.clearRect(0, 0, eyeW, eyeH);
+
+  eyes.forEach((e, i) => {
+    const phase = (eyeTimer + e.blinkAt + i * 47) % 430;
+    // Keep automatic blinks near 30 fps even on high-refresh displays.
+    wakeIn = Math.min(wakeIn, phase < 9 ? 2 : 430 - phase);
+    const blink = phase < 9 ? Math.max(0.08, Math.abs(phase - 4) / 4) : 1;
+    const w = 25 * e.scale,
+      h = 11 * e.scale * blink;
+    eyeCtx.globalAlpha = 0.3;
+    eyeCtx.strokeStyle = eyeAccent;
+    eyeCtx.lineWidth = 1.2;
+    eyeCtx.beginPath();
+    eyeCtx.ellipse(e.x, e.y, w, h, 0, 0, Math.PI * 2);
+    eyeCtx.stroke();
+    if (blink > 0.45) {
+      const dx = eyeMouse.x - e.x,
+        dy = eyeMouse.y - e.y,
+        dist = Math.hypot(dx, dy) || 1,
+        shift = Math.min(7 * e.scale, dist * 0.055),
+        px = e.x + (dx / dist) * shift,
+        py = e.y + (dy / dist) * shift;
+      eyeCtx.globalAlpha = 0.24;
+      eyeCtx.fillStyle = eyeAccent;
+      eyeCtx.beginPath();
+      eyeCtx.ellipse(px, py, 4.5 * e.scale, 4.5 * e.scale, 0, 0, Math.PI * 2);
+      eyeCtx.fill();
+    }
+  });
+  eyeCtx.globalAlpha = 1;
+  if (wakeIn <= 1) queueEyes();
+  else eyeWake = setTimeout(queueEyes, wakeIn / .06);
+}
+function syncEyes() {
+  clearTimeout(eyeWake);
+  eyeWake = 0;
+  if (eyeRaf) {
+    cancelAnimationFrame(eyeRaf);
+    eyeRaf = 0;
+  }
+  eyeCtx.clearRect(0, 0, eyeW, eyeH);
+  if (!isDk() || document.hidden || eyesOff()) {
+    eyeCanvas.style.display = 'none';
+    return;
+  }
+  if (eyeW !== innerWidth || eyeH !== innerHeight) resizeEyes();
+  refreshEyeAccent();
+  if (reduceMotion.matches) {
+    paintStaticEyes();
+    return;
+  }
+  eyeRaf = requestAnimationFrame(drawDarkEyes);
+}
+addEventListener('resize', syncEyes);
+document.addEventListener('visibilitychange', syncEyes);
+reduceMotion.addEventListener?.('change', syncEyes);
+darkMedia.addEventListener?.('change', () => {
+  syncDarkClass();
+  if (themePref === 'system') syncEyes();
+});
+onEnterApp(syncEyes);
+
+/* ---------- 開場門扉 ---------- */
+let clk = 0,
+  introDone = false;
+const door = $('#door'),
+  intro = $('#intro');
+const revealDoor = () => {
+  door.classList.add('on');
+  door.disabled = false;
+};
+const enterApp = (fromDoor = false) => {
+  if (introDone) return;
+  introDone = true;
+  if (OBS.waitedDoor === null) obsMark('waitedDoor', !!fromDoor);
+  if (fromDoor) SFX.door();
+  clearTimeout(doorTimer);
+  door.classList.add('on', 'open');
+  door.disabled = true;
+  $('#introSkip').disabled = true;
+  const finish = () => {
+    intro.remove();
+    $('#app').style.display = 'block';
+    runHooks(hooks.onEnterApp);
+  };
+  if (!fromDoor || reduceMotion.matches) return finish();
+  setTimeout(() => {
+    $('#app').style.display = 'block';
+    intro.style.pointerEvents = 'none';
+    intro.style.opacity = 0;
+    setTimeout(finish, 360);
+  }, 320);
+};
+const doorTimer = setTimeout(revealDoor, reduceMotion.matches ? 0 : 1800);
+intro.addEventListener('click', (e) => {
+  if (e.target !== door && e.target.id !== 'introSkip' && ++clk >= 3) revealDoor();
+});
+door.onclick = () => enterApp(true);
+$('#introSkip').onclick = () => enterApp(false);
+
+const syncSfxBtn = () => {
+  const b = $('#sfxbtn');
+  if (!b) return;
+  b.textContent = SFX_LBLS[sfxVol];
+  b.classList.toggle('off', sfxVol === 0);
+  b.setAttribute('aria-pressed', String(sfxVol > 0));
+};
+syncSfxBtn();
+$('#sfxbtn').onclick = () => {
+  sfxVol = (sfxVol + 3) % 4;
+  sfxOn = sfxVol > 0;
+  saveState();
+  syncSfxBtn();
+  SFX.setVolume(sfxVol);
+  if (sfxOn) SFX.click();
+  toast(
+    sfxVol === 0 ? '微音效已靜音。' : '音量已切換為：' + SFX_LBLS[sfxVol].replace('音效：', ''),
+  );
+};
+
+;
+
+/* ===== js/motion.js ===== */
+/* Shared motion stays short and never delays a control's action. */
+const motion = (() => {
+  const active = new Map();
+  const cancel = (el) => {
+    const animation = active.get(el);
+    if (animation) {
+      active.delete(el);
+      animation.cancel();
+    }
+  };
+  const cancelAll = () => {
+    for (const el of active.keys()) cancel(el);
+  };
+  const play = (el, keyframes, options = {}) => {
+    if (!el) return null;
+    cancel(el);
+    if (reduceMotion.matches || document.hidden || !el.isConnected || !el.animate) return null;
+    const animation = el.animate(keyframes, {
+      ...options,
+      fill: 'none',
+    });
+    active.set(el, animation);
+    const release = () => {
+      if (active.get(el) === animation) active.delete(el);
+    };
+    animation.addEventListener('finish', release, { once: true });
+    animation.addEventListener('cancel', release, { once: true });
+    return animation;
+  };
+  onBeforeGo(cancelAll);
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) cancelAll();
+  });
+  reduceMotion.addEventListener?.('change', () => {
+    if (reduceMotion.matches) cancelAll();
+  });
+
+  return Object.freeze({
+    play,
+    scroll: () => (reduceMotion.matches ? 'instant' : 'smooth'),
+  });
+})();
+
+;
+
+/* ===== js/links.js ===== */
+/* ---------- 內容輔助與自動連結 ---------- */
+const iv = (t) =>
+  t
+    .split('\n')
+    .filter(Boolean)
+    .map((l) => dlg(l[0] == '研' ? '研究員' : '特工', l.slice(2)))
+    .join('');
+const LOCK_ICON =
+  '<svg class="lock-mark" viewBox="0 0 18 20" aria-hidden="true" focusable="false"><path d="M4.5 8V5.8a4.5 4.5 0 0 1 9 0V8" fill="none" stroke="currentColor" stroke-width="1.45" stroke-linecap="round"/><rect x="2.5" y="8" width="13" height="10" rx="1.4" fill="currentColor" fill-opacity=".12" stroke="currentColor" stroke-width="1.25"/><circle cx="9" cy="12" r="1.05" fill="currentColor"/><path d="M9 13v2" stroke="currentColor" stroke-width="1.2" stroke-linecap="round"/></svg>';
+const L = (k, t, r) => {
+  const c = P[k].l > clr;
+  return `<a href="#" class="lk${c ? ' lc' : ''}" data-go="${k}"${r ? ` data-rec="${r}"` : ''}${c ? ' title="需要更高權限"' : ''}>${c ? LOCK_ICON : ''}${t}</a>`;
+};
+const LJ = (k, t, j) => {
+  const c = P[k].l > clr;
+  return `<a href="#" class="lk${c ? ' lc' : ''}" data-go="${k}" data-j="${j}"${c ? ' title="需要更高權限"' : ''}>${c ? LOCK_ICON : ''}${t}</a>`;
+};
+const REL = {
+  home: ['space', 'rules', 'base', 'hist', 'shade', 'exp'],
+  space: ['home', 'rules', 'anom', 'base'],
+  rules: ['home', 'space', 'anom', 'appx', 'shade'],
+  shade: ['home', 'hist', 'rules', 'inc', 'fc', 'f2', 'rec'],
+  base: ['home', 'rules', 'inc', 'rec'],
+  talk: ['shade', 'f2'],
+  f1: ['hist', 'shade', 'fc', 'f2', 'appx'],
+  appx: ['shade', 'rules', 'fc', 'inc', 'rec'],
+  f2: ['shade', 'fc', 'f1', 'rec'],
+  fc: ['f2', 'inc', 'shade', 'rec', 'appx'],
+  hist: ['home', 'f1', 'shade', 'exp'],
+  anom: ['rules', 'space', 'rec', 'exp'],
+  exp: ['home', 'rules', 'anom', 'hist', 'f1'],
+  inc: ['shade', 'fc', 'rec', 'base'],
+  rec: ['shade', 'fc', 'f2', 'inc', 'anom'],
+};
+const ROUTE = [
+  ['home', '生存'],
+  ['rules', '生存'],
+  ['space', '生存'],
+  ['base', '生存'],
+  ['exp', '案例'],
+  ['anom', '案例'],
+  ['shade', '背景'],
+  ['hist', '背景'],
+  ['f1', '背景'],
+  ['f2', '背景'],
+  ['appx', '背景'],
+  ['fc', '機密'],
+  ['inc', '機密'],
+  ['rec', '機密'],
+];
+function nxt(k) {
+  const i = ROUTE.findIndex((r) => r[0] == k);
+  if (i < 0) return '';
+  const a = ROUTE[i - 1],
+    b = ROUTE[i + 1],
+    ch = (r, t) => {
+      const c = P[r[0]].l > clr;
+      return `<a href="#" class="chip${c ? ' lc' : ''}" data-go="${r[0]}">${t} ${c ? LOCK_ICON : ''}${P[r[0]].n}</a>`;
+    };
+  return `<div class="nxt"><span>卷次 ${i + 1}/${ROUTE.length}・${ROUTE[i][1]}</span>${a ? ch(a, '‹') : ''}${b ? ch(b, '›') : ''}</div>`;
+}
+function rel(k) {
+  const a = (REL[k] || []).filter((x) => P[x] && !(P[x].hid && !found));
+  return a.length
+    ? '<div class="rel"><span>交叉索引</span>' +
+        a
+          .map((x) => {
+            const c = P[x].l > clr;
+            return `<a href="#" class="chip${c ? ' lc' : ''}" data-go="${x}">${c ? LOCK_ICON : ''}${P[x].n}</a>`;
+          })
+          .join('') +
+        '</div>'
+    : '';
+}
+const KW = [
+  ['白日之影', 'shade'],
+  ['Level 995', 'base'],
+  ['TG-P-12', 'rec', '06'],
+  ['TG-P-07', 'rec', '04'],
+  ['實驗中止', 'rules'],
+  ['中止機制', 'rules'],
+  ['中止協議', 'rules'],
+  ['房間規則', 'rules'],
+  ['空間結構', 'space'],
+  ['樓層歷史', 'hist'],
+  ['探索紀錄', 'exp'],
+  ['契約與人員紀錄', 'fc'],
+  ['訪談紀錄', 'f2'],
+  ['根基事件', 'inc'],
+  ['樓層根基', 'inc'],
+  ['通訊紀錄', 'rec'],
+  ['特殊物品', 'anom'],
+  ['特殊狀態', 'anom'],
+  ['早期危險評估', 'f1'],
+  ['契約', 'fc'],
+];
+function linkify() {
+  if (!P[cur] || ['talk', 'rec', 'shade', 'coll', 'search'].includes(cur)) return;
+  const root = $('#main'),
+    seen = new Set();
+  root
+    .querySelectorAll('a[data-go]:not(.chip)')
+    .forEach((a) => seen.add(a.dataset.go + (a.dataset.rec || '')));
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT),
+    ns = [];
+  while (w.nextNode()) ns.push(w.currentNode);
+  for (let i = 0; i < ns.length; i++) {
+    const n = ns[i],
+      p = n.parentElement;
+    if (!p || n.nodeValue.length < 2) continue;
+    let b = null;
+    for (const [t, k, r] of KW) {
+      if (k == cur) continue;
+      const key = k + (r || '');
+      if (seen.has(key)) continue;
+      const ix = n.nodeValue.indexOf(t);
+      if (ix >= 0 && (!b || ix < b.ix)) b = { ix, t, k, r, key };
+    }
+    if (
+      !b ||
+      p.closest('a,summary,h1,h2,h3,h4,button,.q,[data-k],.stamp,.chip,.tools,.rel,.nm,.keep,.red')
+    )
+      continue;
+    seen.add(b.key);
+    const mid = n.splitText(b.ix),
+      after = mid.splitText(b.t.length),
+      a = document.createElement('a');
+    a.href = '#';
+    a.className = 'lk' + (P[b.k].l > clr ? ' lc' : '');
+    a.dataset.go = b.k;
+    if (b.r) a.dataset.rec = b.r;
+    if (P[b.k].l > clr) {
+      a.title = '需要更高權限';
+      a.innerHTML = LOCK_ICON;
+      a.append(document.createTextNode(b.t));
+    } else a.textContent = b.t;
+    mid.replaceWith(a);
+    ns.splice(i + 1, 0, after);
+  }
+}
+function linkIds() {
+  if (!P[cur] || ['talk', 'rec', 'coll', 'search'].includes(cur)) return;
+  const root = $('#main');
+  if (!root) return;
+  const SK =
+    'a,summary,h1,h2,h3,h4,button,.q,.meta,.chip,.tools,.rel,.nm,.keep,.red,.it,[data-k],.stamp';
+  const RE =
+    /(I-05\/\d\d|REC-(?:██-)?\d\d|PRV-(?:██-)?\d\d|TG-AUD-003|SEC-A0[13]|INT-L-616-04|附錄 [ABDE]|EX-\d\d|I-0\d(?!\d)|S-0\d(?!\d)|FD-0\d|U-00\d|通訊紀錄 (?:P-)?\d\d)/;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT),
+    ns = [];
+  while (w.nextNode()) ns.push(w.currentNode);
+  ns.forEach((n) => {
+    if (!n.isConnected || !RE.test(n.nodeValue)) return;
+    const p = n.parentElement;
+    if (!p || p.closest(SK)) return;
+    let node = n,
+      m;
+    while (node && (m = RE.exec(node.nodeValue))) {
+      const t = m[1];
+      let k, r, j;
+      if (/^REC-/.test(t)) {
+        k = 'rec';
+        r = t.slice(-2);
+      } else if (/^PRV-/.test(t)) {
+        k = 'rec';
+        r = 'P-' + t.slice(-2);
+      } else if (t === 'TG-AUD-003' || t === 'SEC-A03') {
+        k = 'rec';
+        r = 'P-01';
+      } else if (t === 'SEC-A01') {
+        k = 'rec';
+        r = '01';
+      } else if (/^I-05\//.test(t)) {
+        k = 'rec';
+        r = t;
+      } else if (t === '附錄 D' || t === 'INT-L-616-04') {
+        k = 'fc';
+        j = 'fc-appd';
+      } else if (t === '附錄 E') {
+        k = 'fc';
+        j = 'fc-appe';
+      } else if (t === '附錄 A') {
+        k = 'appx';
+        j = 'apx-a';
+      } else if (t === '附錄 B') {
+        k = 'appx';
+        j = 'apx-b';
+      } else if (t.startsWith('EX')) ((k = 'exp'), (j = t.toLowerCase()));
+      else if (t.startsWith('I-') || t.startsWith('S-')) ((k = 'anom'), (j = t.toLowerCase()));
+      else if (t.startsWith('FD')) ((k = 'space'), (j = t.toLowerCase()));
+      else if (t.startsWith('U-')) ((k = 'unf'), (j = t.toLowerCase()));
+      else {
+        k = 'rec';
+        r = t.replace(/^通訊紀錄\s*/, '');
+      }
+      const mid = node.splitText(m.index),
+        after = mid.splitText(t.length),
+        a = document.createElement('a');
+      a.href = '#';
+      a.className = 'lk' + (P[k].l > clr ? ' lc' : '');
+      a.dataset.go = k;
+      if (r) a.dataset.rec = r;
+      if (j) a.dataset.j = j;
+      if (P[k].l > clr) {
+        a.title = '需要更高權限';
+        a.innerHTML = LOCK_ICON;
+        a.append(document.createTextNode(t));
+      } else a.textContent = t;
+      mid.replaceWith(a);
+      node = after;
+    }
+  });
+}
+const dlg = (a, b) => `<p class="q"><b>${a}</b>：${b}</p>`;
+
+;

@@ -21,7 +21,7 @@ jobs:
           HEAD_SHA: ${{ github.event.pull_request.head.sha }}
         run: |
           git diff --name-only "$BASE...$HEAD_SHA" > "$RUNNER_TEMP/changed"
-          if grep -Eq '^(index\.html$|js/|css/|tools/|tests/|AGENTS\.md$|\.github/workflows/)' "$RUNNER_TEMP/changed"; then
+          if grep -Eq '^(index\.html$|[^/]+\.(js|css)$|js/|css/|tools/|tests/|AGENTS\.md$|\.github/workflows/)' "$RUNNER_TEMP/changed"; then
             if ! grep -Fxq CHANGELOG.md "$RUNNER_TEMP/changed" || ! grep -q '^## 未發布' CHANGELOG.md; then
               echo "::error::請在 CHANGELOG.md 的未發布區記錄此次變更與驗證。"
               exit 1
