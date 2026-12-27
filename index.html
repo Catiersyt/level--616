@@ -7205,7 +7205,7 @@ const P = {
     l: 1,
     hid: 1,
     h: () =>
-      `<h2>對 ${named ? 'Shade' : '白日之影'} 說話</h2><p style="color:var(--mut);font-size:.9rem">私人頻道。沒有歸檔編號，也不會交給 M.E.G.CN。</p><div id="chat"><p class="sh">${named ? 'Shade' : '白日之影'}：你把那些片段都看完了。</p><p class="sh">${named ? 'Shade' : '白日之影'}：門先留著。還有什麼想問的，可以直接說。</p></div><p class="sayrow"><input id="say" placeholder="說點什麼，按 Enter 或送出"><button id="sendb">送出</button></p>`,
+      `<h2>對 ${named ? 'Shade' : '白日之影'} 說話</h2><p style="color:var(--mut);font-size:.9rem">私人頻道。</p><div id="chat"><p class="sh">${named ? 'Shade' : '白日之影'}：你把那些片段都看完了。</p><p class="sh">${named ? 'Shade' : '白日之影'}：還有什麼想問的，可以直接說。</p></div><p class="sayrow"><input id="say" placeholder="說點什麼，按 Enter 或送出"><button id="sendb">送出</button></p>`,
     i: talk,
   },
   f1: researchPages.f1,
@@ -10297,8 +10297,8 @@ function collHtml() {
     nn = (k) => String(k + 1).padStart(2, '0');
   return (
     `<div class="coll"><h2>Shade 的收藏</h2>
-<p class="hush"><span class="it">這裡是我放東西的地方。沒有編號規則。</span></p>
-<p class="hush">我用自己的方式，把這些片段留了下來。</p>
+<p class="hush"><span class="it">這裡是我放東西的地方。</span></p>
+<p class="hush">我用自己的方式把這些片段留了下來。</p>
 <div class="bk" data-ids="${ids.join(',')}"><nav class="bk-l" aria-label="收藏目次"><div class="bk-eye">目　次</div><ol class="bk-idx">` +
     ids
       .map(
