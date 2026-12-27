@@ -1,0 +1,49 @@
+name: Reader checks
+on:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  changelog:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check version notes
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          git diff --name-only "$BASE...$HEAD_SHA" > "$RUNNER_TEMP/changed"
+          if grep -Eq '^(index\.html$|js/|css/|tools/|tests/|AGENTS\.md$|\.github/workflows/)' "$RUNNER_TEMP/changed"; then
+            if ! grep -Fxq CHANGELOG.md "$RUNNER_TEMP/changed" || ! grep -q '^## 未發布' CHANGELOG.md; then
+              echo "::error::請在 CHANGELOG.md 的未發布區記錄此次變更與驗證。"
+              exit 1
+            fi
+          fi
+
+  browser:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      BROWSER_CHANNEL: chromium
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.13'
+      - run: python -m pip install -r tests/requirements.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: python tools/bundle.py
+      - run: python tests/browser.py
+      - run: python tests/browser.py
+        env:
+          ENTRY: dist/index.html
