@@ -1284,7 +1284,7 @@ body.dim #main { filter: brightness(.55); }
   position: relative;
   max-height: 86vh;
   overflow: auto;
-  padding: 22px 24px 26px 56px;
+  padding: 20px 24px 26px 56px;
   border-radius: 3px 12px 12px 3px;
   box-shadow: 0 0 0 1px rgba(0, 0, 0, .3), 0 16px 44px rgba(0, 0, 0, .5), inset 10px 0 14px -10px rgba(0, 0, 0, .28);
   background:
@@ -1309,18 +1309,22 @@ body.dim #main { filter: brightness(.55); }
   opacity: .8;
 }
 #nbk .nb-no { position: absolute; right: 20px; bottom: 10px; font: 400 .85rem var(--font-hand); opacity: .5; }
-#nbk .nb-rows { padding-top: 34px; font-family: var(--font-hand); }
-#nbk .nr { display: flex; align-items: center; gap: .25em; height: 40px; line-height: 40px; white-space: nowrap; }
+#nbk .nb-rows { padding-top: 20px; font-family: var(--font-hand); }
+#nbk .nr { display: flex; align-items: center; gap: .3em; height: 40px; white-space: nowrap; }
 #nbk .nw {
   position: relative;
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   appearance: none;
   border: 0;
-  padding: 0;
+  border-radius: 4px;
+  padding: 2px 4px;
   background: transparent;
-  font: inherit;
-  font-size: 1.8rem;
-  margin: 0 .3em;
+  font-family: inherit;
+  font-size: 1.72rem;
+  line-height: 1.1;
+  margin: 0 .18em;
   color: currentColor;
   opacity: var(--o);
   transform: translate(var(--dx), var(--dy)) rotate(var(--r)) scale(var(--s));
@@ -1329,7 +1333,9 @@ body.dim #main { filter: brightness(.55); }
   cursor: pointer;
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
+  transition: background .18s;
 }
+#nbk .nw.cur { background: color-mix(in srgb, var(--nb-pk) 13%, transparent); }
 #nbk .nw:focus-visible { outline: 1px dashed currentColor; outline-offset: 3px; }
 @keyframes nbw { from { opacity: 0; clip-path: inset(0 100% 0 0); } to { opacity: var(--o); clip-path: inset(0 0 0 0); } }
 #nbk .nw.x::after {
@@ -1354,15 +1360,14 @@ body.dim #main { filter: brightness(.55); }
   opacity: .7;
 }
 #nbk .nb-thought {
-  min-height: 2.8em;
-  margin: 22px 8px 0;
+  min-height: 4.8em;
+  margin: 18px 8px 0;
   padding: 10px 12px;
   border-top: 1px dashed color-mix(in srgb, var(--nb-pk) 38%, transparent);
   font: 400 1rem/1.8 var(--font-hand);
   color: var(--nb-pk);
   white-space: pre-wrap;
 }
-#nbk .nb-thought:empty { display: none; }
 
 /* =========================================================
    09. 分區主題（doc / conf / tape / priv）
@@ -2296,8 +2301,8 @@ body:has(#shell[data-zone=priv]) .grp.priv {
 }
 
 @media (max-width: 420px) {
-  #nbk .nb-pg { padding: 18px 14px 22px 46px; }
-  #nbk .nw { font-size: 1.45rem; margin: 0 .18em; }
+  #nbk .nb-pg { padding: 20px 14px 22px 46px; }
+  #nbk .nw { font-size: 1.4rem; margin: 0 .12em; padding: 2px 3px; }
 }
 
 /* =========================================================
@@ -5337,7 +5342,7 @@ const K=[
 [/顏色|白色|紫色|藍色|紅色/,['純白比較省事。','紅色少用了。']],
 [/手機|電腦|網路|訊息/,['有雜音不一定是我在干擾，有時就只是牆厚。','發光的小盒子，偶爾能順著線聽見一點。']],
 [/運動|跑步|健身|體力/,['別在這裡跑太快，轉角有時還沒接好。','跑起來的時候，影子會拖長一點。','地板有時會歪，小心腳下。']],
-[/星星|月亮|夜晚|晚上/,['這裡沒有晚上。要暗一點我可以關燈。','燈可以再壓低一格。']],
+[/星星|月亮|夜晚|晚上/,['這裡沒有晚上。要暗一點我可以關燈。','燈可以再調暗一點。']],
 [/生日|禮物|驚喜/,['不用條件就給出去的東西？','之前試過一次，他嚇了一跳。']],
 [/你會|你能|做得到|辦得到/,['看是什麼事。','這幾面牆裡面大多可以。']],
 [/在幹嘛|在做什麼|忙嗎/,['拆舊房間的機關。','看門口。']],
@@ -7228,28 +7233,28 @@ function openNotebook(){
    ['他說外面有事。','我沒問是什麼事。'],
    ['去了別的樓層。','右手邊的門沒鎖。'],
    ['他又繞路經過。','這次不是我叫的。'],
-   ['他笑的時候，燈管的嗡嗡聲會被蓋掉。','聲音很大。'],
+   ['他笑起來的時候，燈管聲都被蓋掉了。','聲音很大。'],
    ['他沒翻過這一頁。','也好。'],
    ['寫錯了。這不是他原本的名字。','但紙上只寫得出這兩個字。'],
    ['寫太歪了。','算了，太整齊他反而覺得怪。'],
    ['門這次沒藏。','他出門走得比上次快。'],
    ['今天沒來。','這裡沒有日期，只好空著。'],
    ['外面很安靜。','多半又在別層帶人找路。'],
-   ['靠著椅背睡著了。','呼吸慢下來之後，我把燈壓暗了兩格。'],
+   ['靠著椅背睡著了。','呼吸慢下來之後，我把燈調暗了一點。'],
    ['他記得我。','不用每次見面都確認。'],
-   ['鞋跟敲地的節奏很好認。','隔兩間房就聽得出來。'],
+   ['他走路的聲音很好認。','隔兩間房就聽得出來。'],
    ['特工。','不是原本那幾個音，但叫了會回頭。'],
    ['又寫了一遍。','寫滿一頁比較好記。'],
    ['沒問他下次什麼時候來。','問了他會笑著岔開。'],
-   ['門沒上鎖。','右邊那扇一直留著。'],
+   ['門還留著。','右邊那扇，推開就行。'],
    ['看他走進走廊盡頭。','這次沒有把走廊拉長。']
   ];
   let n=0,h='';
-  R.forEach((row,ri)=>{h+='<div class="nr">';row.forEach(f=>{const idx=n++,rot=(rnd()*5-2.5).toFixed(2),sc=(.94+rnd()*.3).toFixed(2),dx=(rnd()*10-5).toFixed(1),dy=(rnd()*3-1.5).toFixed(1),o=(.96-idx*.024).toFixed(2);h+='<button type="button" class="nw'+(f?' x':'')+'" aria-label="查看這處字跡的心聲" data-thought="'+idx+'" style="--r:'+rot+'deg;--s:'+sc+';--dx:'+dx+'px;--dy:'+dy+'px;--o:'+o+';--d:'+(idx*.07).toFixed(2)+'s">特工</button>'});h+='</div>'});
-  h+='<div class="nr"><button type="button" class="nw part" aria-label="查看未寫完字跡的心聲" data-thought="partial" style="--r:-3deg;--s:1;--dx:2px;--dy:0px;--o:.38;--d:'+(n*.07+.1).toFixed(2)+'s">特<i></i></button></div>';
+  R.forEach((row,ri)=>{h+='<div class="nr">';row.forEach(f=>{const idx=n++,rot=(rnd()*4-2).toFixed(2),sc=(.92+rnd()*.16).toFixed(2),dx=(rnd()*5-2.5).toFixed(1),dy=(rnd()*2.4-1.2).toFixed(1),o=(.96-idx*.024).toFixed(2);h+='<button type="button" class="nw'+(f?' x':'')+'" aria-label="查看這處字跡的心聲" data-thought="'+idx+'" style="--r:'+rot+'deg;--s:'+sc+';--dx:'+dx+'px;--dy:'+dy+'px;--o:'+o+';--d:'+(idx*.07).toFixed(2)+'s">特工</button>'});h+='</div>'});
+  h+='<div class="nr"><button type="button" class="nw part" aria-label="查看未寫完字跡的心聲" data-thought="partial" style="--r:-2.5deg;--s:1;--dx:2px;--dy:0px;--o:.38;--d:'+(n*.07+.1).toFixed(2)+'s">特<i></i></button></div>';
   d.innerHTML='<div class="nb-pg"><button type="button" class="nb-x" aria-label="合上">合上</button><div class="nb-rows">'+h+'</div><p class="nb-thought" aria-live="polite"></p><span class="nb-no">1</span></div>';
-  const thoughtBox=d.querySelector('.nb-thought'),steps={};d._reset=()=>{thoughtBox.textContent='';Object.keys(steps).forEach(k=>delete steps[k])};
-  d.querySelectorAll('.nw').forEach(b=>b.addEventListener('click',()=>{SFX.pen();if(b.dataset.thought==='partial'){thoughtBox.textContent='特……\n（墨跡停在這裡。門外傳來了腳步聲。）';return;}const idx=Number(b.dataset.thought),pair=thoughts[idx];steps[idx]=(steps[idx]||0)%pair.length;thoughtBox.textContent=pair[steps[idx]++];}));
+  const thoughtBox=d.querySelector('.nb-thought'),steps={};d._reset=()=>{thoughtBox.textContent='';Object.keys(steps).forEach(k=>delete steps[k]);d.querySelectorAll('.nw.cur').forEach(x=>x.classList.remove('cur'))};
+  d.querySelectorAll('.nw').forEach(b=>b.addEventListener('click',()=>{SFX.pen();d.querySelectorAll('.nw.cur').forEach(x=>x.classList.remove('cur'));b.classList.add('cur');if(b.dataset.thought==='partial'){thoughtBox.textContent='特……\n（墨跡停在這裡。門外傳來了腳步聲。）';return;}const idx=Number(b.dataset.thought),pair=thoughts[idx];steps[idx]=(steps[idx]||0)%pair.length;thoughtBox.textContent=pair[steps[idx]++];}));
   d.addEventListener('click',e=>{if(e.target===d||e.target.closest('.nb-x')){SFX.noteClose();d.close()}});
   document.body.append(d)}
  obsMark('openedNbk',true);SFX.page();if(d._reset)d._reset();d.showModal();d.querySelector('.nb-pg').scrollTop=0;
