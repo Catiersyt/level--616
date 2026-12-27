@@ -396,7 +396,6 @@ async function play(i, full, resume) {
                 : 38
               : 30;
     while (st.c < x.length) {
-      if (m != tok) return;
       if (!sp.firstChild) sp.append(document.createTextNode(x.slice(0, st.c)));
       sp.firstChild.appendData(x[st.c++]);
       fl();
@@ -409,6 +408,8 @@ async function play(i, full, resume) {
         else if ('，、；,;'.includes(ch)) d += 90;
       }
       await sw(d);
+      // A pause during the last character must also cancel the following cue.
+      if (m !== tok) return;
     }
     /* I-05/06 模仿崩解：特工聲線滑落成 Shade */
     if (rid === 'I-05/06' && raw.includes('能有你這樣的搭檔，真是我的——')) {

@@ -99,6 +99,13 @@
       '<header><b></b><span></span><button type="button" aria-label="收起">–</button></header><div class="sl" aria-live="polite"></div><form autocomplete="off"><input type="text" maxlength="80" placeholder="說點什麼……" aria-label="回覆"><button>送出</button></form>';
     panel.querySelector('b').textContent = who();
     const hd = panel.querySelector('header');
+    const position = (x, y) => {
+      // Read both dimensions before writing either coordinate.
+      const maxX = Math.max(0, innerWidth - panel.offsetWidth),
+        maxY = Math.max(0, innerHeight - panel.offsetHeight);
+      panel.style.left = Math.min(Math.max(0, x), maxX) + 'px';
+      panel.style.top = Math.min(Math.max(0, y), maxY) + 'px';
+    };
     hd.addEventListener('pointerdown', (e) => {
       if (e.target.closest('button')) return;
       const r = panel.getBoundingClientRect(),
@@ -113,14 +120,7 @@
       try {
         hd.setPointerCapture(e.pointerId);
       } catch (_) {}
-      const mv = (ev) => {
-        panel.style.left =
-          Math.min(Math.max(0, ev.clientX - dx), Math.max(0, innerWidth - panel.offsetWidth)) +
-          'px';
-        panel.style.top =
-          Math.min(Math.max(0, ev.clientY - dy), Math.max(0, innerHeight - panel.offsetHeight)) +
-          'px';
-      };
+      const mv = (ev) => position(ev.clientX - dx, ev.clientY - dy);
       const up = () => {
         hd.style.cursor = '';
         hd.removeEventListener('pointermove', mv);
@@ -143,16 +143,7 @@
             12,
             innerHeight - (viewport?.height || innerHeight) - (viewport?.offsetTop || 0) + 12,
           ) + 'px';
-      if (panel.style.top) {
-        panel.style.left =
-          Math.min(parseFloat(panel.style.left) || 0, Math.max(0, innerWidth - panel.offsetWidth)) +
-          'px';
-        panel.style.top =
-          Math.min(
-            parseFloat(panel.style.top) || 0,
-            Math.max(0, innerHeight - panel.offsetHeight),
-          ) + 'px';
-      }
+      if (panel.style.top) position(parseFloat(panel.style.left), parseFloat(panel.style.top));
     };
     addEventListener('resize', fit);
     window.visualViewport?.addEventListener('resize', fit);
@@ -178,14 +169,19 @@
       show(true);
       inp.focus({ preventScroll: true });
     };
+    // The first show() scrolls to the end after the panel becomes visible.
+    for (const [k, t] of EGG.log) logEl.append(messageNode(k, t));
     document.body.append(panel, chip);
-    EGG.log.forEach(([k, t]) => draw(k, t));
+  }
+  function messageNode(k, t) {
+    const d = document.createElement('div');
+    d.className = k;
+    d.textContent = t;
+    return d;
   }
   function draw(k, t) {
     const near = logEl.scrollHeight - logEl.scrollTop - logEl.clientHeight < 60,
-      d = document.createElement('div');
-    d.className = k;
-    d.textContent = t;
+      d = messageNode(k, t);
     logEl.append(d);
     if (near || k == 'v') logEl.scrollTop = logEl.scrollHeight;
     return d;

@@ -256,6 +256,47 @@ class Reader(unittest.TestCase):
         p.click('[data-rid="01"] [data-x]')
         self.assertEqual(self.js("[curP,EGG.heard.length]"), [-1,0])
 
+    def test_cancel_last_character(self):
+        result = self.js("""async()=>{
+            clr=3;named=true;go('rec');
+            const i=recordingIndex.get('I-05/06'), rows=REC[i][3].split('\\n');
+            const l=rows.findIndex(s=>s.includes('能有你這樣的搭檔，真是我的——'));
+            const sp=line(document.querySelector('#lg'+i),rows[l]);
+            sp.textContent=rows[l].slice(2,-1);
+            RS[i]={l,c:sp.textContent.length,sp};
+            const calls=[];
+            for(const name in SFX) SFX[name]=()=>calls.push(name);
+            let release;
+            const timer=window.setTimeout;
+            window.setTimeout=fn=>{release=fn;return 0};
+            const playing=play(i,false,true);
+            window.setTimeout=timer;
+            pauseRecording();
+            release();
+            await playing;
+            return [curP,calls.includes('tapeSlowDown'),sp.parentNode.classList.contains('fx-slip')];
+        }""")
+        self.assertEqual(result, [-1,False,False])
+
+    def test_restored_chat_drag(self):
+        p = self.page
+        self.js("""()=>{EGG.trig=true;EGG.stage='ask';
+            EGG.log=Array.from({length:60},(_,i)=>['v','<b>'+i+'</b>']);eggSave()}""")
+        p.reload()
+        p.click('#introSkip')
+        p.click('.shchip')
+        self.assertEqual(p.locator('.shc .sl .v').count(),60)
+        self.assertEqual(p.locator('.shc .sl .v').last.text_content(),'<b>59</b>')
+        self.assertTrue(self.js("()=>{const e=document.querySelector('.shc .sl');return e.scrollHeight-e.clientHeight-e.scrollTop<2}"))
+        header = p.locator('.shc header').bounding_box()
+        p.mouse.move(header['x']+15,header['y']+10)
+        p.mouse.down()
+        p.mouse.move(0,0,steps=4)
+        p.mouse.up()
+        box = p.locator('.shc').bounding_box()
+        self.assertAlmostEqual(box['x'],0,delta=1)
+        self.assertAlmostEqual(box['y'],0,delta=1)
+
     def test_cue_alignment(self):
         # Record calls without playing sound. Accelerate only the transcript delays.
         self.js("""()=>{
