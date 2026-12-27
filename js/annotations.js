@@ -53,7 +53,7 @@ try {
   seenSh = localStorage.getItem('lv616_seenSh') === '1';
 } catch (_) {}
 function tidy(id) {
-  if (!seenSh || !P[id] || P[id].l > clr) return;
+  if (!seenSh || !P[id] || P[id].l > clr || (!TD[id] && P[id].l < 3)) return;
   const root = $('#main');
   if (!root || root.querySelector('.it.td')) return;
   const EX =
@@ -64,10 +64,8 @@ function tidy(id) {
   const put = (a, b, rep) => {
     for (const n of ns) {
       if (!n.isConnected) continue;
-      const p = n.parentElement;
-      if (!p || p.closest(EX)) continue;
       const i = n.nodeValue.indexOf(a);
-      if (i < 0) continue;
+      if (i < 0 || !n.parentElement || n.parentElement.closest(EX)) continue;
       const mid = n.splitText(i),
         aft = mid.splitText(a.length),
         sp = document.createElement('span');
@@ -115,12 +113,13 @@ function glowTag() {
     nodes = [];
   while (w.nextNode()) nodes.push(w.currentNode);
   const cand = {};
+  const terms = LORE.filter(([, , min, pg]) => clr >= min && (!pg || pg === cur));
   for (const n of nodes) {
     const p = n.parentElement;
-    if (!p || p.closest(SKIP)) continue;
-    for (const [k, t, min, pg] of LORE) {
-      if (clr < min || (pg && pg != cur)) continue;
+    if (!p) continue;
+    for (const [k] of terms) {
       let i = n.nodeValue.indexOf(k);
+      if (i >= 0 && p.closest(SKIP)) break;
       while (i >= 0) {
         (cand[k] = cand[k] || []).push([n, i, k.length]);
         i = n.nodeValue.indexOf(k, i + 1);
@@ -209,6 +208,23 @@ function glowTag() {
   window._checkSQ = checkSQ;
   $('#sq').addEventListener('input', (e) => checkSQ(e.target.value));
 
+  let effectGeneration = 0;
+  const effectTimers = new Set();
+  function later(callback, delay) {
+    const timer = setTimeout(() => {
+      effectTimers.delete(timer);
+      callback();
+    }, delay);
+    effectTimers.add(timer);
+  }
+  onBeforeGo(() => {
+    effectGeneration++;
+    for (const timer of effectTimers) clearTimeout(timer);
+    effectTimers.clear();
+    $$('.transient-shadow,.transient-echo').forEach((el) => el.remove());
+    document.body.classList.remove('dim');
+    $('#main').classList.remove('pulse');
+  });
   const echoFx = () => {
     ['……緊張？', '……你在嗎？', '……這邊。'].forEach((t, i) => {
       const e = document.createElement('div');
@@ -219,12 +235,13 @@ function glowTag() {
         '%;top:' +
         (10 + Math.random() * 75) +
         '%';
+      e.classList.add('transient-echo');
       document.body.append(e);
-      setTimeout(() => (e.style.opacity = 0.7), i * 260);
-      setTimeout(
+      later(() => (e.style.opacity = 0.7), i * 260);
+      later(
         () => {
           e.style.opacity = 0;
-          setTimeout(() => e.remove(), 700);
+          later(() => e.remove(), 700);
         },
         1500 + i * 260,
       );
@@ -238,7 +255,8 @@ function glowTag() {
     },
     通訊干涉: (li) => {
       SFX.staticBurst(0.75, 0.045);
-      li.animate(
+      motion.play(
+        li,
         [{ opacity: 1 }, { opacity: 0.15 }, { opacity: 1 }, { opacity: 0.4 }, { opacity: 1 }],
         { duration: 750 },
       );
@@ -247,7 +265,7 @@ function glowTag() {
     資訊接觸: (li) => {
       SFX.dataScan();
       li.classList.add('scan');
-      setTimeout(() => li.classList.remove('scan'), 1500);
+      later(() => li.classList.remove('scan'), 1500);
       toast('正在讀取：後室論壇。已讀取 ███ 則。');
     },
     聲音模仿: (li) => {
@@ -258,42 +276,44 @@ function glowTag() {
     空間干涉: (li) => {
       SFX.corridorShift();
       li.classList.add('stretch');
-      setTimeout(() => li.classList.remove('stretch'), 1600);
+      later(() => li.classList.remove('stretch'), 1600);
       toast('走廊變長了。你還在原地。');
     },
     環境調整: () => {
       SFX.lightSwitch(true);
       document.body.classList.add('dim');
-      setTimeout(() => document.body.classList.remove('dim'), 1800);
+      later(() => document.body.classList.remove('dim'), 1800);
       toast('亮度被調低了一些。');
     },
     遠距察覺: (li) => {
       SFX.gazePing();
       li.classList.add('gz');
-      setTimeout(() => li.classList.remove('gz'), 2600);
+      later(() => li.classList.remove('gz'), 2600);
       toast('它看見了你此刻停留的這一行。');
     },
     共生維持: () => {
       SFX.heartbeat();
       const m = $('#main');
       m.classList.add('pulse');
-      setTimeout(() => m.classList.remove('pulse'), 1800);
+      later(() => m.classList.remove('pulse'), 1800);
       toast('樓層與它，是同一個節奏。');
     },
     靈魂干涉: (li) => {
       SFX.soulPull();
       li.classList.add('ghost');
-      setTimeout(() => li.classList.remove('ghost'), 1500);
+      later(() => li.classList.remove('ghost'), 1500);
       toast('身體跟自己，好像不太連得起來。');
     },
     形態變化: async () => {
       SFX.shadowWhoosh();
+      const generation = ++effectGeneration;
       for (const s of [
         '無固定輪廓的黑色陰影……',
         '聚合成近似人形……',
         '輪廓不穩定，看不清五官……',
         '散開了。',
       ]) {
+        if (generation !== effectGeneration) return;
         toast(s);
         await wait(950);
       }
@@ -335,6 +355,7 @@ function glowTag() {
       e = document.createElement('div');
       e.id = 'lore';
       e.onclick = () => e.classList.remove('on');
+      e.classList.add('transient-echo');
       document.body.append(e);
     }
     if (hideShade(cur)) t = t.replace(/Shade/g, '白日之影');

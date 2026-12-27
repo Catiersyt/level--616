@@ -1,0 +1,107 @@
+/* Playback keeps its instrument-panel appearance while exposing state without sound. */
+#main [data-p][aria-pressed='true'] {
+  background: color-mix(in srgb, var(--acc) 13%, var(--card));
+  box-shadow: inset 0 -2px 0 var(--acc);
+}
+#main .lg {
+  position: relative;
+  overscroll-behavior: contain;
+  overflow-anchor: none;
+  scrollbar-gutter: stable;
+}
+#main .lg.is-playing,
+#main .lg.is-paused {
+  border-bottom-color: var(--acc);
+  box-shadow: inset 0 -2px 0 color-mix(in srgb, var(--acc) 55%, transparent);
+}
+#main .lg.is-paused {
+  border-bottom-style: dashed;
+}
+#main .lg.is-playing::after {
+  content: '';
+  display: block;
+  height: 2px;
+  width: var(--rec-progress, 0%);
+  background: var(--acc);
+  opacity: 0.6;
+}
+#shell[data-zone='priv'] .coll .lg .ln {
+  animation: none;
+}
+.shc {
+  animation: none;
+  max-height: min(var(--chat-height, calc(100dvh - 24px)), 560px);
+}
+.shc .sl {
+  flex: 1 1 auto;
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+.shc .sl .t {
+  animation: shade-wait 1.4s ease-in-out infinite alternate;
+}
+.shc form {
+  flex-shrink: 0;
+}
+.shc form button:disabled {
+  opacity: 0.45;
+  cursor: wait;
+}
+.shchip[data-unread]:not([data-unread='0'])::after {
+  content: attr(data-unread);
+  display: inline-grid;
+  place-items: center;
+  margin-left: 0.65em;
+  min-width: 1.55em;
+  height: 1.55em;
+  border-radius: 50%;
+  background: var(--acc);
+  color: var(--bg);
+  font-size: 0.75em;
+  letter-spacing: 0;
+}
+#chat {
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  overflow-anchor: none;
+}
+@keyframes shade-wait {
+  from {
+    opacity: 0.45;
+  }
+  to {
+    opacity: 0.95;
+  }
+}
+@media (max-width: 860px) {
+  #main [data-p],
+  #main [data-f],
+  #main [data-x],
+  .bk-ft button,
+  .bk-idx button,
+  .shc header button,
+  .shc form button,
+  .shchip {
+    min-height: 44px;
+  }
+  #main .bk-ctl {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .shc {
+    width: min(340px, calc(100vw - 24px));
+  }
+  .shc input {
+    font-size: 16px;
+  }
+  .shc .sl {
+    max-height: min(34dvh, calc(var(--chat-height, 100dvh) - 132px));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .shc .sl .t {
+    animation: none;
+    opacity: 0.75;
+  }
+}

@@ -44,6 +44,7 @@ const eyeCtx = eyeCanvas.getContext('2d');
 let eyeW = 0,
   eyeH = 0,
   eyeTimer = 0,
+  eyeFrameTime = 0,
   eyes = [],
   eyeMouse = { x: innerWidth / 2, y: innerHeight / 2 },
   eyeRaf = 0,
@@ -83,7 +84,6 @@ function resizeEyes() {
     }),
   );
 }
-resizeEyes();
 const eyesOff = () => !!document.getElementById('intro');
 function refreshEyeAccent() {
   eyeAccent =
@@ -102,16 +102,23 @@ function paintStaticEyes() {
   });
   eyeCtx.globalAlpha = 1;
 }
-function drawDarkEyes() {
+function drawDarkEyes(now) {
   eyeRaf = 0;
   if (!isDk() || document.hidden || eyesOff()) {
     eyeCanvas.style.display = 'none';
     eyeCtx.clearRect(0, 0, eyeW, eyeH);
     return;
   }
+  // Preserve blink cadence on high refresh displays. Limit full-screen repaints.
+  if (now - eyeFrameTime < 32) {
+    eyeRaf = requestAnimationFrame(drawDarkEyes);
+    return;
+  }
+  eyeTimer += Math.min(4, (now - eyeFrameTime) * 0.06);
+  eyeFrameTime = now;
   eyeCanvas.style.display = 'block';
   eyeCtx.clearRect(0, 0, eyeW, eyeH);
-  eyeTimer++;
+
   eyes.forEach((e, i) => {
     const phase = (eyeTimer + e.blinkAt + i * 47) % 430;
     const blink = phase < 9 ? Math.max(0.08, Math.abs(phase - 4) / 4) : 1;
@@ -150,6 +157,8 @@ function syncEyes() {
     eyeCanvas.style.display = 'none';
     return;
   }
+  if (eyeW !== innerWidth || eyeH !== innerHeight) resizeEyes();
+  eyeFrameTime = performance.now();
   refreshEyeAccent();
   if (reduceMotion.matches) {
     paintStaticEyes();
@@ -157,10 +166,7 @@ function syncEyes() {
   }
   eyeRaf = requestAnimationFrame(drawDarkEyes);
 }
-addEventListener('resize', () => {
-  resizeEyes();
-  syncEyes();
-});
+addEventListener('resize', syncEyes);
 document.addEventListener('visibilitychange', syncEyes);
 reduceMotion.addEventListener?.('change', syncEyes);
 darkMedia.addEventListener?.('change', () => {
@@ -183,31 +189,30 @@ const enterApp = (fromDoor = false) => {
   introDone = true;
   if (OBS.waitedDoor === null) obsMark('waitedDoor', !!fromDoor);
   if (fromDoor) SFX.door();
+  clearTimeout(doorTimer);
   door.classList.add('on', 'open');
   door.disabled = true;
   $('#introSkip').disabled = true;
-  setTimeout(
-    () => {
-      intro.style.opacity = 0;
-      $('#app').style.display = 'block';
-      setTimeout(
-        () => {
-          intro.remove();
-          runHooks(hooks.onEnterApp);
-        },
-        reduceMotion.matches ? 0 : 1300,
-      );
-    },
-    reduceMotion.matches ? 0 : 800,
-  );
+  const finish = () => {
+    intro.remove();
+    $('#app').style.display = 'block';
+    runHooks(hooks.onEnterApp);
+  };
+  if (!fromDoor || reduceMotion.matches) return finish();
+  setTimeout(() => {
+    $('#app').style.display = 'block';
+    intro.style.pointerEvents = 'none';
+    intro.style.opacity = 0;
+    setTimeout(finish, 360);
+  }, 320);
 };
-setTimeout(revealDoor, reduceMotion.matches ? 700 : 4200);
+const doorTimer = setTimeout(revealDoor, reduceMotion.matches ? 0 : 1800);
 intro.addEventListener('click', (e) => {
   if (e.target !== door && e.target.id !== 'introSkip' && ++clk >= 3) revealDoor();
 });
 door.onclick = () => enterApp(true);
 $('#introSkip').onclick = () => enterApp(false);
-onBeforeGo(() => SFX.stopAmb());
+
 const syncSfxBtn = () => {
   const b = $('#sfxbtn');
   if (!b) return;

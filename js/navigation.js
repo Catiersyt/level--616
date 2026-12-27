@@ -64,8 +64,12 @@ const entW = (r) => {
 };
 
 let moBusy = false,
-  moLinkQueued = false;
-new MutationObserver((rs) => {
+  moLinkQueued = 0;
+onBeforeGo(() => {
+  cancelAnimationFrame(moLinkQueued);
+  moLinkQueued = 0;
+});
+const contentObserver = new MutationObserver((rs) => {
   // Streaming transcripts and search results never use automatic links or name masking.
   if (moBusy || ['rec', 'coll', 'search'].includes(cur)) return;
   moBusy = true;
@@ -76,9 +80,8 @@ new MutationObserver((rs) => {
         if (n && n.nodeType == 1 && n.closest('#main') && !n.closest('.lg')) entW(n);
       });
     if (!moLinkQueued) {
-      moLinkQueued = true;
-      requestAnimationFrame(() => {
-        moLinkQueued = false;
+      moLinkQueued = requestAnimationFrame(() => {
+        moLinkQueued = 0;
         if (moBusy) return;
         moBusy = true;
         try {
@@ -92,7 +95,8 @@ new MutationObserver((rs) => {
   } finally {
     moBusy = false;
   }
-}).observe($('#main'), { childList: true, subtree: true, characterData: true });
+});
+contentObserver.observe($('#main'), { childList: true, subtree: true, characterData: true });
 
 /* ---------- 終端附註（於認證欄輸入 hint 時回傳對應單則附註） ---------- */
 function getHintText(scope = 'next') {
@@ -107,7 +111,13 @@ function getHintText(scope = 'next') {
     return '密碼是我留的。輸入他替我取的那個英文名字。';
   if (!EGG.coll) {
     if (!EGG.trig)
-      return 'REC 跟 P 系列還沒聽完（' + heardOrd + '/14）。都聽完之後，先別關掉，等幾秒。';
+      return (
+        'REC 跟 P 系列還沒聽完（' +
+        heardOrd +
+        '/' +
+        EGG_ORD.length +
+        '）。都聽完之後，先別關掉，等幾秒。'
+      );
     if (!EGG.gotKey) return '裡面混了一段休整區的錄音，跟這裡沒關係。在角落跟我提那隻動物。';
     return '暗號在角落的對話裡。他在紙箱旁邊說的那四個字，打在這裡。';
   }
@@ -115,11 +125,15 @@ function getHintText(scope = 'next') {
     return (
       '筆記本裡的片段（' +
       collSeenN +
-      '/5）跟 I-05（' +
+      '/' +
+      COLL_IDS.length +
+      '）跟 I-05（' +
       i05SeenN +
-      '/6）還沒看完。都看完之後，目錄會多出最後一頁。'
+      '/' +
+      I05_IDS.length +
+      '）還沒看完。都看完之後，目錄會多出最後一頁。'
     );
-  return '門都開著了。剩下的自己去找。關燈、多點幾下人事表的所屬部門、聽完 I-05 第八段，或者在這裡打檔案裡出現過的詞。';
+  return '門都開著了。剩下的自己去找。關燈、多點幾下人事表的所屬部門、聽完 I-05 第六段，或者在這裡打檔案裡出現過的詞。';
 }
 
 function renderDenyHtml(p) {
@@ -139,7 +153,7 @@ function go(id) {
     p = P[id];
   if (!p) return;
   runHooks(hooks.beforeGo, { from: prevId, to: id });
-  tok++;
+  scrollTo({ top: 0, behavior: 'instant' });
   cur = id;
   const main = $('#main'),
     allowed = p.l <= clr;
@@ -158,9 +172,6 @@ function go(id) {
       tidy(id);
       glowTag();
     }
-    main.style.animation = 'none';
-    void main.offsetWidth;
-    main.style.animation = '';
     nav();
     post();
     whisper();
@@ -169,12 +180,29 @@ function go(id) {
   } finally {
     moBusy = false;
   }
-  scrollTo(0, 0);
   runHooks(hooks.afterGo, { from: prevId, to: id, allowed });
+  // The page was synchronously linked and masked. Only observe subsequent updates.
+  contentObserver.takeRecords();
 }
 
+let navKey;
 function nav() {
-  const N = $('#nav');
+  const key = [clr, EGG.coll, found].join('/');
+  if (key !== navKey) {
+    rebuildNav($('#nav'));
+    navKey = key;
+    document.dispatchEvent(new Event('nav:updated'));
+  }
+  for (const button of $$('#nav button')) {
+    const current = button.dataset.page === cur;
+    button.classList.toggle('cur', current);
+    if (current) button.setAttribute('aria-current', 'page');
+    else button.removeAttribute('aria-current');
+  }
+  $('#badge').textContent = '權限 ' + clr + ' 級';
+  $('#mt').textContent = '☰ 目錄：' + P[cur].n;
+}
+function rebuildNav(N) {
   N.innerHTML = '';
   GR.forEach(([g, ids]) => {
     const bs = ids.filter((k) => P[k] && (k != 'coll' || EGG.coll) && !(P[k].hid && !found));
@@ -192,6 +220,7 @@ function nav() {
     bs.forEach((k) => {
       const p = P[k],
         b = document.createElement('button');
+      b.dataset.page = k;
       b.className =
         (k == cur ? 'cur ' : '') + (p.l > clr ? 'lock' : '') + (k == 'coll' ? ' eg' : '');
       if (p.l > clr) {
@@ -209,8 +238,6 @@ function nav() {
     });
     N.append(d);
   });
-  $('#badge').textContent = '權限 ' + clr + ' 級';
-  $('#mt').textContent = '☰ 目錄：' + P[cur].n;
 }
 
 const IDX = {};
@@ -231,7 +258,7 @@ const tx = (k) =>
 
 function post() {
   $$('#main .nm').forEach((e) => (e.textContent = clr >= 2 ? '特工' : '██'));
-  $('#side').classList.remove('open');
+  setMenu(false);
   $$('#main .q').forEach((q) => {
     const t = q.firstChild.textContent;
     q.classList.add(t == '特工' ? 'qa' : /^(Shade|未知)/.test(t) ? 'qs' : 'qo');
@@ -256,4 +283,14 @@ $('#main').addEventListener('click', (e) => {
   if (sm && sm.parentElement && sm.parentElement.tagName === 'DETAILS')
     SFX.fold(!sm.parentElement.open);
 });
-$('#mt').onclick = () => $('#side').classList.toggle('open');
+function setMenu(open) {
+  $('#side').classList.toggle('open', open);
+  $('#mt').setAttribute('aria-expanded', String(open));
+}
+$('#mt').onclick = () => setMenu(!$('#side').classList.contains('open'));
+$('#side').addEventListener('keydown', (event) => {
+  if (event.key !== 'Escape' || !$('#side').classList.contains('open') || event.target.id === 'sq')
+    return;
+  setMenu(false);
+  $('#mt').focus({ preventScroll: true });
+});

@@ -3,7 +3,8 @@ let tok = 0,
   recSpd = 1;
 const REC_SPDS = [1, 1.5, 2];
 const RS = {};
-let curP = -1;
+let curP = -1,
+  recordingFrame = 0;
 let i05Order = [...I05_IDS];
 const lastAnomaly = I05_IDS[I05_IDS.length - 1];
 const recordingGroups = { off: OFFICIAL_IDS, prv: PRIVATE_IDS, i05: I05_IDS };
@@ -64,12 +65,34 @@ function line(el, s) {
 function lab() {
   $$('#main [data-p]').forEach((b) => {
     const i = +b.dataset.p;
+    b.setAttribute('aria-pressed', String(curP === i));
+    const box = $('#lg' + i);
+    if (box) {
+      box.classList.toggle('is-playing', curP === i);
+      box.classList.toggle('is-paused', curP !== i && !!RS[i]);
+      box.setAttribute('aria-live', 'off');
+    }
     b.textContent =
       curP === i ? '❚❚ 暫停' : RS[i] ? '▶ 繼續' : b.closest('.coll') ? '▶ 開始' : '▶ 播放';
   });
 }
 const clearVac = () => $$('#main .lg.fx-vacuum').forEach((e) => e.classList.remove('fx-vacuum'));
+function pauseRecording() {
+  tok++;
+  curP = -1;
+  cancelAnimationFrame(recordingFrame);
+  recordingFrame = 0;
+  SFX.stopAmb();
+  clearVac();
+  lab();
+}
+onBeforeGo(pauseRecording);
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden && curP >= 0) pauseRecording();
+});
 async function play(i, full, resume) {
+  cancelAnimationFrame(recordingFrame);
+  recordingFrame = 0;
   const m = ++tok,
     el = $('#lg' + i);
   if (!el) return;
@@ -206,7 +229,9 @@ async function play(i, full, resume) {
     } else if (rid === 'P-06') {
       if (raw.startsWith('00:00')) {
         SFX.radioStart();
-        setTimeout(() => SFX.door(), 160);
+        setTimeout(() => {
+          if (m === tok && !document.hidden) SFX.door();
+        }, 160);
       } else if (raw.startsWith('00:42')) SFX.heavyThud();
       else if (raw.startsWith('01:30')) {
         SFX.softenRain();
@@ -295,16 +320,16 @@ async function play(i, full, resume) {
     fol = el.scrollHeight - el.scrollTop - el.clientHeight < 48;
   };
   el.scrollIntoView({ block: 'nearest' });
-  let frame = 0;
   const fl = () => {
-    if (!fol || frame) return;
-    frame = requestAnimationFrame(() => {
-      frame = 0;
+    if (!fol || recordingFrame) return;
+    recordingFrame = requestAnimationFrame(() => {
+      recordingFrame = 0;
       if (m === tok && fol && el.isConnected) el.scrollTop = el.scrollHeight;
     });
   };
   for (; st.l < A.length; st.l++, st.c = 0, st.sp = null) {
     if (m != tok) return;
+    el.style.setProperty('--rec-progress', (st.l / A.length) * 100 + '%');
     const s = A[st.l],
       k = s[0],
       raw = s.slice(2);
@@ -348,6 +373,14 @@ async function play(i, full, resume) {
       if (st.c < x.length) {
         cueSfx(raw);
         sp.parentNode.style.display = '';
+        motion.play(
+          sp.parentNode,
+          [
+            { opacity: 0, transform: 'translateY(5px)' },
+            { opacity: 1, transform: 'none' },
+          ],
+          { duration: 240 },
+        );
         sp.textContent = x;
         st.c = x.length;
         fl();
@@ -406,6 +439,7 @@ async function play(i, full, resume) {
   if (m != tok && !full) return;
   SFX.stopAmb();
   el.classList.remove('fx-vacuum');
+  el.style.setProperty('--rec-progress', '100%');
   RS[i] = null;
   if (curP === i) curP = -1;
   lab();
@@ -464,28 +498,24 @@ $('#main').addEventListener('click', (e) => {
       pausing = curP === i;
     isColl ? SFX.noteTap(pausing) : SFX.click();
     if (pausing) {
-      tok++;
-      curP = -1;
-      SFX.stopAmb();
-      clearVac();
-      lab();
+      pauseRecording();
     } else play(i, 0, !!RS[i]);
   } else if (t.dataset.f != null) {
     isColl ? SFX.page() : SFX.click();
     play(+t.dataset.f, 1);
   } else if (t.dataset.x != null) {
     isColl ? SFX.noteClose() : SFX.tapeStop();
-    tok++;
-    curP = -1;
-    SFX.stopAmb();
-    clearVac();
+    pauseRecording();
     const box = t.closest('details,.bk-pg'),
       p = box && box.querySelector('[data-p]');
     if (p) {
       const idx = +p.dataset.p;
       RS[idx] = null;
       const lg = $('#lg' + idx);
-      if (lg) lg.innerHTML = '';
+      if (lg) {
+        lg.innerHTML = '';
+        lg.style.removeProperty('--rec-progress');
+      }
     }
     lab();
   }

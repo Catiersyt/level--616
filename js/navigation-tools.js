@@ -64,7 +64,7 @@
   };
   function spy() {
     raf = 0;
-    if (!items.length) return;
+    if (!items.length || !toc.getClientRects().length) return;
     let k = -1;
     items.forEach((it, i) => {
       if (it.el.getBoundingClientRect().top <= 140) k = i;
@@ -110,14 +110,14 @@
           SFX.uiTick();
           for (let n = el; n && n.id !== 'main'; n = n.parentElement)
             if (n.tagName === 'DETAILS') n.open = true;
-          el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          el.scrollIntoView({ behavior: motion.scroll(), block: 'start' });
         };
         toc.append(a);
         items.push({ el, a });
       });
     }
     shell.classList.toggle('has-toc', items.length >= 3);
-    spy();
+    if (!raf) raf = requestAnimationFrame(spy);
   }
   onAfterGo(build);
   document.addEventListener('toc:refresh', build);

@@ -34,6 +34,116 @@ class Reader(unittest.TestCase):
     def tearDown(self):
         self.assertEqual(self.errors, [])
 
+    def test_optional_guide_and_resume(self):
+        page = self.page
+        page.set_viewport_size({"width": 320, "height": 640})
+        page.click("[data-guide-open]")
+        self.assertEqual(page.get_attribute("#mt", "aria-expanded"), "true")
+        page.click("[data-guide-skip]")
+        page.click("[data-guide-replay]")
+        for step in range(1, 4):
+            self.assertEqual(page.inner_text("[data-guide-count]"), f"{step} / 3")
+            page.click("[data-guide-next]")
+        page.click('[data-page="rules"]')
+        self.js("scrollTo(0,260)")
+        page.click("#mt")
+        page.click('[data-page="fc"]')
+        for _ in range(2):
+            page.reload()
+            page.click("#introSkip")
+            page.click("#mt")
+            self.assertFalse(page.is_visible("[data-guide-lesson]"))
+            self.assertIn("房間規則", page.inner_text("[data-guide-resume]"))
+        page.click("[data-guide-resume]")
+        self.assertEqual(self.js("[cur,clr,found]"), ["rules",1,False])
+        self.assertGreater(self.js("scrollY"), 200)
+
+    def test_terminal_help(self):
+        page = self.page
+        page.set_viewport_size({"width": 320, "height": 640})
+        page.click("#authbtn")
+        for i in range(3):
+            page.fill("#code","invalid")
+            page.press("#code","Enter")
+            page.wait_for_function("document.querySelector('#alog').textContent.includes('無效')")
+            self.assertEqual(page.is_visible(".hint-notice"), i==2)
+        self.assertFalse(page.is_visible("#authHints"))
+        for i in range(3):
+            page.click("#hintBtn")
+            self.assertEqual(page.locator("#authHints li").count(),i+1)
+            for answer in ["特工","Shade","再看一眼"]:
+                self.assertNotIn(answer,page.inner_text("#authHints"))
+        self.assertEqual(self.js("[clr,found,EGG.heard.length,EGG.coll]"), [1,False,0,False])
+        page.click("#hintBtn")
+        self.assertFalse(page.is_visible("#authHints"))
+        page.fill("#code","hint")
+        page.press("#code","Enter")
+        page.wait_for_function("document.querySelector('#alog').textContent.includes('U-007')")
+
+    def test_hints_follow_unlocked_stage(self):
+        cases = [
+            ("go('inc')", "英文暱稱"),
+            ("clr=3;named=true;go('rec')", "0/14"),
+            ("EGG.trig=true;EGG.stage='ask'", "小動物"),
+            ("EGG.gotKey=true;EGG.stage='key'", "密鑰"),
+            ("EGG.coll=true;EGG.stage='done';go('coll')", "0/5"),
+            ("found=true;go('talk')", "自由探索"),
+        ]
+        for setup, expected in cases:
+            self.js(setup)
+            before = self.js("[clr,found,EGG]")
+            self.page.click("#authbtn")
+            for _ in range(3):
+                self.page.click("#hintBtn")
+            self.assertIn(expected, self.page.inner_text("#authHints"))
+            self.assertEqual(self.js("[clr,found,EGG]"), before)
+            self.page.click("#cl")
+
+    def test_no_storage_and_quick_changes(self):
+        self.page.add_init_script("""Object.defineProperty(window,'localStorage',{
+            get(){throw new DOMException('denied','SecurityError')}
+        })""")
+        self.page.reload()
+        self.page.click("#introSkip")
+        self.page.click("[data-guide-skip]")
+        self.js("""()=>{
+          go('shade');shadowBlob();
+          openSearchResult(runSearch('房間規則').items[0],['房間規則'],false);
+          go('exp'); go('home');
+        }""")
+        self.page.wait_for_timeout(300)
+        self.assertEqual(self.page.locator(".transient-shadow,.sr-hit-flash").count(), 0)
+        self.assertEqual(self.js("[cur,scrollY]"), ["home",0])
+
+    def test_keyboard_motion_and_navigation(self):
+        page = self.page
+        page.keyboard.press("/")
+        page.fill("#sq","房間")
+        page.press("#sq","ArrowDown")
+        self.assertTrue(self.js("document.activeElement.matches('.sr-item')"))
+        page.keyboard.press("Escape")
+        page.keyboard.press("Escape")
+        self.js("sfxOn=false")
+        for count in range(1,5):
+            page.press("#redh","Enter")
+            self.assertEqual(page.get_attribute("#redh","data-knocks"),str(count))
+        page.press("#redh","Space")
+        self.assertTrue(page.is_visible("#nbk"))
+        page.keyboard.press("Escape")
+        self.assertEqual(self.js("motion.scroll()"), "instant")
+        page.emulate_media(reduced_motion="no-preference")
+        self.js("go('exp'); go('rules'); go('home')")
+        self.assertEqual(page.get_attribute('#nav [aria-current="page"]','data-page'),"home")
+        page.emulate_media(reduced_motion="reduce")
+        page.wait_for_function("!document.querySelector('#main h2').getAnimations().length")
+        for width in (320,390,768,1280,1920):
+            page.set_viewport_size({"width":width,"height":850})
+            self.assertEqual(self.js("""()=>{clr=3;named=found=EGG.coll=true;
+                return Object.keys(P).filter(k=>{
+                  go(k);
+                  return document.documentElement.scrollWidth>innerWidth+1;
+                })}"""), [],width)
+
     def test_pages(self):
         for width in (1500, 390):
             self.page.set_viewport_size({"width": width, "height": 850})

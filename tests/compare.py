@@ -43,6 +43,15 @@ with sync_playwright() as p:
         return result
 
     baseline = snapshot(None)
+    # Compare the original rules unchanged, followed by the approved UX additions
+    # in the same order for both entry points. No original rule may be replaced.
+    additions = ("motion", "playback", "guide", "hints", "controls")
+    reference = browser.new_page()
+    for name in additions:
+        reference.add_style_tag(path=ROOT / "css" / (name + ".css"))
+    baseline["styles"].extend(reference.evaluate("""[...document.styleSheets].flatMap(
+        s=>[...s.cssRules].map(r=>r.cssText.replaceAll('\\r\\n','\\n')))"""))
+    reference.close()
     for entry in ("index.html", "dist/index.html"):
         current = snapshot(entry)
         diff = [key for key in baseline if current.get(key) != baseline[key]]

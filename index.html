@@ -12,19 +12,25 @@
 <link rel="stylesheet" href="css/zones.css">
 <link rel="stylesheet" href="css/responsive.css">
 <link rel="stylesheet" href="css/effects.css">
+<link rel="stylesheet" href="css/motion.css">
+<link rel="stylesheet" href="css/playback.css">
+<link rel="stylesheet" href="css/guide.css">
+<link rel="stylesheet" href="css/hints.css">
+<link rel="stylesheet" href="css/controls.css">
 </head><body>
 <div id="intro"><div class="t">LEVEL -616<small>正在核對紀錄。</small><noscript><small style="color:#a33b3b;letter-spacing:.04em;margin-top:1em">目前預覽環境未啟用腳本，請改用 Chrome、Safari 或 Edge 瀏覽器開啟本檔案。</small></noscript><small id="bootErr" style="display:none;color:#a33b3b;letter-spacing:.04em;margin-top:1em;max-width:34em"></small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">直接進入</button></div>
 <div id="app">
 <header><h1>Level <b id="redh" tabindex="0" role="button" aria-label="-616">-616</b> 盲區</h1><div><span id="badge"></span> <button id="authbtn">權限認證</button> <button id="thm">明暗</button> <button id="sfxbtn" type="button" aria-pressed="true" title="切換微音效">音效</button></div></header>
-<div id="pg"></div><div id="shell"><aside id="side"><button id="mt">☰ 目錄</button><input id="sq" type="search" inputmode="search" autocomplete="off" placeholder="搜尋檔案內容…" aria-label="搜尋檔案內容"><div id="sr"></div><nav id="nav"></nav></aside><main id="main" tabindex="-1" aria-live="polite"></main></div></div>
-<dialog id="auth"><div class="au-h"><span>AUTHENTICATION</span><span aria-hidden="true">//</span><span>識別碼輸入</span></div><div class="au-b"><h3>M.E.G.CN ACCESS CONTROL</h3>
-<p class="au-p">請輸入識別碼。<br>依分級開放對應閱覽權限。</p><input id="code" autocomplete="off" placeholder="識別碼"><div id="alog"></div>
+<div id="pg"></div><div id="shell"><aside id="side"><button id="mt" aria-expanded="false" aria-controls="nav sq guide">☰ 目錄</button><input id="sq" type="search" inputmode="search" autocomplete="off" placeholder="搜尋檔案內容…" aria-label="搜尋檔案內容"><div id="sr"></div><nav id="nav"></nav></aside><main id="main" tabindex="-1" aria-live="polite"></main></div></div>
+<dialog id="auth" aria-label="權限認證"><div class="au-h"><span>AUTHENTICATION</span><span aria-hidden="true">//</span><span>識別碼輸入</span></div><div class="au-b"><h3>M.E.G.CN ACCESS CONTROL</h3>
+<p class="au-p">請輸入識別碼。<br>依分級開放對應閱覽權限。</p><input id="code" aria-label="識別碼" autocomplete="off" placeholder="識別碼"><div id="alog"></div>
 <div class="au-act"><button id="cl">取消認證</button><button id="ok">驗證</button></div></div></dialog>
-<div id="toast"></div>
+<div id="toast" role="status"></div>
 <script defer src="js/boot.js"></script>
 <script defer src="js/state.js"></script>
 <script defer src="js/audio/synthesis.js"></script>
 <script defer src="js/shell.js"></script>
+<script defer src="js/motion.js"></script>
 <script defer src="js/links.js"></script>
 <script defer src="js/talk.js"></script>
 <script defer src="js/content/general.js"></script>
@@ -49,5 +55,6 @@
 <script defer src="js/history.js"></script>
 <script defer src="js/notebook.js"></script>
 <script defer src="js/anomalies.js"></script>
+<script defer src="js/guide.js"></script>
 <script defer src="js/main.js"></script>
 </body></html>

@@ -6,26 +6,33 @@ const escHtml = (s) =>
     (m) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[m],
   );
 const escReg = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const highlightPatterns = new WeakMap();
 const hiText = (s, terms) => {
   if (!terms || !terms.length) return escHtml(s);
-  const sorted = [...terms].sort((a, b) => b.length - a.length);
-  const re = new RegExp('(' + sorted.map(escReg).join('|') + ')', 'gi');
+  let re = highlightPatterns.get(terms);
+  if (!re) {
+    const sorted = [...terms].sort((a, b) => b.length - a.length);
+    re = new RegExp('(' + sorted.map(escReg).join('|') + ')', 'gi');
+    highlightPatterns.set(terms, re);
+  }
   return String(s)
     .split(re)
     .map((part, idx) => (idx % 2 ? '<mark>' + escHtml(part) + '</mark>' : escHtml(part)))
     .join('');
 };
-function collectSnippets(text, terms, before, after, maxSnips) {
-  const low = text.toLowerCase(),
-    allPos = [];
-  terms.forEach((tm) => {
-    let idx = low.indexOf(tm);
-    while (idx >= 0) {
-      allPos.push([idx, tm.length]);
-      idx = low.indexOf(tm, idx + tm.length);
+function findSearchPositions(low, terms) {
+  const positions = [];
+  for (const term of terms) {
+    let index = low.indexOf(term);
+    while (index >= 0) {
+      positions.push([index, term.length]);
+      index = low.indexOf(term, index + term.length);
     }
-  });
-  allPos.sort((a, b) => a[0] - b[0]);
+  }
+  return positions.sort((a, b) => a[0] - b[0]);
+}
+function collectSnippets(text, terms, before, after, maxSnips, positions) {
+  const allPos = positions || findSearchPositions(text.toLowerCase(), terms);
   const snips = [];
   let lastEnd = -999;
   for (const [pos, len] of allPos) {
@@ -37,6 +44,28 @@ function collectSnippets(text, terms, before, after, maxSnips) {
     lastEnd = ed;
   }
   return { hits: allPos.length, snips };
+}
+// Cache only derived text. Results remain fresh objects for each synchronous search.
+const pageSearchText = new Map();
+const pageSearchGroups = new Map(
+  GR.flatMap(([group, ids]) => ids.map((id) => [id, group.slice(5)])),
+);
+function pageText(key) {
+  const body = tx(key),
+    title = P[key].n;
+  const cacheKey = key + '|' + clr + '|' + named;
+  let cached = pageSearchText.get(cacheKey);
+  if (!cached || cached.body !== body || cached.title !== title) {
+    cached = {
+      body,
+      title,
+      low: (title + ' ' + body).toLowerCase(),
+      bodyLow: body.toLowerCase(),
+      titleLow: title.toLowerCase(),
+    };
+    pageSearchText.set(cacheKey, cached);
+  }
+  return cached;
 }
 // The rendered names change at authentication, so include that flag in the key.
 const recordingTextCache = new Map();
@@ -51,7 +80,12 @@ function recordingText(r, title) {
       .trim();
     const low = (r[0] + ' ' + title + ' ' + body).toLowerCase();
 
-    recordingTextCache.set(key, { body, low });
+    recordingTextCache.set(key, {
+      body,
+      low,
+      bodyLow: body.toLowerCase(),
+      titleLow: (r[0] + ' ' + title).toLowerCase(),
+    });
   }
   return recordingTextCache.get(key);
 }
@@ -61,26 +95,22 @@ function runSearch(rawQ) {
   const ready = q.length >= 2 || (q.length === 1 && /[\u3400-\u9fff]/.test(q));
   if (!ready || !terms.length) return { q, terms: [], items: [], ready: false };
   const items = [];
-  const groupOf = (k) => {
-    const g = GR.find(([, ids]) => ids.includes(k));
-    return g ? g[0].slice(5) : '檔案';
-  };
   let order = 0;
   for (const k in P) {
     if (['talk', 'rec', 'coll', 'search'].includes(k) || P[k].l > clr) continue;
-    const title = P[k].n,
-      body = tx(k),
-      low = (title + ' ' + body).toLowerCase();
+    const { title, body, low, bodyLow, titleLow } = pageText(k);
     if (!terms.every((tm) => low.includes(tm))) continue;
-    const tMatch = terms.some((tm) => title.toLowerCase().includes(tm));
-    const { hits, snips } = collectSnippets(body, terms, 22, 44, 8);
-    const shortSn = collectSnippets(body, terms, 10, 28, 1).snips[0] || body.slice(0, 40) + '…';
+    const tMatch = terms.some((tm) => titleLow.includes(tm));
+    const positions = findSearchPositions(bodyLow, terms);
+    const { hits, snips } = collectSnippets(body, terms, 22, 44, 8, positions);
+    const shortSn =
+      collectSnippets(body, terms, 10, 28, 1, positions).snips[0] || body.slice(0, 40) + '…';
     items.push({
       kind: 'doc',
       key: k,
       target: k,
       title,
-      sub: groupOf(k),
+      sub: pageSearchGroups.get(k) || '檔案',
       hits: Math.max(1, hits),
       tMatch,
       ord: order++,
@@ -94,11 +124,13 @@ function runSearch(rawQ) {
     if (isColl && !EGG.coll) return;
     if (!isColl && clr < 3) return;
     const title = isColl ? '收藏：' + r[1] : '紀錄 ' + r[0] + '：' + r[1];
-    const { body, low } = recordingText(r, title);
+    const { body, low, bodyLow, titleLow } = recordingText(r, title);
     if (!terms.every((tm) => low.includes(tm))) return;
-    const tMatch = terms.some((tm) => (r[0] + ' ' + title).toLowerCase().includes(tm));
-    const { hits, snips } = collectSnippets(body, terms, 22, 44, 8);
-    const shortSn = collectSnippets(body, terms, 10, 28, 1).snips[0] || body.slice(0, 40) + '…';
+    const tMatch = terms.some((tm) => titleLow.includes(tm));
+    const positions = findSearchPositions(bodyLow, terms);
+    const { hits, snips } = collectSnippets(body, terms, 22, 44, 8, positions);
+    const shortSn =
+      collectSnippets(body, terms, 10, 28, 1, positions).snips[0] || body.slice(0, 40) + '…';
     const sub = isColl
       ? (named ? 'Shade' : '白日之影') + ' 的收藏'
       : r[0].startsWith('I-05')
@@ -123,12 +155,37 @@ function runSearch(rawQ) {
   items.sort((a, b) => b.tMatch - a.tMatch || b.hits - a.hits || a.ord - b.ord);
   return { q, terms, items, ready: true };
 }
+let searchJumpFrame = 0;
+const searchFlashTimers = new Map();
+onBeforeGo(() => {
+  cancelAnimationFrame(searchJumpFrame);
+  searchJumpFrame = 0;
+  for (const [el, timer] of searchFlashTimers) {
+    clearTimeout(timer);
+    el.classList.remove('sr-hit-flash');
+  }
+  searchFlashTimers.clear();
+});
+function afterSearchJump(fn) {
+  cancelAnimationFrame(searchJumpFrame);
+  const page = cur,
+    root = $('#main').firstElementChild;
+  searchJumpFrame = requestAnimationFrame(() => {
+    searchJumpFrame = 0;
+    if (cur === page && $('#main').firstElementChild === root) fn();
+  });
+}
 function flashEl(el) {
   if (!el) return;
-  el.classList.remove('sr-hit-flash');
-  void el.offsetWidth;
+  clearTimeout(searchFlashTimers.get(el));
   el.classList.add('sr-hit-flash');
-  setTimeout(() => el.classList.remove('sr-hit-flash'), 1900);
+  searchFlashTimers.set(
+    el,
+    setTimeout(() => {
+      el.classList.remove('sr-hit-flash');
+      searchFlashTimers.delete(el);
+    }, 1900),
+  );
 }
 function openSearchResult(item, terms, fromFull) {
   if (!item) return;
@@ -139,7 +196,7 @@ function openSearchResult(item, terms, fromFull) {
   SFX.uiTick();
   if (item.kind === 'coll') {
     go('coll');
-    requestAnimationFrame(() => {
+    afterSearchJump(() => {
       const btn = document.querySelector(`#main .bk-idx button[data-k="${item.rid}"]`);
       if (btn) {
         btn.click();
@@ -148,7 +205,7 @@ function openSearchResult(item, terms, fromFull) {
       const pg = document.querySelector(`#main .bk-pg[data-k="${item.rid}"]`);
       if (pg) {
         if (matchMedia('(max-width:860px)').matches)
-          pg.scrollIntoView({ behavior: 'smooth', block: 'start' });
+          pg.scrollIntoView({ behavior: motion.scroll(), block: 'start' });
         flashEl(pg);
       }
     });
@@ -156,12 +213,12 @@ function openSearchResult(item, terms, fromFull) {
   }
   if (item.kind === 'rec') {
     go('rec');
-    requestAnimationFrame(() => {
+    afterSearchJump(() => {
       const d = $$('#main details[data-rid]').find((x) => x.dataset.rid === item.rid);
       if (d) {
         for (let nd = d; nd && nd.id !== 'main'; nd = nd.parentElement)
           if (nd.tagName === 'DETAILS') nd.open = true;
-        d.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        d.scrollIntoView({ behavior: motion.scroll(), block: 'start' });
         flashEl(d);
       }
     });
@@ -169,7 +226,7 @@ function openSearchResult(item, terms, fromFull) {
   }
   go(item.key);
   if (terms && terms.length) {
-    requestAnimationFrame(() => {
+    afterSearchJump(() => {
       const m = $('#main');
       if (!m) return;
       const cands = $$('p,tr,li,h3,h4,.card,summary,details', m).filter(
@@ -190,7 +247,7 @@ function openSearchResult(item, terms, fromFull) {
         for (let nd = hit; nd && nd.id !== 'main'; nd = nd.parentElement)
           if (nd.tagName === 'DETAILS') nd.open = true;
         const box = hit.tagName === 'SUMMARY' ? hit.parentElement : hit;
-        box.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        box.scrollIntoView({ behavior: motion.scroll(), block: 'center' });
         flashEl(box);
       }
     });
@@ -328,8 +385,36 @@ function updateSearch(val, syncInput) {
     renderFullSearch();
   } else renderSidebarSr();
 }
-$('#sq').oninput = (e) => updateSearch(e.target.value, false);
+$('#sq').oninput = (e) => {
+  if (!e.isComposing) updateSearch(e.target.value, false);
+};
+$('#sq').addEventListener('compositionend', (e) => updateSearch(e.target.value, false));
+// Keep native button semantics while allowing a keyboard-only path through results.
+$('#sr').addEventListener('keydown', (e) => {
+  if (e.isComposing || e.altKey || e.ctrlKey || e.metaKey) return;
+  const buttons = [...$('#sr').querySelectorAll('.sr-item')];
+  const index = buttons.indexOf(e.target);
+  if (e.key === 'Escape' || (e.key === 'ArrowUp' && index === 0)) {
+    e.preventDefault();
+    e.stopPropagation();
+    $('#sq').focus();
+  } else if (index >= 0 && ['ArrowUp', 'ArrowDown'].includes(e.key)) {
+    e.preventDefault();
+    e.stopPropagation();
+    buttons[
+      Math.max(0, Math.min(buttons.length - 1, index + (e.key === 'ArrowDown' ? 1 : -1)))
+    ].focus();
+  }
+});
 $('#sq').addEventListener('keydown', (e) => {
+  if (e.key === 'ArrowDown' && !e.isComposing) {
+    const first = $('#sr .sr-item');
+    if (first) {
+      e.preventDefault();
+      first.focus();
+    }
+    return;
+  }
   if (e.key === 'Enter' && !e.isComposing) {
     const res = runSearch($('#sq').value);
     if (res.ready) {
@@ -508,7 +593,10 @@ P.search = {
       updateSearch(v, true);
       if (window._checkSQ) window._checkSQ(v);
     };
-    inp.oninput = fire;
+    inp.oninput = (e) => {
+      if (!e.isComposing) fire();
+    };
+    inp.addEventListener('compositionend', fire);
     inp.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' && !e.isComposing) {
         e.preventDefault();

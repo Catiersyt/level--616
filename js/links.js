@@ -107,11 +107,7 @@ function linkify() {
   for (let i = 0; i < ns.length; i++) {
     const n = ns[i],
       p = n.parentElement;
-    if (
-      !p ||
-      p.closest('a,summary,h1,h2,h3,h4,button,.q,[data-k],.stamp,.chip,.tools,.rel,.nm,.keep,.red')
-    )
-      continue;
+    if (!p || n.nodeValue.length < 2) continue;
     let b = null;
     for (const [t, k, r] of KW) {
       if (k == cur) continue;
@@ -120,7 +116,11 @@ function linkify() {
       const ix = n.nodeValue.indexOf(t);
       if (ix >= 0 && (!b || ix < b.ix)) b = { ix, t, k, r, key };
     }
-    if (!b) continue;
+    if (
+      !b ||
+      p.closest('a,summary,h1,h2,h3,h4,button,.q,[data-k],.stamp,.chip,.tools,.rel,.nm,.keep,.red')
+    )
+      continue;
     seen.add(b.key);
     const mid = n.splitText(b.ix),
       after = mid.splitText(b.t.length),
@@ -150,7 +150,7 @@ function linkIds() {
     ns = [];
   while (w.nextNode()) ns.push(w.currentNode);
   ns.forEach((n) => {
-    if (!n.isConnected) return;
+    if (!n.isConnected || !RE.test(n.nodeValue)) return;
     const p = n.parentElement;
     if (!p || p.closest(SK)) return;
     let node = n,

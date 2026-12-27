@@ -40,11 +40,7 @@ function collInit() {
   const sel = (k, byUser) => {
     if (byUser && k === activeId) return;
     if (curP >= 0) {
-      tok++;
-      curP = -1;
-      SFX.stopAmb();
-      clearVac();
-      lab();
+      pauseRecording();
     }
     if (byUser && k !== activeId) SFX.page();
     activeId = k;
@@ -54,9 +50,21 @@ function collInit() {
       x.classList.toggle('on', on);
       on ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current');
     });
-    if (byUser && matchMedia('(max-width:860px)').matches) {
-      const p = b.querySelector('.bk-pg:not([hidden])');
-      p && p.scrollIntoView({ block: 'start', behavior: 'smooth' });
+    const page = b.querySelector('.bk-pg:not([hidden])');
+    if (byUser && page) {
+      motion.play(
+        page,
+        [
+          { opacity: 0, transform: 'translateX(9px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 280 },
+      );
+      if (matchMedia('(max-width:860px)').matches)
+        page.scrollIntoView({ block: 'start', behavior: motion.scroll() });
+      const old = document.activeElement;
+      if (old && old.closest('.bk-pg[hidden]'))
+        page.querySelector('[data-bk]:not([disabled])')?.focus({ preventScroll: true });
     }
   };
   b.addEventListener('click', (e) => {

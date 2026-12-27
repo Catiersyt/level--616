@@ -7,7 +7,10 @@
     busy = false,
     isOpen = false,
     misses = 0,
-    nearN = 0;
+    nearN = 0,
+    unread = 0,
+    speech = 0,
+    startTimer = 0;
   const who = () => (named ? 'Shade' : '白日之影');
   const active = () => ['ask', 'offer', 'key'].includes(EGG.stage);
 
@@ -52,7 +55,7 @@
       EGG.trig = true;
       EGG.stage = 'ask';
       eggSave();
-      setTimeout(start, 5500);
+      startTimer = setTimeout(start, 5500);
     }
   }
   document.addEventListener('rec:ended', (e) => onEnded(e.detail && e.detail.id));
@@ -66,6 +69,9 @@
   );
   document.addEventListener('egg:unlocked', () => {
     EGG.stage = 'done';
+    speech++;
+    clearTimeout(startTimer);
+    busy = false;
     eggSave();
     if (panel) panel.hidden = true;
     if (chip) chip.hidden = true;
@@ -77,7 +83,14 @@
       panel.setAttribute('aria-label', who());
       panel.querySelector('b').textContent = who();
     }
-    if (chip) chip.textContent = who() + ' ▸';
+    if (chip) {
+      chip.textContent = who() + ' ▸';
+      chip.dataset.unread = String(unread);
+      chip.setAttribute(
+        'aria-label',
+        who() + (unread ? '，' + unread + ' 則未讀訊息' : '，開啟對話'),
+      );
+    }
   }
   function build() {
     if (panel) return;
@@ -86,6 +99,7 @@
     panel.hidden = true;
     panel.setAttribute('role', 'dialog');
     panel.setAttribute('aria-label', who());
+    panel.setAttribute('aria-modal', 'false');
     panel.innerHTML =
       '<header><b></b><span></span><button type="button" aria-label="收起">–</button></header><div class="sl" aria-live="polite"></div><form autocomplete="off"><input type="text" maxlength="80" placeholder="說點什麼……" aria-label="回覆"><button>送出</button></form>';
     panel.querySelector('b').textContent = who();
@@ -122,7 +136,18 @@
       hd.addEventListener('pointerup', up);
       hd.addEventListener('pointercancel', up);
     });
-    addEventListener('resize', () => {
+    const fit = () => {
+      const viewport = window.visualViewport;
+      panel.style.setProperty(
+        '--chat-height',
+        Math.max(200, (viewport?.height || innerHeight) - 24) + 'px',
+      );
+      if (matchMedia('(max-width:860px)').matches && !panel.style.top)
+        panel.style.bottom =
+          Math.max(
+            12,
+            innerHeight - (viewport?.height || innerHeight) - (viewport?.offsetTop || 0) + 12,
+          ) + 'px';
       if (panel.style.top) {
         panel.style.left =
           Math.min(parseFloat(panel.style.left) || 0, Math.max(0, innerWidth - panel.offsetWidth)) +
@@ -133,14 +158,19 @@
             Math.max(0, innerHeight - panel.offsetHeight),
           ) + 'px';
       }
-    });
+    };
+    addEventListener('resize', fit);
+    window.visualViewport?.addEventListener('resize', fit);
+    fit();
     logEl = panel.querySelector('.sl');
+    logEl.setAttribute('role', 'log');
     inp = panel.querySelector('input');
     panel.querySelector('header button').onclick = () => show(false);
     panel.querySelector('form').onsubmit = (e) => {
       e.preventDefault();
+      if (busy) return;
       const t = inp.value;
-      if (t.trim() && !busy) SFX.msgSend();
+      if (t.trim()) SFX.msgSend();
       inp.value = '';
       handle(t);
     };
@@ -151,7 +181,7 @@
     chip.textContent = who() + ' ▸';
     chip.onclick = () => {
       show(true);
-      inp.focus();
+      inp.focus({ preventScroll: true });
     };
     document.body.append(panel, chip);
     EGG.log.forEach(([k, t]) => draw(k, t));
@@ -162,11 +192,24 @@
     d.className = k;
     d.textContent = t;
     logEl.append(d);
+    if (isOpen && panel.isConnected && !document.hidden && k !== 't')
+      motion.play(
+        d,
+        [
+          { opacity: 0, transform: 'translateY(4px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 180 },
+      );
     if (near || k == 'v') logEl.scrollTop = logEl.scrollHeight;
     return d;
   }
   function push(k, t) {
     draw(k, t);
+    if (k === 's' && (!isOpen || document.hidden)) {
+      unread++;
+      syncNames();
+    }
     EGG.log.push([k, t]);
     if (EGG.log.length > 60) EGG.log.shift();
     eggSave();
@@ -174,23 +217,45 @@
   function show(v) {
     syncNames();
     isOpen = v;
+    if (v) {
+      unread = 0;
+      syncNames();
+    }
     panel.hidden = !v;
     chip.hidden = v || !active();
-    if (v) logEl.scrollTop = logEl.scrollHeight;
+    if (v) {
+      logEl.scrollTop = logEl.scrollHeight;
+      motion.play(
+        panel,
+        [
+          { opacity: 0, transform: 'translateY(8px)' },
+          { opacity: 1, transform: 'none' },
+        ],
+        { duration: 240 },
+      );
+    }
   }
   async function say(lines) {
+    const token = ++speech,
+      refocus = document.activeElement === inp;
     busy = true;
     inp.disabled = true;
+    panel.querySelector('form button').disabled = true;
+    logEl.setAttribute('aria-busy', 'true');
     for (const t of lines) {
       const d = draw('t', '……');
       await wait(650 + Math.min(t.length, 28) * 45);
       d.remove();
-      SFX.shadeChime();
+      if (token !== speech || !active()) return;
+      if (!document.hidden) SFX.shadeChime();
       push('s', t);
     }
     busy = false;
     inp.disabled = false;
-    if (isOpen) inp.focus();
+    panel.querySelector('form button').disabled = false;
+    logEl.setAttribute('aria-busy', 'false');
+    if (isOpen && refocus && !document.hidden && !$('dialog[open]'))
+      inp.focus({ preventScroll: true });
   }
   function obsRemark() {
     if (OBS.heardU006) return '連第八段後面那四秒你也點開了。……那只是以前留下的習慣。';
@@ -204,7 +269,8 @@
   async function start() {
     if (!active() || isOpen) return;
     if ($('dialog[open]') || document.hidden) {
-      setTimeout(start, 2000);
+      clearTimeout(startTimer);
+      startTimer = setTimeout(start, 2000);
       return;
     }
     build();
@@ -296,6 +362,7 @@
     EGG.stage = 'key';
     EGG.gotKey = true;
     eggSave();
+    document.dispatchEvent(new Event('egg:key'));
     await say([
       '好。',
       '那個地方不在你們的目錄裡。我不太會做門鎖，所以只想到一個辦法。',
@@ -304,7 +371,7 @@
       '……慢慢看。有些很短。',
     ]);
     setTimeout(() => {
-      if (isOpen && !busy) show(false);
+      if (active() && isOpen && !busy) show(false);
     }, 4500);
   }
   function restore() {
@@ -312,11 +379,20 @@
     if (!EGG.trig || !active()) return;
     const launch = () => {
       build();
-      if (!EGG.log.length) setTimeout(start, 3500);
-      else show(false);
+      if (!EGG.log.length) startTimer = setTimeout(start, 3500);
+      else {
+        unread = 1;
+        show(false);
+      }
     };
     if (document.getElementById('intro')) onEnterApp(launch);
     else launch();
   }
+  document.addEventListener('visibilitychange', () => {
+    if (!document.hidden && isOpen) {
+      unread = 0;
+      syncNames();
+    }
+  });
   restore();
 })();

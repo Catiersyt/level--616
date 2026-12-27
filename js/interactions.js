@@ -12,7 +12,7 @@ document.addEventListener('click', (e) => {
     }
     for (let n = el; n && n.id != 'main'; n = n.parentElement)
       if (n.tagName == 'DETAILS') n.open = true;
-    el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    el.scrollIntoView({ behavior: motion.scroll(), block: 'start' });
   };
   if (a.dataset.go) {
     if (P[a.dataset.go] && P[a.dataset.go].l <= clr) SFX.uiTick();
@@ -23,19 +23,9 @@ document.addEventListener('click', (e) => {
       (
         (a.textContent.trim().match(/^(EX-\d\d|I-0\d|S-0\d|FD-0\d|U-00\d)$/) || [])[1] || ''
       ).toLowerCase();
-    if (jj && !r) setTimeout(() => scrollTarget(document.getElementById(jj)), 120);
+    if (jj && !r) scrollTarget(document.getElementById(jj));
     if (r && P[a.dataset.go].l <= clr)
-      setTimeout(() => {
-        const d = $$('#main details').find(
-          (x) =>
-            x.querySelector('summary') &&
-            x
-              .querySelector('summary')
-              .textContent.trim()
-              .startsWith('紀錄 ' + r),
-        );
-        scrollTarget(d);
-      }, 120);
+      scrollTarget($$('#main [data-rid]').find((el) => el.dataset.rid === r));
   } else scrollTarget(document.getElementById(a.dataset.j));
 });
 
@@ -52,6 +42,7 @@ function shadowBlob() {
     (12 + Math.random() * 70) +
     '%;background:' +
     (isDk() ? 'rgba(255,255,255,.28)' : 'rgba(20,20,20,.6)');
+  d.className = 'transient-shadow';
   document.body.append(d);
   requestAnimationFrame(() => (d.style.opacity = 1));
   d.onclick = () => {
@@ -123,7 +114,13 @@ const hitRedh = () => {
   if (++hc == 5) {
     hc = 0;
     openNotebook();
-  } else SFX.redhStep(hc);
+    delete $('#redh').dataset.knocks;
+  } else {
+    const label = $('#redh');
+    label.dataset.knocks = hc;
+    motion.play(label, [{ opacity: 0.45 }, { opacity: 1 }], { duration: 160 });
+    SFX.redhStep(hc);
+  }
 };
 $('#redh').onclick = hitRedh;
 $('#redh').addEventListener('keydown', (e) => {
@@ -175,8 +172,9 @@ $('#thm').onclick = () => {
     obsMark('lampPlayed', true);
     SFX.flicker();
     toast('Shade：「你在玩電燈？」');
-    document.body.animate(
-      [{ opacity: 1 }, { opacity: 0.1 }, { opacity: 1 }, { opacity: 0.2 }, { opacity: 1 }],
+    motion.play(
+      document.body,
+      [{ opacity: 1 }, { opacity: 0.72 }, { opacity: 1 }, { opacity: 0.8 }, { opacity: 1 }],
       { duration: 900 },
     );
   }
@@ -190,3 +188,25 @@ function unlockTalk() {
     toast('Shade 向你開放了「非正式交流」頁。');
   }
 }
+onAfterGo(({ to }) => {
+  if (to !== 'exp') return;
+  const redaction = $('#rd');
+  redaction.setAttribute('role', 'button');
+  redaction.setAttribute('aria-label', '查看遮蔽內容');
+  redaction.tabIndex = 0;
+  redaction.addEventListener(
+    'click',
+    () => {
+      redaction.removeAttribute('aria-label');
+      redaction.removeAttribute('role');
+      redaction.removeAttribute('tabindex');
+    },
+    { once: true },
+  );
+  redaction.onkeydown = (event) => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault();
+      redaction.click();
+    }
+  };
+});

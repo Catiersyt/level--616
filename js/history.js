@@ -17,10 +17,12 @@
     dwellMs = 0,
     dwellFired = false,
     timer = null;
+  let pendingRemark;
+  onBeforeGo(() => clearTimeout(pendingRemark));
   const say = (t, ms) =>
-    setTimeout(() => {
+    (pendingRemark = setTimeout(() => {
       if (!document.hidden) toast(t);
-    }, ms || 900);
+    }, ms || 900));
   const limitFor = (n) => Math.round(Math.min(300, Math.max(50, (n / 6) * 1.6))) * 1000;
   function arm() {
     clearInterval(timer);
@@ -158,10 +160,8 @@
         });
       scrollTo({ top: s.y, behavior: 'instant' });
     };
-    setTimeout(fix, 80);
-    setTimeout(() => {
-      if (Math.abs(scrollY - s.y) > 40) scrollTo({ top: s.y, behavior: 'instant' });
-    }, 260);
+    fix();
+
     render();
   }
   document.addEventListener(
