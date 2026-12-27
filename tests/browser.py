@@ -296,6 +296,16 @@ class Reader(unittest.TestCase):
         box = p.locator('.shc').bounding_box()
         self.assertAlmostEqual(box['x'],0,delta=1)
         self.assertAlmostEqual(box['y'],0,delta=1)
+        # A coalesced drag can deliver the final position only on pointerup.
+        self.js("""()=>{
+            const h=document.querySelector('.shc header');
+            for(const [type,x,y] of [['pointerdown',15,10],['pointermove',35,30],
+                                    ['pointerup',115,70]])
+                h.dispatchEvent(new PointerEvent(type,{pointerId:17,clientX:x,clientY:y}));
+        }""")
+        box = p.locator('.shc').bounding_box()
+        self.assertAlmostEqual(box['x'],100,delta=1)
+        self.assertAlmostEqual(box['y'],60,delta=1)
 
     def test_cue_alignment(self):
         # Record calls without playing sound. Accelerate only the transcript delays.

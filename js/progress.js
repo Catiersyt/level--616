@@ -120,8 +120,12 @@
       try {
         hd.setPointerCapture(e.pointerId);
       } catch (_) {}
-      const mv = (ev) => position(ev.clientX - dx, ev.clientY - dy);
-      const up = () => {
+      const mv = (ev) => {
+        if (ev.pointerId === e.pointerId) position(ev.clientX - dx, ev.clientY - dy);
+      };
+      const up = (ev) => {
+        if (ev.pointerId !== e.pointerId) return;
+        if (ev.type === 'pointerup') mv(ev);
         hd.style.cursor = '';
         hd.removeEventListener('pointermove', mv);
         hd.removeEventListener('pointerup', up);

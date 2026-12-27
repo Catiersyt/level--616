@@ -26,6 +26,8 @@
   opacity: 0.6;
 }
 .shc {
+  /* Drag coordinates must follow the pointer even under the global reduced-motion duration. */
+  transition-property: none;
   max-height: min(var(--chat-height, calc(100dvh - 24px)), 560px);
 }
 .shc .sl {
