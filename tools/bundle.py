@@ -15,7 +15,7 @@ def inline(match):
 
 if __name__ == "__main__":
     html = (ROOT / "index.html").read_text(encoding="utf-8")
-    html = sub(r'<link rel="stylesheet" href="(css/[^"]+)">|<script defer src="(js/[^"]+)"></script>', inline, html)
+    html = sub(r'<link rel="stylesheet" href="(css/[^"?]+)(?:\?v=[\w.-]+)?">|<script defer src="(js/[^"]+)"></script>', inline, html)
     output = ROOT / "dist/index.html"
     output.parent.mkdir(exist_ok=True)
     output.write_text(html, encoding="utf-8", newline="\n")
