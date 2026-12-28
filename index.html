@@ -3723,6 +3723,47 @@ a:focus-visible {
   }
   .tg-meter > span, .tg-key, .tg-btn { transition: none; }
 }
+
+@keyframes tgKeyBounce {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.016) translateY(-1px); }
+  100% { transform: scale(1); }
+}
+@keyframes tgSpringIn {
+  0% { opacity: 0; transform: translateY(12px) scale(.97); }
+  65% { opacity: 1; transform: translateY(-2px) scale(1.008); }
+  100% { opacity: 1; transform: translateY(0) scale(1); }
+}
+@keyframes tgBarShimmer {
+  0% { background-position: -120% 0; }
+  100% { background-position: 220% 0; }
+}
+@keyframes tgBgLive {
+  0% { transform: scale(1.05) translate(1.1%, 0.6%) rotate(0.2deg); }
+  33% { transform: scale(1.12) translate(-1.3%, -0.8%) rotate(-0.25deg); }
+  66% { transform: scale(1.08) translate(0.9%, -1.0%) rotate(0.15deg); }
+  100% { transform: scale(1.06) translate(-0.8%, 0.9%) rotate(-0.1deg); }
+}
+.tg-bg-img { animation: tgBgLive 11s ease-in-out infinite alternate; }
+.tg-bg-img.entering { animation: tgDoorZoom .58s cubic-bezier(.22, 1.18, .36, 1) forwards, tgBgLive 11s ease-in-out .58s infinite alternate; }
+.tg-target-wrap.key-pop { animation: tgKeyBounce .14s ease-out; }
+.tg-pbar > span {
+  background: linear-gradient(90deg, var(--tp), var(--acc), #ffffff, var(--tp));
+  background-size: 200% 100%;
+  animation: tgBarShimmer 2.6s linear infinite;
+}
+.tg-story-box, .tg-choice-box, .tg-report {
+  animation: tgSpringIn .36s cubic-bezier(.22, 1.25, .36, 1);
+}
+.tg-door-btn:hover, .tg-story-opt:hover, .tg-role-card:hover {
+  transform: translateY(-2px) scale(1.01);
+  transition: transform .16s cubic-bezier(.22, 1.4, .36, 1), border-color .15s, box-shadow .18s;
+}
+.tg-key.hit {
+  transform: translateY(2px) scale(.91);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--tp) 75%, transparent);
+}
+.tg-rnode.cur { animation: tgPulseWarn 1.2s ease-in-out infinite alternate; }
 </style>
 </head><body>
 <div id="intro"><div class="t">LEVEL -616<small>正在核對紀錄。</small><noscript><small style="color:#a33b3b;letter-spacing:.04em;margin-top:1em">目前預覽環境未啟用腳本，請改用 Chrome、Safari 或 Edge 瀏覽器開啟本檔案。</small></noscript><small id="bootErr" style="display:none;color:#a33b3b;letter-spacing:.04em;margin-top:1em;max-width:34em"></small></div><button id="door" type="button" aria-label="開啟入口" disabled></button><button id="introSkip" type="button">直接進入</button></div>
@@ -13089,6 +13130,34 @@ function openNotebook() {
       summary: '當最後一個英文單詞在終端上敲定，右側白牆緩緩裂開的瞬間，你幾乎是憑著基因改造後驚人的爆發力猛地向前衝了出去，連鞋跟磕在門檻上都顧不得喊痛。迎面撲來的不再是 Level 16 那間永遠走不完、瀰漫著藥水與絕望氣味的白色病房走廊，也不是耳機裡那個叫你停下來等他的怪異聲音。你一口氣跑到空曠安靜的安全區才終於扶著膝蓋停下來大口喘氣，低頭檢查了一遍自己身上——罩裙沒有破，口袋裡那把『醫生』的手術刀依然冰涼地貼著指尖，只剩剛喝空的螢光藍試管還在掌心散發著微弱的藍光。「呼……太好了，真的沒有被關在迷宮裡……」你小心翼翼地蹲下來，把路上撿來的那台對講機與林致遠的識別證並排放在基地的門檻邊，確認沒有護理師也沒有怪東西追上來後，才從口袋裡摸出一小張皺巴巴的便條紙。因為不愛動腦子又急著趕路，你伏在地上寫了好半天才把字寫得稍微工整一點：「謝謝您借我對講機，不好意思打擾您工作了！希望你們能順利找到同伴。雖然我還是有點怕痛，也不太擅長走迷宮，但我一定要繼續去找『醫生』了。」放下便條時，一滴不小心從指節刮傷處滲出、泛著淡淡螢光藍色的藥劑血液悄悄落在了對講機邊角。你站起身拍了拍罩裙上的灰塵，朝著無人應答的長廊輕輕鞠了個躬，隨後轉身邁步走向更遠的未知樓層。直到許久之後，陳硯在門檻邊撿回這台遺失的對講機與那滴奇異的藍血時，才在心底默默祈禱這個溫柔又有禮貌的小姑娘，真能早日找到她口中那位「醫生」。',
       cls: 'secret',
     },
+    'END-TRUTH': {
+      code: 'END-TRUTH',
+      title: '特殊結局：多出來的九秒真相',
+      hint: '於第四幕帶走 CN-419 錄音機，且未回應單向區假訊號，安全完成離層。',
+      summary: '推開右側白門的那一刻，你沒有像往常一樣把林致遠的識別證先交出去，而是直接護著口袋裡那部計數器卡在「00:09」的便攜錄音機走進了基地技術室。隔音門關上後，技術員將那卷微溫的磁帶小心翼翼架上老式播放座，按下了轉動鍵。起初九秒裡只有乾淨到近乎真空的電流嘶聲；直到第九秒的尾巴，一片極輕的門鎖落榫聲響起，緊接著傳來林致遠壓抑著喘息卻異常清晰的嗓音：「我已經找到舊結構之外的出口了……可是門框上顯示這次只能放一個人出去。別回頭數腳步聲，也別在這裡按播放。我把真正多出來的那個位置留在裡面了。」音軌戛然而止，整個技術室安靜得只剩下日光燈的微弱電流聲。聯絡官陳硯沉默地將那份波形列印出來，親手蓋上了「ARC-616-09・真相已歸檔」的深藍印記。沒人知道林致遠此刻究竟停留在哪一條走廊裡，但憑藉這九秒未被盲區吞沒的聲音，下一批走進白門的人，終於第一次擁有了不用回頭看的路線。',
+      cls: 'secret',
+    },
+    'END-SAN0': {
+      code: 'END-SAN0',
+      title: '特殊結局：留在白牆裡的第三聲',
+      hint: '於理智極低（SAN ≤ 25%）狀態下勉強通過出口門扉。',
+      summary: '你確實穿過了最後一扇門，雙腳也踩在了基地熟悉的灰色磁磚上；可是耳畔那道慢了半拍的鞋跟聲，卻沒有跟著停下來。陳硯遞過來的熱茶冒著白氣，你伸手去接，指尖卻突然分不清那究竟是現實裡的溫度，還是剛才那間白牆房間裡殘留的幻覺。登記員翻開歸隊名冊詢問你的編號，你張了張嘴，腦海裡閃過的卻是自己剛才在單向區裡聽見的那段聲音——它說得那麼溫柔、那麼像熟人，甚至比你自己還清楚下一個走廊的拐角在哪裡。醫療觀察室的門輕輕合上，你在白紙上反覆寫下同一句話，直到筆尖磨平了也沒有抬頭：「我已經走出來了，對吧？……可是為什麼身後的門還沒關上？」檔案室最終在你的歸檔單角落蓋下了一枚灰色的「暫緩返勤」章。燈光依舊明亮，牆面依舊平整，只是偶爾在沒人的深夜裡，走廊盡頭依然會傳來極輕的敲擊聲，彷彿有誰還在隔著一層看不見的玻璃，替你敲完最後一段英文電報。',
+      cls: 'secret',
+    },
+    'END-HP1': {
+      code: 'END-HP1',
+      title: '特殊結局：最後一絲呼吸的生還',
+      hint: '於體力瀕危（HP ≤ 15%）狀態下成功跨出出口（永恆鎖血亦極易觸發）。',
+      summary: '跨越出口門檻的瞬間，你的雙腿終於撐不住最後一絲力氣，順著白牆重重滑坐在地。喉嚨裡滿是乾燥的鐵鏽味，呼吸急促得像剛從無盡深水裡掙扎上岸，連抬手按住對講機通話鍵的動作都慢了半拍。但門真的開了——這一次不是幻影，也不是倒數跳成負數的假象。04 號台的接應人員第一時間衝過來扶住你，檢查儀器時甚至忍不住倒吸了一口氣：你的生理指標幾乎停在崩潰邊緣，只差一點點就會觸發結構強制停機。你在半夢半醒間還是死死攥著從盲區裡帶出來的那份紀錄，含糊地確認了最後一個英文字母沒有漏掉。醒來時，窗外的燈光柔和而穩定，桌上放著還沒開封的飲水與一張簡短的慰問紙條。雖然這趟幾乎耗盡了全身力氣，但紀錄表上清清楚楚寫著「人員生還・資料完整」——而只要還有一口氣在，任何封閉的白牆都留不住你。',
+      cls: 'secret',
+    },
+    'END-EGG': {
+      code: 'END-EGG',
+      title: '彩蛋結局：第八扇門之後',
+      hint: '於本局內觸發彩蛋（如連點路線條三次截獲「未編號的第八扇門」）並完成離層。',
+      summary: '當你在最後一個空間敲下結尾字母時，右手邊的白牆沒有像往常一樣開啟常規出口，反而靜靜退開，露出了一道沒有寫在任何 M.E.G.CN 檔案裡的「第八扇門」。門後既不是熟悉的 04 號台，也不是無盡的白色長廊，而是一間堆滿紙張與閃爍終端的小室；螢幕上跳動著你剛才每一次猶豫、每一次連擊、甚至連你偷偷點了三次進度條的小動作都一字不漏地記在上頭。一道極輕的聲音像是隔著層級笑了一下：「能一路找到這裡的人可不多。既然你已經把門縫後面的秘密看了一遍——這些東西，就當作是特別留給你的紀念吧。」下一瞬，柔和的白光漫過視野。等你回過神時，自己已經安安穩穩站在基地的走廊中央，口袋裡多了一張沒寫日期、邊角卻隱約發光的空白卡片，上頭只用極細的字跡寫著一行英文：THANK YOU FOR LOOKING CLOSER. THE DOOR STAYS OPEN.',
+      cls: 'secret',
+    },
   };
 
   const ACHIEVEMENTS = [
@@ -13147,6 +13216,45 @@ function openNotebook() {
         { id: 'ev_drop_tape', need: 'tape', label: '先以武器／封條挑開袋口解除隱患', sub: '消耗 1 次武器／封條道具：安全獲得飲水 +1 與計時器 +1。' },
         { id: 'ev_drop_grab', label: '直接伸手把裡頭的東西抽出來', sub: '免耗道具：體力 -10%、理智 -6%，獲得飲水 +1 與計時器 +1。' },
         { id: 'ev_drop_leave', label: '寧可空手也不冒險，直接離開', sub: '穩妥推進：體力 +6%、理智 +6%。' },
+      ],
+    },
+    {
+      id: 'EV-COIN',
+      code: '機率事件',
+      title: '牆角反光的無字銅幣',
+      speaker: '命運檢定 // 60% 大吉',
+      lines: [
+        { spk: '現場自述', cls: '', txt: '地毯邊緣靜靜躺著一枚磨得光亮、正反都沒有刻字的舊銅幣。空氣忽然變得異常安靜，彷彿正等著你決定要不要撿起它。' },
+      ],
+      choices: [
+        { id: 'ev_coin_toss', label: '拋起銅幣賭一次運氣（60% 幸運）', sub: '成功：HP/SAN 各 +15% 且飲水 +1；失敗：SAN -10% 並傳出怪異回音。' },
+        { id: 'ev_coin_leave', label: '不碰來歷不明的東西，直接跨過去', sub: '安全穩妥：SAN +5%。' },
+      ],
+    },
+    {
+      id: 'EV-RADIO',
+      code: '機率事件',
+      title: '174.4 MHz 的閃爍加密頻段',
+      speaker: '電波檢定 // 55% 截獲補給',
+      lines: [
+        { spk: '現場自述', cls: '', txt: '耳機裡的白噪音忽然收束成一段規律的短促蜂鳴，像是附近某個廢棄中繼台正試圖傳送一份隱藏的補給座標。' },
+      ],
+      choices: [
+        { id: 'ev_radio_try', label: '強行調頻解碼（55% 成功）', sub: '成功：計時類道具 +1 且解鎖干擾訊息；失敗：SAN -12% 雜訊震盪。' },
+        { id: 'ev_radio_mute', label: '調低音量保持靜默', sub: '穩妥推進：HP +4%、SAN +4%。' },
+      ],
+    },
+    {
+      id: 'EV-CRACK',
+      code: '機率事件',
+      title: '牆壁旁半掩的窄縫暗門',
+      speaker: '探索檢定 // 50% 捷徑',
+      lines: [
+        { spk: '現場自述', cls: '', txt: '右側踢腳線旁多出了一道幾乎貼著地面的窄縫，裡頭隱約透出與主廊道截然不同的微溫氣流——不知道是捷徑，還是陷阱。' },
+      ],
+      choices: [
+        { id: 'ev_crack_peek', label: '探頭看一眼（50% 發現捷徑）', sub: '成功：HP +10% 並補充計時道具 +1；失敗：受冷風侵襲 HP -12%、SAN -6%。' },
+        { id: 'ev_crack_pass', label: '忍住好奇心，老實走主通道', sub: '穩妥推進：HP +5%。' },
       ],
     },
   ];
@@ -13927,7 +14035,7 @@ function openNotebook() {
           </div>
           <div class="tg-tabs" role="tablist">
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabStory" aria-pressed="false">劇情紀錄 (<span id="tgStoryCount">0/15</span>)</button>
-            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabEnd" aria-pressed="true">離層歸檔 (<span id="tgEndCount">0/12</span>)</button>
+            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabEnd" aria-pressed="true">離層歸檔 (<span id="tgEndCount">0/16</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabAch" aria-pressed="false">觀測標記 (<span id="tgAchCount2">0/12</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabRoom" aria-pressed="false">空間圖鑑 (<span id="tgRoomCount">0/16</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabFrag" aria-pressed="false">未歸檔碎片 (<span id="tgFragCount">0/10</span>)</button>
@@ -14574,7 +14682,7 @@ function openNotebook() {
         const node = document.createElement('span');
         let cls = 'tg-rnode';
         if (idx === 4 || idx === 6) cls += ' special';
-        if (state.phase === 'done' && ['REC-A', 'REC-S', 'REC-B', 'REC-D', 'END-SCOUT', 'END-TELE', 'END-ARCH', 'END-AGENT', 'END-ETERNITY', 'END-N96'].includes(elStatus.textContent.split(' ')[0])) {
+        if (state.phase === 'done' && ['REC-A', 'REC-S', 'REC-B', 'REC-D', 'END-SCOUT', 'END-TELE', 'END-ARCH', 'END-AGENT', 'END-ETERNITY', 'END-N96', 'END-TRUTH', 'END-SAN0', 'END-HP1', 'END-EGG'].includes(elStatus.textContent.split(' ')[0])) {
           cls += ' done';
         } else if (state.phase !== 'idle') {
           if (idx < state.roomNum) cls += ' done';
@@ -14893,6 +15001,30 @@ function openNotebook() {
         });
       }
 
+      // Subtle tactile bounce on typing area!
+      elTargetWrap.classList.remove('key-pop');
+      void elTargetWrap.offsetWidth;
+      elTargetWrap.classList.add('key-pop');
+
+      // Crisp upward micro-sparks from typing position!
+      const spN = state.combo >= 12 ? 4 : 2;
+      for (let i = 0; i < spN; i++) {
+        sparks.push({
+          x: sx + (Math.random() - 0.5) * 14,
+          y: sy - 4,
+          vx: (Math.random() - 0.5) * 90,
+          vy: -65 - Math.random() * 95,
+          life: 0.85,
+          r: 1.5 + Math.random() * 1.9,
+          col: i % 2 === 0 ? '#4fd8c6' : '#e0f2fe',
+        });
+      }
+
+      // Expanding ripple ring every 3rd keystroke for lively rhythm!
+      if (state.combo % 3 === 0) {
+        ripples.push({ x: sx, y: h * 0.55, r: 8, maxR: 54 + Math.min(48, state.combo * 1.4), life: 0.78, col });
+      }
+
       // Spawn perspective portal speed ring on combo >= 4
       if (state.combo >= 4 && state.combo % 2 === 0) {
         portalRings.push({ s: 0.14, life: 1, col });
@@ -14940,15 +15072,18 @@ function openNotebook() {
 
       ctx.clearRect(0, 0, w, h);
 
-      ctx.fillStyle = 'rgba(235, 244, 240, 0.72)';
-      for (const p of dust) {
+      for (let di = 0; di < dust.length; di++) {
+        const p = dust[di];
         if (!rm && dt > 0) {
-          p.x = (p.x + p.vx * dt + 1) % 1;
-          p.y = (p.y + p.vy * dt + 1) % 1;
+          const speedBoost = 1 + Math.min(1.6, state.combo * 0.05);
+          p.x = (p.x + p.vx * dt * speedBoost + 1) % 1;
+          p.y = (p.y + p.vy * dt * speedBoost + 1) % 1;
         }
-        ctx.globalAlpha = p.a;
+        const twinkle = rm ? 1 : (0.55 + 0.45 * Math.sin(t * 2.8 + di * 1.7));
+        ctx.fillStyle = di % 4 === 0 ? 'rgba(125, 235, 220, 0.85)' : di % 5 === 0 ? 'rgba(196, 181, 253, 0.8)' : 'rgba(235, 244, 240, 0.78)';
+        ctx.globalAlpha = p.a * twinkle;
         ctx.beginPath();
-        ctx.arc(p.x * w, p.y * h, p.r, 0, Math.PI * 2);
+        ctx.arc(p.x * w, p.y * h, p.r * (0.85 + twinkle * 0.35), 0, Math.PI * 2);
         ctx.fill();
       }
       ctx.globalAlpha = 1;
@@ -15743,6 +15878,48 @@ function openNotebook() {
             state.san = Math.max(0, state.san - 6); state.gear.water++; state.gear.watch++; SFX.staticBurst?.();
             pushLog('[突發事件] 冒險取出物資袋中的道具，但被低鳴震傷。', 'tg-log-warn');
             showFloat('獲得道具×2 · HP-10% / SAN-6%');
+          } else if (opt.id === 'ev_coin_toss') {
+            if (Math.random() < 0.6) {
+              state.hp = Math.min(100, state.hp + 15); state.san = Math.min(100, state.san + 15); state.gear.water++;
+              triggerViewFx('vfx-item-water'); SFX.authOk?.();
+              showFloat('機率大吉！HP/SAN+15% / 飲水+1');
+              pushLog('[機率事件・成功] 銅幣安靜立在掌心，一股微暖氣流驅散了疲勞。', 'tg-log-ok');
+            } else {
+              state.san = Math.max(0, state.san - 10); SFX.staticBurst?.();
+              showFloat('機率失敗 · SAN -10%');
+              pushLog('[機率事件・失敗] 銅幣落地卻發出像玻璃碎裂般的刺耳回音。', 'tg-log-warn');
+            }
+          } else if (opt.id === 'ev_coin_leave') {
+            state.san = Math.min(100, state.san + 5); SFX.uiTick?.();
+            pushLog('[機率事件] 沒有碰觸銅幣，平靜地繼續前進。', 'tg-log-ok');
+          } else if (opt.id === 'ev_radio_try') {
+            if (Math.random() < 0.55) {
+              state.gear.watch++; triggerViewFx('vfx-item-watch'); SFX.authOk?.();
+              showFloat('解碼成功！計時道具 +1');
+              pushLog('[機率事件・成功] 截獲前人遺留的校時訊號，成功補充計時資源！', 'tg-log-ok');
+            } else {
+              state.san = Math.max(0, state.san - 12); SFX.staticBurst?.();
+              showFloat('雜訊震盪 · SAN -12%');
+              pushLog('[機率事件・失敗] 高頻雜訊瞬間刺穿耳膜，理智下降。', 'tg-log-warn');
+            }
+          } else if (opt.id === 'ev_radio_mute') {
+            state.hp = Math.min(100, state.hp + 4); state.san = Math.min(100, state.san + 4); SFX.uiTick?.();
+            pushLog('[機率事件] 調低音量避開干擾，稍微喘了口氣。', 'tg-log-ok');
+          } else if (opt.id === 'ev_crack_peek') {
+            if (Math.random() < 0.5) {
+              state.hp = Math.min(100, state.hp + 10); state.gear.watch++;
+              triggerViewFx('vfx-item-tape'); SFX.authOk?.();
+              showFloat('發現捷徑！HP+10% / 計時+1');
+              pushLog('[機率事件・成功] 窄縫裡居然藏著一截舊結構捷徑與備用計時器！', 'tg-log-ok');
+            } else {
+              state.hp = getRole().id === 'eternity' ? Math.max(1, state.hp - 12) : Math.max(0, state.hp - 12);
+              state.san = Math.max(0, state.san - 6); SFX.corridorShift?.();
+              showFloat('冷風反撲 · HP-12% / SAN-6%');
+              pushLog('[機率事件・失敗] 一陣刺骨冷風猛地從縫隙撲出來，差點把你震倒。', 'tg-log-warn');
+            }
+          } else if (opt.id === 'ev_crack_pass') {
+            state.hp = Math.min(100, state.hp + 5); SFX.uiTick?.();
+            pushLog('[機率事件] 克制好奇心繞開窄縫，繼續穩步前進。', 'tg-log-ok');
           } else {
             state.hp = Math.min(100, state.hp + 6); state.san = Math.min(100, state.san + 6); SFX.authOk?.();
             pushLog('[突發事件] 穩妥放棄不明物資袋，稍作休整。', 'tg-log-ok');
@@ -15778,6 +15955,8 @@ function openNotebook() {
         scanWave = 1;
         scanWave = 1;
         addPopText('右側門扉已開啟', '#ffffff', true);
+        spawnBurst(cw * 0.84, ch * 0.5, 28, ['#4fd8c6', '#a899e0', '#ffffff', '#e0f2fe']);
+        ripples.push({ x: cw * 0.84, y: ch * 0.5, r: 10, maxR: 130, life: 1, col: '#4fd8c6' });
       }
 
       if (state.roomNum >= 7) {
@@ -15835,7 +16014,7 @@ function openNotebook() {
         resumePlayingLoop();
       };
       if (chapMap[state.roomNum]) {
-        const afterStory = (state.roomNum === 2) ? () => showRandomEvent(enterFresh) : enterFresh;
+        const afterStory = (state.roomNum === 2 || state.roomNum === 4) ? () => showRandomEvent(enterFresh) : enterFresh;
         showStoryChapter(chapMap[state.roomNum], afterStory);
       } else {
         enterFresh();
@@ -15873,7 +16052,7 @@ function openNotebook() {
 
       const isDrill = state.currentStage && state.currentStage.isDrill;
       const endDef = ENDINGS[endCode] || ENDINGS['REC-A'];
-      const escaped = ['REC-A', 'REC-S', 'REC-B', 'REC-D', 'END-SCOUT', 'END-TELE', 'END-ARCH', 'END-AGENT', 'END-ETERNITY', 'END-N96'].includes(endCode);
+      const escaped = ['REC-A', 'REC-S', 'REC-B', 'REC-D', 'END-SCOUT', 'END-TELE', 'END-ARCH', 'END-AGENT', 'END-ETERNITY', 'END-N96', 'END-TRUTH', 'END-SAN0', 'END-HP1', 'END-EGG'].includes(endCode);
       elStatus.textContent = isDrill ? '校正完成' : endDef.code + ' · ' + (escaped ? '已離層' : '已中止');
       elRoomBadge.textContent = isDrill ? '鍵位校正已完成' : endDef.code + ' // ' + endDef.title;
       updateKbdHint();
@@ -16082,6 +16261,9 @@ function openNotebook() {
         : 100;
       if (state.rosterIgnored && state.stability <= 75) return 'REC-D';
       if (state.stability <= 35 || state.corridorShift >= 3) return 'REC-B';
+      if (state.storyFlags.eggRoute) return 'END-EGG';
+      if (state.san <= 25) return 'END-SAN0';
+      if (state.hp <= 15) return 'END-HP1';
       const rr = state.storyFlags.roleRoute;
       if (rr === 'scout' && state.stability >= 70) return 'END-SCOUT';
       if (rr === 'telegraph' && acc >= 90) return 'END-TELE';
@@ -16089,6 +16271,7 @@ function openNotebook() {
       if (rr === 'agent') return 'END-AGENT';
       if (rr === 'eternity') return 'END-ETERNITY';
       if (rr === 'n96') return 'END-N96';
+      if (state.storyFlags.hasTape && !state.storyFlags.answeredLin) return 'END-TRUTH';
       if (state.stability >= 85 && ((state.diff === 'hard' && acc >= 92) || (acc >= 96 && wpm >= 45))) return 'REC-S';
       return 'REC-A';
     };
@@ -16367,7 +16550,7 @@ function openNotebook() {
       state.gear = { water: opStart.gear.water, watch: opStart.gear.watch, tape: opStart.gear.tape };
       elRoleGrid.hidden = true;
       syncRoleBtn();
-      state.storyFlags = { tookNote: false, keptProtocol: false, hasTape: false, answeredLin: false, roleRoute: '' };
+      state.storyFlags = { tookNote: false, keptProtocol: false, hasTape: false, answeredLin: false, roleRoute: '', eggRoute: false };
       state.storyOnContinue = null;
       state.rosterIgnored = false;
       state.weakKeys = {};
@@ -16565,6 +16748,7 @@ function openNotebook() {
         pushLog('[未編號的第八扇門] 「如果你一直往前走，連終點也會變成下一道入口。」', 'tg-log-fake');
         showFloat('截獲彩蛋：未編號的第八扇門');
         unlockFragment('未編號的第八扇門');
+        state.storyFlags.eggRoute = true;
         routeClicks = 0;
       }
     }, sig);
