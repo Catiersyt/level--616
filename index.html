@@ -3007,64 +3007,104 @@ a:focus-visible {
 }
 .tg-bar {
   display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 8px 10px;
+  background: var(--sheet);
+  border: 1px solid var(--line);
+  border-radius: var(--tg-r-card);
+}
+.tg-bar-row {
+  display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 8px;
-  margin-bottom: 10px;
+  justify-content: space-between;
+  gap: 6px 8px;
+}
+.tg-bar-grp {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
 }
 .tg-roles {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(146px, 1fr));
-  gap: 6px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 8px;
   margin-bottom: 10px;
 }
 .tg-roles[hidden] { display: none; }
 .tg-role-card {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
   text-align: left;
   margin: 0;
-  padding: 8px 10px;
+  padding: 10px 12px;
+  min-height: 92px;
   border: 1px solid var(--line);
   border-left: 3px solid var(--line);
-  border-radius: var(--tg-r-btn);
+  border-radius: var(--tg-r-card);
   background: var(--sheet);
   color: var(--ink);
   cursor: pointer;
   touch-action: manipulation;
-  transition: border-color .15s, background .15s, transform .1s;
+  transition: border-color .15s, background .15s, transform .1s, box-shadow .15s;
 }
-.tg-role-card:hover { border-color: var(--acc); transform: translateY(-1px); }
+.tg-role-card.special {
+  border-left-color: var(--acc);
+  background: color-mix(in srgb, var(--acc) 4%, var(--sheet));
+}
+.tg-role-card:hover {
+  border-color: var(--acc);
+  transform: translateY(-1px);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, .08);
+}
 .tg-role-card[aria-pressed="true"] {
   border-color: var(--tp);
   border-left-color: var(--tp);
-  background: color-mix(in srgb, var(--tp) 10%, var(--sheet));
+  background: color-mix(in srgb, var(--tp) 11%, var(--sheet));
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--tp) 35%, transparent);
 }
 .tg-role-hd {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 4px;
-  font-size: .84rem;
+  gap: 6px;
+  font-size: .88rem;
   font-weight: 700;
+  line-height: 1.3;
 }
 .tg-role-id {
   font-family: var(--font-mono);
-  font-size: .68rem;
+  font-size: .67rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  border: 1px solid color-mix(in srgb, var(--tp) 40%, transparent);
   color: var(--tp);
-  opacity: .9;
+  white-space: nowrap;
+}
+.tg-role-card.special .tg-role-id {
+  border-color: color-mix(in srgb, var(--acc) 55%, transparent);
+  color: var(--acc);
 }
 .tg-role-trait {
   display: block;
-  font-size: .74rem;
+  font-size: .75rem;
   color: var(--mut);
-  margin-top: 3px;
-  line-height: 1.4;
+  margin-top: 5px;
+  line-height: 1.45;
+  flex: 1 1 auto;
 }
 .tg-role-gear {
   display: block;
   font-family: var(--font-mono);
   font-size: .69rem;
   color: var(--acc);
-  margin-top: 4px;
+  margin-top: 6px;
+  padding-top: 5px;
+  border-top: 1px dashed var(--line);
 }
 .tg-seg {
   display: inline-flex;
@@ -3588,7 +3628,8 @@ a:focus-visible {
   .tg-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tg-report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tg-grid, .tg-choice-grid { grid-template-columns: 1fr; }
-  .tg-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tg-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  .tg-role-card { min-height: 0; padding: 8px 9px; }
   .tg-view { height: 184px; }
   .tg-target { font-size: 1rem; }
   .tg-krow { gap: 3px; }
@@ -12834,21 +12875,6 @@ function openNotebook() {
         { id: 'role_std', label: '立刻撕頁封袋隔離，防止認知污染', sub: '穩定度 +6%，維持標準常規歸檔路線。' },
       ],
     },
-    'CH-R-WAND': {
-      code: '周野專屬',
-      title: '舊結構的三角暗門刮痕',
-      speaker: '合作探員專屬劇情 // 牆角暗記',
-      lines: [
-        { spk: '現場自述', cls: '', txt: '你蹲下身繫鞋帶時，指腹蹭到踢腳線下方一道被漆面半蓋住的細小三角刮痕——那是老派邊緣拾荒者之間留的「活口」記號。' },
-        { spk: '周野（合作探員）', cls: '', txt: '「哈，康幕委員會那幫人寫了幾十頁報告，結果連這面牆後面藏著舊結構的排水檢修門都沒摸出來。」' },
-        { spk: '周野（合作探員）', cls: '', txt: '「走基地指定的白門得填一疊審查表；撬開這道暗門，帶著那小子的證件直接切回 Level 1 倉庫，誰也管不著我。」' },
-      ],
-      summary: '周野在牆角辨識出老派拾荒者刻下的三角刮痕，發現未編目的舊結構暗門。',
-      choices: [
-        { id: 'role_wand_true', label: '記下三角暗門座標，預備改道脫身', sub: '現場標記帶 +1，安全離層觸發「周野專屬結局」。' },
-        { id: 'role_std', label: '按合約走基地常規出口領尾款', sub: '維持標準撤離路線，繼續前進。' },
-      ],
-    },
     'CH-R-AGENT': {
       code: '特工專屬',
       title: '欸，你還記得嗎？',
@@ -12944,49 +12970,42 @@ function openNotebook() {
       code: 'END-SCOUT',
       title: '沈澄專屬結局：雙人歸檔的右側門',
       hint: '以「沈澄（CN-422）」於專屬劇情選擇同期步距暗號，並以認知穩定度 ≥70% 成功離層。',
-      summary: '推開右側白門的瞬間，牆後傳來兩長一短的熟悉叩門聲。回到基地登記時，記錄員愣住了——失聯 48 小時的林致遠竟比你早了三分鐘推門歸隊，兩人手中的步距卡正好拼成完整一張。',
+      summary: '推開右側白門的那一刻，迎面而來的不再是無縫白牆裡令人發冷的乾燥空氣，而是基地 04 號台外廊熟悉的消毒水與微濕水泥味。門框背後隱約傳來「兩長一短」的輕叩聲——那是三年前你與林致遠在測繪訓練營裡，趁教官沒注意偷偷刻在課桌底下的撤離暗號。等你喘著氣走進登記室、伸手遞出貼身收好的半張步距校準卡時，櫃檯後的記錄員卻當場愣在原地，手中的鋼筆差點滑落地面。他顫著手翻開簽到簿，指尖停在剛乾透的一行墨跡上：失聯整整四十八小時的 CN-419 林致遠，竟比你早了整整三分鐘從隔壁的檢修門推門歸隊。當醫療觀察室的門被推開，你看見他裹著毛毯坐在床邊，臉色雖然還帶著脫水與長途跋涉後的蒼白，卻依然笑得像當年剛通過外勤考核那天一樣。他將自己懷裡那半張同樣磨損捲邊的紙卡輕輕拼上你的那一半，折線與紅筆標記分毫不差地接成了一幅完整的撤離路徑。「我就知道，」他壓低聲音笑著說，「如果是沈澄進來找我，一定會看得懂那個暗號。」窗外的基地鐘聲正好敲響，ARC-616-09 首次以「全員生還」寫入 M.E.G.CN 歸檔。',
       cls: 'secret',
     },
     'END-TELE': {
       code: 'END-TELE',
       title: '陸昭專屬結局：跨時差的雙向電報',
       hint: '以「陸昭（CN-308）」於專屬劇情鎖定逆向副載波，並以核對準確率 ≥90% 成功離層。',
-      summary: '離層後陸昭成功解調出那段延遲 48 小時的摩斯副載波，成為 M.E.G.CN 史上首位在 Level -616 建立短暫雙向通訊窗口的電報員，並據此精準標定了林致遠最後出現的空間座標。',
+      summary: '穿過單向盲區後，耳機裡那道尖銳而穩定的逆向摩斯副載波並沒有隨著離開白牆而消散，反而像一條被你硬生生拽住的細線，一路跟著你跨出右側出口。回到基地 04 號台時，你的雙手還在因為長時間的高速敲擊而微微發抖，耳畔卻異常清明。陳硯幾乎是搶一般接過你的收發器與獨立校時器，立刻將紀錄帶送進了通訊解密室。不到半個小時，機器吐出了一疊夾著雜訊波形的紙帶——那段原本被判定為「絕對單向、不可穿透」的 174.4 MHz 頻段裡，竟然完整保存了被 Level -616 整整延遲了四十八小時的基地呼叫與林致遠的最後座標。憑藉著你一字不漏咬死的電報節拍，技術組第一次在盲區邊緣成功建立起持續十七秒的雙向通訊視窗，並順著那條逆向回波精準鎖定了林致遠停滯的舊結構座標。三天後，接應小隊成功將他從那間停擺的白色走廊裡帶回。在結案會議上，你的名字與 CN-308 編號被單獨標記在最高機密附件首頁；陳硯只是拍了拍你的肩膀，笑著留下一句評語：「只要電報不停，再深的盲區也關不住我們的人。」',
       cls: 'secret',
     },
     'END-ARCH': {
       code: 'END-ARCH',
       title: '蘇清晏專屬結局：盲區附錄・完整收錄',
       hint: '以「蘇清晏（CN-514）」於專屬劇情保留未知認知筆錄，並安全完成七個空間離層。',
-      summary: '帶出盲區後，對照表末頁那段自生筆錄並未消退，反而補齊了 I-02 與記憶錯位之間的因果缺口。檔案館正式將這份紀錄升格為《Level -616 認知防護基準》，署名處並列著蘇清晏與 CN-419。',
-      cls: 'secret',
-    },
-    'END-WAND': {
-      code: 'END-WAND',
-      title: '周野專屬結局：手冊之外的後門',
-      hint: '以「周野（合作探員）」於專屬劇情記下三角暗門座標，並安全通過七個空間離層。',
-      summary: '最後一刻周野沒有推開基地指定的白門，而是沿著三角刮痕撬開牆角暗門，帶著林致遠的識別證直接切回 Level 1 舊倉庫。他匿名把證件寄回 M.E.G.CN 基地後，便再次消失在無人登記的走廊裡。',
+      summary: '當你帶著那份墨跡尚未乾透的自生筆錄推開右側白門時，走廊的日光燈柔和得近乎不真實。回到認知檔案室後，你並沒有急著卸下隨身裝備，而是第一時間戴上手套，將隨身攜帶的認知對照表平攤在燈箱底下進行逐行比對。令人驚異的是，那些你在毫無記憶狀態下寫就的鋼筆批註，在離開盲區後並未像 FD-06 閱覽室的字跡那樣消退，反而在冷白燈光下愈發清晰。它們以極為冷靜的語氣，逐條補齊了異常物件 I-02 與 S-02 記憶錯位之間的因果缺口，甚至準確標出了林致遠留下那卷九秒自生磁帶時的空間座標與時間偏移值。憑藉這份前無古人的實體樣本，檔案館在兩週內正式將其升格為《Level -616 認知防護基準》，並作為每位外勤人員切入前的必修教材發放。扉頁上沒有冗長的序言，只印著你在盲區深處親手帶出來的那句提醒：「不要相信腦中的回放，要相信你親手寫下來的字。」而在基準卷宗的署名欄最上方，歷史第一次並列寫上了兩個編號——CN-514 蘇清晏，與仍待歸隊核對的 CN-419。',
       cls: 'secret',
     },
     'END-AGENT': {
       code: 'END-AGENT',
       title: '特工專屬結局：門沒鎖，下次見',
       hint: '以「特工（□□□）」於專屬劇情確認與白日之影的約定，並安全通過七個空間離層。',
-      summary: '右側白門甚至沒等你敲完最後一拍就自己敞開，門後站著狼狽卻毫髮無傷的林致遠。牆角的黑影在燈光亮起前靜靜偏了一寸——沒有回答，卻像是在說「我記得」。你拎起立鐮，笑嘻嘻地把嚇傻的新人一把撈起來：「走吧，收工吃熱的去！」',
+      summary: '右側那扇沒有把手的白門甚至沒等你敲完最後一個英文字母，就安靜地朝裡側輕輕敞開了一道縫。沒有刺耳的警報，沒有狂亂的干擾電流，也沒有令人窒息的空間壓迫感。你習慣性地活動了一下被長柄立鐮磨得微酸的手腕，低頭看去，嚇得腿軟的林致遠正扶著門框大口喘氣，連識別證都還死死攥在手心。「哎呀，沒事了沒事了，這種場面我見多了。」你笑嘻嘻地蹲下身，不顧他連聲道歉，像平常一樣一把將人背了起來。邁過門檻前，走廊角落裡那片厚重的黑影忽然微微晃動了一下，悄無聲息地朝你的鞋邊偏了一寸——既沒有開口，也沒有挽留，卻讓你莫名確定它確實還記得那句只有彼此知道的約定。你沒回頭，只是騰出一隻手，隔著黑色機能外套的布料輕輕拉平了後背下襬，好把那片依然散發著淡淡餘溫的不對稱暗色紋樣穩穩蓋好。回到基地 04 號台時，隊友們一見你又邊走邊對路邊的檢修裂縫探頭探腦，立刻氣笑著衝上來拍你的肩膀，還順手罵你怎麼連出個簡單搜救都能差點掉隊。你把背上已經睡著的林致遠交給醫療組，又順手在桌上擱了兩瓶撕掉標籤的杏仁水，笑得一臉沒心沒肺：「別忘了把人都帶回去，一個也別落下嘛。」而在幾天後研究部提交的評估書空白處，悄悄多出了一行權限高於主管的批註：「他仍然是我們的特工。」至於那扇沒有上鎖的白門——你知道，只要下次你想回去，它依然不會對你上鎖。',
       cls: 'secret',
     },
     'END-ETERNITY': {
       code: 'END-ETERNITY',
       title: '永恆專屬結局：歸還的對講機與黑羽',
       hint: '以「永恆」於專屬劇情發動「靈薄獄之間」喚回迷失者，並安全通過七個空間離層。',
-      summary: '以一半理智開啟「靈薄獄之間」後，迷失 48 小時的林致遠跌撞跨出白門回到燈光之下。人偶並未踏入委員會基地，只是把撿來的對講機安靜放在門檻邊，提著金枝鳥籠轉身走進另一側的微暗長廊，只留下一聲輕輕的腳步與銀鐐聲。',
+      summary: '當你選擇交出半數理智開啟「靈薄獄之間」的那一刻，金枝鳥籠中陡然傾瀉出耀眼得近乎刺目的金色微光，硬生生在無縫白牆與灰霧交界的夾層裡撕開了一道可供生者通行的窄縫。左腳那道斷裂已久的銀色腳鐐隨之發出清越而冰冷的顫音，彷彿連煉獄之門的舊鎖鏈也記起了守門者昔日的權柄。下一瞬，一具早已脫力、失聯整整四十八小時的凡人軀體從灰霧中跌撞滾落，重重跌在乾燥明亮的白色地面上，胸口劇烈起伏著貪婪呼吸。你沒有踏進那道通往康幕委員會基地的白門，也無意聽從對講機那頭人類聯絡官驚喜交加的呼喊。維多利亞人偶順從你的意志，在寂靜的門檻邊輕輕蹲下身，將那台從牆角拾獲、仍在滋滋作響的 M.E.G.CN 對講機與那位凡人掉落的識別證整齊擺放在一起。戴著掉色紫晶與破碧玉耳環的烏鴉歪過頭，用那雙黃金般閃耀的紫色眼眸最後望了一眼這片充滿霉味與杏仁水氣息的奇異廊道，喉間溢出一聲短促而難以辨明喜怒的輕鳴。隨後，人偶提著流光內斂的金枝鳥籠轉身走進了另一側微暗的長廊，只留下一串極輕的腳步與銀鐐碰撞聲，以及靜靜躺在對講機旁、邊緣泛著一縷微弱金光的黑色鴉羽。許久之後，醒來的林致遠怎麼也說不清究竟是誰把自己從迷失裡拽回來的，只記得灰霧盡頭有一隻彷彿看穿了生與死、業障與靈魂的奇怪烏鴉，以及那句冷淡卻無比清晰的話語——「我並非為你們而來，只是順路。」',
       cls: 'secret',
     },
     'END-N96': {
       code: 'END-N96',
       title: '96號專屬結局：歪扭便條與藍色微光',
       hint: '以「96號」於專屬劇情擺脫療養院殘影，並安全通過七個空間離層。',
-      summary: '這一次推開右側白門後，門外不再是重複的藍白色療養院走廊。96號憑著改造體的腳程衝出盲區，把撿來的對講機與林致遠的識別證整齊擺在門檻邊，確認沒有護理師追上來後，輕輕摸了摸口袋裡的手術刀，繼續尋找『醫生』。',
+      summary: '當最後一個英文單詞在終端上敲定，右側白牆緩緩裂開的瞬間，你幾乎是憑著基因改造後驚人的爆發力猛地向前衝了出去，連鞋跟磕在門檻上都顧不得喊痛。迎面撲來的不再是 Level 16 那間永遠走不完、瀰漫著藥水與絕望氣味的白色病房走廊，也不是耳機裡那個叫你停下來等他的怪異聲音。你一口氣跑到空曠安靜的安全區才終於扶著膝蓋停下來大口喘氣，低頭檢查了一遍自己身上——罩裙沒有破，口袋裡那把『醫生』的手術刀依然冰涼地貼著指尖，只剩剛喝空的螢光藍試管還在掌心散發著微弱的藍光。「呼……太好了，真的沒有被關在迷宮裡……」你小心翼翼地蹲下來，把路上撿來的那台對講機與林致遠的識別證並排放在基地的門檻邊，確認沒有護理師也沒有怪東西追上來後，才從口袋裡摸出一小張皺巴巴的便條紙。因為不愛動腦子又急著趕路，你伏在地上寫了好半天才把字寫得稍微工整一點：「謝謝您借我對講機，不好意思打擾您工作了！希望你們能順利找到同伴。雖然我還是有點怕痛，也不太擅長走迷宮，但我一定要繼續去找『醫生』了。」放下便條時，一滴不小心從指節刮傷處滲出、泛著淡淡螢光藍色的藥劑血液悄悄落在了對講機邊角。你站起身拍了拍罩裙上的灰塵，朝著無人應答的長廊輕輕鞠了個躬，隨後轉身邁步走向更遠的未知樓層。直到許久之後，陳硯在門檻邊撿回這台遺失的對講機與那滴奇異的藍血時，才在心底默默祈禱這個溫柔又有禮貌的小姑娘，真能早日找到她口中那位「醫生」。',
       cls: 'secret',
     },
   };
@@ -13015,6 +13034,12 @@ function openNotebook() {
       trait: '步測本能：每通過一室額外回復 +4% 穩定度',
       gear: { water: 2, watch: 2, tape: 1 },
       gearLbl: '水×2 · 錶×2 · 帶×1',
+      gearMeta: {
+        lbl: '隨身物資',
+        water: { name: '飲水補給', title: '恢復 +25% 認知穩定度', toast: '飲水補給 · 穩定度 +25%', log: '[物資] 已飲用隨身儲水，認知穩定度恢復。' },
+        watch: { name: '獨立計時器', title: '校正異常計時並延展 +12 秒', toast: '獨立計時器校準 · +12.0s', log: '[物資] 以獨立計時設備重校時間基準，爭取 12 秒緩衝。' },
+        tape: { name: '現場標記帶', title: '標記並繞過當前異常段落', toast: '已標記並繞過當前段落', log: '[物資] 使用現場標記帶繞過目前異常段落。' },
+      },
       ch0Override: {
         title: '派令 ARC-616-09：尋找同期林致遠',
         speaker: 'M.E.G.CN 基地 04 號台',
@@ -13045,6 +13070,12 @@ function openNotebook() {
       trait: '節拍同步：段落延展 +2s，高連擊微幅回穩',
       gear: { water: 1, watch: 3, tape: 1 },
       gearLbl: '水×1 · 錶×3 · 帶×1',
+      gearMeta: {
+        lbl: '隨身物資',
+        water: { name: '飲水補給', title: '恢復 +25% 認知穩定度', toast: '飲水補給 · 穩定度 +25%', log: '[物資] 已飲用隨身儲水，認知穩定度恢復。' },
+        watch: { name: '精密校時器', title: '校正異常計時並延展 +12 秒', toast: '精密校時器校準 · +12.0s', log: '[物資] 以精密校時設備鎖定電報基準，爭取 12 秒緩衝。' },
+        tape: { name: '現場標記帶', title: '標記並繞過當前異常段落', toast: '已標記並繞過當前段落', log: '[物資] 使用現場標記帶繞過目前異常段落。' },
+      },
       ch0Override: {
         title: '派令 ARC-616-09：174.4 MHz 殘缺載波',
         speaker: 'M.E.G.CN 通訊室 // 04 號台',
@@ -13075,6 +13106,12 @@ function openNotebook() {
       trait: '冷靜備忘：誤碼與異常精神損耗減半',
       gear: { water: 3, watch: 1, tape: 2 },
       gearLbl: '水×3 · 錶×1 · 帶×2',
+      gearMeta: {
+        lbl: '隨身物資',
+        water: { name: '飲水補給', title: '恢復 +25% 認知穩定度', toast: '飲水補給 · 穩定度 +25%', log: '[物資] 已飲用隨身儲水，認知穩定度恢復。' },
+        watch: { name: '獨立計時器', title: '校正異常計時並延展 +12 秒', toast: '獨立計時器校準 · +12.0s', log: '[物資] 以獨立計時設備重校時間基準，爭取 12 秒緩衝。' },
+        tape: { name: '紀錄封條', title: '封存並繞過當前異常段落', toast: '已封存並繞過當前段落', log: '[物資] 以紀錄封條標記並繞過目前異常段落。' },
+      },
       ch0Override: {
         title: '派令 ARC-616-09：認知偏移現場採樣',
         speaker: 'M.E.G.CN 認知檔案室',
@@ -13098,43 +13135,24 @@ function openNotebook() {
       },
     },
     {
-      id: 'wanderer',
-      name: '周野',
-      code: '合作探員',
-      title: '邊緣拾荒者',
-      trait: '邊緣直覺：空間分岔直接辨識門後空間編號',
-      gear: { water: 1, watch: 1, tape: 3 },
-      gearLbl: '水×1 · 錶×1 · 帶×3',
-      ch0Override: {
-        title: '委託 ARC-616-09：高價外包搜救',
-        speaker: '174.4 MHz // 臨時合作頻段',
-        lines: [
-          { spk: '聯絡官 陳硯', cls: 'radio', txt: '「周野，再確認一次：CN-419 林致遠在裡面失聯 48 小時了。進門後照規定持續回傳英文轉寫，找到人或證物，說好的補給和尾款全額結清。」' },
-          { spk: '周野（合作探員）', cls: '', txt: '你把三卷黃色標記帶隨手掛上腰扣，嗤笑了一聲。「你們委員會規矩就是多。白門後頭的路我比手冊熟得多，尾款別賴帳就行。」' },
-          { spk: '現場自述', cls: '', txt: '你伸手拍了拍光滑得過分的白色門板，感覺到門後傳來熟悉的乾燥氣流。' },
-        ],
-        choiceLabel: '收好尾款憑條，推門進去撈人',
-        choiceSub: '啟動英文轉寫終端，進入空間 0。',
-      },
-      story: {
-        'CH-1': { spk: '周野（合作探員）', cls: '', txt: '「鞋印還沒積灰，這小子腳程不慢啊。看樣子他比你們基地猜的還要接近裡層。」' },
-        'CH-2': { spk: '周野（合作探員）', cls: '', txt: '「呵，標記帶用得挺省嘛。不過『別按播放鍵』這句我聽進去——後室裡自己會響的東西十個有九個是坑。」' },
-        'CH-3': { spk: '周野（合作探員）', cls: '', txt: '「嘖，第二組腳步聲。老油條都知道盲區最愛湊熱鬧，別回頭、別幫它算人頭就對了。」' },
-        'CH-4': { spk: '周野（合作探員）', cls: '', txt: '「這台舊錄音機在黑市都能換兩箱杏仁水……算了，既然拿了委員會的訂金，先收進包裡再說。」' },
-        'CH-5': { spk: '周野（合作探員）', cls: '', txt: '「終於耳根清淨了。放心吧聯絡官，我比你更怕死，不會亂接陌生人的話。」' },
-        'CH-6': { spk: '周野（合作探員）', cls: '', txt: '「少來這套了，單向區裡喊我停下來等他？老子在後室混這麼多年，這種拙劣套路早看膩了。」' },
-        'CH-7': { spk: '周野（合作探員）', cls: '', txt: '「這小子倒挺講義氣，自己把多出來的位子扛下來了。行，識別證我替他捎出去。」' },
-        'CH-8': { spk: '周野（合作探員）', cls: '', txt: '「『謝謝留下來』？謝了不用，這地方連件像樣的戰利品都沒有，我可沒打算長住。」' },
-      },
-    },
-    {
       id: 'agent',
       name: '特工',
-      code: '□□□',
+      code: '特殊・□□□',
+      special: true,
       title: '康幕委員會・無名探員',
-      trait: '約定標記＆立鐮：高配物資，S-01 靜止檢定僅需 1 秒',
+      trait: '契約標記＆立鐮：高配物資，S-01 靜止僅需 1 秒',
       gear: { water: 2, watch: 2, tape: 2 },
-      gearLbl: '水×2 · 錶×2 · 帶×2',
+      gearLbl: '撕標杏仁水×2 · 懷錶×2 · 立鐮×2',
+      gearMeta: {
+        lbl: '隨身攜帶',
+        water: { name: '撕標杏仁水', title: '喝一口撕去標籤的杏仁水，恢復 +25% 穩定度', toast: '撕標杏仁水 · 穩定 +25%', log: '[攜帶物] 擰開那瓶標籤撕得乾乾淨淨的杏仁水喝了一口，整個人神清氣爽。' },
+        watch: { name: '契印懷錶', title: '核對外部時間與契約餘溫，延展 +12 秒', toast: '契印懷錶校準 · +12.0s', log: '[攜帶物] 指尖撫過微微發溫的懷錶錶殼，重新穩住空間節奏（+12 秒）。' },
+        tape: { name: '長柄立鐮', title: '橫鐮割開非實體干涉，直接繞過當前段落', toast: '立鐮橫斬 · 干涉已清除', log: '[長柄立鐮] 彎月鐮刃在空中輕閃了一下，笑意微斂，無形干涉應聲裂開。' },
+      },
+      uiCopy: {
+        idleTxt: '□□□ 專用終端已連線。你的名字在所有欄位裡依舊是空的，但沒關係——陳硯在 04 號台等著你把林致遠帶回來，而那扇沒有把手的白門也始終沒上鎖。',
+        placeholder: '照老習慣敲下英文序列，別順手去摸旁邊的裂縫…',
+      },
       ch0Override: {
         title: '未編號出勤：一個也別落下',
         speaker: 'M.E.G.CN 康幕委員會 // 04 號台',
@@ -13145,6 +13163,13 @@ function openNotebook() {
         ],
         choiceLabel: '輕敲兩下門板，推開沒上鎖的白門',
         choiceSub: '進入熟悉的立方體盲區，啟動英文轉寫連線。',
+      },
+      officerLines: {
+        'CH-1': { spk: '聯絡官 陳硯', cls: 'radio', txt: '「收到你的回報了……先說好，特工，找到林致遠之前別又蹲在奇怪的牆縫前面發呆。上次撤退前數人頭又少你一個。」' },
+        'CH-2': { spk: '聯絡官 陳硯', cls: 'radio', txt: '「那條標記帶你愛怎麼處理就怎麼處理——反正報告到了你手上從來不照手冊寫，記得別把東西弄丟就好。」' },
+        'CH-3': { spk: '聯絡官 陳硯', cls: 'radio', txt: '「系統又跳出多餘的呼吸音軌了……唉，對你來說應該是老熟人了吧？總之別逗太久，正事要緊。」' },
+        'CH-4': { spk: '聯絡官 陳硯', cls: 'radio', txt: '「快進單向盲區了。你比我們都清楚裡面那位的脾氣，磁帶要帶就帶，別在裡面跟它吵起來就行。」' },
+        'CH-5': { spk: '聯絡官 陳硯', cls: 'warn', txt: '「……前面就是單向區了。就算你跟這裡熟，聽見不對勁的聲音也別心軟。……還有，平安出來，研究部那邊等著你。」' },
       },
       story: {
         'CH-1': { spk: '□□□（特工）', cls: '', txt: '「鞋印還熱著呢，看來這小子沒真出事。這裡只要想留人就會把走廊偷偷拉長，單一變數的實驗還是老樣子嘛。」' },
@@ -13160,11 +13185,22 @@ function openNotebook() {
     {
       id: 'eternity',
       name: '永恆',
-      code: '非編制・拾獲對講機',
+      code: '特殊・拾獲對講機',
+      special: true,
       title: '煉獄守門鴉',
-      trait: '黃金鑰匙＆河流存在：透視空間與假訊號、免受 S-01 反噬、誤碼鎖血留 1%',
+      trait: '黃金鑰匙＆河流存在：透視空間與假訊號、免疫 S-01、鎖血 1%',
       gear: { water: 1, watch: 2, tape: 2 },
-      gearLbl: '水×1 · 金枝錶×2 · 帶×2',
+      gearLbl: '靜心露水×1 · 金枝鳥籠×2 · 祭服×2',
+      gearMeta: {
+        lbl: '隨身聖物',
+        water: { name: '靜心露水', title: '稍作收斂心神，恢復 +25% 穩定度', toast: '心神回穩 · 穩定 +25%', log: '[聖物] 籠中金光微歛，紫眸閉合片刻，化形意志重新凝實（+25%）。' },
+        watch: { name: '金枝鳥籠', title: '以鎮壓之力壓制時間流速，延展 +15 秒', toast: '金枝鳥籠鎮壓 · +15.0s', log: '[金枝鳥籠] 假冒金枝釋出沉厚鎮壓之力，強行壓制了此處錯亂的流速（+15 秒）。' },
+        tape: { name: '巴別塔祭服', title: '展開破舊披肩遮蔽異象，繞過當前段落', toast: '祭服遮蔽 · 已越過此段', log: '[巴別塔祭服] 人偶微揚右肩帶著舊劃痕的披肩，將無意義的呢喃隔絕在外。' },
+      },
+      uiCopy: {
+        idleTxt: '非編制頻段已接入。維多利亞人偶從白牆邊拾起這台滋滋作響的 M.E.G.CN 對講機；你並非委員會之人，但黃金鑰匙已看見白牆之後那縷迷失於靈薄獄邊緣的生魂。',
+        placeholder: '依對講機傳來的凡人文字輸入，引領人偶穿過白門…',
+      },
       ch0Override: {
         title: '非編制接入：展覽館外的黑盒子',
         speaker: '拾獲對講機 // 174.4 MHz 雜訊',
@@ -13175,6 +13211,13 @@ function openNotebook() {
         ],
         choiceLabel: '令人偶提著金枝鳥籠，跨過白色門扉',
         choiceSub: '依對講機雜訊傳送英文訊號，進入空間 0。',
+      },
+      officerLines: {
+        'CH-1': { spk: '對講機（陳硯）', cls: 'radio', txt: '「……等等！您剛才說您不是我們委員會的人？這台對講機是 CN-419 帶進去的備機……不管是誰撿到的，謝謝您願意回傳座標，我們這邊確實收到訊號了！」' },
+        'CH-2': { spk: '對講機（陳硯）', cls: 'radio', txt: '「那條黃色標記帶是林致遠留下的。您既然不是外勤編制，就更不必替我們守什麼規矩——一切以您自己的安全為重。」' },
+        'CH-3': { spk: '對講機（陳硯）', cls: 'radio', txt: '「天啊，您的頻道裡出現了第二組腳步與呼吸……您方才那聲像鳥鳴一樣的動靜是什麼？千萬別回頭，往前走就好！」' },
+        'CH-4': { spk: '對講機（陳硯）', cls: 'radio', txt: '「這台機器的訊號快要斷了……那卷錄音帶您若嫌麻煩大可丟在原地，能幫我們確認他還活著，我們就已經非常感激了。」' },
+        'CH-5': { spk: '對講機（陳硯）', cls: 'warn', txt: '「……滋滋……接下來是單向區，您會聽不見我說話。陌生的朋友，記住千萬別相信任何在裡面呼叫您的聲音——祝福您順利出來。」' },
       },
       story: {
         'CH-1': { spk: '永恆', cls: 'note', txt: '人偶的輕細腳步在空室響起。烏鴉垂眸望向牆角鞋印：「黃金鑰匙看得分明——此人足跡尚無死氣，只是迷失方向。你們那位同伴還活著。」' },
@@ -13190,11 +13233,22 @@ function openNotebook() {
     {
       id: 'n96',
       name: '96號',
-      code: '非編制・拾獲對講機',
+      code: '特殊・拾獲對講機',
+      special: true,
       title: '藍血改造體',
-      trait: '藍血＆基因改造：免疫 FD-06 墨跡消退、誤碼損耗 -2、螢光藍試管強效回穩',
+      trait: '藍血＆基因改造：免疫墨跡消退、誤碼 -2、藍試管強效',
       gear: { water: 2, watch: 1, tape: 2 },
-      gearLbl: '藍試管×2 · 錶×1 · 帶×2',
+      gearLbl: '藍試管×2 · 懷錶×1 · 手術刀×2',
+      gearMeta: {
+        lbl: '隨身物品',
+        water: { name: '螢光藍試管', title: '飲下微苦藍藥劑：恢復 +32% 穩定度並延展 +5 秒', toast: '螢光藍試管 · 穩定 +32% (+5s)', log: '[螢光藍試管] 「唔，真的好苦喔……但喝完腦袋一下子就清楚多了！」' },
+        watch: { name: '舊式懷錶', title: '緊握懷錶確認時間節奏，延展 +12 秒', toast: '懷錶校準 · +12.0s', log: '[隨身物品] 盯著跳動的秒針深吸一口氣，強迫自己冷靜下來（+12 秒）。' },
+        tape: { name: '『醫生』手術刀', title: '握緊手術刀硬闖異常阻礙，繞過當前段落', toast: '強行劃開阻礙 · 已通過', log: '[『醫生』的手術刀] 「對不起，我不想動腦子了……直接衝過去吧！」' },
+      },
+      uiCopy: {
+        idleTxt: '非編制頻段已接入。逃離 Level 16 白色病房後，你在牆角撿到一台響著的對講機。雖然很討厭走迷宮又怕苦怕痛，但為了繼續尋找『醫生』，還是跟著打字往前衝吧。',
+        placeholder: '照著對講機裡的英文拼字輸入，不要在走廊裡停下來…',
+      },
       ch0Override: {
         title: '非編制接入：白牆邊撿到的對講機',
         speaker: '拾獲對講機 // 174.4 MHz 雜訊',
@@ -13205,6 +13259,13 @@ function openNotebook() {
         ],
         choiceLabel: '握緊口袋裡『醫生』的手術刀，推開白門',
         choiceSub: '照著對講機傳來的英文單詞打字，進入空間 0。',
+      },
+      officerLines: {
+        'CH-1': { spk: '對講機（陳硯）', cls: 'radio', txt: '「小姑娘，別害怕，你是意外撿到林致遠的對講機對吧？你不用勉強當成任務——只要跟著螢幕上的英文一直往前走，出口應該就在前面，我們會陪你連線的。」' },
+        'CH-2': { spk: '對講機（陳硯）', cls: 'radio', txt: '「對，那是黃色標記帶。你剛才說在找什麼『醫生』？等你順利出來，我們 04 號台可以幫你查查看其他層級有沒有紀錄。」' },
+        'CH-3': { spk: '對講機（陳硯）', cls: 'radio', txt: '「呼吸放慢一點，聽見身後有腳步聲也別回頭！那不是追著你的護理師，只是這層樓的回音——你很棒，繼續往前就好。」' },
+        'CH-4': { spk: '對講機（陳硯）', cls: 'radio', txt: '「如果覺得頭暈的話，千萬別去碰那個錄音機的播放鍵。前面訊號會越來越差，但你撐得住的，好嗎？」' },
+        'CH-5': { spk: '對講機（陳硯）', cls: 'warn', txt: '「……接下來你要進單向區了，會暫時聽不見我說話。聽好了，無論對講機裡誰叫你停下來等他，都絕對別停步——我們在出口這邊等你出來！」' },
       },
       story: {
         'CH-1': { spk: '96號', cls: '', txt: '流淌著藍色生物藥劑的虹膜在白光下微微一縮，連極淡的鞋印都看得一清二楚。「這雙鞋印還好新喔……我不太擅長動腦子，不過沿著足跡往前衝，應該總比待在原地好吧。」' },
@@ -13701,25 +13762,37 @@ function openNotebook() {
       </header>
       <div class="tg-inner">
         <div class="tg-bar">
-          <div class="tg-seg" role="group" aria-label="轉寫模式">
-            <button type="button" id="tgModeSent" aria-pressed="true">現場口述轉寫</button>
-            <button type="button" id="tgModeCode" aria-pressed="false">無線電識別碼</button>
-            <button type="button" id="tgModeWord" aria-pressed="false">單詞核對序列</button>
+          <div class="tg-bar-row">
+            <div class="tg-bar-grp">
+              <div class="tg-seg" role="group" aria-label="轉寫模式">
+                <button type="button" id="tgModeSent" aria-pressed="true">現場口述</button>
+                <button type="button" id="tgModeCode" aria-pressed="false">識別碼</button>
+                <button type="button" id="tgModeWord" aria-pressed="false">單詞序列</button>
+              </div>
+              <div class="tg-seg" role="group" aria-label="模擬條件">
+                <button type="button" id="tgDiffStd" aria-pressed="true">現行規範</button>
+                <button type="button" id="tgDiffHard" aria-pressed="false">舊結構</button>
+                <button type="button" id="tgDiffZen" aria-pressed="false">無計時</button>
+                <button type="button" id="tgDiffEnd" aria-pressed="false">無盡深層</button>
+              </div>
+            </div>
+            <div class="tg-bar-grp">
+              <button type="button" class="tg-btn tg-btn-primary" id="tgStart">開始切入</button>
+              <button type="button" class="tg-btn" id="tgPause" disabled>暫停</button>
+              <button type="button" class="tg-btn" id="tgReset" disabled>重新切入</button>
+            </div>
           </div>
-          <div class="tg-seg" role="group" aria-label="模擬條件">
-            <button type="button" id="tgDiffStd" aria-pressed="true">現行規範</button>
-            <button type="button" id="tgDiffHard" aria-pressed="false">舊結構殘留</button>
-            <button type="button" id="tgDiffZen" aria-pressed="false">無計時</button>
-            <button type="button" id="tgDiffEnd" aria-pressed="false">無盡深層</button>
+          <div class="tg-bar-row">
+            <div class="tg-bar-grp">
+              <button type="button" class="tg-btn tg-btn-ghost" id="tgRoleBtn" aria-pressed="true" title="展開或收合全部 6 名可選角色">角色：沈澄 (6)</button>
+              <button type="button" class="tg-btn tg-btn-ghost" id="tgKbdBtn" aria-pressed="true">螢幕鍵盤</button>
+              <button type="button" class="tg-btn tg-btn-ghost" id="tgTouchBtn" aria-pressed="false" title="停用手機系統鍵盤，改用內建螢幕鍵盤">觸控專用</button>
+            </div>
+            <div class="tg-bar-grp">
+              <button type="button" class="tg-btn tg-btn-test" id="tgSkipPhrase" disabled title="測試用：快速完成當前段落或略過劇情卡片">跳過句(測試)</button>
+              <button type="button" class="tg-btn tg-btn-test" id="tgSkipRoom" disabled title="測試用：直接通過目前整個空間">跳過室(測試)</button>
+            </div>
           </div>
-          <button type="button" class="tg-btn tg-btn-ghost" id="tgRoleBtn" aria-pressed="true" title="展開或收合全部 7 名可選角色">角色：沈澄 (7)</button>
-          <button type="button" class="tg-btn tg-btn-ghost" id="tgKbdBtn" aria-pressed="true">螢幕鍵盤</button>
-          <button type="button" class="tg-btn tg-btn-ghost" id="tgTouchBtn" aria-pressed="false" title="停用手機系統鍵盤，改用內建螢幕鍵盤">觸控專用</button>
-          <button type="button" class="tg-btn tg-btn-primary" id="tgStart">開始切入</button>
-          <button type="button" class="tg-btn" id="tgPause" disabled>暫停</button>
-          <button type="button" class="tg-btn" id="tgReset" disabled>重新切入</button>
-          <button type="button" class="tg-btn tg-btn-test" id="tgSkipPhrase" disabled title="測試用：快速完成當前段落或略過劇情卡片">跳過句(測試)</button>
-          <button type="button" class="tg-btn tg-btn-test" id="tgSkipRoom" disabled title="測試用：直接通過目前整個空間">跳過室(測試)</button>
         </div>
         <div class="tg-drawer" id="tgCodexDrawer" hidden>
           <div class="tg-drawer-hd">
@@ -13727,8 +13800,8 @@ function openNotebook() {
             <button type="button" class="tg-btn tg-btn-ghost" id="tgCodexClose">關閉</button>
           </div>
           <div class="tg-tabs" role="tablist">
-            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabStory" aria-pressed="false">劇情紀錄 (<span id="tgStoryCount">0/16</span>)</button>
-            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabEnd" aria-pressed="true">離層歸檔 (<span id="tgEndCount">0/13</span>)</button>
+            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabStory" aria-pressed="false">劇情紀錄 (<span id="tgStoryCount">0/15</span>)</button>
+            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabEnd" aria-pressed="true">離層歸檔 (<span id="tgEndCount">0/12</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabAch" aria-pressed="false">觀測標記 (<span id="tgAchCount2">0/12</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabRoom" aria-pressed="false">空間圖鑑 (<span id="tgRoomCount">0/16</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabFrag" aria-pressed="false">未歸檔碎片 (<span id="tgFragCount">0/7</span>)</button>
@@ -13784,11 +13857,11 @@ function openNotebook() {
           <div class="tg-kbd" id="tgKbd" role="group" aria-label="可點按英文螢幕鍵盤"></div>
         </div>
         <div class="tg-gear" aria-label="隨身現場裝備">
-          <span class="tg-gear-lbl">隨身物資</span>
-          <button type="button" class="tg-gear-btn" id="tgGearWater" disabled title="恢復 +25% 認知穩定度">飲水補給<b id="tgCntWater">2</b></button>
-          <button type="button" class="tg-gear-btn" id="tgGearWatch" disabled title="校正異常計時並延展 +12 秒">獨立計時器<b id="tgCntWatch">2</b></button>
-          <button type="button" class="tg-gear-btn" id="tgGearTape" disabled title="標記並繞過當前異常段落">現場標記帶<b id="tgCntTape">1</b></button>
-          <button type="button" class="tg-gear-btn" id="tgGearLamp" hidden title="於 FD-06 閱覽室短暫照亮消退的墨跡">照明確認</button>
+          <span class="tg-gear-lbl" id="tgGearLbl">隨身物資</span>
+          <button type="button" class="tg-gear-btn" id="tgGearWater" disabled title="恢復 +25% 認知穩定度"><span id="tgLblWater">飲水補給</span><b id="tgCntWater">2</b></button>
+          <button type="button" class="tg-gear-btn" id="tgGearWatch" disabled title="校正異常計時並延展 +12 秒"><span id="tgLblWatch">獨立計時器</span><b id="tgCntWatch">2</b></button>
+          <button type="button" class="tg-gear-btn" id="tgGearTape" disabled title="標記並繞過當前異常段落"><span id="tgLblTape">現場標記帶</span><b id="tgCntTape">1</b></button>
+          <button type="button" class="tg-gear-btn" id="tgGearLamp" hidden title="於 FD-06 閱覽室短暫照亮消退的墨跡"><span id="tgLblLamp">照明確認</span></button>
         </div>
         <div class="tg-log" id="tgLog" aria-live="polite"><div>[SYS] M.E.G.CN-L-616 切入模擬終端已連線。依現行紀錄，常規出口通常出現在通過約七個空間後。</div></div>
         <div class="tg-dk-whisper">燈暗下來的時候，這邊反而看得比較清楚。</div>
@@ -13867,6 +13940,10 @@ function openNotebook() {
     const elCntWater = $id('tgCntWater');
     const elCntWatch = $id('tgCntWatch');
     const elCntTape = $id('tgCntTape');
+    const elGearLbl = $id('tgGearLbl');
+    const elLblWater = $id('tgLblWater');
+    const elLblWatch = $id('tgLblWatch');
+    const elLblTape = $id('tgLblTape');
     const elStoryBox = $id('tgStoryBox');
     const elStoryMeta = $id('tgStoryMeta');
     const elStorySpeaker = $id('tgStorySpeaker');
@@ -14185,12 +14262,29 @@ function openNotebook() {
       elRoleBtn.textContent = '角色：' + cur.name + ' (' + OPERATIVES.length + ')';
       elRoleBtn.setAttribute('aria-pressed', String(!elRoleGrid.hidden));
     };
+    const syncRoleCopyAndGear = () => {
+      const op = getRole();
+      const gm = op.gearMeta;
+      if (gm) {
+        elGearLbl.textContent = gm.lbl;
+        elLblWater.textContent = gm.water.name;
+        elGearWater.title = gm.water.title;
+        elLblWatch.textContent = gm.watch.name;
+        elGearWatch.title = gm.watch.title;
+        elLblTape.textContent = gm.tape.name;
+        elGearTape.title = gm.tape.title;
+      }
+      if (state.phase === 'idle') {
+        if (op.uiCopy && op.uiCopy.idleTxt) elSceneTxt.textContent = op.uiCopy.idleTxt;
+        else elSceneTxt.textContent = '本終端依歷次探索回報建置。按下「開始切入」後，途中可於空間分岔點選擇門扉、善用隨身物資，並依房間異常（消退墨跡、S-01 靜止檢定、隊伍人數核對）作出現場判斷。';
+      }
+    };
     const renderRoles = () => {
       elRoleGrid.textContent = '';
       OPERATIVES.forEach((op) => {
         const btn = document.createElement('button');
         btn.type = 'button';
-        btn.className = 'tg-role-card';
+        btn.className = 'tg-role-card' + (op.special ? ' special' : '');
         btn.setAttribute('aria-pressed', String(meta.role === op.id));
         const hd = document.createElement('div');
         hd.className = 'tg-role-hd';
@@ -14222,6 +14316,7 @@ function openNotebook() {
         elRoleGrid.appendChild(btn);
       });
       syncRoleBtn();
+      syncRoleCopyAndGear();
     };
 
     const applyTouchMode = (on) => {
@@ -15142,6 +15237,11 @@ function openNotebook() {
       elStoryBody.textContent = '';
 
       const lines = ov ? ov.lines.slice() : ch.lines.slice();
+      if (!ov && op.officerLines && op.officerLines[chapId]) {
+        const offIdx = lines.findIndex((ln) => ln.spk.includes('陳硯'));
+        if (offIdx !== -1) lines[offIdx] = op.officerLines[chapId];
+        else lines.unshift(op.officerLines[chapId]);
+      }
       if (!ov && op.story && op.story[chapId]) {
         const extra = op.story[chapId];
         if (Array.isArray(extra)) lines.push(...extra);
@@ -15241,12 +15341,6 @@ function openNotebook() {
           SFX.noteTap?.();
           showFloat('已保留異常筆錄 · 穩定度 -4%');
           pushLog('[蘇清晏專屬] 已封存自生認知筆錄，準備帶回檔案館歸檔。', 'tg-log-fake');
-        } else if (choiceId === 'role_wand_true') {
-          state.storyFlags.roleRoute = 'wanderer';
-          state.gear.tape++;
-          SFX.plasticSlide?.();
-          showFloat('暗門座標已紀錄 · 標記帶 +1');
-          pushLog('[周野專屬] 已記下舊結構三角暗門座標，預備改道撤離。', 'tg-log-ok');
         } else if (choiceId === 'role_agent_true') {
           state.storyFlags.roleRoute = 'agent';
           state.stability = Math.min(100, state.stability + 12);
@@ -15315,9 +15409,7 @@ function openNotebook() {
         const rid = getRole().id;
         b.textContent = rid === 'eternity'
           ? sides[idx] + ' · ' + rm.id + ' ' + rm.badge + '（黃金鑰匙透視）'
-          : rid === 'wanderer'
-            ? sides[idx] + ' · ' + rm.id + ' ' + rm.badge + '（直覺辨識）'
-            : sides[idx] + ' · 未知空間';
+          : sides[idx] + ' · 未知空間';
         const sp = document.createElement('span');
         let gkHint = '';
         if (rid === 'eternity') {
@@ -15419,7 +15511,7 @@ function openNotebook() {
       }
 
       // Rooms 0, 2, 4: Room 4 triggers the selected operative's EXCLUSIVE story chapter!
-      const roleChapMap = { scout: 'CH-R-SCOUT', telegraph: 'CH-R-TELE', archivist: 'CH-R-ARCH', wanderer: 'CH-R-WAND', agent: 'CH-R-AGENT', eternity: 'CH-R-ETERNITY', n96: 'CH-R-N96' };
+      const roleChapMap = { scout: 'CH-R-SCOUT', telegraph: 'CH-R-TELE', archivist: 'CH-R-ARCH', agent: 'CH-R-AGENT', eternity: 'CH-R-ETERNITY', n96: 'CH-R-N96' };
       const chapMap = { 0: 'CH-1', 2: 'CH-3', 4: roleChapMap[getRole().id] || 'CH-R-SCOUT' };
       const enterFresh = () => {
         const nextRm = pickTwoCandidateRooms()[0];
@@ -15470,7 +15562,7 @@ function openNotebook() {
 
       const isDrill = state.currentStage && state.currentStage.isDrill;
       const endDef = ENDINGS[endCode] || ENDINGS['REC-A'];
-      const escaped = ['REC-A', 'REC-S', 'REC-B', 'REC-D', 'END-SCOUT', 'END-TELE', 'END-ARCH', 'END-WAND', 'END-AGENT', 'END-ETERNITY', 'END-N96'].includes(endCode);
+      const escaped = ['REC-A', 'REC-S', 'REC-B', 'REC-D', 'END-SCOUT', 'END-TELE', 'END-ARCH', 'END-AGENT', 'END-ETERNITY', 'END-N96'].includes(endCode);
       elStatus.textContent = isDrill ? '校正完成' : endDef.code + ' · ' + (escaped ? '已離層' : '已中止');
       elRoomBadge.textContent = isDrill ? '鍵位校正已完成' : endDef.code + ' // ' + endDef.title;
       updateKbdHint();
@@ -15600,8 +15692,6 @@ function openNotebook() {
           epiTxt = '【陸昭專屬後續・破冰訊號】04 號台將陸昭帶回的逆向載波列為最高機密。聯絡官陳硯在報告批註：盲區並非絕對孤島，只要電報不停，時間差就能被接通。';
         } else if (endCode === 'END-ARCH') {
           epiTxt = '【蘇清晏專屬後續・雙重署名】新修訂的《Level -616 認知手冊》發放到每一位外勤人員手中，扉頁上印著你帶出的那句話：「不要相信記憶，要相信寫下來的字。」';
-        } else if (endCode === 'END-WAND') {
-          epiTxt = '【周野專屬後續・無名快遞】三天後基地門口多了一個沒寫寄件人的牛皮紙袋，裡頭裝著 CN-419 識別證與一張紙條：「尾款免了，下次別再派新人單獨進白門。」';
         } else if (endCode === 'END-AGENT') {
           epiTxt = '【□□□ 專屬後續・U-005 附錄】你把嚇軟腿的林致遠一路背回 04 號台，順手在桌上擱了兩瓶撕掉標籤的杏仁水。隊友笑罵你回來還差點為了路邊裂縫掉隊，你只笑嘻嘻地拉平黑色外套下襬遮住微溫的後背；而研究部評估書的空白處，後來多出一行權限高於主管的批註：「他仍然是我們的特工。」';
         } else if (endCode === 'END-ETERNITY') {
@@ -15685,7 +15775,6 @@ function openNotebook() {
       if (rr === 'scout' && state.stability >= 70) return 'END-SCOUT';
       if (rr === 'telegraph' && acc >= 90) return 'END-TELE';
       if (rr === 'archivist') return 'END-ARCH';
-      if (rr === 'wanderer') return 'END-WAND';
       if (rr === 'agent') return 'END-AGENT';
       if (rr === 'eternity') return 'END-ETERNITY';
       if (rr === 'n96') return 'END-N96';
@@ -15983,11 +16072,13 @@ function openNotebook() {
       elPause.textContent = '暫停';
       elReset.disabled = false;
       elInput.disabled = false;
-      elInput.placeholder = state.mode === 'code'
-        ? '請輸入上方無線電識別碼…'
-        : state.mode === 'word'
-          ? '請依序鍵入上方英文單詞…'
-          : '請依序轉寫上方英文紀錄…';
+      elInput.placeholder = (opStart.uiCopy && opStart.uiCopy.placeholder && state.mode === 'sent')
+        ? opStart.uiCopy.placeholder
+        : state.mode === 'code'
+          ? '請輸入上方無線電識別碼…'
+          : state.mode === 'word'
+            ? '請依序鍵入上方英文單詞…'
+            : '請依序轉寫上方英文紀錄…';
       SFX.radioStart?.();
       if (meta.bgmOn) startBgm();
       const firstStage = Array.isArray(customStages) ? customStages[0] : buildEntryStage();
@@ -16053,12 +16144,13 @@ function openNotebook() {
       if (state.phase !== 'playing' || state.gear.water <= 0 || state.stability >= 100) return;
       state.gear.water--;
       state.gearUsed = true;
-      const is96W = getRole().id === 'n96';
+      const opW = getRole();
+      const is96W = opW.id === 'n96';
       state.stability = Math.min(100, state.stability + (is96W ? 32 : 25));
       if (is96W && state.diff !== 'zen') state.timeLeft += 5;
       SFX.capTwist?.();
-      showFloat(is96W ? '螢光藍試管 · 穩定 +32% (+5s)' : '飲水補給 · 穩定度 +25%');
-      pushLog(is96W ? '[螢光藍試管] 「唔，有點苦……但喝完腦袋清楚多了！」' : '[物資] 已飲用隨身儲水，認知穩定度恢復。', 'tg-log-ok');
+      showFloat(opW.gearMeta ? opW.gearMeta.water.toast : '飲水補給 · 穩定度 +25%');
+      pushLog(opW.gearMeta ? opW.gearMeta.water.log : '[物資] 已飲用隨身儲水，認知穩定度恢復。', 'tg-log-ok');
       updateComboAura();
       renderHud();
       if (!meta.touchOnly) elInput.focus();
@@ -16068,11 +16160,12 @@ function openNotebook() {
       if (state.phase !== 'playing' || state.gear.watch <= 0 || state.diff === 'zen') return;
       state.gear.watch--;
       state.gearUsed = true;
-      const isEt = getRole().id === 'eternity';
+      const opT = getRole();
+      const isEt = opT.id === 'eternity';
       state.timeLeft += isEt ? 15 : 12;
       SFX.tick?.();
-      showFloat(isEt ? '金枝鳥籠鎮壓 · +15.0s' : '獨立計時器校準 · +12.0s');
-      pushLog(isEt ? '[金枝鎮壓] 鳥籠金光壓制異常時間流速，延展 15 秒。' : '[物資] 以獨立計時設備重校時間基準，爭取 12 秒緩衝。', 'tg-log-ok');
+      showFloat(opT.gearMeta ? opT.gearMeta.watch.toast : '獨立計時器校準 · +12.0s');
+      pushLog(opT.gearMeta ? opT.gearMeta.watch.log : '[物資] 以獨立計時設備重校時間基準，爭取 12 秒緩衝。', 'tg-log-ok');
       renderHud();
       if (!meta.touchOnly) elInput.focus();
     }, sig);
@@ -16081,9 +16174,10 @@ function openNotebook() {
       if (state.phase !== 'playing' || state.gear.tape <= 0) return;
       state.gear.tape--;
       state.gearUsed = true;
+      const opP = getRole();
       SFX.plasticSlide?.();
-      showFloat('已標記並繞過當前段落');
-      pushLog('[物資] 使用現場標記帶繞過目前異常段落。', 'tg-log-ok');
+      showFloat(opP.gearMeta ? opP.gearMeta.tape.toast : '已標記並繞過當前段落');
+      pushLog(opP.gearMeta ? opP.gearMeta.tape.log : '[物資] 使用現場標記帶繞過目前異常段落。', 'tg-log-ok');
       advancePhrase();
       if (state.phase === 'playing' && !meta.touchOnly) elInput.focus();
     }, sig);
