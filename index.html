@@ -12781,6 +12781,9 @@ function openNotebook() {
     '清點名單一致': '於隊伍人數異常時依現場備忘停止移動並核對名單，異常回音隨即消散。',
     '無盡深層十室紀錄': '於無盡深層模式下連續通過 10 個以上異常空間，打破常規七室上限紀錄。',
     'CN-419 殘留磁帶': '林致遠遺留之 9 秒音軌，背景僅有規律門鎖聲與一句極輕的低語：「別讓它數到兩個人。」',
+    '未編號的第八扇門': '連點路線進度條三次後浮現的殘響：「如果你一直往前走，連終點也會變成下一道入口。」',
+    '174.4 MHz 指尖共振': '連續同步達 16 連擊時，終端機微弱地與你的打字節拍產生了同頻閃爍。',
+    '時間縫隙': '在倒數幾乎歸零的六秒內硬生生穩住空間流速，像從齒輪間抽出一根細線。',
   };
 
   const STORY_CHAPTERS = {
@@ -13265,11 +13268,11 @@ function openNotebook() {
       title: '康幕委員會・無名探員',
       trait: '契約標記＆立鐮：高配物資，S-01 靜止僅需 1 秒',
       gear: { water: 2, watch: 2, tape: 2 },
-      gearLbl: '杏仁水×2 · 懷錶×2 · 立鐮（可用2次）',
+      gearLbl: '杏仁水×2 · 契印感應（2次） · 立鐮（2次）',
       gearMeta: {
         lbl: '隨身攜帶',
         water: { name: '撕標杏仁水', unit: '×', title: '喝一口沒有標籤的杏仁水，恢復 +25% 穩定度', toast: '撕標杏仁水 · 穩定 +25%', log: '[攜帶物] 擰開無標杏仁水抿了一口，緊繃的神經稍微鬆弛下來（+25%）。' },
-        watch: { name: '舊式懷錶', unit: '×', title: '核對外部時間與節奏，延展 +12 秒', toast: '懷錶重校 · +12.0s', log: '[攜帶物] 彈開微溫的錶蓋對準秒針，重新穩住呼吸與時間感（+12 秒）。' },
+        watch: { name: '契印感應', unit: '次', title: '感受背後暗紋的餘溫穩住空間節奏，延展 +12 秒（剩餘可用次數）', toast: '契印感應 · +12.0s', log: '[契印感應] 外套底下的暗色紋樣微微發燙，替你把周圍錯亂的流速悄悄按慢了十二秒。' },
         tape: { name: '長柄立鐮', unit: '次', title: '揮動唯一的長柄立鐮劃開非實體干涉，繞過當前段落', toast: '立鐮揮動 · 干涉已散開', log: '[長柄立鐮] 彎月鐮刃在空中劃出一道冷弧，無形的壓迫與干涉隨即裂開消散。' },
       },
       uiCopy: {
@@ -13361,11 +13364,11 @@ function openNotebook() {
       title: '藍血改造體',
       trait: '藍血＆基因改造：免疫墨跡消退、誤碼 -2、藍試管強效',
       gear: { water: 2, watch: 1, tape: 2 },
-      gearLbl: '藍試管×2 · 懷錶×1 · 手術刀（2次）',
+      gearLbl: '藍試管×2 · 研究所手錶×1 · 手術刀（2次）',
       gearMeta: {
         lbl: '隨身物品',
         water: { name: '螢光藍試管', title: '飲下微苦藍藥劑：恢復 +32% 穩定度並延展 +5 秒', toast: '螢光藍試管 · 穩定 +32% (+5s)', log: '[螢光藍試管] 「唔，真的好苦喔……但喝完腦袋一下子就清楚多了！」' },
-        watch: { name: '舊式懷錶', title: '緊握懷錶確認時間節奏，延展 +12 秒', toast: '懷錶校準 · +12.0s', log: '[隨身物品] 盯著跳動的秒針深吸一口氣，強迫自己冷靜下來（+12 秒）。' },
+        watch: { name: '研究所手錶', title: '按下電子錶背光確認讀數，延展 +12 秒', toast: '手錶背光校準 · +12.0s', log: '[研究所手錶] 按亮淡綠色的電子背光，聽見熟悉的「嗶」聲讓你稍微安心了一點（+12 秒）。' },
         tape: { name: '『醫生』手術刀', unit: '次', title: '握緊『醫生』的手術刀劃開阻礙（剩餘可用次數）', toast: '強行劃開阻礙 · 已通過', log: '[『醫生』的手術刀] 「對不起，我不想動腦子了……直接衝過去吧！」' },
       },
       uiCopy: {
@@ -13927,7 +13930,7 @@ function openNotebook() {
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabEnd" aria-pressed="true">離層歸檔 (<span id="tgEndCount">0/12</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabAch" aria-pressed="false">觀測標記 (<span id="tgAchCount2">0/12</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabRoom" aria-pressed="false">空間圖鑑 (<span id="tgRoomCount">0/16</span>)</button>
-            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabFrag" aria-pressed="false">未歸檔碎片 (<span id="tgFragCount">0/7</span>)</button>
+            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabFrag" aria-pressed="false">未歸檔碎片 (<span id="tgFragCount">0/10</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabHist" aria-pressed="false">個人統計</button>
           </div>
           <div id="tgCodexBody"></div>
@@ -15392,10 +15395,31 @@ function openNotebook() {
       playTransition(st.isDrill ? '鍵位校正啟動' : (state.diff === 'endless' ? '深層空間 #' + state.roomNum : '空間 ' + state.roomNum + ' / 7'), st.kind);
       pushLog('[L-616] ' + st.log);
 
-      if (!st.isDrill && state.roomNum >= 1 && Math.random() < 0.18) {
-        SFX.tapeEngage?.();
-        pushLog('[I-02 空白紀錄器] ' + pick(I02_LINES), 'tg-log-fake');
-        unlockFragment('I-02 殘留音訊');
+      if (!st.isDrill && state.roomNum >= 1) {
+        const roll = Math.random();
+        if (roll < 0.28) {
+          SFX.tapeEngage?.();
+          pushLog('[I-02 空白紀錄器] ' + pick(I02_LINES), 'tg-log-fake');
+          unlockFragment('I-02 殘留音訊');
+        } else if (roll < 0.65) {
+          const rid = getRole().id;
+          const weirdPool = [
+            '[備註覆寫] 這條走廊剛才明明只有十二步。',
+            '[174.4 MHz] 正在計算你的打字節拍……請不要停。',
+            '[牆面回音] 「你剛剛是不是回頭看了一下？」',
+            '[系統雜訊] 同行人數校驗：1 / 1 / 2 / 1。',
+            '[未署名單] 有人把一張空白識別證放在門後了。',
+          ];
+          if (rid === 'agent') weirdPool.push('[陰影偏移] 牆角的影子好像往你的鞋邊挪了一寸。', '[契約低鳴] 背部的暗色紋理輕輕跳動了一下。');
+          else if (rid === 'eternity') weirdPool.push('[銀鐐輕響] 煉獄之門的舊鎖鏈隔著層級震動了一瞬。', '[金枝微光] 鳥籠裡的烏鴉似乎看見了牆裡的什麼。');
+          else if (rid === 'n96') weirdPool.push('[療養院幻聽] 遠處傳來一聲極輕的病房門禁「嗶」聲。', '[藍血感應] 昏暗的白牆角落閃過一絲極淡的藍光。');
+          pushLog(pick(weirdPool), 'tg-log-fake');
+          if (!reducedMotion()) {
+            const origT = elTopTitle.textContent;
+            elTopTitle.textContent = pick(['LEVEL -616 // 你還在這裡', 'M.E.G.CN // 名單 +1', '174.4 MHz // 單向接收中', 'TG-SIM-01 // 門沒鎖']);
+            setTimeout(() => { if (elTopTitle) elTopTitle.textContent = origT; }, 1600);
+          }
+        }
       }
 
       loadPhrase();
@@ -16253,6 +16277,11 @@ function openNotebook() {
           } else if (state.combo === 10) {
             state.stability = Math.min(100, state.stability + 2);
             showFloat('連續同步 ×10 · 穩定 +2%');
+          } else if (state.combo === 16) {
+            state.san = Math.min(100, state.san + 3);
+            showFloat('174.4 MHz 共振 · 雜訊短暫消散');
+            pushLog('[未歸檔] 終端機螢幕亮了一瞬：你的指尖拍點與盲區頻率重合了。', 'tg-log-fake');
+            unlockFragment('174.4 MHz 指尖共振');
           } else if (state.combo === 20) {
             state.stability = Math.min(100, state.stability + 4);
             showFloat('高速轉寫 ×20 · 穩定 +4%');
@@ -16472,6 +16501,7 @@ function openNotebook() {
       state.san = Math.min(100, state.san + 6);
       scanWave = Math.max(scanWave, 0.7);
       addPopText(isEt ? '金枝鎮壓 +15s' : '時鐘校準 +12s', '#a899e0', false);
+      if (state.timeLeft - (isEt ? 15 : 12) <= 6) unlockFragment('時間縫隙');
       showFloat(opT.gearMeta ? opT.gearMeta.watch.toast : '獨立計時器校準 · +12.0s');
       pushLog(opT.gearMeta ? opT.gearMeta.watch.log : '[物資] 以獨立計時設備重校時間基準，爭取 12 秒緩衝。', 'tg-log-ok');
       renderHud();
@@ -16526,6 +16556,18 @@ function openNotebook() {
       }
     }, sig);
 
+    let routeClicks = 0;
+    elRoute.addEventListener('click', () => {
+      routeClicks++;
+      SFX.noteTap?.();
+      if (routeClicks === 3) {
+        SFX.softBreath?.();
+        pushLog('[未編號的第八扇門] 「如果你一直往前走，連終點也會變成下一道入口。」', 'tg-log-fake');
+        showFloat('截獲彩蛋：未編號的第八扇門');
+        unlockFragment('未編號的第八扇門');
+        routeClicks = 0;
+      }
+    }, sig);
     elTopTitle.addEventListener('click', () => {
       titleClicks++;
       SFX.noteTap?.();
