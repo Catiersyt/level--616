@@ -3349,7 +3349,31 @@ a:focus-visible {
   border-radius: var(--tg-r-seg);
   padding: 7px 14px;
 }
-.tg-hud { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.tg-hud { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin-bottom: 8px; }
+.tg-meter > span.san { background: var(--acc); }
+.tg-meter > span.hp { background: #3ec69f; }
+.tg-meter > span.low { background: var(--warn) !important; }
+.tg-view.vfx-item-water::after {
+  content: ""; position: absolute; inset: 0; z-index: 7; pointer-events: none;
+  background: radial-gradient(circle at 50% 62%, rgba(79, 216, 198, .55), rgba(56, 189, 248, .22) 45%, transparent 78%);
+  animation: tgItemBloom .75s ease-out forwards;
+}
+.tg-view.vfx-item-watch::after {
+  content: ""; position: absolute; inset: 0; z-index: 7; pointer-events: none;
+  background: radial-gradient(circle at 50% 50%, rgba(250, 204, 21, .45), rgba(168, 153, 224, .32) 42%, transparent 75%);
+  animation: tgChronoPulse .82s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+.tg-view.vfx-item-tape::after {
+  content: ""; position: absolute; inset: -20%; z-index: 7; pointer-events: none;
+  background: linear-gradient(125deg, transparent 36%, rgba(255, 255, 255, .92) 49%, rgba(79, 216, 198, .65) 51%, transparent 64%);
+  animation: tgSlashSweep .52s cubic-bezier(.22, 1, .36, 1) forwards;
+}
+@keyframes tgItemBloom { 0% { opacity: 0; transform: scale(.7); } 30% { opacity: 1; transform: scale(1.05); } 100% { opacity: 0; transform: scale(1.25); } }
+@keyframes tgChronoPulse { 0% { opacity: 0; transform: scale(.45) rotate(-18deg); } 35% { opacity: 1; transform: scale(1.02) rotate(0deg); } 100% { opacity: 0; transform: scale(1.3) rotate(12deg); } }
+@keyframes tgSlashSweep { 0% { opacity: 0; transform: translateX(-45%); } 35% { opacity: 1; } 100% { opacity: 0; transform: translateX(45%); } }
+.tg-story-opt.gear-opt { border-left-color: var(--acc); background: color-mix(in srgb, var(--acc) 7%, var(--bg)); }
+.tg-story-opt.gear-opt:disabled { opacity: .42; cursor: not-allowed; filter: grayscale(.6); }
+.tg-story-opt.gear-opt b::before { content: "◈ 道具 · "; font-family: var(--font-mono); font-size: .74rem; color: var(--acc); }
 .tg-stat { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--tg-r-seg); padding: 6px 8px; }
 .tg-stat i { display: block; font-style: normal; font-size: .72rem; color: var(--mut); }
 .tg-stat b { font-family: var(--font-mono); font-size: .92rem; color: var(--ink); }
@@ -13079,6 +13103,51 @@ function openNotebook() {
     { id: 'all_ends', name: '全離層案例歸檔', desc: '收錄全部 13 種離層歸檔與角色專屬結局' },
   ];
 
+  const RANDOM_EVENTS = [
+    {
+      id: 'EV-CLOCK',
+      code: '突發事件',
+      title: '停擺卻滴答作響的壁鐘',
+      speaker: '走廊異常 // 空間流速波動',
+      lines: [
+        { spk: '現場自述', cls: '', txt: '轉角牆面懸著一隻沒有電池蓋的白面壁鐘，秒針正一格格倒退。每走近一步，耳膜就跟著發緊，連時間感都像被硬生生拖慢。' },
+      ],
+      choices: [
+        { id: 'ev_clock_watch', need: 'watch', label: '動用校時器／鳥籠鎮壓錯亂流速', sub: '消耗 1 次計時類道具：體力 +8%、理智 +12%，下一室多 +10s 緩衝。' },
+        { id: 'ev_clock_push', label: '閉氣硬衝過去，不看鐘面', sub: '免耗道具：體力 -10%，理智 +4%，加速進入下一空間。' },
+        { id: 'ev_clock_note', label: '停下來抄錄秒針跳動規律', sub: '免耗道具：理智 -10%，但額外回收 1 份隨身飲水補給。' },
+      ],
+    },
+    {
+      id: 'EV-TRACE',
+      code: '突發事件',
+      title: '半乾牆縫旁的模糊人影',
+      speaker: '未知殘影 // 狀態不穩',
+      lines: [
+        { spk: '現場自述', cls: '', txt: '牆邊縮著一道半透明的疲憊背影，嘴裡斷斷續續呢喃著早就錯亂的英文單詞，看起來像是先前迷失在此處的某位流浪者殘響。' },
+      ],
+      choices: [
+        { id: 'ev_trace_water', need: 'water', label: '放下隨身飲水／試管安撫對方', sub: '消耗 1 份飲水類道具：理智 +18%，對方回贈 1 份計時緩衝。' },
+        { id: 'ev_trace_tape', need: 'tape', label: '揮動武器／標記帶切斷殘影干擾', sub: '消耗 1 次武器／封條道具：理智 +10%、體力 +6%，無傷通過。' },
+        { id: 'ev_trace_skip', label: '不作接觸，貼著另一側牆面快步繞開', sub: '免耗道具：理智 -8%，保留全部道具繼續前進。' },
+      ],
+    },
+    {
+      id: 'EV-DROP',
+      code: '突發事件',
+      title: '遺落在踢腳線的舊物資袋',
+      speaker: '前人遺留 // 風險未明',
+      lines: [
+        { spk: '現場自述', cls: '', txt: '地板縫裡卡著一隻拉鍊半開的灰色帆布袋，隱約能看見裡頭露出半截水瓶與發條計時器，但袋口周圍縈繞著一絲令人不安的低鳴。' },
+      ],
+      choices: [
+        { id: 'ev_drop_tape', need: 'tape', label: '先以武器／封條挑開袋口解除隱患', sub: '消耗 1 次武器／封條道具：安全獲得飲水 +1 與計時器 +1。' },
+        { id: 'ev_drop_grab', label: '直接伸手把裡頭的東西抽出來', sub: '免耗道具：體力 -10%、理智 -6%，獲得飲水 +1 與計時器 +1。' },
+        { id: 'ev_drop_leave', label: '寧可空手也不冒險，直接離開', sub: '穩妥推進：體力 +6%、理智 +6%。' },
+      ],
+    },
+  ];
+
   const OPERATIVES = [
     {
       id: 'scout',
@@ -13865,8 +13934,9 @@ function openNotebook() {
         </div>
         <div class="tg-roles" id="tgRoleGrid" role="group" aria-label="選擇出勤人員"></div>
         <div class="tg-hud">
-          <div class="tg-stat"><i>已通過空間</i><b id="tgProg">0 / 7</b></div>
-          <div class="tg-stat"><i>認知穩定度</i><b id="tgStab">100%</b><div class="tg-meter"><span id="tgStabBar"></span></div></div>
+          <div class="tg-stat"><i>推進空間</i><b id="tgProg">0 / 7</b></div>
+          <div class="tg-stat"><i>體力 HP</i><b id="tgHp">100%</b><div class="tg-meter"><span class="hp" id="tgHpBar"></span></div></div>
+          <div class="tg-stat"><i>理智 SAN</i><b id="tgSan">100%</b><div class="tg-meter"><span class="san" id="tgSanBar"></span></div></div>
           <div class="tg-stat"><i>電報速率</i><b id="tgSpeed">0 WPM</b></div>
           <div class="tg-stat"><i>核對準確率</i><b id="tgAcc">100%</b></div>
           <div class="tg-stat"><i>連續同步</i><b id="tgCombo">0</b></div>
@@ -13983,8 +14053,10 @@ function openNotebook() {
     const elRoomBadge = $id('tgRoomBadge');
     const elTimer = $id('tgTimer');
     const elProg = $id('tgProg');
-    const elStab = $id('tgStab');
-    const elStabBar = $id('tgStabBar');
+    const elHp = $id('tgHp');
+    const elHpBar = $id('tgHpBar');
+    const elSan = $id('tgSan');
+    const elSanBar = $id('tgSanBar');
     const elSpeed = $id('tgSpeed');
     const elAcc = $id('tgAcc');
     const elCombo = $id('tgCombo');
@@ -14065,7 +14137,24 @@ function openNotebook() {
       target: '',
       typedOk: 0,
       justTypedIdx: -1,
-      stability: 100,
+      hp: 100,
+      san: 100,
+      evUsedIds: [],
+      get stability() { return Math.round((this.hp + this.san) / 2); },
+      set stability(v) {
+        const clamped = Math.max(0, Math.min(100, v));
+        const diff = clamped - Math.round((this.hp + this.san) / 2);
+        const roleId = (typeof getRole === 'function') ? getRole().id : '';
+        if (diff >= 0) {
+          this.hp = Math.min(100, this.hp + diff);
+          this.san = Math.min(100, this.san + diff);
+        } else {
+          // Physical drain hits HP slightly more, cognitive hits SAN; 永恆 locks HP at 1!
+          const nextHp = this.hp + diff;
+          this.hp = (roleId === 'eternity') ? Math.max(1, nextHp) : Math.max(0, nextHp);
+          this.san = Math.max(0, this.san + diff);
+        }
+      },
       timeLeft: 0,
       stageDuration: 55,
       elapsedMs: 0,
@@ -14450,7 +14539,7 @@ function openNotebook() {
 
     const triggerViewFx = (cls) => {
       if (reducedMotion()) return;
-      elView.classList.remove('vfx-powerdown', 'vfx-flash');
+      elView.classList.remove('vfx-powerdown', 'vfx-flash', 'vfx-item-water', 'vfx-item-watch', 'vfx-item-tape');
       void elView.offsetWidth;
       elView.classList.add(cls);
     };
@@ -14495,16 +14584,17 @@ function openNotebook() {
     };
 
     const syncGearUI = () => {
-      const canUse = state.phase === 'playing';
+      const canUse = state.phase === 'playing' || state.phase === 'choosing' || state.phase === 'story';
+      const canUseTape = state.phase === 'playing';
       const gm = getRole().gearMeta;
       const fmtCnt = (n, slot) => (gm && gm[slot] && gm[slot].unit === '次') ? (n + '次') : String(n);
       elCntWater.textContent = fmtCnt(state.gear.water, 'water');
       elCntWatch.textContent = fmtCnt(state.gear.watch, 'watch');
       elCntTape.textContent = fmtCnt(state.gear.tape, 'tape');
-      elGearWater.disabled = !canUse || state.gear.water <= 0 || state.stability >= 100;
-      elGearWatch.disabled = !canUse || state.gear.watch <= 0 || state.diff === 'zen';
-      elGearTape.disabled = !canUse || state.gear.tape <= 0;
-      elGearWater.classList.toggle('urgent', !elGearWater.disabled && state.stability <= 40);
+      elGearWater.disabled = !canUse || state.gear.water <= 0 || (state.hp >= 100 && state.san >= 100);
+      elGearWatch.disabled = state.phase !== 'playing' || state.gear.watch <= 0 || state.diff === 'zen';
+      elGearTape.disabled = !canUseTape || state.gear.tape <= 0;
+      elGearWater.classList.toggle('urgent', !elGearWater.disabled && (state.hp <= 40 || state.san <= 40));
       elGearWatch.classList.toggle('urgent', !elGearWatch.disabled && state.diff !== 'zen' && state.timeLeft <= 10);
       elGearTape.classList.toggle('urgent', !elGearTape.disabled && (state.freezeActive || elTargetWrap.classList.contains('ink-fade')));
       elGearLamp.hidden = !(canUse && state.currentStage && state.currentStage.mech === 'inkfade');
@@ -15183,10 +15273,14 @@ function openNotebook() {
       else if (state.diff === 'endless') elProg.textContent = '第 ' + state.roomNum + ' 室';
       else elProg.textContent = Math.min(7, state.roomNum) + ' / 7';
 
-      const stab = Math.max(0, Math.round(state.stability));
-      elStab.textContent = stab + '%';
-      elStabBar.style.width = stab + '%';
-      elStabBar.classList.toggle('low', stab < 35);
+      const hpVal = Math.max(0, Math.round(state.hp));
+      const sanVal = Math.max(0, Math.round(state.san));
+      elHp.textContent = hpVal + '%';
+      elHpBar.style.width = hpVal + '%';
+      elHpBar.classList.toggle('low', hpVal <= 35);
+      elSan.textContent = sanVal + '%';
+      elSanBar.style.width = sanVal + '%';
+      elSanBar.classList.toggle('low', sanVal <= 35);
 
       const mins = state.elapsedMs / 60000;
       const wpm = mins > 0.01 ? Math.round((state.correctChars / 5) / mins) : 0;
@@ -15289,8 +15383,9 @@ function openNotebook() {
       }
       if (st.mech === 'roster') {
         state.anomalyType = 'roster';
-        elAnomalyTxt.textContent = '現場備忘警示：名單 1 人，但空間回音顯示有 2 名同行者。';
-        elAnomalyBtn.textContent = '停止移動並核對名單';
+        const gmR = getRole().gearMeta;
+        elAnomalyTxt.textContent = '現場警示：名單 1 人，但回音顯示有 2 名同行者（可直接核對或動用' + (gmR ? gmR.tape.name : '標記帶') + '破解）。';
+        elAnomalyBtn.textContent = '停止移動並核對名單（SAN+10%）';
         elAnomalyRow.hidden = false;
       }
 
@@ -15546,6 +15641,98 @@ function openNotebook() {
       renderHud();
     };
 
+    const showRandomEvent = (onDone) => {
+      let pool = RANDOM_EVENTS.filter((e) => !state.evUsedIds.includes(e.id));
+      if (!pool.length) { onDone(); return; }
+      const ev = pick(pool);
+      state.evUsedIds.push(ev.id);
+      cancelAnimationFrame(state.rafId);
+      state.rafId = 0;
+      state.phase = 'story';
+      elInput.disabled = true;
+      elChoiceBox.hidden = true;
+      elStoryBox.hidden = false;
+      elStatus.textContent = '突發事件 // 可動用攜帶物';
+      elStoryMeta.textContent = ev.code + ' · ' + getRole().name;
+      elStorySpeaker.textContent = ev.speaker;
+      elStoryTitle.textContent = ev.title;
+      elStoryBody.textContent = '';
+      ev.lines.forEach((ln) => {
+        const div = document.createElement('div');
+        div.className = 'tg-dlg-line note';
+        const spk = document.createElement('span');
+        spk.className = 'tg-dlg-spk';
+        spk.textContent = '[' + ln.spk + ']';
+        div.append(spk, document.createTextNode(ln.txt));
+        elStoryBody.appendChild(div);
+      });
+      elStoryAct.textContent = '';
+      const gm = getRole().gearMeta;
+      ev.choices.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tg-story-opt' + (opt.need ? ' gear-opt' : '');
+        const hasItem = !opt.need || state.gear[opt.need] > 0;
+        btn.disabled = !hasItem;
+        const b = document.createElement('b');
+        const itemLabel = opt.need && gm && gm[opt.need] ? '（' + gm[opt.need].name + '）' : '';
+        b.textContent = opt.label + itemLabel;
+        const sp = document.createElement('span');
+        sp.textContent = hasItem ? opt.sub : '目前隨身道具數量不足，無法選擇此項。';
+        btn.append(b, sp);
+        btn.addEventListener('click', () => {
+          elStoryBox.hidden = true;
+          state.gearUsed = state.gearUsed || !!opt.need;
+          if (opt.id === 'ev_clock_watch') {
+            state.gear.watch--; state.hp = Math.min(100, state.hp + 8); state.san = Math.min(100, state.san + 12);
+            triggerViewFx('vfx-item-watch'); SFX.tick?.();
+            pushLog(gm ? gm.watch.log : '[事件] 已穩定錯亂壁鐘。', 'tg-log-ok');
+            showFloat('鎮壓成功 · HP+8% / SAN+12%');
+          } else if (opt.id === 'ev_clock_push') {
+            state.hp = getRole().id === 'eternity' ? Math.max(1, state.hp - 10) : Math.max(0, state.hp - 10);
+            state.san = Math.min(100, state.san + 4); SFX.door?.();
+            pushLog('[突發事件] 閉氣衝過倒退壁鐘，體力略減。', 'tg-log-warn');
+          } else if (opt.id === 'ev_clock_note') {
+            state.san = Math.max(0, state.san - 10); state.gear.water++; SFX.noteTap?.();
+            pushLog('[突發事件] 記下鐘面異常規律，順帶發現 1 份儲水。', 'tg-log-fake');
+            showFloat('理智 -10% · 獲得飲水 +1');
+          } else if (opt.id === 'ev_trace_water') {
+            state.gear.water--; state.san = Math.min(100, state.san + 18); state.gear.watch++;
+            triggerViewFx('vfx-item-water'); SFX.capTwist?.();
+            pushLog(gm ? gm.water.log : '[事件] 安撫了疲憊殘影，獲得校時緩衝。', 'tg-log-ok');
+            showFloat('安撫成功 · SAN+18% / 計時器+1');
+          } else if (opt.id === 'ev_trace_tape') {
+            state.gear.tape--; state.san = Math.min(100, state.san + 10); state.hp = Math.min(100, state.hp + 6);
+            triggerViewFx('vfx-item-tape'); SFX.plasticSlide?.();
+            pushLog(gm ? gm.tape.log : '[事件] 俐落切斷殘影干擾，無傷通過。', 'tg-log-ok');
+            showFloat('已排除干擾 · HP+6% / SAN+10%');
+          } else if (opt.id === 'ev_trace_skip') {
+            state.san = Math.max(0, state.san - 8); SFX.uiTick?.();
+            pushLog('[突發事件] 快步繞開牆邊殘影，理智微微受損。', 'tg-log-warn');
+          } else if (opt.id === 'ev_drop_tape') {
+            state.gear.tape--; state.gear.water++; state.gear.watch++;
+            triggerViewFx('vfx-item-tape'); SFX.authOk?.();
+            pushLog('[突發事件] 先以攜帶物排除隱患，安全收下飲水與計時器！', 'tg-log-ok');
+            showFloat('安全回收 · 飲水+1 / 計時器+1');
+          } else if (opt.id === 'ev_drop_grab') {
+            state.hp = getRole().id === 'eternity' ? Math.max(1, state.hp - 10) : Math.max(0, state.hp - 10);
+            state.san = Math.max(0, state.san - 6); state.gear.water++; state.gear.watch++; SFX.staticBurst?.();
+            pushLog('[突發事件] 冒險取出物資袋中的道具，但被低鳴震傷。', 'tg-log-warn');
+            showFloat('獲得道具×2 · HP-10% / SAN-6%');
+          } else {
+            state.hp = Math.min(100, state.hp + 6); state.san = Math.min(100, state.san + 6); SFX.authOk?.();
+            pushLog('[突發事件] 穩妥放棄不明物資袋，稍作休整。', 'tg-log-ok');
+          }
+          renderHud();
+          if (state.hp <= 0) { finishRun('REC-X', '於突發事件中體力耗竭。'); return; }
+          if (state.san <= 0) { finishRun('REC-X', '於突發事件中理智迷失。'); return; }
+          onDone();
+        });
+        elStoryAct.appendChild(btn);
+      });
+      renderHud();
+    };
+
     const proceedNextRoom = () => {
       const st = state.currentStage;
       if (st && st.isDrill) {
@@ -15624,7 +15811,8 @@ function openNotebook() {
         resumePlayingLoop();
       };
       if (chapMap[state.roomNum]) {
-        showStoryChapter(chapMap[state.roomNum], enterFresh);
+        const afterStory = (state.roomNum === 2) ? () => showRandomEvent(enterFresh) : enterFresh;
+        showStoryChapter(chapMap[state.roomNum], afterStory);
       } else {
         enterFresh();
       }
@@ -15898,10 +16086,14 @@ function openNotebook() {
           : roleId === 'telegraph'
             ? baseDrain + 2
             : baseDrain;
-      if (roleId === 'eternity') {
-        state.stability = Math.max(1, state.stability - drain);
+      const stCur = state.currentStage;
+      const isMental = stCur && (stCur.kind === 'status' || stCur.kind === 'radio' || stCur.mech === 'inkfade');
+      if (isMental) {
+        state.san = Math.max(0, state.san - drain);
+        state.hp = (roleId === 'eternity') ? Math.max(1, state.hp - 1) : Math.max(0, state.hp - Math.ceil(drain * 0.4));
       } else {
-        state.stability = Math.max(0, state.stability - drain);
+        state.hp = (roleId === 'eternity') ? Math.max(1, state.hp - drain) : Math.max(0, state.hp - drain);
+        state.san = Math.max(0, state.san - Math.ceil(drain * 0.5));
       }
       updateComboAura();
       elTargetWrap.classList.remove('err');
@@ -15919,7 +16111,8 @@ function openNotebook() {
       } else {
         SFX.authDeny?.();
       }
-      if (state.stability <= 0) finishRun('REC-X', '認知與定位穩定度歸零。');
+      if (state.hp <= 0) finishRun('REC-X', '體力耗竭，被迫中止探索。');
+      else if (state.san <= 0) finishRun('REC-X', '理智徹底迷失於盲區迴聲中。');
     };
 
     const advancePhrase = () => {
@@ -16132,7 +16325,9 @@ function openNotebook() {
       state.phase = 'playing';
       state.roomNum = 0;
       state.usedPoolIds.clear();
-      state.stability = 100;
+      state.hp = 100;
+      state.san = 100;
+      state.evUsedIds = [];
       state.elapsedMs = 0;
       state.correctChars = 0;
       state.totalAttempts = 0;
@@ -16240,23 +16435,28 @@ function openNotebook() {
 
     // Field Gear handlers
     elGearWater.addEventListener('click', () => {
-      if (state.phase !== 'playing' || state.gear.water <= 0 || state.stability >= 100) return;
+      if (!['playing', 'choosing', 'story'].includes(state.phase) || state.gear.water <= 0 || (state.hp >= 100 && state.san >= 100)) return;
       state.gear.water--;
       state.gearUsed = true;
       const opW = getRole();
       const is96W = opW.id === 'n96';
-      state.stability = Math.min(100, state.stability + (is96W ? 32 : 25));
+      const gainHp = is96W ? 36 : 26;
+      const gainSan = is96W ? 26 : 22;
+      state.hp = Math.min(100, state.hp + gainHp);
+      state.san = Math.min(100, state.san + gainSan);
       if (is96W && state.diff !== 'zen') state.timeLeft += 5;
       SFX.capTwist?.();
       state.glitchPulse = 0;
       elTargetWrap.classList.remove('ink-fade');
+      triggerViewFx('vfx-item-water');
+      spawnBurst((elCanvas.clientWidth || 400) * 0.5, (elCanvas.clientHeight || 200) * 0.62, 18, is96W ? ['#38bdf8', '#93c5fd', '#e0f2fe'] : ['#4fd8c6', '#a8efe4', '#ffffff']);
       scanWave = Math.max(scanWave, 0.55);
-      addPopText(opW.id === 'n96' ? '+32% 清醒' : '穩定回復', '#4fd8c6', false);
-      showFloat(opW.gearMeta ? opW.gearMeta.water.toast : '飲水補給 · 穩定度 +25%');
-      pushLog(opW.gearMeta ? opW.gearMeta.water.log : '[物資] 已飲用隨身儲水，認知穩定度恢復。', 'tg-log-ok');
+      addPopText((is96W ? '藍試管 +' : '回復 +') + gainHp + 'HP / +' + gainSan + 'SAN', is96W ? '#7dd3fc' : '#4fd8c6', true);
+      showFloat(opW.gearMeta ? opW.gearMeta.water.toast : '飲水補給 · HP/SAN 回復');
+      pushLog(opW.gearMeta ? opW.gearMeta.water.log : '[物資] 已飲用隨身儲水，體力與理智同步回復。', 'tg-log-ok');
       updateComboAura();
       renderHud();
-      if (!meta.touchOnly) elInput.focus();
+      if (state.phase === 'playing' && !meta.touchOnly) elInput.focus();
     }, sig);
 
     elGearWatch.addEventListener('click', () => {
@@ -16267,7 +16467,10 @@ function openNotebook() {
       const isEt = opT.id === 'eternity';
       state.timeLeft += isEt ? 15 : 12;
       SFX.tick?.();
-      scanWave = Math.max(scanWave, 0.6);
+      triggerViewFx('vfx-item-watch');
+      spawnBurst((elCanvas.clientWidth || 400) * 0.5, (elCanvas.clientHeight || 200) * 0.5, 20, isEt ? ['#facc15', '#c084fc', '#ffffff'] : ['#a899e0', '#e9d5ff', '#ffffff']);
+      state.san = Math.min(100, state.san + 6);
+      scanWave = Math.max(scanWave, 0.7);
       addPopText(isEt ? '金枝鎮壓 +15s' : '時鐘校準 +12s', '#a899e0', false);
       showFloat(opT.gearMeta ? opT.gearMeta.watch.toast : '獨立計時器校準 · +12.0s');
       pushLog(opT.gearMeta ? opT.gearMeta.watch.log : '[物資] 以獨立計時設備重校時間基準，爭取 12 秒緩衝。', 'tg-log-ok');
@@ -16283,7 +16486,8 @@ function openNotebook() {
       SFX.plasticSlide?.();
       if (state.freezeActive) { state.freezeActive = false; elFreezeOv.hidden = true; updateComboAura(); }
       elTargetWrap.classList.remove('ink-fade');
-      triggerViewFx('vfx-flash');
+      triggerViewFx('vfx-item-tape');
+      spawnBurst((elCanvas.clientWidth || 400) * 0.5, (elCanvas.clientHeight || 200) * 0.5, 24, ['#ffffff', '#4fd8c6', '#a899e0']);
       scanWave = 1;
       addPopText(opP.id === 'agent' ? '立鐮斬破干涉' : opP.id === 'eternity' ? '祭服遮蔽異象' : opP.id === 'n96' ? '強行劃開阻礙' : '標記繞過', '#ffffff', true);
       showFloat(opP.gearMeta ? opP.gearMeta.tape.toast : '已標記並繞過當前段落');
