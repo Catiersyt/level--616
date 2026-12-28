@@ -3012,6 +3012,60 @@ a:focus-visible {
   gap: 8px;
   margin-bottom: 10px;
 }
+.tg-roles {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  gap: 6px;
+  margin-bottom: 10px;
+}
+.tg-roles[hidden] { display: none; }
+.tg-role-card {
+  text-align: left;
+  margin: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--line);
+  border-radius: var(--tg-r-btn);
+  background: var(--sheet);
+  color: var(--ink);
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color .15s, background .15s, transform .1s;
+}
+.tg-role-card:hover { border-color: var(--acc); transform: translateY(-1px); }
+.tg-role-card[aria-pressed="true"] {
+  border-color: var(--tp);
+  border-left-color: var(--tp);
+  background: color-mix(in srgb, var(--tp) 10%, var(--sheet));
+}
+.tg-role-hd {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px;
+  font-size: .84rem;
+  font-weight: 700;
+}
+.tg-role-id {
+  font-family: var(--font-mono);
+  font-size: .68rem;
+  color: var(--tp);
+  opacity: .9;
+}
+.tg-role-trait {
+  display: block;
+  font-size: .74rem;
+  color: var(--mut);
+  margin-top: 3px;
+  line-height: 1.4;
+}
+.tg-role-gear {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: .69rem;
+  color: var(--acc);
+  margin-top: 4px;
+}
 .tg-seg {
   display: inline-flex;
   padding: 2px;
@@ -3503,7 +3557,11 @@ a:focus-visible {
 .tg-dk-whisper { display: none; margin-top: 10px; font-family: var(--font-serif); font-size: .82rem; color: var(--mut); opacity: .72; text-align: right; }
 :root[data-theme=dark] .tg-dk-whisper { display: block; }
 @keyframes tgPageIn { 0% { opacity: 0; transform: translateY(8px); } 100% { opacity: 1; transform: translateY(0); } }
-@keyframes tgBreath { 0% { transform: scale(1.03) translate(0, 0); } 100% { transform: scale(1.1) translate(-1.2%, -0.8%); } }
+@keyframes tgBreath {
+  0% { transform: scale(1.04) translate(0.8%, 0.4%); }
+  50% { transform: scale(1.12) translate(-1.4%, -0.9%); }
+  100% { transform: scale(1.07) translate(1.0%, -0.5%); }
+}
 @keyframes tgDoorZoom { 0% { transform: scale(1.22); filter: brightness(1.45) blur(2px); } 100% { transform: scale(1.03); filter: brightness(1) blur(0); } }
 @keyframes tgImgGlitch { 0% { transform: scale(1.06) translate(-6px, 2px); } 50% { transform: scale(1.08) translate(6px, -2px); } 100% { transform: scale(1.04) translate(0, 0); } }
 @keyframes tgCurtainFade { 0% { opacity: 0; } 15% { opacity: 1; } 75% { opacity: 1; } 100% { opacity: 0; } }
@@ -3530,6 +3588,7 @@ a:focus-visible {
   .tg-hud { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tg-report-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tg-grid, .tg-choice-grid { grid-template-columns: 1fr; }
+  .tg-roles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .tg-view { height: 184px; }
   .tg-target { font-size: 1rem; }
   .tg-krow { gap: 3px; }
@@ -12730,6 +12789,76 @@ function openNotebook() {
         { id: 'deep_on', label: '抄錄紙帶讀數，繼續深入測繪', sub: '認知穩定度 +15%，繼續無盡深層探索。' },
       ],
     },
+    'CH-R-SCOUT': {
+      code: '沈澄專屬',
+      title: '同期的步距校準卡',
+      speaker: 'CN-422 專屬劇情 // 牆縫拾獲',
+      lines: [
+        { spk: '沈澄（CN-422）', cls: '', txt: '你在門框縫隙摸出一張折角的步距校準卡——那是當年你和林致遠一起受訓時手繪的對照表，右下角刻著你們倆才懂的「兩長一短」撤離暗號。' },
+        { spk: 'CN-419 暗號備註', cls: 'note', txt: '「如果來找我的是沈澄：別照現行手冊走，依我們當年測的步距直接向右側牆面靠攏，門會開在更靠近基地的位置。」' },
+      ],
+      summary: '沈澄於牆縫拾獲與林致遠同期的步距校準卡與私人撤離暗號。',
+      choices: [
+        { id: 'role_scout_true', label: '改用同期步距暗號校準方向', sub: '穩定度 +10%，滿足條件離層將觸發「沈澄專屬結局」。' },
+        { id: 'role_std', label: '按現行手冊封存，維持常規路線', sub: '不偏離常規離層協議，繼續前進。' },
+      ],
+    },
+    'CH-R-TELE': {
+      code: '陸昭專屬',
+      title: '174.4 MHz 的逆向副載波',
+      speaker: 'CN-308 專屬劇情 // 頻譜異常',
+      lines: [
+        { spk: '陸昭（CN-308）', cls: 'radio', txt: '你把收發器微調半格，意外在單向雜訊底層聽見一串極細的摩斯副載波——盲區並非完全單向，而是把基地的回波整整延遲了 48 小時。' },
+        { spk: '現場自述', cls: '', txt: '只要在最後兩個空間鎖定這組逆向載波並維持精準電報節奏，或許能打通 Level -616 首度紀錄的雙向通訊窗口。' },
+      ],
+      summary: '陸昭在 174.4 MHz 雜訊底層發現延遲 48 小時的逆向摩斯副載波。',
+      choices: [
+        { id: 'role_tele_true', label: '鎖定逆向副載波並同步校頻', sub: '獨立計時器 +1，高準確率離層將觸發「陸昭專屬結局」。' },
+        { id: 'role_std', label: '關閉副載波監聽，專注常規轉寫', sub: '維持標準單向發送協議，繼續前進。' },
+      ],
+    },
+    'CH-R-ARCH': {
+      code: '蘇清晏專屬',
+      title: '空白頁上的第二份筆錄',
+      speaker: 'CN-514 專屬劇情 // 認知對照表',
+      lines: [
+        { spk: '蘇清晏（CN-514）', cls: 'note', txt: '翻開隨身認知對照表時，你發現最後一頁多出半頁墨跡未乾的批註——字跡與你自己分毫不差，卻完全沒有寫下它的記憶。' },
+        { spk: '未知筆錄內容', cls: 'note', txt: '「I-02 並非重複過去，而是把未能歸檔的認知殘片寫回觀測者筆記。請將本頁完整帶回檔案館，切勿撕毀。」' },
+      ],
+      summary: '蘇清晏於個人對照表末頁發現字跡與自身完全一致的未知認知批註。',
+      choices: [
+        { id: 'role_arch_true', label: '完整保留異常筆錄作為最高樣本', sub: '穩定度 -4%，安全離層後將觸發「蘇清晏專屬結局」。' },
+        { id: 'role_std', label: '撕下該頁封袋，防止認知干涉', sub: '穩定度 +6%，維持標準常規歸檔路線。' },
+      ],
+    },
+    'CH-R-WAND': {
+      code: '周野專屬',
+      title: '舊結構的三角暗門刮痕',
+      speaker: '合作探員專屬劇情 // 牆角暗記',
+      lines: [
+        { spk: '周野（合作探員）', cls: '', txt: '你蹲下身摸到踢腳線下方一道極淺的三角刮痕——那是老派拾荒者留給自己人的標記，代表前方牆後藏著連 M.E.G.CN 手冊都沒記錄的舊結構暗門。' },
+        { spk: '現場自述', cls: '', txt: '走基地指定的右側白門能領完尾款，但如果撬開這道暗門，就能直接帶著林致遠的證物切回 Level 1 舊倉庫，不受任何管轄審查。' },
+      ],
+      summary: '周野在牆角辨識出老派拾荒者刻下的三角刮痕，發現未編目的舊結構暗門。',
+      choices: [
+        { id: 'role_wand_true', label: '記下暗門座標，預備改道撤離', sub: '現場標記帶 +1，成功離層將觸發「周野專屬結局」。' },
+        { id: 'role_std', label: '按合約走基地常規出口', sub: '維持標準撤離路線，繼續前進。' },
+      ],
+    },
+    'CH-R-AGENT': {
+      code: '特工專屬',
+      title: '門沒鎖，他想來自己會開',
+      speaker: '無名特工專屬劇情 // 熟悉的靜默',
+      lines: [
+        { spk: '現場自述', cls: '', txt: '背部的舊標記忽然微微發燙，四周原本緊繃的壓迫感隨即退去。牆角靜靜放著一瓶標籤被撕得乾乾淨淨的杏仁水，像是早知道你今天會從這道門進來。' },
+        { spk: 'Shade', cls: 'note', txt: '「……特工。你今天帶了別人留下的紀錄。他們都問我為什麼要把門留著——你還會再回來嗎？」' },
+      ],
+      summary: '背部標記微微發燙，Shade 在靜默中喚了一聲「特工」，問你離開後是否還會回來。',
+      choices: [
+        { id: 'role_agent_true', label: '「會啊，只要你乖乖讓其他人出去，我隨時都會回來看你。」', sub: '穩定度 +12%，安全離層將觸發特工專屬結局《下次見，特工》。' },
+        { id: 'role_std', label: '「今天先照規矩把紀錄帶回去，下次再聊吧。」', sub: '穩定度 +6%，維持常規離層路線。' },
+      ],
+    },
   };
 
   const ENDINGS = {
@@ -12775,6 +12904,41 @@ function openNotebook() {
       summary: '房間偵測到生理／認知負荷瀕臨極限，自動停機並重開撤離門扉。請勿將實驗中止協議列入安全保障。',
       cls: 'abort',
     },
+    'END-SCOUT': {
+      code: 'END-SCOUT',
+      title: '沈澄專屬結局：雙人歸檔的右側門',
+      hint: '以「沈澄（CN-422）」於專屬劇情選擇同期步距暗號，並以認知穩定度 ≥70% 成功離層。',
+      summary: '推開右側白門的瞬間，牆後傳來兩長一短的熟悉叩門聲。回到基地登記時，記錄員愣住了——失聯 48 小時的林致遠竟比你早了三分鐘推門歸隊，兩人手中的步距卡正好拼成完整一張。',
+      cls: 'secret',
+    },
+    'END-TELE': {
+      code: 'END-TELE',
+      title: '陸昭專屬結局：跨時差的雙向電報',
+      hint: '以「陸昭（CN-308）」於專屬劇情鎖定逆向副載波，並以核對準確率 ≥90% 成功離層。',
+      summary: '離層後陸昭成功解調出那段延遲 48 小時的摩斯副載波，成為 M.E.G.CN 史上首位在 Level -616 建立短暫雙向通訊窗口的電報員，並據此精準標定了林致遠最後出現的空間座標。',
+      cls: 'secret',
+    },
+    'END-ARCH': {
+      code: 'END-ARCH',
+      title: '蘇清晏專屬結局：盲區附錄・完整收錄',
+      hint: '以「蘇清晏（CN-514）」於專屬劇情保留未知認知筆錄，並安全完成七個空間離層。',
+      summary: '帶出盲區後，對照表末頁那段自生筆錄並未消退，反而補齊了 I-02 與記憶錯位之間的因果缺口。檔案館正式將這份紀錄升格為《Level -616 認知防護基準》，署名處並列著蘇清晏與 CN-419。',
+      cls: 'secret',
+    },
+    'END-WAND': {
+      code: 'END-WAND',
+      title: '周野專屬結局：手冊之外的後門',
+      hint: '以「周野（合作探員）」於專屬劇情記下三角暗門座標，並安全通過七個空間離層。',
+      summary: '最後一刻周野沒有推開基地指定的白門，而是沿著三角刮痕撬開牆角暗門，帶著林致遠的識別證直接切回 Level 1 舊倉庫。他匿名把證件寄回 M.E.G.CN 基地後，便再次消失在無人登記的走廊裡。',
+      cls: 'secret',
+    },
+    'END-AGENT': {
+      code: 'END-AGENT',
+      title: '特工專屬結局：下次見，特工',
+      hint: '以「特工（無名）」於專屬劇情回應 Shade 的約定，並安全通過七個空間離層。',
+      summary: '右側白門甚至沒等你敲完最後一拍就自己輕輕敞開。沒有警報、沒有干擾，門縫後只剩一句極輕的告別：「下次見，特工。」你拎著林致遠的識別證走出盲區，背後那道看不見的門始終沒有上鎖。',
+      cls: 'secret',
+    },
   };
 
   const ACHIEVEMENTS = [
@@ -12788,7 +12952,81 @@ function openNotebook() {
     { id: 'gear_user', name: '現場物資運用', desc: '於探索途中善用隨身裝備（飲水／計時器／標記帶）並離層' },
     { id: 'endless_10', name: '深層測繪員', desc: '於「無盡深層」模式連續通過 10 個空間' },
     { id: 'story_truth', name: '檔案真相回收', desc: '帶回 CN-419 殘留磁帶並成功離開盲區' },
-    { id: 'all_ends', name: '全離層案例歸檔', desc: '收錄全部 6 種盲區離層／中止歸檔結果' },
+    { id: 'all_roles', name: '全員出勤測繪', desc: '分別以 5 位不同外勤人員身分完成盲區切入模擬' },
+    { id: 'all_ends', name: '全離層案例歸檔', desc: '收錄全部 11 種離層歸檔與角色專屬結局' },
+  ];
+
+  const OPERATIVES = [
+    {
+      id: 'scout',
+      name: '沈澄',
+      code: 'CN-422',
+      title: '外勤測繪員',
+      trait: '步測本能：每通過一室額外回復 +4% 穩定度',
+      gear: { water: 2, watch: 2, tape: 1 },
+      gearLbl: '水×2 · 錶×2 · 帶×1',
+      story: {
+        'CH-0': { spk: '沈澄（CN-422）', cls: '', txt: '「林致遠和我同期受訓，他從來不會忘記回傳定位。如果他停在裡面，一定是有原因的。」' },
+        'CH-4': { spk: '沈澄（CN-422）', cls: '', txt: '「這台錄音機是他出勤前總帶在左胸口袋的那部。標籤邊角還是我上次幫他貼平的。」' },
+        'CH-7': { spk: '沈澄（CN-422）', cls: '', txt: '「……收到，致遠。這份紀錄我會親手送回基地。」' },
+      },
+    },
+    {
+      id: 'telegraph',
+      name: '陸昭',
+      code: 'CN-308',
+      title: '高速電報員',
+      trait: '節拍同步：段落延展 +2s，高連擊微幅回穩',
+      gear: { water: 1, watch: 3, tape: 1 },
+      gearLbl: '水×1 · 錶×3 · 帶×1',
+      story: {
+        'CH-0': { spk: '陸昭（CN-308）', cls: '', txt: '「174.4 MHz 的底噪我比誰都熟。只要頻道還有一絲載波，我就能把他的英文電報全數接上。」' },
+        'CH-6': { spk: '陸昭（CN-308）', cls: 'radio', txt: '「等等……這段語音的頻率沒有經過單向載波壓縮，它不是從無線電傳來的，是直接從牆內共振進耳機的。」' },
+        'CH-7': { spk: '陸昭（CN-308）', cls: '', txt: '「最終校準載波已鎖定，準備把完整電報帶回 04 號台。」' },
+      },
+    },
+    {
+      id: 'archivist',
+      name: '蘇清晏',
+      code: 'CN-514',
+      title: '認知紀錄官',
+      trait: '冷靜備忘：誤碼與異常精神損耗減半',
+      gear: { water: 3, watch: 1, tape: 2 },
+      gearLbl: '水×3 · 錶×1 · 帶×2',
+      story: {
+        'CH-0': { spk: '蘇清晏（CN-514）', cls: '', txt: '「已開啟個人認知對照表。本次切入將同步採樣 I-02 與 S-02 紀錄，請陳硯持續核對我的時間戳。」' },
+        'CH-2': { spk: '蘇清晏（CN-514）', cls: 'note', txt: '「筆跡穩定、筆壓均勻，寫下這張便條時林致遠尚未出現嚴重認知偏移，警告可信度極高。」' },
+        'CH-4': { spk: '蘇清晏（CN-514）', cls: 'note', txt: '「九秒自生音軌完全吻合 I-02 異常特徵——若帶回基地，這會是首份完整實體樣本。」' },
+      },
+    },
+    {
+      id: 'wanderer',
+      name: '周野',
+      code: '合作探員',
+      title: '邊緣拾荒者',
+      trait: '邊緣直覺：空間分岔直接辨識門後空間編號',
+      gear: { water: 1, watch: 1, tape: 3 },
+      gearLbl: '水×1 · 錶×1 · 帶×3',
+      story: {
+        'CH-0': { spk: '周野（合作探員）', cls: '', txt: '「你們基地的規矩太多了。白門後面怎麼走我自有門路，先把說好的補給記在帳上就行。」' },
+        'CH-3': { spk: '周野（合作探員）', cls: '', txt: '「嘖，第二組腳步聲。老油條都知道盲區最愛湊熱鬧，別回頭、別幫它算人頭就對了。」' },
+        'CH-7': { spk: '周野（合作探員）', cls: '', txt: '「這小子倒挺講義氣，自己把多出來的位子扛下來了。行，識別證我替他捎出去。」' },
+      },
+    },
+    {
+      id: 'agent',
+      name: '特工',
+      code: '姓名：██',
+      title: '無名探員',
+      trait: '「門沒鎖」：高配物資，S-01 靜止檢定僅需 1 秒',
+      gear: { water: 2, watch: 2, tape: 2 },
+      gearLbl: '水×2 · 錶×2 · 帶×2',
+      story: {
+        'CH-0': { spk: '特工', cls: '', txt: '「陳硯，別緊張啦。這裡我比誰都熟——如果它又不小心把哪個新人留在舊結構裡，總得有人進去跟它說一聲『這樣不行』嘛。」' },
+        'CH-4': { spk: '特工', cls: '', txt: '「嗯……多出來的這九秒，聽起來倒像是它在學人類說話。先收著吧，別在這間房裡按播放鍵。」' },
+        'CH-6': { spk: '特工', cls: 'note', txt: '「哈哈，這聲音學得還不太像呢。Shade，我知道你在聽——別拿別人的聲音開玩笑了，先把門開給我好不好？」' },
+      },
+    },
   ];
 
   const ENTRANCES = [
@@ -13092,6 +13330,7 @@ function openNotebook() {
     achievements: {},
     seenRooms: {},
     seenChapters: {},
+    playedRoles: {},
     eggs: {},
     runs: 0,
     totalChars: 0,
@@ -13100,6 +13339,7 @@ function openNotebook() {
     bestDepth: 0,
     touchOnly: false,
     bgmOn: true,
+    role: 'scout',
     history: [],
   });
 
@@ -13108,7 +13348,7 @@ function openNotebook() {
     try {
       const raw = JSON.parse(localStorage.getItem(TYPING_STORE_KEY) || '{}');
       if (raw && typeof raw === 'object') {
-        for (const k of ['endings', 'achievements', 'seenRooms', 'seenChapters', 'eggs']) {
+        for (const k of ['endings', 'achievements', 'seenRooms', 'seenChapters', 'playedRoles', 'eggs']) {
           if (raw[k] && typeof raw[k] === 'object') base[k] = raw[k];
         }
         for (const k of ['runs', 'totalChars', 'bestWpm', 'bestCombo', 'bestDepth']) {
@@ -13116,6 +13356,7 @@ function openNotebook() {
         }
         base.touchOnly = !!raw.touchOnly;
         if (typeof raw.bgmOn === 'boolean') base.bgmOn = raw.bgmOn;
+        if (typeof raw.role === 'string' && OPERATIVES.some((r) => r.id === raw.role)) base.role = raw.role;
         if (Array.isArray(raw.history)) base.history = raw.history.slice(0, 8);
       }
     } catch (_) {}
@@ -13245,7 +13486,7 @@ function openNotebook() {
     const aN = Object.keys(m.achievements).length;
     const rN = Object.keys(m.seenRooms).length;
     const cN = Object.keys(m.seenChapters).length;
-    el.textContent = '劇情 ' + cN + '/' + Object.keys(STORY_CHAPTERS).length + ' · 離層歸檔 ' + eN + '/6 · 觀測標記 ' + aN + '/' + ACHIEVEMENTS.length + ' · 空間 ' + rN + '/' + (ROOM_POOL.length + 1);
+    el.textContent = '劇情 ' + cN + '/' + Object.keys(STORY_CHAPTERS).length + ' · 結局 ' + eN + '/' + Object.keys(ENDINGS).length + ' · 標記 ' + aN + '/' + ACHIEVEMENTS.length + ' · 空間 ' + rN + '/' + (ROOM_POOL.length + 1);
   };
 
   const ensureSimPage = () => {
@@ -13264,7 +13505,7 @@ function openNotebook() {
         <div class="tg-top-r">
           <span class="tg-kicker" id="tgStatus">終端待命</span>
           <button type="button" class="tg-btn tg-btn-ghost" id="tgBgmBtn" aria-pressed="true" title="切換 Level -616 環境背景音樂">♪ 音樂：開</button>
-          <button type="button" class="tg-btn tg-btn-ghost" id="tgCodexBtn" aria-expanded="false">檔案室<span class="tg-pill-count" id="tgAchCount">0/11</span></button>
+          <button type="button" class="tg-btn tg-btn-ghost" id="tgCodexBtn" aria-expanded="false">檔案室<span class="tg-pill-count" id="tgAchCount">0/12</span></button>
           <button type="button" class="tg-btn tg-btn-ghost" id="tgSysFsBtn" aria-pressed="false">⛶ 全螢幕</button>
         </div>
       </header>
@@ -13295,15 +13536,16 @@ function openNotebook() {
             <button type="button" class="tg-btn tg-btn-ghost" id="tgCodexClose">關閉</button>
           </div>
           <div class="tg-tabs" role="tablist">
-            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabStory" aria-pressed="false">劇情紀錄 (<span id="tgStoryCount">0/9</span>)</button>
-            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabEnd" aria-pressed="true">離層歸檔 (<span id="tgEndCount">0/6</span>)</button>
-            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabAch" aria-pressed="false">觀測標記 (<span id="tgAchCount2">0/11</span>)</button>
+            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabStory" aria-pressed="false">劇情紀錄 (<span id="tgStoryCount">0/14</span>)</button>
+            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabEnd" aria-pressed="true">離層歸檔 (<span id="tgEndCount">0/11</span>)</button>
+            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabAch" aria-pressed="false">觀測標記 (<span id="tgAchCount2">0/12</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabRoom" aria-pressed="false">空間圖鑑 (<span id="tgRoomCount">0/16</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabFrag" aria-pressed="false">未歸檔碎片 (<span id="tgFragCount">0/7</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabHist" aria-pressed="false">個人統計</button>
           </div>
           <div id="tgCodexBody"></div>
         </div>
+        <div class="tg-roles" id="tgRoleGrid" role="group" aria-label="選擇出勤人員"></div>
         <div class="tg-hud">
           <div class="tg-stat"><i>已通過空間</i><b id="tgProg">0 / 7</b></div>
           <div class="tg-stat"><i>認知穩定度</i><b id="tgStab">100%</b><div class="tg-meter"><span id="tgStabBar"></span></div></div>
@@ -13417,6 +13659,7 @@ function openNotebook() {
     const elFloat = $id('tgFloat');
     const elAchPop = $id('tgAchPop');
     const elCanvas = $id('tgCanvas');
+    const elRoleGrid = $id('tgRoleGrid');
     const elRoomBadge = $id('tgRoomBadge');
     const elTimer = $id('tgTimer');
     const elProg = $id('tgProg');
@@ -13505,7 +13748,7 @@ function openNotebook() {
       maxCombo: 0,
       gearUsed: false,
       gear: { water: 2, watch: 2, tape: 1 },
-      storyFlags: { tookNote: false, keptProtocol: false, hasTape: false, answeredLin: false },
+      storyFlags: { tookNote: false, keptProtocol: false, hasTape: false, answeredLin: false, roleRoute: '' },
       storyOnContinue: null,
       rosterIgnored: false,
       anomalyType: '', // 'fakehq' | 'roster'
@@ -13742,6 +13985,40 @@ function openNotebook() {
         warn: get('--warn', '#e07a7a'),
         tp: get('--tp', '#4fd8c6'),
       };
+    };
+
+    const getRole = () => OPERATIVES.find((r) => r.id === meta.role) || OPERATIVES[0];
+    const renderRoles = () => {
+      elRoleGrid.textContent = '';
+      OPERATIVES.forEach((op) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tg-role-card';
+        btn.setAttribute('aria-pressed', String(meta.role === op.id));
+        const hd = document.createElement('div');
+        hd.className = 'tg-role-hd';
+        const nm = document.createElement('span');
+        nm.textContent = op.name + ' · ' + op.title;
+        const cd = document.createElement('span');
+        cd.className = 'tg-role-id';
+        cd.textContent = op.code;
+        hd.append(nm, cd);
+        const tr = document.createElement('span');
+        tr.className = 'tg-role-trait';
+        tr.textContent = op.trait;
+        const gr = document.createElement('span');
+        gr.className = 'tg-role-gear';
+        gr.textContent = op.gearLbl;
+        btn.append(hd, tr, gr);
+        btn.addEventListener('click', () => {
+          meta.role = op.id;
+          saveMeta(meta);
+          renderRoles();
+          SFX.uiTick?.();
+          showFloat('已指派：' + op.name + '（' + op.title + '）');
+        });
+        elRoleGrid.appendChild(btn);
+      });
     };
 
     const applyTouchMode = (on) => {
@@ -14111,21 +14388,9 @@ function openNotebook() {
       const h = elCanvas.clientHeight || 200;
       const sx = Math.max(14, Math.min(w - 14, w * prog));
       const sy = h - 8;
-      const cnt = state.combo >= 20 ? 14 : state.combo >= 8 ? 10 : 7;
-      const col = state.combo >= 15 ? '#d8cff8' : '#7ae3d4';
-      for (let i = 0; i < cnt; i++) {
-        sparks.push({
-          x: sx, y: sy,
-          vx: (Math.random() - 0.5) * 165,
-          vy: -65 - Math.random() * 135,
-          life: 1,
-          r: 1.7 + Math.random() * 2.8,
-          col,
-        });
-      }
-      ripples.push({ x: sx, y: sy, r: 5, maxR: state.combo >= 15 ? 66 : 44, life: 1, col });
-      // Telemetry laser beam from progress bar toward center focal point
-      beams.push({ x1: sx, y1: sy, x2: w * 0.5 + (Math.random() - 0.5) * 90, y2: h * 0.45 + (Math.random() - 0.5) * 40, life: 1, col });
+      const col = state.combo >= 15 ? '#e4eef0' : '#a8e6dc';
+      // Subtle architectural light ray toward the materializing right-wall door (no colorful balls)
+      beams.push({ x1: sx, y1: sy, x2: w * 0.84, y2: h * (0.34 + Math.random() * 0.34), life: 0.72, col });
       // Floating holographic typed glyph!
       if (typedCh && typedCh !== ' ') {
         flyingChars.push({
@@ -14361,12 +14626,9 @@ function openNotebook() {
         ctx.fillStyle = 'rgba(79, 216, 198, ' + (state.pulseWave * 0.12).toFixed(3) + ')';
         ctx.fillRect(0, h - 22, w * prog, 17);
       }
-      // Walking camera micro-zoom & bob on background image
-      if (!rm && state.phase === 'playing') {
-        camPunch = Math.max(0, camPunch - dt * 3.8);
-        const sc = 1.04 + camPunch * 0.032 + Math.min(0.03, state.combo * 0.001);
-        const bobY = Math.sin(walkStep) * camPunch * 2.2;
-        elBgImg.style.transform = 'scale(' + sc.toFixed(4) + ') translateY(' + bobY.toFixed(1) + 'px)';
+      // Decay camera pulse without overriding CSS tgBreath continuous pan/zoom animation
+      if (!rm) {
+        camPunch = Math.max(0, camPunch - dt * 3.2);
       }
 
       // Perspective portal speed rings (combo >= 4)
@@ -14674,6 +14936,10 @@ function openNotebook() {
       elStoryBody.textContent = '';
 
       const lines = ch.lines.slice();
+      const op = getRole();
+      if (op.story && op.story[chapId]) {
+        lines.push(op.story[chapId]);
+      }
       if (chapId === 'CH-7' && state.storyFlags.hasTape) {
         lines.push({ spk: '現場自述', cls: 'radio', txt: '口袋裡那卷微溫的 CN-419 錄音帶仍在微微發燙——九秒空白之後，藏著他最後想帶出盲區的真相。' });
       }
@@ -14728,7 +14994,7 @@ function openNotebook() {
           pushLog('[劇情抉擇] 停下傾聽門後動靜，並撿回一具失落的校時器。', 'tg-log-fake');
         } else if (choiceId === 'grab_tape') {
           state.storyFlags.hasTape = true;
-          state.stability = Math.max(10, state.stability - 8);
+          state.stability = Math.max(10, state.stability - (getRole().id === 'archivist' ? 4 : 8));
           SFX.tapeEngage?.();
           unlockFragment('CN-419 殘留磁帶');
           showFloat('取得 CN-419 磁帶 · 穩定度 -8%');
@@ -14746,10 +15012,40 @@ function openNotebook() {
           pushLog('[劇情抉擇] 拒絕回應單向頻道中的熟悉嗓音，繼續依協議推進。', 'tg-log-ok');
         } else if (choiceId === 'answer_lin') {
           state.storyFlags.answeredLin = true;
-          state.stability = Math.max(5, state.stability - 15);
+          state.stability = Math.max(5, state.stability - (getRole().id === 'archivist' ? 7 : 15));
           SFX.staticBurst?.();
           showFloat('頻道異常回聲 · 穩定度 -15%');
           pushLog('[174.4 MHz] 「太好了……名單上又少了一個人。」', 'tg-log-warn');
+        } else if (choiceId === 'role_scout_true') {
+          state.storyFlags.roleRoute = 'scout';
+          state.stability = Math.min(100, state.stability + 10);
+          SFX.authOk?.();
+          showFloat('同期步距已校準 · 穩定度 +10%');
+          pushLog('[沈澄專屬] 已改用同期步距暗號，右側門扉感應增強。', 'tg-log-ok');
+        } else if (choiceId === 'role_tele_true') {
+          state.storyFlags.roleRoute = 'telegraph';
+          state.gear.watch++;
+          SFX.tick?.();
+          showFloat('逆向副載波已鎖定 · 計時器 +1');
+          pushLog('[陸昭專屬] 已鎖定 174.4 MHz 延遲副載波，等待高準確率離層解調。', 'tg-log-ok');
+        } else if (choiceId === 'role_arch_true') {
+          state.storyFlags.roleRoute = 'archivist';
+          state.stability = Math.max(10, state.stability - 4);
+          SFX.noteTap?.();
+          showFloat('已保留異常筆錄 · 穩定度 -4%');
+          pushLog('[蘇清晏專屬] 已封存自生認知筆錄，準備帶回檔案館歸檔。', 'tg-log-fake');
+        } else if (choiceId === 'role_wand_true') {
+          state.storyFlags.roleRoute = 'wanderer';
+          state.gear.tape++;
+          SFX.plasticSlide?.();
+          showFloat('暗門座標已紀錄 · 標記帶 +1');
+          pushLog('[周野專屬] 已記下舊結構三角暗門座標，預備改道撤離。', 'tg-log-ok');
+        } else if (choiceId === 'role_agent_true') {
+          state.storyFlags.roleRoute = 'agent';
+          state.stability = Math.min(100, state.stability + 12);
+          SFX.authOk?.();
+          showFloat('背部標記微溫 · 穩定度 +12%');
+          pushLog('[Shade] 「……好。門留著給你。」', 'tg-log-fake');
         } else if (choiceId === 'deep_on') {
           state.stability = Math.min(100, state.stability + 15);
           SFX.authOk?.();
@@ -14797,7 +15093,9 @@ function openNotebook() {
         btn.type = 'button';
         btn.className = 'tg-door-btn';
         const b = document.createElement('b');
-        b.textContent = sides[idx] + ' · 未知空間';
+        b.textContent = getRole().id === 'wanderer'
+          ? sides[idx] + ' · ' + rm.id + ' ' + rm.badge + '（直覺辨識）'
+          : sides[idx] + ' · 未知空間';
         const sp = document.createElement('span');
         sp.textContent = '感官線索：' + rm.clue;
         btn.append(b, sp);
@@ -14850,9 +15148,7 @@ function openNotebook() {
       if (!reducedMotion()) {
         const cw = elCanvas.clientWidth || 400, ch = elCanvas.clientHeight || 200;
         scanWave = 1;
-        spawnBurst(cw * 0.5, ch * 0.5, 38, ['#4fd8c6', '#a899e0', '#ffe8a3', '#ffffff']);
-        ripples.push({ x: cw * 0.5, y: ch * 0.5, r: 10, maxR: 140, life: 1, col: '#4fd8c6' });
-        ripples.push({ x: cw * 0.5, y: ch * 0.5, r: 18, maxR: 185, life: 0.9, col: '#ffe8a3' });
+        scanWave = 1;
         addPopText('右側門扉已開啟', '#ffffff', true);
       }
 
@@ -14861,7 +15157,7 @@ function openNotebook() {
         return;
       }
 
-      // Room 5 -> Room 6 is always Radio Blind Zone (preceded by CH-6)
+      // Room 5 -> Room 6 is always Radio Blind Zone (preceded by CH-5)
       if (state.roomNum === 5) {
         const goRadio = () => {
           state.roomNum = 6;
@@ -14871,7 +15167,7 @@ function openNotebook() {
           enterStage(makeStageFromRoom(RADIO_ROOM, 6, false));
           resumePlayingLoop();
         };
-        showStoryChapter('CH-6', goRadio);
+        showStoryChapter('CH-5', goRadio);
         return;
       }
       // Room 6 -> Room 7 is always Exit (preceded by CH-7)
@@ -14896,8 +15192,9 @@ function openNotebook() {
         return;
       }
 
-      // Rooms 0, 2, 4: trigger Story Beat (CH-1 / CH-3 / CH-5) then proceed to fresh room!
-      const chapMap = { 0: 'CH-1', 2: 'CH-3', 4: 'CH-5' };
+      // Rooms 0, 2, 4: Room 4 triggers the selected operative's EXCLUSIVE story chapter!
+      const roleChapMap = { scout: 'CH-R-SCOUT', telegraph: 'CH-R-TELE', archivist: 'CH-R-ARCH', wanderer: 'CH-R-WAND', agent: 'CH-R-AGENT' };
+      const chapMap = { 0: 'CH-1', 2: 'CH-3', 4: roleChapMap[getRole().id] || 'CH-R-SCOUT' };
       const enterFresh = () => {
         const nextRm = pickTwoCandidateRooms()[0];
         state.usedPoolIds.add(nextRm.id);
@@ -14905,7 +15202,7 @@ function openNotebook() {
         SFX.door?.();
         showFloat('右側門扉開啟 · 進入下一空間');
         triggerViewFx('vfx-flash');
-        state.stability = Math.min(100, state.stability + (state.diff === 'hard' ? 4 : 8));
+        state.stability = Math.min(100, state.stability + (state.diff === 'hard' ? 4 : 8) + (getRole().id === 'scout' ? 4 : 0));
         enterStage(makeStageFromRoom(nextRm, state.roomNum, false));
         resumePlayingLoop();
       };
@@ -14947,7 +15244,7 @@ function openNotebook() {
 
       const isDrill = state.currentStage && state.currentStage.isDrill;
       const endDef = ENDINGS[endCode] || ENDINGS['REC-A'];
-      const escaped = ['REC-A', 'REC-S', 'REC-B', 'REC-D'].includes(endCode);
+      const escaped = ['REC-A', 'REC-S', 'REC-B', 'REC-D', 'END-SCOUT', 'END-TELE', 'END-ARCH', 'END-WAND', 'END-AGENT'].includes(endCode);
       elStatus.textContent = isDrill ? '校正完成' : endDef.code + ' · ' + (escaped ? '已離層' : '已中止');
       elRoomBadge.textContent = isDrill ? '鍵位校正已完成' : endDef.code + ' // ' + endDef.title;
       updateKbdHint();
@@ -14993,6 +15290,7 @@ function openNotebook() {
       if (!isDrill) {
         isNewEnd = !meta.endings[endCode];
         meta.endings[endCode] = true;
+        meta.playedRoles[getRole().id] = true;
         meta.runs++;
         if (wpm > meta.bestWpm) meta.bestWpm = wpm;
         if (state.maxCombo > meta.bestCombo) meta.bestCombo = state.maxCombo;
@@ -15014,6 +15312,7 @@ function openNotebook() {
           if (state.gearUsed) tryAch('gear_user');
           if (state.storyFlags.hasTape) tryAch('story_truth');
         }
+        if (Object.keys(meta.playedRoles).length >= OPERATIVES.length) tryAch('all_roles');
         if (Object.keys(meta.endings).length >= Object.keys(ENDINGS).length) tryAch('all_ends');
       } else {
         saveMeta(meta);
@@ -15024,6 +15323,7 @@ function openNotebook() {
 
       const weakEntries = Object.entries(state.weakKeys).sort((a, b) => b[1] - a[1]).slice(0, 5);
 
+      elRoleGrid.hidden = false;
       elReport.hidden = false;
       elReport.className = 'tg-report' + (!isDrill && endDef.cls ? ' ' + endDef.cls : '');
       elReport.textContent = '';
@@ -15067,7 +15367,17 @@ function openNotebook() {
         const epi = document.createElement('div');
         epi.className = 'tg-epilogue';
         let epiTxt = '';
-        if (escaped && state.storyFlags.hasTape) {
+        if (endCode === 'END-SCOUT') {
+          epiTxt = '【沈澄專屬後續・同期歸隊】測繪檔案 ARC-616-09 正式結案。林致遠在醫療觀察室裡笑著把半張步距卡遞回給你：「我就知道你看得懂那個暗號。」';
+        } else if (endCode === 'END-TELE') {
+          epiTxt = '【陸昭專屬後續・破冰訊號】04 號台將陸昭帶回的逆向載波列為最高機密。聯絡官陳硯在報告批註：盲區並非絕對孤島，只要電報不停，時間差就能被接通。';
+        } else if (endCode === 'END-ARCH') {
+          epiTxt = '【蘇清晏專屬後續・雙重署名】新修訂的《Level -616 認知手冊》發放到每一位外勤人員手中，扉頁上印著你帶出的那句話：「不要相信記憶，要相信寫下來的字。」';
+        } else if (endCode === 'END-WAND') {
+          epiTxt = '【周野專屬後續・無名快遞】三天後基地門口多了一個沒寫寄件人的牛皮紙袋，裡頭裝著 CN-419 識別證與一張紙條：「尾款免了，下次別再派新人單獨進白門。」';
+        } else if (endCode === 'END-AGENT') {
+          epiTxt = '【特工專屬後續・U-005 附錄】你把林致遠的識別證隨手擱在 04 號台桌上，順手又放了兩瓶撕掉標籤的杏仁水。研究部評估書的空白處，後來多出一行權限高於主管的批註：「他仍然是我們的特工。」';
+        } else if (escaped && state.storyFlags.hasTape) {
           epiTxt = '【勘查後續・CN-419 檔案解密】基地技術組讀出你帶回的 9 秒磁帶：在規律的門鎖聲後，林致遠低聲留下一句「我找到舊結構的出口了，但名單多出一個人，只能把磁帶留在裡面」。依你回收的紀錄，ARC-616-09 已更新為「證物已歸檔」。';
         } else if (endCode === 'REC-D') {
           epiTxt = '【勘查後續・名單異狀】歸隊清點時，記錄員盯著簽收表沉默了幾秒——你的名字下方，緊接著一筆以鉛筆補寫的「CN-419」，墨跡還未乾透。';
@@ -15099,6 +15409,7 @@ function openNotebook() {
       copyBtn.addEventListener('click', () => {
         const txt = [
           '【M.E.G.CN-L-616 切入模擬回報單】',
+          '出勤人員：' + getRole().name + '（' + getRole().code + ' · ' + getRole().title + '）',
           '結果：' + (isDrill ? '誤碼鍵位校正' : endDef.code + ' ' + endDef.title),
           '通過空間：' + roomsCleared + ' 室｜速率：' + wpm + ' WPM｜準確率：' + acc + '%｜最高同步：' + state.maxCombo,
           weakEl.textContent,
@@ -15139,6 +15450,12 @@ function openNotebook() {
         : 100;
       if (state.rosterIgnored && state.stability <= 75) return 'REC-D';
       if (state.stability <= 35 || state.corridorShift >= 3) return 'REC-B';
+      const rr = state.storyFlags.roleRoute;
+      if (rr === 'scout' && state.stability >= 70) return 'END-SCOUT';
+      if (rr === 'telegraph' && acc >= 90) return 'END-TELE';
+      if (rr === 'archivist') return 'END-ARCH';
+      if (rr === 'wanderer') return 'END-WAND';
+      if (rr === 'agent') return 'END-AGENT';
       if (state.stability >= 85 && ((state.diff === 'hard' && acc >= 92) || (acc >= 96 && wpm >= 45))) return 'REC-S';
       return 'REC-A';
     };
@@ -15151,7 +15468,9 @@ function openNotebook() {
         state.weakKeys[k] = (state.weakKeys[k] || 0) + 1;
       }
       updateKbdHint(wrongCh || expectedCh);
-      const drain = state.diff === 'hard' ? 10 : state.diff === 'zen' ? 3 : 5;
+      const baseDrain = state.diff === 'hard' ? 10 : state.diff === 'zen' ? 3 : 5;
+      const roleId = getRole().id;
+      const drain = roleId === 'archivist' ? Math.max(2, Math.round(baseDrain * 0.5)) : roleId === 'telegraph' ? baseDrain + 2 : baseDrain;
       state.stability = Math.max(0, state.stability - drain);
       updateComboAura();
       elTargetWrap.classList.remove('err');
@@ -15181,8 +15500,7 @@ function openNotebook() {
         void elTargetWrap.offsetWidth;
         elTargetWrap.classList.add('phrase-ok');
         scanWave = 1;
-        spawnBurst(cw * 0.5, ch - 12, 22, ['#4fd8c6', '#a899e0', '#ffe8a3', '#ffffff']);
-        ripples.push({ x: cw * 0.5, y: ch - 12, r: 8, maxR: 110, life: 1, col: '#4fd8c6' });
+        scanWave = 1;
         addPopText('段落歸檔 · 門扉浮現', '#d8f6f0', true);
       }
       if (state.phraseIdx + 1 < list.length) {
@@ -15190,7 +15508,7 @@ function openNotebook() {
         state.phraseIdx++;
         state.stability = Math.min(100, state.stability + 3);
         if (state.diff !== 'zen') {
-          const bonus = state.diff === 'hard' ? 2 : 4;
+          const bonus = (state.diff === 'hard' ? 2 : 4) + (getRole().id === 'telegraph' ? 2 : 0);
           state.timeLeft += bonus;
           showFloat('段落核對完成 · 穩定 +3% · +' + bonus + 's');
         } else {
@@ -15204,6 +15522,9 @@ function openNotebook() {
           elAnomalyTxt.textContent = '無線電頻道出現來源未經核對的「總部」回覆，是否停止移動並回應？';
           elAnomalyBtn.textContent = '回應未驗證訊號';
           elAnomalyRow.hidden = false;
+          loadPhrase();
+          showStoryChapter('CH-6', resumePlayingLoop);
+          return;
         }
         loadPhrase();
       } else {
@@ -15268,8 +15589,7 @@ function openNotebook() {
               setTimeout(() => elTargetWrap.classList.remove('word-ok'), 180);
               const cw = elCanvas.clientWidth || 400, ch = elCanvas.clientHeight || 200;
               const prog = getStageProgress();
-              spawnBurst(Math.max(12, cw * prog), ch - 10, 12, ['#4fd8c6', '#ffe8a3', '#ffffff']);
-              ripples.push({ x: Math.max(12, cw * prog), y: ch - 10, r: 6, maxR: 72, life: 1, col: '#4fd8c6' });
+              scanWave = Math.max(scanWave, 0.55);
               addPopText(state.combo >= 15 ? '訊號鎖定' : '核對通過', '#a8efe4', false);
             }
             if (typedCh === ' ' && state.currentStage && state.currentStage.mech === 'receipt') {
@@ -15286,11 +15606,14 @@ function openNotebook() {
           ) {
             state.freezeTriggered = true;
             state.freezeActive = true;
-            state.freezeRemain = 2.0;
+            state.freezeRemain = getRole().id === 'agent' ? 1.0 : 2.0;
             elFreezeOv.hidden = false;
             SFX.lowPulse?.();
             updateComboAura();
             updateKbdHint();
+          }
+          if (getRole().id === 'telegraph' && state.combo >= 6 && state.combo % 5 === 0) {
+            state.stability = Math.min(100, state.stability + 1);
           }
           if (state.combo === 5) {
             showFloat('連續同步 ×5 · 訊號鎖定');
@@ -15376,8 +15699,10 @@ function openNotebook() {
       state.combo = 0;
       state.maxCombo = 0;
       state.gearUsed = false;
-      state.gear = { water: 2, watch: 2, tape: 1 };
-      state.storyFlags = { tookNote: false, keptProtocol: false, hasTape: false, answeredLin: false };
+      const opStart = getRole();
+      state.gear = { water: opStart.gear.water, watch: opStart.gear.watch, tape: opStart.gear.tape };
+      elRoleGrid.hidden = true;
+      state.storyFlags = { tookNote: false, keptProtocol: false, hasTape: false, answeredLin: false, roleRoute: '' };
       state.storyOnContinue = null;
       state.rosterIgnored = false;
       state.weakKeys = {};
@@ -15716,6 +16041,7 @@ function openNotebook() {
     themeObs.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
 
     applyTouchMode(meta.touchOnly);
+    renderRoles();
     syncBgmBtn();
     updateCounts();
     requestAnimationFrame(resizeCanvas);
