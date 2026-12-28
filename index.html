@@ -3014,7 +3014,7 @@ a:focus-visible {
 }
 .tg-roles {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(168px, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 6px;
   margin-bottom: 10px;
 }
@@ -12859,6 +12859,20 @@ function openNotebook() {
         { id: 'role_std', label: '「今天先照規矩把紀錄帶回去，下次再聊吧。」', sub: '穩定度 +6%，維持常規離層路線。' },
       ],
     },
+    'CH-R-ETERNITY': {
+      code: '永恆專屬',
+      title: '靈薄獄之間：迷途的引路鴉',
+      speaker: '永恆專屬劇情 // 黃金鑰匙透視',
+      lines: [
+        { spk: '現場自述', cls: '', txt: '維多利亞人偶在寂靜走廊停下腳步，左腳那道斷裂的銀色腳鐐微微震顫。永恆泛著金光的紫眸穿透白牆，看見林致遠並未死去，而是迷失在盲區與靈薄獄交界的灰霧夾層中。' },
+        { spk: '永恆', cls: 'note', txt: '「救不了倒下的人，但誤入靈薄獄的迷途者……只要我付出一半理智，就能在門扉闔上之前把他的靈魂喚回來。」' },
+      ],
+      summary: '永恆以黃金鑰匙看穿白牆夾層，發現林致遠迷失於靈薄獄邊緣，面臨是否發動「靈薄獄之間」的抉擇。',
+      choices: [
+        { id: 'role_eternity_true', label: '發動「靈薄獄之間」：消耗一半穩定度喚回林致遠', sub: '穩定度減半（至少保留 15%），安全離層觸發永恆專屬結局《黃金鄉外的引路鴉》。' },
+        { id: 'role_std', label: '收斂金枝光芒，僅帶走紀錄按常規離層', sub: '穩定度 +8%，維持常規離層路線。' },
+      ],
+    },
   };
 
   const ENDINGS = {
@@ -12939,6 +12953,13 @@ function openNotebook() {
       summary: '右側白門甚至沒等你敲完最後一拍就自己輕輕敞開。沒有警報、沒有干擾，門縫後只剩一句極輕的告別：「下次見，特工。」你拎著林致遠的識別證走出盲區，背後那道看不見的門始終沒有上鎖。',
       cls: 'secret',
     },
+    'END-ETERNITY': {
+      code: 'END-ETERNITY',
+      title: '永恆專屬結局：黃金鄉外的引路鴉',
+      hint: '以「永恆」於專屬劇情發動「靈薄獄之間」喚回迷失者，並安全通過七個空間離層。',
+      summary: '以一半理智為代價開啟「靈薄獄之間」後，灰霧中傳來急促的喘息——迷失 48 小時的林致遠跌撞跨出門縫，與提著金枝鳥籠的人偶一同回到燈光之下。沒人看清那隻紫金眼眸的烏鴉是怎麼離開基地的，只記得走廊盡頭響起過輕輕的人偶腳步與銀鐐聲。',
+      cls: 'secret',
+    },
   };
 
   const ACHIEVEMENTS = [
@@ -12952,8 +12973,8 @@ function openNotebook() {
     { id: 'gear_user', name: '現場物資運用', desc: '於探索途中善用隨身裝備（飲水／計時器／標記帶）並離層' },
     { id: 'endless_10', name: '深層測繪員', desc: '於「無盡深層」模式連續通過 10 個空間' },
     { id: 'story_truth', name: '檔案真相回收', desc: '帶回 CN-419 殘留磁帶並成功離開盲區' },
-    { id: 'all_roles', name: '全員出勤測繪', desc: '分別以 5 位不同外勤人員身分完成盲區切入模擬' },
-    { id: 'all_ends', name: '全離層案例歸檔', desc: '收錄全部 11 種離層歸檔與角色專屬結局' },
+    { id: 'all_roles', name: '全員出勤測繪', desc: '分別以 6 位不同角色身分完成盲區切入模擬' },
+    { id: 'all_ends', name: '全離層案例歸檔', desc: '收錄全部 12 種離層歸檔與角色專屬結局' },
   ];
 
   const OPERATIVES = [
@@ -13025,6 +13046,21 @@ function openNotebook() {
         'CH-0': { spk: '特工', cls: '', txt: '「陳硯，別緊張啦。這裡我比誰都熟——如果它又不小心把哪個新人留在舊結構裡，總得有人進去跟它說一聲『這樣不行』嘛。」' },
         'CH-4': { spk: '特工', cls: '', txt: '「嗯……多出來的這九秒，聽起來倒像是它在學人類說話。先收著吧，別在這間房裡按播放鍵。」' },
         'CH-6': { spk: '特工', cls: 'note', txt: '「哈哈，這聲音學得還不太像呢。Shade，我知道你在聽——別拿別人的聲音開玩笑了，先把門開給我好不好？」' },
+      },
+    },
+    {
+      id: 'eternity',
+      name: '永恆',
+      code: '金枝鳥籠',
+      title: '煉獄守門鴉',
+      trait: '黃金鑰匙＆河流存在：透視空間與假訊號、免受 S-01 反噬、誤碼鎖血留 1%',
+      gear: { water: 1, watch: 2, tape: 2 },
+      gearLbl: '水×1 · 金枝錶×2 · 帶×2',
+      story: {
+        'CH-0': { spk: '永恆（金枝鳥籠）', cls: 'note', txt: '維多利亞人偶輕輕提起金枝鳥籠，籠中烏鴉泛金的紫眸掃過空白門扉：「霉味與淡淡的杏仁味……原來這就是展覽館牆外的地方。別緊張，找回迷失的靈魂正是我的本行。」' },
+        'CH-2': { spk: '永恆', cls: 'note', txt: '「黃金鑰匙看得分明——這行鉛筆字裡沒有死氣，只有迷失的焦躁。寫下它的人還活著。」' },
+        'CH-4': { spk: '永恆', cls: 'note', txt: '「這九秒音軌裡既沒有活人體溫也沒有亡魂業障。別碰我的耳環，錄音機我讓人偶收進巴別塔祭服的袖袋便是。」' },
+        'CH-6': { spk: '永恆', cls: 'warn', txt: '籠中傳來一聲輕蔑的鴉鳴：「黃金鑰匙之下無所遁形。這段頻率裡一絲靈魂氣息都沒有——拙劣的假象。」' },
       },
     },
   ];
@@ -13536,8 +13572,8 @@ function openNotebook() {
             <button type="button" class="tg-btn tg-btn-ghost" id="tgCodexClose">關閉</button>
           </div>
           <div class="tg-tabs" role="tablist">
-            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabStory" aria-pressed="false">劇情紀錄 (<span id="tgStoryCount">0/14</span>)</button>
-            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabEnd" aria-pressed="true">離層歸檔 (<span id="tgEndCount">0/11</span>)</button>
+            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabStory" aria-pressed="false">劇情紀錄 (<span id="tgStoryCount">0/15</span>)</button>
+            <button type="button" class="tg-btn tg-btn-ghost" id="tgTabEnd" aria-pressed="true">離層歸檔 (<span id="tgEndCount">0/12</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabAch" aria-pressed="false">觀測標記 (<span id="tgAchCount2">0/12</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabRoom" aria-pressed="false">空間圖鑑 (<span id="tgRoomCount">0/16</span>)</button>
             <button type="button" class="tg-btn tg-btn-ghost" id="tgTabFrag" aria-pressed="false">未歸檔碎片 (<span id="tgFragCount">0/7</span>)</button>
@@ -15046,6 +15082,12 @@ function openNotebook() {
           SFX.authOk?.();
           showFloat('背部標記微溫 · 穩定度 +12%');
           pushLog('[Shade] 「……好。門留著給你。」', 'tg-log-fake');
+        } else if (choiceId === 'role_eternity_true') {
+          state.storyFlags.roleRoute = 'eternity';
+          state.stability = Math.max(15, Math.round(state.stability * 0.5));
+          SFX.tapeEngage?.();
+          showFloat('靈薄獄之間發動 · 喚回迷失者');
+          pushLog('[永恆專屬] 消耗半數理智開啟靈薄獄之間，林致遠的氣息重新浮現於門後。', 'tg-log-ok');
         } else if (choiceId === 'deep_on') {
           state.stability = Math.min(100, state.stability + 15);
           SFX.authOk?.();
@@ -15093,11 +15135,18 @@ function openNotebook() {
         btn.type = 'button';
         btn.className = 'tg-door-btn';
         const b = document.createElement('b');
-        b.textContent = getRole().id === 'wanderer'
-          ? sides[idx] + ' · ' + rm.id + ' ' + rm.badge + '（直覺辨識）'
-          : sides[idx] + ' · 未知空間';
+        const rid = getRole().id;
+        b.textContent = rid === 'eternity'
+          ? sides[idx] + ' · ' + rm.id + ' ' + rm.badge + '（黃金鑰匙透視）'
+          : rid === 'wanderer'
+            ? sides[idx] + ' · ' + rm.id + ' ' + rm.badge + '（直覺辨識）'
+            : sides[idx] + ' · 未知空間';
         const sp = document.createElement('span');
-        sp.textContent = '感官線索：' + rm.clue;
+        let gkHint = '';
+        if (rid === 'eternity') {
+          gkHint = rm.resupply ? '｜［預示：安全休整＆補給］' : rm.mech === 'freeze' ? '｜［預示：注視干涉，化形免疫］' : rm.mech === 'roster' ? '｜［預示：人數錯置，須核對名單］' : rm.mech === 'inkfade' ? '｜［預示：墨跡消退］' : '｜［預示：無致命異象］';
+        }
+        sp.textContent = '感官線索：' + rm.clue + gkHint;
         btn.append(b, sp);
         btn.addEventListener('click', () => {
           state.usedPoolIds.add(rm.id);
@@ -15193,7 +15242,7 @@ function openNotebook() {
       }
 
       // Rooms 0, 2, 4: Room 4 triggers the selected operative's EXCLUSIVE story chapter!
-      const roleChapMap = { scout: 'CH-R-SCOUT', telegraph: 'CH-R-TELE', archivist: 'CH-R-ARCH', wanderer: 'CH-R-WAND', agent: 'CH-R-AGENT' };
+      const roleChapMap = { scout: 'CH-R-SCOUT', telegraph: 'CH-R-TELE', archivist: 'CH-R-ARCH', wanderer: 'CH-R-WAND', agent: 'CH-R-AGENT', eternity: 'CH-R-ETERNITY' };
       const chapMap = { 0: 'CH-1', 2: 'CH-3', 4: roleChapMap[getRole().id] || 'CH-R-SCOUT' };
       const enterFresh = () => {
         const nextRm = pickTwoCandidateRooms()[0];
@@ -15244,7 +15293,7 @@ function openNotebook() {
 
       const isDrill = state.currentStage && state.currentStage.isDrill;
       const endDef = ENDINGS[endCode] || ENDINGS['REC-A'];
-      const escaped = ['REC-A', 'REC-S', 'REC-B', 'REC-D', 'END-SCOUT', 'END-TELE', 'END-ARCH', 'END-WAND', 'END-AGENT'].includes(endCode);
+      const escaped = ['REC-A', 'REC-S', 'REC-B', 'REC-D', 'END-SCOUT', 'END-TELE', 'END-ARCH', 'END-WAND', 'END-AGENT', 'END-ETERNITY'].includes(endCode);
       elStatus.textContent = isDrill ? '校正完成' : endDef.code + ' · ' + (escaped ? '已離層' : '已中止');
       elRoomBadge.textContent = isDrill ? '鍵位校正已完成' : endDef.code + ' // ' + endDef.title;
       updateKbdHint();
@@ -15377,6 +15426,8 @@ function openNotebook() {
           epiTxt = '【周野專屬後續・無名快遞】三天後基地門口多了一個沒寫寄件人的牛皮紙袋，裡頭裝著 CN-419 識別證與一張紙條：「尾款免了，下次別再派新人單獨進白門。」';
         } else if (endCode === 'END-AGENT') {
           epiTxt = '【特工專屬後續・U-005 附錄】你把林致遠的識別證隨手擱在 04 號台桌上，順手又放了兩瓶撕掉標籤的杏仁水。研究部評估書的空白處，後來多出一行權限高於主管的批註：「他仍然是我們的特工。」';
+        } else if (endCode === 'END-ETERNITY') {
+          epiTxt = '【永恆專屬後續・黑羽歸檔】林致遠在醫療觀察室清醒後，反覆描述著「一隻站在金枝鳥籠裡、戴著掉色紫晶與破碧玉耳環的烏鴉」將他從灰霧喚回。研究部查遍名冊皆無此人，只在結案報告夾頁裡發現一根泛著微弱金光的黑色鴉羽。';
         } else if (escaped && state.storyFlags.hasTape) {
           epiTxt = '【勘查後續・CN-419 檔案解密】基地技術組讀出你帶回的 9 秒磁帶：在規律的門鎖聲後，林致遠低聲留下一句「我找到舊結構的出口了，但名單多出一個人，只能把磁帶留在裡面」。依你回收的紀錄，ARC-616-09 已更新為「證物已歸檔」。';
         } else if (endCode === 'REC-D') {
@@ -15456,6 +15507,7 @@ function openNotebook() {
       if (rr === 'archivist') return 'END-ARCH';
       if (rr === 'wanderer') return 'END-WAND';
       if (rr === 'agent') return 'END-AGENT';
+      if (rr === 'eternity') return 'END-ETERNITY';
       if (state.stability >= 85 && ((state.diff === 'hard' && acc >= 92) || (acc >= 96 && wpm >= 45))) return 'REC-S';
       return 'REC-A';
     };
@@ -15471,7 +15523,11 @@ function openNotebook() {
       const baseDrain = state.diff === 'hard' ? 10 : state.diff === 'zen' ? 3 : 5;
       const roleId = getRole().id;
       const drain = roleId === 'archivist' ? Math.max(2, Math.round(baseDrain * 0.5)) : roleId === 'telegraph' ? baseDrain + 2 : baseDrain;
-      state.stability = Math.max(0, state.stability - drain);
+      if (roleId === 'eternity') {
+        state.stability = Math.max(1, state.stability - drain);
+      } else {
+        state.stability = Math.max(0, state.stability - drain);
+      }
       updateComboAura();
       elTargetWrap.classList.remove('err');
       void elTargetWrap.offsetWidth;
@@ -15519,7 +15575,9 @@ function openNotebook() {
           state.anomalyType = 'fakehq';
           SFX.staticBurst?.();
           pushLog(st.fakeLog, 'tg-log-fake');
-          elAnomalyTxt.textContent = '無線電頻道出現來源未經核對的「總部」回覆，是否停止移動並回應？';
+          elAnomalyTxt.textContent = getRole().id === 'eternity'
+            ? '［黃金鑰匙識破］這段「總部」電波毫無靈魂與活人氣息，純屬虛假誘餌。'
+            : '無線電頻道出現來源未經核對的「總部」回覆，是否停止移動並回應？';
           elAnomalyBtn.textContent = '回應未驗證訊號';
           elAnomalyRow.hidden = false;
           loadPhrase();
@@ -15537,6 +15595,11 @@ function openNotebook() {
       if (state.freezeActive) {
         // Typed during S-01 gaze sweep!
         elInput.value = state.target.slice(0, state.typedOk);
+        if (getRole().id === 'eternity') {
+          showFloat('河流來的存在 · 免除反噬');
+          pushLog('[河流來的存在] 化形軀殼不受物理與恐懼反噬，穩定度未下降。', 'tg-log-ok');
+          return;
+        }
         state.stability = Math.max(0, state.stability - 12);
         state.glitchPulse = 1;
         SFX.authDeny?.();
@@ -15813,10 +15876,11 @@ function openNotebook() {
       if (state.phase !== 'playing' || state.gear.watch <= 0 || state.diff === 'zen') return;
       state.gear.watch--;
       state.gearUsed = true;
-      state.timeLeft += 12;
+      const isEt = getRole().id === 'eternity';
+      state.timeLeft += isEt ? 15 : 12;
       SFX.tick?.();
-      showFloat('獨立計時器校準 · +12.0s');
-      pushLog('[物資] 以獨立計時設備重校時間基準，爭取 12 秒緩衝。', 'tg-log-ok');
+      showFloat(isEt ? '金枝鳥籠鎮壓 · +15.0s' : '獨立計時器校準 · +12.0s');
+      pushLog(isEt ? '[金枝鎮壓] 鳥籠金光壓制異常時間流速，延展 15 秒。' : '[物資] 以獨立計時設備重校時間基準，爭取 12 秒緩衝。', 'tg-log-ok');
       renderHud();
       if (!meta.touchOnly) elInput.focus();
     }, sig);
